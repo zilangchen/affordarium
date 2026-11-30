@@ -8,6 +8,52 @@
   const keys = entries.map(entry => entry.id);
   let current = "system";
 
+  function startJournal() {
+    const links = Array.from(document.querySelectorAll(".journal-side a"));
+    const sections = links.map(link => byId(link.hash.slice(1)));
+    let pending = false;
+    function mark(id) {
+      for (const link of links) {
+        if (link.hash === "#" + id) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    }
+    function reveal(id) {
+      const section = sections.find(item => item.id === id);
+      if (!section) return;
+      if (section instanceof HTMLDetailsElement) section.open = true;
+      mark(id);
+    }
+    function trackPosition() {
+      pending = false;
+      const readingLine = Math.min(150, window.innerHeight * .24);
+      let reached = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > readingLine) break;
+        reached = section;
+      }
+      mark(reached.id);
+    }
+    for (const link of links) {
+      link.addEventListener("click", event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const id = link.hash.slice(1);
+        if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+        reveal(id);
+        byId(id).scrollIntoView({block: "start"});
+      });
+    }
+    window.addEventListener("scroll", () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(trackPosition);
+    }, {passive: true});
+    window.addEventListener("hashchange", () => reveal(location.hash.slice(1)));
+    reveal(location.hash.slice(1));
+  }
+  startJournal();
+
   function showStage(key) {
     current = keys.includes(key) ? key : "system";
     const index = keys.indexOf(current);
