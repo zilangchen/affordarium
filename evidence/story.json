@@ -1,0 +1,597 @@
+{
+  "films": {
+    "diagnostic": {
+      "file": "r6-host-pickup.mp4",
+      "poster": "r6-host-pickup.jpg",
+      "captions": "r6-host-pickup.vtt",
+      "durationSeconds": 15,
+      "fps": 24,
+      "chapters": [
+        {
+          "id": "station",
+          "title": "Full field and isolated station",
+          "startSeconds": 0,
+          "endSeconds": 1.5,
+          "sourceIds": [
+            "simulation"
+          ]
+        },
+        {
+          "id": "approach",
+          "title": "Approach at actual simulation speed",
+          "startSeconds": 1.5,
+          "endSeconds": 6.5,
+          "sourceIds": [
+            "simulation"
+          ]
+        },
+        {
+          "id": "grip",
+          "title": "Grip and lift at one-fifth speed",
+          "startSeconds": 6.5,
+          "endSeconds": 12.5,
+          "sourceIds": [
+            "simulation"
+          ]
+        },
+        {
+          "id": "result",
+          "title": "Referee and controller verdicts",
+          "startSeconds": 12.5,
+          "endSeconds": 15,
+          "sourceIds": [
+            "simulation"
+          ]
+        }
+      ],
+      "qa": [
+        {
+          "question": "Did the cube lift?",
+          "answer": "The simulated referee saw a 25.4 mm lift. The controller stopped with an unknown payload and zero confirmed grasps.",
+          "startSeconds": 0,
+          "endSeconds": 15,
+          "sourceIds": [
+            "simulation"
+          ]
+        }
+      ],
+      "posterSeconds": 13,
+      "chapterTrack": "r6-host-pickup.chapters.vtt"
+    },
+    "story": {
+      "file": "r6-story.mp4",
+      "poster": "r6-story.jpg",
+      "captions": "r6-story.vtt",
+      "durationSeconds": 60,
+      "fps": 24,
+      "chapters": [
+        {
+          "id": "opening",
+          "title": "From bench to field",
+          "startSeconds": 0,
+          "endSeconds": 5,
+          "sourceIds": [
+            "acrylicCAD",
+            "fieldFootage"
+          ],
+          "openingCadSeconds": 1.25,
+          "sourceWindowSeconds": [
+            1.25,
+            5
+          ]
+        },
+        {
+          "id": "decks",
+          "title": "Three black acrylic decks",
+          "startSeconds": 5,
+          "endSeconds": 8.5,
+          "sourceIds": [
+            "acrylicCAD"
+          ]
+        },
+        {
+          "id": "gripper",
+          "title": "Three installed gripper parts",
+          "startSeconds": 8.5,
+          "endSeconds": 12,
+          "sourceIds": [
+            "gripperCAD"
+          ]
+        },
+        {
+          "id": "field",
+          "title": "Field localization",
+          "startSeconds": 12,
+          "endSeconds": 17,
+          "sourceIds": [
+            "fieldFootage"
+          ],
+          "sourceWindowSeconds": [
+            5.3,
+            10.3
+          ]
+        },
+        {
+          "id": "vive",
+          "title": "How accurately did Vive locate R6?",
+          "startSeconds": 17,
+          "endSeconds": 26,
+          "sourceIds": [
+            "vive"
+          ]
+        },
+        {
+          "id": "camera",
+          "title": "Can the camera see the cube?",
+          "startSeconds": 26,
+          "endSeconds": 33,
+          "sourceIds": [
+            "fieldCamera"
+          ]
+        },
+        {
+          "id": "tof",
+          "title": "Can weak returns look like a near wall?",
+          "startSeconds": 33,
+          "endSeconds": 40,
+          "sourceIds": [
+            "tof"
+          ]
+        },
+        {
+          "id": "pickup",
+          "title": "Did the cube lift?",
+          "startSeconds": 40,
+          "endSeconds": 55,
+          "sourceIds": [
+            "simulation"
+          ]
+        },
+        {
+          "id": "closing",
+          "title": "The next hardware check",
+          "startSeconds": 55,
+          "endSeconds": 60,
+          "sourceIds": [
+            "fieldFootage"
+          ],
+          "sourceWindowSeconds": [
+            12.03,
+            16.13
+          ],
+          "closingHoldSeconds": 0.9
+        }
+      ],
+      "qa": [
+        {
+          "question": "How accurately did Vive locate R6?",
+          "answer": "Six held-out static poses had a maximum position error of 4.92 cm against a 5.00 cm limit.",
+          "startSeconds": 17,
+          "endSeconds": 26,
+          "sourceIds": [
+            "vive"
+          ]
+        },
+        {
+          "question": "Can the camera see the cube?",
+          "answer": "The reviewed box and offline INT8 box have 0.970 IoU on fitted field exposure #30390.",
+          "startSeconds": 26,
+          "endSeconds": 33,
+          "sourceIds": [
+            "fieldCamera"
+          ]
+        },
+        {
+          "question": "Can a weak return look like a near wall?",
+          "answer": "An offline rule removed 131 of 131 false-near claims on the formal captures and retained 1,036 of 1,039 known near-board returns.",
+          "startSeconds": 33,
+          "endSeconds": 40,
+          "sourceIds": [
+            "tof"
+          ]
+        },
+        {
+          "question": "Did the cube lift?",
+          "answer": "The simulated referee saw a 25.4 mm lift. The controller stopped with an unknown payload and zero confirmed grasps.",
+          "startSeconds": 40,
+          "endSeconds": 55,
+          "sourceIds": [
+            "simulation"
+          ]
+        }
+      ],
+      "posterSeconds": 0.5,
+      "chapterTrack": "r6-story.chapters.vtt",
+      "posterSourceIds": [
+        "acrylicCAD"
+      ]
+    }
+  },
+  "sources": {
+    "simulation": {
+      "kind": "host simulation / standard center station",
+      "commit": "7c49d29035361f1779d95f764d9d93dff86b72c8",
+      "verifiedRepositoryInputs": 33,
+      "runnerSha256": "127ed3e23d5de39abced31d9180d1c1dd7ce9bf2ed765ca7b28c8ed2ac34d24f",
+      "repositoryInputs": {
+        "firmware/camera/include/camera_core.h": "0e78e77eb99b647932de9b3737a9f45b0b4987db24c659b801f9800702fca55f",
+        "firmware/camera/include/camera_grip.h": "26fc32aaeca4f1abd60a0831cae1c88275fbb3a9b131a722bd80136173130f57",
+        "firmware/camera/src/camera_core.cpp": "f5bf4cd9bb332fab01e57a9dbf8ed77bc2092db3da5efb9f737defd249c35e79",
+        "firmware/controller/include/beacon.h": "8c35113fd80f74e9b87f9b57b82e8a5373d1193e9d897fd081c0e1b7cc340537",
+        "firmware/controller/include/camera_radio_wire.h": "ed43b55ecc88957143d2980319210559ff031772d57a53ea07d0aa57f55ec09f",
+        "firmware/controller/include/final_bus.h": "7ec9e86bb9899a98c61768fc5e59f9837d7e2c1e312c6b132d8145f1729628df",
+        "firmware/controller/include/final_course_navigation.h": "d5713c97a9219667ad037603f20101dd5aae005ec6ec53a4fddf951fe3193059",
+        "firmware/controller/include/final_i2c_lock_trace.h": "d0813a4abeec7cb8187e210586c67ff0406ee8844c48b390e92c5458051082ac",
+        "firmware/controller/include/final_io.h": "f12535b8ea57f3048f82a1865fec348adfd3421e68faaccdf444462646da63ee",
+        "firmware/controller/include/final_paddle_preset.h": "207a1e29a58cd115bef2868601cf1a3e2773167d5107723782c13e8aa75e908f",
+        "firmware/controller/include/final_point_planner.h": "ba679e65a686ae15ab3976f535b1320230d22d14d38827f7c31991d627421a73",
+        "firmware/controller/include/final_runtime.h": "b2c3712aeb4bb161a3e4503dd1f1b59b6ba7b65d4b5483a5b167baff99567471",
+        "firmware/controller/include/final_sensors.h": "d0f4526901696cdbc3796203163439c112acb7f99d1fb2733edbfaf8dd3a0bc5",
+        "firmware/controller/include/final_tof_correction.h": "bede8c2e0b9037a39acb82105131173a1aeec56df2b0579cb26b2b0e0e422ca0",
+        "firmware/controller/include/final_tof_layout.h": "d844b4cd9ed84a886fe7665ceaff610c0812a402cbef436bdfc2b9b53c741f19",
+        "firmware/controller/include/r6_field_grade.h": "c2664cb7aa6941e5c974b6e131bd90bb5ee1234881ffafc4dfd39285fbd0d9af",
+        "firmware/controller/src/beacon.cpp": "9a32fef76b50546ea2964fd3bb85200fc965fddb94c3749a800d25741b2856b8",
+        "firmware/controller/src/final_course_navigation.cpp": "7235d6a7e02e07ad7a31dfd40cb87a975b8dc9f1a2ed9416888b8148a40723bf",
+        "firmware/controller/src/final_runtime.cpp": "37cce9b8900c71c9b055274d7d029b01e199d0c74b645ecf1c2f0cb653b907c5",
+        "firmware/controller/src/final_runtime_gripper_camera.inc": "2b328dbf1ccf48211ed5eca3d2d177625766a4b707a91f61d7b38e233d2c0f57",
+        "firmware/controller/src/final_runtime_high.inc": "a7d2c09b87c09b23280d2d03d88bc40db2e8ed30bc58abb83ede81e25ee5a18e",
+        "firmware/controller/src/final_runtime_payload.inc": "2b46b23f24c06b6d5d9d91870adbd3e9275fd1ef1e98dd36bb7aaba5e8cbc28d",
+        "firmware/controller/src/final_runtime_tasks.inc": "f23fbb8224a443bf90f934c421181384aa932271ecd2c78e20dabcaf01fe2dda",
+        "firmware/controller/src/final_sensors.cpp": "a029732dcc39e20c35afb4dbef2cc9898cc12bdaf3e4a068d62c6f192468832b",
+        "firmware/shared/camera_grip_wire.h": "f5438a7429323de7ad4cf92cbbb644a02e203bd3e28a9f63eb484f91e8f7d415",
+        "tools/sim/field_sim/course_optics.cpp": "1c9882e9c784713af105ebb7dd87aa92c2aba8e0d40c2326727141a0019f72f9",
+        "tools/sim/field_sim/course_scene.h": "7d46224f937c4c920f21bc27b74ccdb784a3c23864de1b17ecfd235e4b717180",
+        "tools/sim/field_sim/r6_camera_pickup.cpp": "ea2e915da23092bb27c59a9583703a3d89c816bb408003e7649aaa2d9e1a041c",
+        "tools/sim/field_sim/sampled_sensors.cpp": "0b556a65e952d7530200bf2aae2a0a98c8935d67ec9c75c2d097743d497213e8",
+        "tools/sim/field_sim/sampled_sensors.h": "eb566324569c403afda29835f962fcef83d1bffa83144cd53fa7c9255bd35f71",
+        "tools/sim/field_sim/world.cpp": "16e19484f5979567525acab490f2c81ddc9e5e7dcb663035421eb2e6db32cdfb",
+        "tools/sim/field_sim/world.h": "a63e4f8d4ecd2e90516c08784ee3d6b61221bf478b07e683c822e14b680a5bd5"
+      },
+      "manifestSha256": "2bb6cc880da7a9d9286d53d7522ef2f2c84bc6c28b1c192ea5c8e7c0883406f7",
+      "files": {
+        "trace.csv": "80d101f73ee4c4d1c28ec13af8264c35f1ab4fcba90e899f7dd20e9bb9f74cc0",
+        "referee.csv": "2e5879f9d8ea9ac4ab6544f71311ff17943b16de2f4314bb755eb4c958871c58",
+        "placement.csv": "af725735154b6b9af53c49bfdc437ff1dfae9b304d27358020122d518bdbf934",
+        "exposures.csv": "afff85c566b7f08965348f4c0aa3eb5576321f8bd2bc5ff43c3acc2f72dfd37f"
+      },
+      "framesSha256": {
+        "frame-000000.rgb565": "7f4e1732d27a9794aa9c175e27f05b81a62f03aac3b1d601f41d8e6773da60fc",
+        "frame-000100.rgb565": "f3ddab38b850285d876e617115d8531fad1fc2d870b798a7d290e4d95621cec4",
+        "frame-000200.rgb565": "f3ddab38b850285d876e617115d8531fad1fc2d870b798a7d290e4d95621cec4",
+        "frame-000300.rgb565": "f3ddab38b850285d876e617115d8531fad1fc2d870b798a7d290e4d95621cec4",
+        "frame-000400.rgb565": "f3ddab38b850285d876e617115d8531fad1fc2d870b798a7d290e4d95621cec4",
+        "frame-000500.rgb565": "f3ddab38b850285d876e617115d8531fad1fc2d870b798a7d290e4d95621cec4",
+        "frame-000600.rgb565": "f3ddab38b850285d876e617115d8531fad1fc2d870b798a7d290e4d95621cec4",
+        "frame-000700.rgb565": "f3ddab38b850285d876e617115d8531fad1fc2d870b798a7d290e4d95621cec4",
+        "frame-000800.rgb565": "59e521fca0c894a976b33d6628e4bc9d25c2ac2f05aac2e28fe8732de320a65f",
+        "frame-000900.rgb565": "b5975f550f5ce8a52d98e26cae26c8e360fb8436351d463a4f3b3637704871f9",
+        "frame-001000.rgb565": "e5f65f541d4aecfec3b773166d22fb2c384df253575b7a72e940ba72d0f0bfd4",
+        "frame-001100.rgb565": "b013e631b6c276c7f1c56bb8ee93d53403db299cc551ff69c2bd6989c4221cea",
+        "frame-001200.rgb565": "ea859f0b8c4b121220c1d181aa4299374438ec220cb7f29344af062a4d041c36",
+        "frame-001300.rgb565": "577e3820a848dc011e89297a0cc8793839530f3f792f028943352e70dbf32604",
+        "frame-001400.rgb565": "ff269e1bad7d4449227930ff16b52128054906116dadf8a4e3994f5600d729be",
+        "frame-001500.rgb565": "abcf6903bdf877b44b6dacf9ee0bae00696c6278aa4bb07774c386181989b62c",
+        "frame-001600.rgb565": "d7256819077324285e19b18fb1093bca93e3f17416a22ee4553f58ff309fd933",
+        "frame-001700.rgb565": "f050d3e4aae28521208dbaeae9aadfaadc2804130f265bc56f8074b44fb5f38d",
+        "frame-001800.rgb565": "9442247d5cc42ba9f1efae522d7a6608478d0c465b4b4b63e1e4aad50f51e86b",
+        "frame-001900.rgb565": "ff93a521191a539bee044198982a998999acb4f22c3eae9b467831f1e75f19b8",
+        "frame-002000.rgb565": "6118fcd1e5118f7ef74cf14bac95c18c256121d5fa35bbe576fe7f6ff9838652",
+        "frame-002100.rgb565": "3ba426efc813f5c38548e5910b1e2d68ba831904ce648eecce06b3035e596b95",
+        "frame-002200.rgb565": "102c5cb7ad18146dccbb3c895d156576e901c7f83e5cf65d571e7445a26da1f8",
+        "frame-002300.rgb565": "2f576f9077bc00c9b1a3b5ecb02ad89667c461763aa304a9fe058aef1ad17474",
+        "frame-002400.rgb565": "6d58a0452e1eff1a7b59e55702b6cd2ef0706e640aa0f69bfef114fc5e03244a",
+        "frame-002500.rgb565": "099cf14ecf952318ad70c3358a8b146ad9195e0f1c8db5028b63d28367ac74c4",
+        "frame-002600.rgb565": "95d1f8a0f402ba0536784f364180d5b2bfeb69a2b41e675ff78b3d5a571de019",
+        "frame-002700.rgb565": "d1fa3236a84ced810627bceef2663f507a8f1ad78c8efb42c850e370321a37dc",
+        "frame-002800.rgb565": "0cb7bc7c1c387dd30cb0590746eb842152b5d409641267210e26a34c641278dd",
+        "frame-002900.rgb565": "6be1ed03c10cb65896876632cc565f01ac5de736ae5135f5a88ea3ff3ef6fdae",
+        "frame-003000.rgb565": "0cb700035427a7bbb1d677dd3671d50f52560c85290fcf956a85291f2cd6574e",
+        "frame-003100.rgb565": "08d5f46f38bcb76074cf51d1f878c50ff68b5f80d4cd0594441f0c96fe36597c",
+        "frame-003200.rgb565": "97ad99217b80e7c404d0f1fc2d8db77f32e5c1b906e92afaf701086ccc441c2f",
+        "frame-003300.rgb565": "2f98f4b9507052229a2d8928f9ec42482539a003a4b53fd09f02202c51e82cfb",
+        "frame-003400.rgb565": "fb676d57caf77bcb9eec9c28abe55f036e75dc5af5d9eeed50da4b66afc1d29d",
+        "frame-003500.rgb565": "d3582f5d28801a349ae9d04649129247849528fe7a16d841b51eb5cadfc92851",
+        "frame-003600.rgb565": "de4cf869b32c3215aa7af2aaf6adefe827e3d48953c93e01fba3907d7f43c4ac",
+        "frame-003700.rgb565": "3e9a70c938c7883a6125475f5bf6b08c32d1f87b8fb8da82122356b24e69197e",
+        "frame-003800.rgb565": "779ebb70d2baca88015f8ba9cdf146f150c65c6a2c26dd707e2a05a6679f5a93",
+        "frame-003900.rgb565": "9ae273f16afb3a2759bd17a7f85bd38cba619db27cf3183478fc79d7c10682c8",
+        "frame-004000.rgb565": "b53d7806964e84bcc763dd3b9ae2bb3a8177ab7085488235cb0541e027d49fae",
+        "frame-004100.rgb565": "37f0200ee6b417d355f564766153b03e5b61756b26dcd0163b03e1567ec7c204",
+        "frame-004200.rgb565": "a7b8de167eb8f3e8cd2fb343d0eb70cb0c288e8176f24b64147aeb09d1b17713",
+        "frame-004300.rgb565": "544468d3387fe6e40a14b7edd8b5e0f10b6ce2913b47e4579fb3dec2e4a0ba40",
+        "frame-004400.rgb565": "dba206a5f100d96ff690538db3dde85bdeb2f0c28716a5acd956cf7f301965ea",
+        "frame-004500.rgb565": "8bca2d9f03683dbc959dc7240ec4cb510938e4927d03e1a5bd34e8cf25147aa6",
+        "frame-004600.rgb565": "2b31ab38aead0a350a3254d876cb842f00b3859bf6bf13532bd250d100d462f8",
+        "frame-004700.rgb565": "c362e69e546d231e08970ee8e71f496bc2e4df71ab59abb281b98f7445e5422e",
+        "frame-004800.rgb565": "c362e69e546d231e08970ee8e71f496bc2e4df71ab59abb281b98f7445e5422e",
+        "frame-004900.rgb565": "c362e69e546d231e08970ee8e71f496bc2e4df71ab59abb281b98f7445e5422e",
+        "frame-005000.rgb565": "c362e69e546d231e08970ee8e71f496bc2e4df71ab59abb281b98f7445e5422e",
+        "frame-005100.rgb565": "c362e69e546d231e08970ee8e71f496bc2e4df71ab59abb281b98f7445e5422e",
+        "frame-005200.rgb565": "c362e69e546d231e08970ee8e71f496bc2e4df71ab59abb281b98f7445e5422e",
+        "frame-005300.rgb565": "c362e69e546d231e08970ee8e71f496bc2e4df71ab59abb281b98f7445e5422e",
+        "frame-005400.rgb565": "c362e69e546d231e08970ee8e71f496bc2e4df71ab59abb281b98f7445e5422e",
+        "frame-005500.rgb565": "3a24e9a35af0765e0d7da0aa9fc4bf32de591b5d4370aa567bf7101759f702a9",
+        "frame-005600.rgb565": "3a24e9a35af0765e0d7da0aa9fc4bf32de591b5d4370aa567bf7101759f702a9",
+        "frame-005700.rgb565": "3a24e9a35af0765e0d7da0aa9fc4bf32de591b5d4370aa567bf7101759f702a9",
+        "frame-005800.rgb565": "3a24e9a35af0765e0d7da0aa9fc4bf32de591b5d4370aa567bf7101759f702a9",
+        "frame-005900.rgb565": "3a24e9a35af0765e0d7da0aa9fc4bf32de591b5d4370aa567bf7101759f702a9",
+        "frame-006000.rgb565": "3a24e9a35af0765e0d7da0aa9fc4bf32de591b5d4370aa567bf7101759f702a9",
+        "frame-006100.rgb565": "3a24e9a35af0765e0d7da0aa9fc4bf32de591b5d4370aa567bf7101759f702a9",
+        "frame-006200.rgb565": "3a24e9a35af0765e0d7da0aa9fc4bf32de591b5d4370aa567bf7101759f702a9"
+      },
+      "fieldGeometry": {
+        "worldHeader": "tools/sim/field_sim/world.h",
+        "stationSource": "tools/sim/field_sim/r6_camera_pickup.cpp",
+        "lengthM": 3.6576,
+        "widthM": 1.524,
+        "stationXBoundsM": [
+          0.2,
+          1.48
+        ],
+        "stationYBoundsM": [
+          0.06,
+          1.01
+        ],
+        "rampXBreaksM": [
+          0.4191,
+          1.3716,
+          2.286,
+          3.2385
+        ],
+        "rampStartYM": 1.0287
+      },
+      "gripMs": 5110,
+      "peakCubeBaseMm": 25.4,
+      "endMs": 6200,
+      "onboardFault": "PayloadUnconfirmed",
+      "onboardConfirmedGrasps": 0,
+      "diagnosticPlayback": [
+        "The initial 1.5 s holds source time 0.00 s.",
+        "1.50–6.50 s plays source 0.00–5.00 s at 1×.",
+        "6.50–12.50 s plays source 5.00–6.20 s at 0.20×.",
+        "12.50–15.00 s holds the terminal 6.20 s shutter."
+      ]
+    },
+    "fieldCamera": {
+      "kind": "real field exposure and offline INT8 comparison",
+      "frame": "2026-11-28-30390",
+      "cohort": "fitted",
+      "reviewedBox": [
+        150,
+        151,
+        191,
+        196
+      ],
+      "predictedBox": [
+        150.0,
+        151.07142857142856,
+        191.25,
+        195.0
+      ],
+      "iou": 0.9704142011834325,
+      "jpegSha256": "cf49bfd9c5871e1597ae179fdfa5940392af95cb68cd567c4d938923ad72a8b4",
+      "rawSha256": "4e6e9685f1d0f6d942a9d01d6d7a11d52302d28fc4023d23f0274657b922f4ae",
+      "archiveCommit": "dac2457e90252f6183ebe4443be1ac0ffe37195f",
+      "scoreCommit": "315cf7bbeb3144f218d01bc56aefb52ac57ccba2",
+      "reviewedArchive": "docs/integration/evidence/r6-camera-field-20261128/field-reviewed.zip",
+      "scoresFile": "docs/integration/evidence/r6-pico-combined-20261128/gallery/scores.csv"
+    },
+    "tof": {
+      "kind": "Nov 29 parked measurements / offline rule replay",
+      "folder": "results/2026-11-29_r6_tof_return",
+      "files": {
+        "front.json.gz": "fcd452ba99fd1b7faa968bae0c6825a308d3667cc3ae3535c312f8550ed27bcf",
+        "left.json.gz": "00c9d78bf3570db016d17019ee834d189c0442ed4c5ad8feba5bf25afe37c81d",
+        "right.json.gz": "26adfd80c19845ec6dcc7147998a5ff56d0eee9f148146861be19cfd0b214c93"
+      },
+      "windowsSha256": "1f7f8294b7bd4b8d154a61c636d46229f3c1d3062393f5e5d56709b94b262288",
+      "replaySha256": "62d159ddefbe96709731761e685ea79466d5471b6d0a2a615fb3023eda1b1108",
+      "nearRetained": 1036,
+      "nearTotal": 1039,
+      "falseNearBefore": 131,
+      "falseNearAfter": 0,
+      "frontLeftCorrectedMediansMm": {
+        "60": 55.0,
+        "150": 146.0,
+        "300": 303.5,
+        "400": 394.0,
+        "600": 546.0,
+        "removed": 220.0
+      }
+    },
+    "vive": {
+      "file": "results/2026-11-28_r6_vive_field_fit/vive-fit-1795917232292.json",
+      "sha256": "9312d196b2c43b67c62288d3fbc0d28b627cb953dd2fb94469a7a284fa5023e4",
+      "sourceSha256": "d7c630b22ca33a723213373869b1757dad7a9530aab780c7035f1dbe935dc371",
+      "metrics": {
+        "positionMaxM": 0.04920154533937175,
+        "bodyPositionMaxM": 0.04868341658903013,
+        "receiverMaxM": 0.04920154533937175,
+        "yawMaxDeg": 2.0743539929984536,
+        "baselineMaxM": 0.005381711478004342,
+        "yawMaxRad": 0.036204307029714416,
+        "fitPositionMaxM": 0.015893860175888008,
+        "fitYawMaxDeg": 2.0743539929984536,
+        "fitGroups": 16,
+        "fitSamples": 80,
+        "validationPositionMaxM": 0.04920154533937175,
+        "validationYawMaxDeg": 1.799023383828569,
+        "validationGroups": 6,
+        "validationSamples": 30,
+        "normalCondition": 31.337726915104536,
+        "iterations": 3,
+        "baselineM": 0.23268538330372912
+      },
+      "scope": "Static planar H and receiver offsets only. Tolerances are acceptance targets; sync and dynamic gates remain unqualified."
+    },
+    "fieldFootage": {
+      "sha256": "acde953ebc495b7532e94c25d2202004184188fdfcf7522e27a042a5f310439e",
+      "shots": [
+        {
+          "clip": "IMG_1248.MOV",
+          "sourceSha256": "8e207da6150180bb51e6a743415f4aed49cfac19547ca2488f1fba0f325c0082",
+          "inSeconds": 6.0,
+          "seconds": 5.0,
+          "still": "bench-side.jpg",
+          "stillSha256": "2809fa61701c2146a657c02994e00542d64c4f64f00f3f1952f0abda35e2d788"
+        },
+        {
+          "clip": "2503_raw.MP4",
+          "sourceSha256": "3f92ec59dab8a858fa311815eb9317b75dd1ef3e7694050c8303a824cc3841a1",
+          "inSeconds": 13.5,
+          "seconds": 7.0,
+          "still": "field-phone.jpg",
+          "stillSha256": "10b164d5c130c5135c151c07ae0d6575c139633ea22bd1fb4ca78ca8f2235f4e"
+        },
+        {
+          "clip": "IMG_1597.MOV",
+          "sourceSha256": "117b88040aec7c470dd8fc96c976be7f0560e0f0595a42c046539ac6cf99b180",
+          "inSeconds": 0.35,
+          "seconds": 4.2,
+          "still": "camera-front.jpg",
+          "stillSha256": "14dd4cda88b404a41641ae5c5942ff9a10a020a9bcb5ecfb82317dbc4b5e55d5"
+        }
+      ],
+      "openingCaptureLocal": "2026-11-23T21:10:16-05:00",
+      "crop": "Left 696 x 914 live footage panel; source runs at real time."
+    },
+    "bench-side": {
+      "source": "IMG_1251.HEIC",
+      "capturedLocal": "2026:11:23 22:06:13",
+      "sourceSha256": "ddbf5a4526b76c7669c62065ff67747ce6c7334da856e6297058eea02c5ae461",
+      "sha256": "2809fa61701c2146a657c02994e00542d64c4f64f00f3f1952f0abda35e2d788",
+      "caption": "Side view of the assembled chassis, jaws and mecanum wheels."
+    },
+    "field-layout": {
+      "source": "IMG_1580.HEIC",
+      "capturedLocal": "2026:11:28 17:06:08",
+      "sourceSha256": "333f68ff855e369b3e9b753a8fb51cd57a776a1c5976e4d4d16b646bf0e5edcb",
+      "sha256": "b088835b8f8f13df4f5a7aa9ce6a9f4efcf9c5dd33f1e07f4a844062826ace92",
+      "caption": "The vehicle and a loose cube inside the marked field."
+    },
+    "field-corner": {
+      "source": "IMG_1596.HEIC",
+      "capturedLocal": "2026:11:29 14:47:23",
+      "sourceSha256": "eb5a2a4b8fdc61c2af479fc49ffd387a85a58e250c505c96d1b1213707f161fb",
+      "sha256": "93b07c5c7e34add3bc128e36c6c140fc3907729570b254c750b8ab649d87b67f",
+      "caption": "The vehicle beside a wooden field boundary."
+    },
+    "camera-front": {
+      "source": "IMG_1599.HEIC",
+      "capturedLocal": "2026:11:29 16:46:47",
+      "sourceSha256": "8c2886134162ec8b175b85e335ce735b79065d9220c7afec093b6f6a1c52db56",
+      "sha256": "14dd4cda88b404a41641ae5c5942ff9a10a020a9bcb5ecfb82317dbc4b5e55d5",
+      "caption": "The camera board mounted at the front of the vehicle."
+    },
+    "acrylicCAD": {
+      "manifest": "docs/media/vehicle/black-acrylic-cover.json",
+      "sha256": "800f1426c4eee5049d01c131805d7f2bb5a046acbfc3ee3232fea78f12f77710",
+      "files": {
+        "black-acrylic-cover.jpg": "b5709b9b47ea987516d089b2174c0f8e0fef907ed74c95653a6ecec8e677a612",
+        "black-acrylic-detail.jpg": "8495c98c9b85aad929804894d2f34100a9b1ffd82e17e6b931a18a0829875c68"
+      },
+      "materialSource": "Team confirmation: final laser-cut base and decks use 1/8-inch black acrylic.",
+      "materialScope": {
+        "base1-1@Mecanum Robot Assembly": {
+          "mesh": "4ad7903b42e59408",
+          "cadThicknessMm": 3.1750015914440155
+        },
+        "base2-2@Mecanum Robot Assembly": {
+          "mesh": "85644e30ef7aa035",
+          "cadThicknessMm": 3.17499996162951
+        },
+        "base3-2@Mecanum Robot Assembly": {
+          "mesh": "1929141d9594e00b",
+          "cadThicknessMm": 3.1750015914440155
+        }
+      }
+    },
+    "gripperCAD": {
+      "manifest": "docs/media/gripper/gripper.json",
+      "sha256": "7fdc0464ebfd26ce92de904bfba5dca13f78092dbd85165b6d206c4fb24fc768",
+      "commit": "6b32170b27955b439d02a9a0aaf1d61005ce1c79",
+      "parts": {
+        "Jaws": {
+          "sourceSha256": "c9d53ea61d8aa706e7bfd4e9d4c56ff69677aabbfbfd4873b78d953a29e3c105",
+          "boundsMeters": [
+            [
+              -0.04798836633563042,
+              -0.018811676651239395,
+              -0.03500000014901161
+            ],
+            [
+              0.04798836633563042,
+              0.0684484988451004,
+              0.0
+            ]
+          ],
+          "solidCount": 2,
+          "triangles": 1532,
+          "maxSourceVertexErrorMeters": 2.7287727896680418e-09
+        },
+        "Gripper_body": {
+          "sourceSha256": "795a79fe7a387a26e4c84036d6c69c40d1918c95bffec0e909c74837e35f9c97",
+          "boundsMeters": [
+            [
+              -0.05149857699871063,
+              -0.048569899052381516,
+              -0.009079886600375175
+            ],
+            [
+              0.05149857699871063,
+              -0.006519578862935305,
+              0.011719903908669949
+            ]
+          ],
+          "solidCount": 1,
+          "triangles": 2758,
+          "maxSourceVertexErrorMeters": 2.2297382001393978e-09
+        },
+        "Servo_rack": {
+          "sourceSha256": "8bf438957243404c9f1e8ac52e5aa65452164b96fc6f8111743a3818b681592f",
+          "boundsMeters": [
+            [
+              -0.01507666613906622,
+              -0.03787500038743019,
+              -0.059537000954151154
+            ],
+            [
+              0.043923333287239075,
+              -0.009874999523162842,
+              0.056467000395059586
+            ]
+          ],
+          "solidCount": 1,
+          "triangles": 2238,
+          "maxSourceVertexErrorMeters": 2.4871532668041053e-09
+        }
+      },
+      "files": {
+        "Gripper_body.glb": "0b95165c01545f3c61e1577055678743208e07e2bf129d61e4206044ac9ec964",
+        "Jaws.glb": "4e3cec87e6fc17c2120f73487446aced239af76838e871a3fe1429240d22978f",
+        "Servo_rack.glb": "40044ef9f2f054aedf39c8962a3820ace5e54805c1a5b67841bc628891971cbe"
+      }
+    }
+  },
+  "fieldPresentation": "team motion footage",
+  "audio": "Offline synthesized English narration, macOS Samantha",
+  "generatorFiles": {
+    "tools/sim/showcase/render_story.py": "c565c42b0b518487c7d7b0e5fec863b1ed67965ce5150515bfd580226c2a8f49",
+    "tools/sim/showcase/story_art.py": "c42a758ac3e9f8aa131a94623069493472ec118b821a97f45dab148d6a877d60",
+    "tools/sim/showcase/story_sources.py": "d5d5ebdf2b625505b47883fff9ba516930270d8711bd0e7fc1c1d1a2def63d78",
+    "tools/build/prepare_vision_gallery.py": "9040f56034f89fcff508e70d42c662d30795b82da6bca42833cb522e58d995cd",
+    "site/fonts/InstrumentSans-Regular.ttf": "a22cb26e48fd79bcb01bf2fc92d36785474dce36d9c544ab0a8868c2657c4a87",
+    "site/fonts/InstrumentSans-Bold.ttf": "444f85bf1c4b0e1ce1ca624f6be54bcd832207714ccaf4ea99ee531341683bdf"
+  },
+  "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "files": {
+    "r6-host-pickup.chapters.vtt": "28689d4225085d6e0ee2aa43d7de708ebd339648893a698894a472377d33ee21",
+    "r6-host-pickup.jpg": "249d381ca654a61ea456a2fbaef53e27d00f98610fa568846d4327fcb610406e",
+    "r6-host-pickup.mp4": "e11a0ee25c01203ae5de05fd00ac6fcaf2d696f8f3010739442cd604c909b07a",
+    "r6-host-pickup.vtt": "0ec96d0f0a34c1b83f2073caf0273efa11ccdfc862d75bf0d9774c46b46a0892",
+    "r6-story.chapters.vtt": "129a254ffcca035043d0f2740c2ecf5ecfdf0a8f6a73d2528712b004715f51a8",
+    "r6-story.jpg": "3a624fc8e808a3b6274fc1767d5c941a8f35ca322dddf57007f6a34485b68da2",
+    "r6-story.mp4": "6deb3e700c5cf47397a9915d9730f87e7ee94b676e7b1354e2c37cf3df5d3f11",
+    "r6-story.vtt": "f50035c97185dead1628a7fb85ca582f2b8720be3a908f1254b0340a7122a8d7"
+  }
+}

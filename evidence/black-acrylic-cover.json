@@ -1,0 +1,63 @@
+{
+  "sourceCommit": "c27d9c605d3d15e95bf962863a9f2e48da763edc",
+  "sourceArchive": "hardware/mechanical/Robot Model/Finalproject model version4.0.zip",
+  "sourceArchiveSha256": "31f2114fcde036e7b455adbcf84da2d7615394b36888a7bc9cf16fa80068934d",
+  "sourceAssembly": "Finalproject model version4.0/Mecanum Robot Assembly.SLDASM",
+  "sourceAssemblySha256": "32135697c421ca3c92e019f47bf9e1af713d114780bbccbfa8538ca24d5a125f",
+  "modelSha256": "648923fbbc7ac0c8f56ec5396df525b3dc2d78ead74c41b55b5e18e8213175f0",
+  "materialSource": "Team confirmation: final laser-cut base and decks use 1/8-inch black acrylic.",
+  "materialScope": {
+    "base1-1@Mecanum Robot Assembly": {
+      "mesh": "4ad7903b42e59408",
+      "cadThicknessMm": 3.1750015914440155
+    },
+    "base2-2@Mecanum Robot Assembly": {
+      "mesh": "85644e30ef7aa035",
+      "cadThicknessMm": 3.17499996162951
+    },
+    "base3-2@Mecanum Robot Assembly": {
+      "mesh": "1929141d9594e00b",
+      "cadThicknessMm": 3.1750015914440155
+    }
+  },
+  "otherParts": "Original saved geometry with neutral study finish.",
+  "finish": "Studio approximation of black acrylic gloss; exact reflectance was not measured.",
+  "configuration": "默认",
+  "gripperScope": "Final separate gripper STEP parts are shown independently.",
+  "blender": "4.5.0",
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "samples": 48,
+  "views": {
+    "black-acrylic-cover.jpg": {
+      "blenderFocusM": [
+        0,
+        0.004,
+        0.003
+      ],
+      "azimuthDeg": 43,
+      "elevationDeg": 22,
+      "orthoWidthM": 0.548
+    },
+    "black-acrylic-detail.jpg": {
+      "blenderFocusM": [
+        0.043,
+        0.026,
+        -0.008
+      ],
+      "azimuthDeg": 25,
+      "elevationDeg": 13,
+      "orthoWidthM": 0.235
+    }
+  },
+  "generatorFiles": {
+    "tools/sim/showcase/acrylic_cover.py": "d6f51789d946684b1b769ea32f37d93773dcf9174e4cfb4c2a68fe7c2ff2ba3d",
+    "tools/sim/showcase/v4_scene.py": "eb601c965f7fd16d16023ede17af9275f54063ac0c0e7894d886459531da9525"
+  },
+  "files": {
+    "black-acrylic-cover.jpg": "b5709b9b47ea987516d089b2174c0f8e0fef907ed74c95653a6ecec8e677a612",
+    "black-acrylic-detail.jpg": "8495c98c9b85aad929804894d2f34100a9b1ffd82e17e6b931a18a0829875c68"
+  }
+}

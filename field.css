@@ -1,0 +1,85 @@
+.atlas { --rule: #cbd4cb; --ink: #142d30; --blue: #1c5052; --ice: #edf2ec; --line: #cbd4cb; }
+.atlas .brand, .atlas .repo-link { color: var(--ink); }
+.atlas .repo-link { white-space: nowrap; }
+.atlas .container { max-width: 1380px; }
+.atlas-heading { background: var(--ice); padding-block: clamp(36px,5vw,76px) clamp(26px,4vw,54px); }
+.atlas h1 { font-size: clamp(3.5rem,7vw,6.5rem); margin: 0; letter-spacing: -.045em; line-height: 1; }
+.atlas h2 { font-size: clamp(2rem,3.4vw,3.4rem); letter-spacing: -.035em; }
+.atlas-heading p { max-width: 63ch; margin-block: 12px; font-size: clamp(1.05rem,1.5vw,1.35rem); }
+.atlas-nav, .record-links, .chart-key { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
+.atlas-nav { font-size: .95rem; font-weight: 700; }
+.atlas-section { padding-block: clamp(35px,5vw,75px); }
+.section-head, .profile-row, .trace-details { display: grid; grid-template-columns: .8fr 1.2fr; gap: 20px 5%; align-items: start; }
+.section-head p, .survey-records p, .trace-details p, .profile-row p, .map-help, .method { color: var(--muted); }
+.section-head .measurement-date { color: #425e50; font-weight: 700; font-size: .9rem; margin-top: 4px; }
+.atlas-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 9px 17px; margin: 23px 0 15px; }
+.atlas-controls label { display: grid; gap: 3px; font-size: .85rem; font-weight: 700; }
+.atlas select, .atlas button {
+  color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 5px;
+  font: inherit; padding: 6px 9px; min-height: 39px;
+}
+.atlas select { max-width: 100%; }
+.atlas button { cursor: pointer; }
+.atlas button:hover { border-color: var(--blue); }
+.map-columns { display: grid; grid-template-columns: minmax(0,2.25fr) minmax(230px,1fr); gap: clamp(18px,3vw,40px); align-items: start; }
+.map-wrapper, .pose-card { min-width: 0; }
+.atlas canvas { display: block; width: 100%; max-width: 100%; }
+#floor-map { height: clamp(210px,28vw,390px); border: 1px solid var(--line); border-radius: 7px; background: white; cursor: crosshair; }
+.chart-key { margin-top: 8px; font-size: .82rem; }
+.chart-key span { display: inline-flex; align-items: center; gap: 5px; }
+.chart-key b { font-weight: 400; }
+.dot, .diamond, .line { display: inline-block; flex-shrink: 0; }
+.dot { width: 9px; height: 9px; border-radius: 100%; }
+.fit { background: #214b72; }
+.diamond { width: 9px; height: 9px; transform: rotate(45deg); background: #ae4919; }
+.estimate { background: #077b70; }
+.line { width: 16px; height: 3px; }
+.recorded { background: #085b82; }
+.raw { background: #ac501d; }
+.map-help, .method { font-size: .85rem; margin-top: 9px; }
+.feature-description { border-left: 3px solid #68835a; padding-left: 9px; margin-top: 8px; color: var(--ink); font-size: .9rem; }
+.pose-card { background: var(--ice); border-radius: 7px; padding: clamp(17px,1.8vw,26px); }
+.pose-card > p:first-of-type { font-size: .91rem; margin: 3px 0 10px; color: var(--muted); }
+.exposures { margin-top: 9px; font-size: .85rem; }
+.exposures summary { cursor: pointer; color: var(--blue); font-weight: 700; }
+.exposures table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.exposures th, .exposures td { border-top: 1px solid var(--line); padding: 3px 0; text-align: right; }
+.exposures caption, .exposures th:first-child, .exposures td:first-child { text-align: left; }
+.exposures caption { margin: 6px 0 3px; color: var(--muted); }
+.readings { margin: 7px 0 0; }
+.readings > div { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: 5px 14px; padding: 5px 0; border-top: 1px solid var(--line); }
+.readings dt { color: var(--muted); font-size: .85rem; }
+.readings dd { font-size: .92rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.profile-row { margin-top: 25px; align-items: center; padding-block: 15px; border-block: 1px solid var(--line); }
+#ramp-profile { height: 126px; }
+.survey-records { margin-top: 20px; max-width: 86ch; }
+.field-history details { border-block: 1px solid var(--line); margin-top: 20px; padding-block: 8px; }
+.field-history summary { cursor: pointer; color: var(--blue); font-weight: 700; padding-block: 7px; }
+.field-history figure { max-width: 500px; margin-top: 8px; }
+.field-history img { display: block; width: 100%; max-height: 280px; object-fit: contain; background: var(--ice); border-radius: 6px; }
+.field-history figcaption { color: var(--muted); margin-top: 5px; font-size: .85rem; }
+.survey-records p + p, .trace-details p + p { margin-top: 8px; }
+.survey-records h3 + p, .profile-row h3 + p, .trace-details h3 + p { margin-top: 5px; }
+.record-links { margin-top: 12px; font-size: .9rem; }
+.range-section { background: var(--ice); }
+#range-plot { height: clamp(225px,25vw,335px); background: white; border: 1px solid var(--line); border-radius: 7px; cursor: crosshair; }
+.time-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 13px; margin: 15px 0 24px; }
+.time-controls button { min-width: 97px; background: var(--blue); color: white; }
+.time-controls input { flex: 1 1 130px; min-width: 0; accent-color: var(--blue); }
+.time-controls output { min-width: 60px; text-align: right; font-variant-numeric: tabular-nums; }
+#atlas-error { padding-block: 12px; font-weight: 700; color: #933a17; }
+@media(max-width:760px) {
+  .section-head, .map-columns, .profile-row, .trace-details { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .atlas-controls { gap: 8px 12px; }
+  #floor-map { height: clamp(205px,48vw,305px); }
+  .profile-row { gap: 3px; }
+  .pose-card { padding: 15px; }
+}
+@media(max-width:420px) {
+  .atlas-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .atlas-controls label { min-width: 0; font-size: .8rem; }
+  .atlas-controls select { width: 100%; min-width: 0; }
+  .time-controls { gap: 5px 9px; }
+  .time-controls label { font-size: .84rem; }
+  .time-controls input { flex-basis: 86px; }
+}

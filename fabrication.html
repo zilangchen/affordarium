@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open the R6 robot assembly, get the latest gripper STEP files and trace earlier mechanical designs.">
+  <meta name="theme-color" content="#f2f5f7">
+  <title>R6 fabrication and CAD · MEAM 5100</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="fabrication.css">
+</head>
+<body class="fabrication">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sitebar project-nav"><div class="wrap bar-inner">
+  <a class="brand" href="index.html" aria-label="Field Robot project home"><span class="wheel-mark" aria-hidden="true"></span>Field Robot<span class="brand-course">MEAM 5100</span></a>
+  <nav class="main-links" aria-label="Project navigation">
+    <a href="index.html">Overview</a><a href="development.html">Development</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+  </nav>
+  <a class="repo-link" href="https://github.com/zilangchen/meam5100-field-robot">GitHub <span aria-hidden="true">↗</span></a>
+  <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
+    <a href="index.html">Overview</a><a href="development.html">Development</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/meam5100-field-robot">GitHub ↗</a>
+  </nav></details></div>
+</div></header>
+
+  <main id="main">
+    <section class="fab-hero" id="assembly" aria-labelledby="final-title">
+      <div class="container final-layout">
+        <div class="final-copy">
+          <h1 id="final-title">Mechanical design</h1>
+          <p class="as-built"><strong>Final chassis decks</strong> The team used 1/8 in (3.175 mm) black acrylic, laser-cut for the base and upper decks.</p>
+          <section class="final-source" aria-labelledby="vehicle-title">
+            <h2 id="vehicle-title">Vehicle assembly v4.0</h2>
+            <p>Extract all 58 files together and open <strong>Mecanum Robot Assembly.SLDASM</strong>. The saved v4 configuration suppresses its gripper.</p>
+            <p class="formats"><a class="action primary" href="fabrication/robot-model-v4.zip" download>Download vehicle ZIP</a>
+              <a href="https://github.com/zilangchen/MEAM5100-final/blob/c27d9c605d3d15e95bf962863a9f2e48da763edc/hardware/mechanical/Robot%20Model/Finalproject%20model%20version4.0.zip">Source · c27d9c6</a></p>
+          </section>
+          <section class="final-source gripper-source" id="latest-gripper" aria-labelledby="gripper-title">
+            <h2 id="gripper-title">Final gripper</h2>
+            <p id="gripper-installation-status">The body, jaws and servo rack were all installed on the final robot, as confirmed by the team. Each opens in its native coordinates.</p>
+            <div class="gripper-downloads"><article><h3>Gripper body</h3><p>1 solid · 103.00 × 42.05 × 20.80 mm</p><a href="index.html?model=Gripper_body#gripper">Rotate model</a> <a href="fabrication/gripper-latest/Gripper_body.step" download>Original STEP</a></article>
+<article><h3>Jaws</h3><p>2 solids · 95.98 × 87.26 × 35.00 mm</p><a href="index.html?model=Jaws#gripper">Rotate model</a> <a href="fabrication/gripper-latest/Jaws.step" download>Original STEP</a></article>
+<article><h3>Servo rack</h3><p>1 solid · 59.00 × 28.00 × 116.00 mm</p><a href="index.html?model=Servo_rack#gripper">Rotate model</a> <a href="fabrication/gripper-latest/Servo_rack.step" download>Original STEP</a></article></div>
+            <p class="bounds-caption">Dimensions are approximate display-mesh extents in X × Y × Z.</p>
+            <p class="formats"><a href="evidence/gripper.json" download>Mesh measurements</a>
+              <a href="https://github.com/zilangchen/MEAM5100-final/tree/6b32170b27955b439d02a9a0aaf1d61005ce1c79/hardware/mechanical/Robot%20Model/Gripper">Gripper source · 6b32170</a></p>
+          </section>
+        </div>
+        <figure class="assembly-image">
+          <img src="media/black-acrylic-cover.jpg" alt="R6 vehicle v4 CAD view with black acrylic deck plates, as used on the final robot.">
+          <figcaption>Vehicle v4.0 rendered with the team-confirmed black acrylic decks. The saved assembly suppresses the gripper.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="container history-wrap">
+      <details id="history" class="design-history">
+        <summary><span>Design history</span><small>Earlier revisions, bench photographs and cutting drawings</small></summary>
+        <ol class="history-tree">
+          <li><details id="package-v4"><summary><span>Vehicle v4.0</span><small>Original package contents · c27d9c6</small></summary>
+            <p>The complete vehicle upload adds a TOF200C and three mount files to v3. Its nine SolidWorks assemblies, 38 native part files and 11 STEP exchange files remain indexed exactly as supplied.</p>
+            <p>The bundled <code>Gripper.SLDASM</code>, <code>Gripper_System.step</code> and associated fingertip are the mechanism saved with this package. The newer body, jaws and servo rack arrived as separate files in the following commit.</p>
+            <p class="formats"><a href="fabrication/cad/Mecanum%20Robot%20Assembly.SLDASM" download>Top-level SLDASM</a><a href="fabrication/v4-inventory.json" download>Inventory and checksums</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/95">Merged CAD upload</a></p>
+            <details id="parts" class="history-sub"><summary>Native part previews and assigned materials</summary>
+              <p>The original SolidWorks Material field for base1, base2 and base3 reads pine (松木). This is saved CAD metadata. For the physical chassis decks the team confirmed 1/8 in MDF on the earlier build and 1/8 in black acrylic on the final build. The front range-sensor mount, camera base and packaged fingertip leave their CAD material fields unspecified.</p>
+              <div class="native-parts" aria-label="Saved v4 component views">
+                <figure><a href="fabrication/cad/base1.SLDPRT" download><img loading="lazy" src="fabrication/part-views/base1.png" alt="Lower chassis deck.">Base 1</a></figure>
+                <figure><a href="fabrication/cad/base2.SLDPRT" download><img loading="lazy" src="fabrication/part-views/base2.png" alt="Middle chassis deck.">Base 2</a></figure>
+                <figure><a href="fabrication/cad/base3.SLDPRT" download><img loading="lazy" src="fabrication/part-views/base3.png" alt="Upper chassis deck.">Base 3</a></figure>
+                <figure><a href="fabrication/cad/tof_base_front.SLDPRT" download><img loading="lazy" src="fabrication/part-views/tof_base_front.png" alt="Front range-sensor mount.">Front ToF mount</a></figure>
+                <figure><a href="fabrication/cad/tof_base.SLDPRT" download><img loading="lazy" src="fabrication/part-views/tof_base.png" alt="Side range-sensor mount.">Side ToF mount</a></figure>
+                <figure><a href="fabrication/cad/cam_base.SLDPRT" download><img loading="lazy" src="fabrication/part-views/cam_base.png" alt="Camera mounting base.">Camera base</a></figure>
+                <figure><a href="fabrication/cad/tophat_base.SLDPRT" download><img loading="lazy" src="fabrication/part-views/tophat_base.png" alt="Top Hat mounting base.">Top Hat base</a></figure>
+                <figure><a href="fabrication/cad/fingertip.SLDPRT" download><img loading="lazy" src="fabrication/part-views/fingertip.png" alt="Fingertip of the gripper packaged with v4.">Packaged gripper fingertip</a></figure>
+                <figure><a href="fabrication/cad/gripper_base.SLDPRT" download><img loading="lazy" src="fabrication/part-views/gripper_base.png" alt="Base of the gripper packaged with v4.">Packaged gripper base</a></figure>
+              </div>
+            </details>
+            <details id="catalog" class="history-sub"><summary>Complete v4 file index · 58 files</summary><details class="file-group"><summary>SolidWorks assemblies (9)</summary><ul class="file-list"><li><a href="fabrication/cad/Gripper.SLDASM" download>Gripper.SLDASM</a></li><li><a href="fabrication/cad/Gripper_System.SLDASM" download>Gripper_System.SLDASM</a></li><li><a href="fabrication/cad/Mecanum%20Robot%20Assembly.SLDASM" download>Mecanum Robot Assembly.SLDASM</a></li><li><a href="fabrication/cad/motor%20assembly_left.SLDASM" download>motor assembly_left.SLDASM</a></li><li><a href="fabrication/cad/motor%20assembly_right.SLDASM" download>motor assembly_right.SLDASM</a></li><li><a href="fabrication/cad/Standoff%2818%2B12%29.SLDASM" download>Standoff(18+12).SLDASM</a></li><li><a href="fabrication/cad/Standoff%2825%2B25%29.SLDASM" download>Standoff(25+25).SLDASM</a></li><li><a href="fabrication/cad/Standoff%2825%2B25%2B25%29.SLDASM" download>Standoff(25+25+25).SLDASM</a></li><li><a href="fabrication/cad/YD-ESP32-S3.SLDASM" download>YD-ESP32-S3.SLDASM</a></li></ul></details>
+<details class="file-group"><summary>SolidWorks parts (38)</summary><ul class="file-list"><li><a href="fabrication/cad/75mm%E9%BA%A6%E8%BD%AE_%E5%8F%B3.SLDPRT" download>75mm麦轮_右.SLDPRT</a></li><li><a href="fabrication/cad/75mm%E9%BA%A6%E8%BD%AE_%E5%B7%A6.SLDPRT" download>75mm麦轮_左.SLDPRT</a></li><li><a href="fabrication/cad/base1.SLDPRT" download>base1.SLDPRT</a></li><li><a href="fabrication/cad/base2.SLDPRT" download>base2.SLDPRT</a></li><li><a href="fabrication/cad/base3.SLDPRT" download>base3.SLDPRT</a></li><li><a href="fabrication/cad/beacon_receiver.SLDPRT" download>beacon_receiver.SLDPRT</a></li><li><a href="fabrication/cad/cam_base.SLDPRT" download>cam_base.SLDPRT</a></li><li><a href="fabrication/cad/cube.SLDPRT" download>cube.SLDPRT</a></li><li><a href="fabrication/cad/D24A.SLDPRT" download>D24A.SLDPRT</a></li><li><a href="fabrication/cad/E326S_Battery.SLDPRT" download>E326S_Battery.SLDPRT</a></li><li><a href="fabrication/cad/ESP32_S3%20GPIO%20Extension%20Board.SLDPRT" download>ESP32_S3 GPIO Extension Board.SLDPRT</a></li><li><a href="fabrication/cad/fingertip.SLDPRT" download>fingertip.SLDPRT</a></li><li><a href="fabrication/cad/gripper_base.SLDPRT" download>gripper_base.SLDPRT</a></li><li><a href="fabrication/cad/ground.SLDPRT" download>ground.SLDPRT</a></li><li><a href="fabrication/cad/horn_link.SLDPRT" download>horn_link.SLDPRT</a></li><li><a href="fabrication/cad/linearbearing_LM5UU.SLDPRT" download>linearbearing_LM5UU.SLDPRT</a></li><li><a href="fabrication/cad/M3%20FF%2018%20mm%EF%BC%8C%E5%8F%8C%E5%86%85%E8%9E%BA%E7%BA%B9.SLDPRT" download>M3 FF 18 mm，双内螺纹.SLDPRT</a></li><li><a href="fabrication/cad/M3%20MF%2012%20mm%EF%BC%8C%E4%B8%80%E5%85%AC%E4%B8%80%E6%AF%8D.SLDPRT" download>M3 MF 12 mm，一公一母.SLDPRT</a></li><li><a href="fabrication/cad/M3x10_FF_Brass_Standoff.SLDPRT" download>M3x10_FF_Brass_Standoff.SLDPRT</a></li><li><a href="fabrication/cad/M3x25_FF.SLDPRT" download>M3x25_FF.SLDPRT</a></li><li><a href="fabrication/cad/M3x25_MF.SLDPRT" download>M3x25_MF.SLDPRT</a></li><li><a href="fabrication/cad/MG996R%20Servo%20Motor%20-%203D%20Model.SLDPRT" download>MG996R Servo Motor - 3D Model.SLDPRT</a></li><li><a href="fabrication/cad/motor%20mounting%20bracket.SLDPRT" download>motor mounting bracket.SLDPRT</a></li><li><a href="fabrication/cad/power%20bank.SLDPRT" download>power bank.SLDPRT</a></li><li><a href="fabrication/cad/servo_horn.SLDPRT" download>servo_horn.SLDPRT</a></li><li><a href="fabrication/cad/shaft_5%C3%97100mm.SLDPRT" download>shaft_5×100mm.SLDPRT</a></li><li><a href="fabrication/cad/shaft_fixedhat.SLDPRT" download>shaft_fixedhat.SLDPRT</a></li><li><a href="fabrication/cad/tackle.SLDPRT" download>tackle.SLDPRT</a></li><li><a href="fabrication/cad/TOF200C.SLDPRT" download>TOF200C.SLDPRT</a></li><li><a href="fabrication/cad/tof_base.SLDPRT" download>tof_base.SLDPRT</a></li><li><a href="fabrication/cad/tof_base_front.SLDPRT" download>tof_base_front.SLDPRT</a></li><li><a href="fabrication/cad/Tophat.SLDPRT" download>Tophat.SLDPRT</a></li><li><a href="fabrication/cad/tophat_base.SLDPRT" download>tophat_base.SLDPRT</a></li><li><a href="fabrication/cad/tophat_LED.SLDPRT" download>tophat_LED.SLDPRT</a></li><li><a href="fabrication/cad/vive.SLDPRT" download>vive.SLDPRT</a></li><li><a href="fabrication/cad/%E7%9B%B4%E6%B5%81%E7%94%B5%E6%9C%BA_MG513P30%EF%BC%88P20%EF%BC%89-12V%EF%BC%88GMR%EF%BC%89.SLDPRT" download>直流电机_MG513P30（P20）-12V（GMR）.SLDPRT</a></li><li><a href="fabrication/cad/%E8%BD%B4%E7%9B%B4%E5%BE%846mm_%E5%A4%96%E5%BE%8428mm_%E6%8A%B1%E7%B4%A7%E5%BC%8F%E8%81%94%E8%BD%B4%E5%99%A8.SLDPRT" download>轴直径6mm_外径28mm_抱紧式联轴器.SLDPRT</a></li><li><a href="fabrication/cad/%E9%95%9C%E5%90%91tof_base.SLDPRT" download>镜向tof_base.SLDPRT</a></li></ul></details>
+<details class="file-group"><summary>STEP exchange files (11)</summary><ul class="file-list"><li><a href="fabrication/cad/D24A_WHEELTEC.step" download>D24A_WHEELTEC.step</a></li><li><a href="fabrication/cad/Download_STEP_970180324%20%28rev1%29.stp" download>Download_STEP_970180324 (rev1).stp</a></li><li><a href="fabrication/cad/Download_STEP_971120324%20%28rev1%29.stp" download>Download_STEP_971120324 (rev1).stp</a></li><li><a href="fabrication/cad/E46910B0D2CA5BA0424788422566755E.step" download>E46910B0D2CA5BA0424788422566755E.step</a></li><li><a href="fabrication/cad/Gripper_System.step" download>Gripper_System.step</a></li><li><a href="fabrication/cad/M3x10_FF_Brass_Standoff_AF5p5_970100324.step" download>M3x10_FF_Brass_Standoff_AF5p5_970100324.step</a></li><li><a href="fabrication/cad/M3x25_FF_AF5p5_970250324.step" download>M3x25_FF_AF5p5_970250324.step</a></li><li><a href="fabrication/cad/M3x25_MF_AF5p5_971250324.step" download>M3x25_MF_AF5p5_971250324.step</a></li><li><a href="fabrication/cad/MG996R%20Servo%20Motor%20-%203D%20Model.STEP" download>MG996R Servo Motor - 3D Model.STEP</a></li><li><a href="fabrication/cad/YD-ESP32-S3.step" download>YD-ESP32-S3.step</a></li><li><a href="fabrication/cad/%E7%9B%B4%E6%B5%81%E7%94%B5%E6%9C%BA_MG513P30%EF%BC%88P20%EF%BC%89-12V%EF%BC%88GMR%EF%BC%89.stp" download>直流电机_MG513P30（P20）-12V（GMR）.stp</a></li></ul></details></details>
+          </details></li>
+          <li><details id="bench-history"><summary><span>Workbench photographs</span><small>November 23 · physical development build</small></summary>
+            <p>These two photographs record the bench assembly on November 23. The team identified the earlier vehicle deck material as 1/8 in (3.175 mm) MDF. The final vehicle uses black acrylic of the same thickness.</p>
+            <div class="bench-photos"><figure><a href="media/photos/bench-side.jpg"><img src="media/photos/bench-side.jpg" alt="November 23 side view of the chassis on the workbench." loading="lazy"></a><figcaption>Chassis and wheels, side view.</figcaption></figure>
+            <figure><a href="media/photos/gripper.jpg"><img src="media/photos/gripper.jpg" alt="November 23 bench build with its jaws open." loading="lazy"></a><figcaption>Jaws on the November 23 build.</figcaption></figure></div>
+          </details></li>
+          <li><details id="vehicle-v3"><summary><span>Vehicle assembly v3.0</span><small>November 14 · earlier full-vehicle archive</small></summary>
+            <p>The previous whole-vehicle ZIP is preserved alongside v4 in the repository.</p><p class="formats"><a href="https://github.com/zilangchen/MEAM5100-final/blob/efe08d8de47e971c5a76ba5fd1e4b892b33374a1/hardware/mechanical/Robot%20Model/Finalproject%20model%20version3.0.zip">Original v3 archive</a></p>
+          </details></li>
+          <li><details id="gripper-rev4"><summary><span>Direct-drive MDF gripper · rev 4</span><small>November 10 · design review and historical cut files</small></summary>
+            <p>The rev 4 gripper design attached each jaw directly to an SG90 horn. Its document describes a proposal for review with manufacturing release pending. The nested sheet and its materials belong to this revision. The later three-part gripper has its own source files above.</p>
+            <article class="gripper-sheet"><div class="profile large-profile"><img src="fabrication/gripper/sheet-preview.svg" alt="Earlier twelve-piece MDF gripper nesting diagram." loading="lazy"></div>
+              <div class="sheet-text"><h3>Rev 4 nested sheet</h3><p>Twelve pieces occupy 283.50 × 138.67 mm of nominal 3.175 mm MDF. In this drawing, blue marks internal holes and slots and red marks outside contours. <code>Gripper_System.step</code> matches the copy bundled with vehicle v4.</p>
+              <p class="formats"><a href="fabrication/gripper/MDF_3.175_sheet.svg" download>Original rev 4 SVG</a><a href="fabrication/gripper/MDF_3.175_sheet.dxf" download>Nested DXF</a><a href="fabrication/cad/Gripper_System.step" download>Earlier gripper STEP</a><a href="fabrication/gripper/P01_gripper_cuts.dxf" download>Proposed lower-deck overlay</a></p></div></article>
+            <details class="history-sub"><summary>Individual rev 4 profiles and quantities</summary><table class="parts-table"><thead><tr><th scope="col">Profile</th><th scope="col">Qty.</th><th scope="col">Files</th></tr></thead><tbody><tr><th scope="row">P04S guard piece</th><td>2</td><td class="formats"><a href="fabrication/gripper/P04S_guard_piece.dxf" download>DXF</a> <a href="fabrication/gripper/P04S_guard_piece.step" download>STEP</a></td></tr>
+<tr><th scope="row">P10 upright B R</th><td>1</td><td class="formats"><a href="fabrication/gripper/P10_upright_B_R.dxf" download>DXF</a> <a href="fabrication/gripper/P10_upright_B_R.step" download>STEP</a></td></tr>
+<tr><th scope="row">P11 upright B L</th><td>1</td><td class="formats"><a href="fabrication/gripper/P11_upright_B_L.dxf" download>DXF</a> <a href="fabrication/gripper/P11_upright_B_L.step" download>STEP</a></td></tr>
+<tr><th scope="row">P12L cheek C L</th><td>1</td><td class="formats"><a href="fabrication/gripper/P12L_cheek_C_L.dxf" download>DXF</a> <a href="fabrication/gripper/P12L_cheek_C_L.step" download>STEP</a></td></tr>
+<tr><th scope="row">P12R cheek C R</th><td>1</td><td class="formats"><a href="fabrication/gripper/P12R_cheek_C_R.dxf" download>DXF</a> <a href="fabrication/gripper/P12R_cheek_C_R.step" download>STEP</a></td></tr>
+<tr><th scope="row">P13 yoke</th><td>1</td><td class="formats"><a href="fabrication/gripper/P13_yoke.dxf" download>DXF</a> <a href="fabrication/gripper/P13_yoke.step" download>STEP</a></td></tr>
+<tr><th scope="row">P14L jaw plate L</th><td>1</td><td class="formats"><a href="fabrication/gripper/P14L_jaw_plate_L.dxf" download>DXF</a> <a href="fabrication/gripper/P14L_jaw_plate_L.step" download>STEP</a></td></tr>
+<tr><th scope="row">P14R jaw plate R</th><td>1</td><td class="formats"><a href="fabrication/gripper/P14R_jaw_plate_R.dxf" download>DXF</a> <a href="fabrication/gripper/P14R_jaw_plate_R.step" download>STEP</a></td></tr>
+<tr><th scope="row">P16 jaw fence</th><td>2</td><td class="formats"><a href="fabrication/gripper/P16_jaw_fence.dxf" download>DXF</a> <a href="fabrication/gripper/P16_jaw_fence.step" download>STEP</a></td></tr>
+<tr><th scope="row">P18 backstop</th><td>1</td><td class="formats"><a href="fabrication/gripper/P18_backstop.dxf" download>DXF</a> <a href="fabrication/gripper/P18_backstop.step" download>STEP</a></td></tr></tbody></table></details>
+            <p>The workshop notes specified internal cuts before outside contours, marks on the top faces, and a dry fit of horn holes and jaw travel before setting servo zero.</p><p><a href="https://github.com/zilangchen/MEAM5100-final/blob/1980c428aa4e5b4e623c2ff85cc6c0351cd14cfa/hardware/mechanical/gripper/README.md">Rev 4 design and assembly notes</a></p>
+          </details></li>
+          <li><details id="gripper-rev3"><summary><span>Slotted-link gripper · rev 3</span><small>November 5 · earlier jaw linkage</small></summary><p>The rev 3 jaws used slotted links and a rubber band. The subsequent design revision records the team’s bench observation that the linkage was unreliable.</p><p><a href="https://github.com/zilangchen/MEAM5100-final/blob/3e43948f0f5e6207785e3d14334db35e3d16cbf8/hardware/mechanical/gripper/README.md">Rev 3 design record</a></p></details></li>
+          <li><details id="drawings"><summary><span>Lab 4.2.2 chassis</span><small>Archived November 3 · nine reference cutting drawings</small></summary>
+            <p>The Lab 4.2.2 draft provides nine 1:1 drawings in millimetres for its earlier chassis, controller and sensor layout. The sheet plan specified nominal 3.175 mm MDF and a 120 × 60 mm P09 coupon to check scale and fit. The vehicle v4 upload supplies native deck geometry for the later build.</p>
+            <div class="cut-gallery"><article class="cut-piece"><div class="profile"><img loading="lazy" src="fabrication/chassis/P01-preview.svg" alt="P01 cut profile"></div><h3>P01 · Lower deck</h3><p>150 × 180 mm · 1 per set</p><p class="formats"><a href="fabrication/chassis/P01.svg" download>SVG</a> <a href="fabrication/chassis/P01.dxf" download>DXF</a> <a href="fabrication/chassis/P01.dwg" download>DWG</a></p></article>
+<article class="cut-piece"><div class="profile"><img loading="lazy" src="fabrication/chassis/P02-preview.svg" alt="P02 cut profile"></div><h3>P02 · Equipment deck</h3><p>150 × 180 mm · 1 per set</p><p class="formats"><a href="fabrication/chassis/P02.svg" download>SVG</a> <a href="fabrication/chassis/P02.dxf" download>DXF</a> <a href="fabrication/chassis/P02.dwg" download>DWG</a></p></article>
+<article class="cut-piece"><div class="profile"><img loading="lazy" src="fabrication/chassis/P03-preview.svg" alt="P03 cut profile"></div><h3>P03 · Driver bridge</h3><p>108 × 62 mm · 1 per set</p><p class="formats"><a href="fabrication/chassis/P03.svg" download>SVG</a> <a href="fabrication/chassis/P03.dxf" download>DXF</a> <a href="fabrication/chassis/P03.dwg" download>DWG</a></p></article>
+<article class="cut-piece"><div class="profile"><img loading="lazy" src="fabrication/chassis/P04-preview.svg" alt="P04 cut profile"></div><h3>P04 · Front / rear guard</h3><p>140 × 25 mm · 2 per set</p><p class="formats"><a href="fabrication/chassis/P04.svg" download>SVG</a> <a href="fabrication/chassis/P04.dxf" download>DXF</a> <a href="fabrication/chassis/P04.dwg" download>DWG</a></p></article>
+<article class="cut-piece"><div class="profile"><img loading="lazy" src="fabrication/chassis/P05-preview.svg" alt="P05 cut profile"></div><h3>P05 · Guard foot</h3><p>16 × 19 mm · 4 per set</p><p class="formats"><a href="fabrication/chassis/P05.svg" download>SVG</a> <a href="fabrication/chassis/P05.dxf" download>DXF</a> <a href="fabrication/chassis/P05.dwg" download>DWG</a></p></article>
+<article class="cut-piece"><div class="profile"><img loading="lazy" src="fabrication/chassis/P06-preview.svg" alt="P06 cut profile"></div><h3>P06 · IR base</h3><p>50 × 10.5 mm · 1 per set</p><p class="formats"><a href="fabrication/chassis/P06.svg" download>SVG</a> <a href="fabrication/chassis/P06.dxf" download>DXF</a> <a href="fabrication/chassis/P06.dwg" download>DWG</a></p></article>
+<article class="cut-piece"><div class="profile"><img loading="lazy" src="fabrication/chassis/P07-preview.svg" alt="P07 cut profile"></div><h3>P07 · IR vertical carrier</h3><p>30 × 40 mm · 1 per set</p><p class="formats"><a href="fabrication/chassis/P07.svg" download>SVG</a> <a href="fabrication/chassis/P07.dxf" download>DXF</a> <a href="fabrication/chassis/P07.dwg" download>DWG</a></p></article>
+<article class="cut-piece"><div class="profile"><img loading="lazy" src="fabrication/chassis/P08-preview.svg" alt="P08 cut profile"></div><h3>P08 · Future deck</h3><p>150 × 180 mm · 1 optional</p><p class="formats"><a href="fabrication/chassis/P08.svg" download>SVG</a> <a href="fabrication/chassis/P08.dxf" download>DXF</a> <a href="fabrication/chassis/P08.dwg" download>DWG</a></p></article>
+<article class="cut-piece"><div class="profile"><img loading="lazy" src="fabrication/chassis/P09-preview.svg" alt="P09 cut profile"></div><h3>P09 · Hole and joint coupon</h3><p>120 × 60 mm · 1 per set</p><p class="formats"><a href="fabrication/chassis/P09.svg" download>SVG</a> <a href="fabrication/chassis/P09.dxf" download>DXF</a> <a href="fabrication/chassis/P09.dwg" download>DWG</a></p></article></div><p class="formats"><a href="fabrication/chassis/chassis-dimensions.pdf" download>Lab 4 dimensioned drawings</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/127c74e4f30a1d809ce14114c895243a4c42821f/archive/lab4/mechanical/fabrication/README.md">Lab 4.2.2 fabrication notes</a></p>
+          </details></li>
+        </ol>
+      </details>
+    </div>
+  </main>
+  <footer><div class="container footer-inner"><p>Zilang Chen, Xi Chen &amp; Hengrun Zhao</p><p><a href="index.html">R6 project homepage</a></p><a class="school-footer" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a></div></footer>
+  <script>
+    // Local files have opaque origins in Chrome. Use a same-page blob for textual CAD downloads.
+    if (location.protocol === "file:" && typeof DecompressionStream === "function") {
+      document.addEventListener("click", async event => {
+        const link = event.target.closest('a[download][href^="fabrication/"]');
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const path = link.getAttribute("href");
+        if (!/\.(svg|dxf|stp|step|json|pdf)$/i.test(path)) return;
+        event.preventDefault();
+        const script = document.createElement("script");
+        try {
+          const loaded = new Promise((resolve, reject) => { script.onload = resolve; script.onerror = reject; });
+          script.src = path.replace("fabrication/", "fabrication/local/") + ".js";
+          document.head.append(script);
+          await loaded;
+          const compressed = Uint8Array.from(atob(script.downloadBytes), char => char.charCodeAt(0));
+          const data = await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate"))).blob();
+          const url = URL.createObjectURL(data);
+          const download = document.createElement("a");
+          download.href = url;
+          download.download = decodeURIComponent(path.split("/").pop());
+          download.click();
+          setTimeout(() => URL.revokeObjectURL(url), 30000);
+        } catch {
+          const message = document.createElement("span");
+          message.setAttribute("role", "alert");
+          message.textContent = " Local download unavailable. Use your browser’s Save Link As command on the original link.";
+          link.after(message);
+        } finally { script.remove(); }
+      });
+    }
+  </script>
+</body>
+</html>

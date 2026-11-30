@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6f0">
+  <meta name="description" content="Follow R6 from its four-wheel bench harness to two-board field measurements, detector experiments and whole-vehicle checks.">
+  <title>Building R6 · Engineering notebook</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="development.css">
+  <script defer src="data/field-atlas.js"></script>
+  <script defer src="vision/gallery-data.js"></script>
+  <script defer src="development.js"></script>
+</head>
+<body class="development">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sitebar project-nav"><div class="wrap bar-inner">
+  <a class="brand" href="index.html" aria-label="Field Robot project home"><span class="wheel-mark" aria-hidden="true"></span>Field Robot<span class="brand-course">MEAM 5100</span></a>
+  <nav class="main-links" aria-label="Project navigation">
+    <a href="index.html">Overview</a><a href="development.html" aria-current="page">Development</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+  </nav>
+  <a class="repo-link" href="https://github.com/zilangchen/meam5100-field-robot">GitHub <span aria-hidden="true">↗</span></a>
+  <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
+    <a href="index.html">Overview</a><a href="development.html" aria-current="page">Development</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/meam5100-field-robot">GitHub ↗</a>
+  </nav></details></div>
+</div></header>
+
+
+  <main id="main">
+    <header class="wrap notebook-intro">
+      <div><p class="date-line">Engineering notebook · November 2026</p><h1>Building R6</h1></div>
+      <p>A wheel plug, a camera exposure and a weak reflection each changed how the robot worked. Follow the team from its first bench wiring to the field records behind the current controller.</p>
+    </header>
+    <div id="timeline" class="time-band"><div class="wrap">
+      <nav class="timeline" aria-label="Development stages">
+        <a href="#drive"><span>03–20 Nov</span><strong>Four wheels</strong></a>
+        <a href="#boards"><span>22–26 Nov</span><strong>Two boards</strong></a>
+        <a href="#camera"><span>26–28 Nov</span><strong>Camera labels</strong></a>
+        <a href="#vive"><span>28 Nov</span><strong>Vive survey</strong></a>
+        <a href="#tof"><span>29 Nov</span><strong>False obstacles</strong></a>
+        <a href="#recovery"><span>30 Nov</span><strong>Fault recovery</strong></a>
+        <a href="#system"><span>Current record</span><strong>Whole vehicle</strong></a>
+      </nav>
+    </div></div>
+
+    <div class="wrap entries">
+      <noscript><p class="tool-note">Open a dated entry below. Interactive plots and overlays are available with JavaScript. Each entry links to its records.</p></noscript>
+
+      <details class="entry" id="drive">
+        <summary><span>03–20 November · Bench hardware</span> Map the wheels to their plugs</summary>
+        <div class="entry-head"><p class="date-line">03–20 November · Bench hardware</p><h2>Which wheel did we just command?</h2></div>
+        <div class="story-grid">
+          <div class="story">
+            <p>The project started with a Lab 4 drive controller, four mecanum wheels and a D24A motor board. Each six-pin plug carries the motor leads and the feedback from that same wheel’s encoder. Swapping a plug changes both.</p>
+            <h3>Trace one channel at a time</h3><p>The team mapped the front, rear, left and right wheel positions to the D24A’s lettered sockets. The November 20 change moved the motor and encoder mappings together and added a regression test for the four connections.</p>
+            <p class="check"><strong>On the car</strong> The photograph records the bench wiring. Wheel direction, encoder sign and loaded speed still have to be checked after the harness is moved.</p>
+            <div class="entry-links"><a href="electronics.html#drive">Wheel wiring</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/1">Lab 4 import · PR 1</a><a href="https://github.com/zilangchen/MEAM5100-final/commit/4f3f170007cd75d57227e4cc5992a08600d68e7a">Socket remap and test</a></div>
+          </div>
+          <figure class="exhibit">
+            <img class="history-photo" src="media/photos/drive-bench.jpg" width="760" height="445" loading="lazy" alt="Four separate mecanum wheels and their motor leads on the team’s bench with the drive board.">
+            <div class="socket-map" aria-label="Documented November 20 wheel plugs"><span><b>C</b>Front left</span><span><b>B</b>Front right</span><span><b>D</b>Rear left</span><span><b>A</b>Rear right</span></div>
+            <figcaption>Team photograph, 3 November. The socket key follows the 20 November wiring correction. <a href="media/photos/sources.json">Photo record</a></figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <details class="entry" id="boards">
+        <summary><span>22–26 November · Electrical integration</span> Put each peripheral on a known bus</summary>
+        <div class="entry-head"><p class="date-line">22–26 November · Electrical integration</p><h2>Which camera frame did the controller receive?</h2></div>
+        <div class="story-grid">
+          <div class="story">
+            <p>The YD-ESP32-S3 motion controller drives the car. A second ESP32S3-CAM board turns with the gripper. The controller needed a way to identify which camera observation it had received and whether it was fresh.</p>
+            <h3>Identify the board and the exposure</h3><p>The six range sensors all start at address <code>0x29</code>. The controller uses the expander’s XSHUT lines to wake them one at a time and assign six addresses. The camera’s I²C reply carries the exposure identifier and measurements from the gripper region. The course Top Hat uses a separate, slower bus. The parked phone workflow exported 16 distinct exposures on November 26, each with a JPEG and matching RGB565 pixels.</p>
+            <p class="check"><strong>On the car</strong> The capture establishes the parked camera path. A measured frame-age distribution during motion and comparison against independently measured cube distances remain open.</p>
+            <div class="entry-links"><a href="electronics.html#boards">Boards and wiring</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/51">R6 sensor layout · PR 51</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/63">Top Hat split · PR 63</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/72">Wired integration · PR 72</a><a href="vision/evidence/pilot-frames.csv" download>16-exposure log</a></div>
+          </div>
+          <figure class="exhibit wiring-exhibit">
+            <div class="wiring-root"><small>Motion controller</small><strong>YD-ESP32-S3</strong></div>
+            <div class="bus-line"><small>GPIO8 / 9 · 100 kHz</small><strong>Sensor bus</strong><ul><li>Camera <code>0x52</code></li><li>Six VL53L0X <code>0x30–0x35</code></li><li>MCP23017 <code>0x27</code></li></ul></div>
+            <div class="bus-line"><small>GPIO5 / 6 · 40 kHz</small><strong>Referee bus</strong><ul><li>Course Top Hat <code>0x28</code></li></ul></div>
+            <figcaption>Bus map for the recorded R6 configuration. The camera uses GPIO47 and GPIO48 on its own board. <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/electrical/competition-mcp-rev6.md">Current wiring table</a></figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <details class="entry" id="camera">
+        <summary><span>26–28 November · Parked photography and offline replay</span> Review the cube on the original pixels</summary>
+        <div class="entry-head"><p class="date-line">26–28 November · Parked photography and offline replay</p><h2>A good box can still give an unknown distance.</h2></div>
+        <div class="story-grid">
+          <div class="story">
+            <p>With a cube at measured positions, the team photographed the same scene it would ask the gripper to recognize. Each trial kept the raw pixels, phone annotation and placement. Reviewing the original orientation corrected the left/right labels on four November 26 exposures.</p>
+            <h3>Replay identical pixels through each detector</h3><p>At a minimum box overlap of 0.70 IoU, the gripper rule matched 0 of 14 cube exposures on November 26. The full-frame rule matched 12. The first INT8 model matched all four exposures from the two reserved placements. At P16 both predictions touched the image edge, so the distance check declined them.</p>
+            <p>On November 28 both INT8 models matched all 27 reviewed cubes. The newer main model trained on 24 of these exposures. Every image that day contained a cube.</p>
+            <p class="check"><strong>Next measurement</strong> Reserve new empty and occupied placements, measure range error, and time inference on the camera board.</p>
+            <div class="entry-links"><a href="vision.html#explorer">Explore all 43 captures</a><a href="vision/evidence/paired-exposures.csv" download>Paired predictions</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/315cf7bbeb3144f218d01bc56aefb52ac57ccba2/docs/integration/r6-pico-progress-report.md">Model and split record</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/81">Detector work · PR 81</a></div>
+          </div>
+          <figure class="exhibit camera-exhibit">
+            <div class="original-pixels"><div class="image-square">
+              <img src="vision/frames/2026-11-26-35646.jpg" width="240" height="240" loading="lazy" alt="Exposure 35646, with a white cube near the right edge of the original gripper-camera image.">
+              <span id="review-box" class="annotation" hidden></span><span id="model-box" class="annotation model" hidden></span>
+            </div></div>
+            <label class="select-tool" for="box-view">Overlay on exposure 35646<select id="box-view" disabled><option value="original">Original pixels</option><option value="truth">Reviewed box</option><option value="old">26 Nov INT8 + reviewed box</option><option value="new">28 Nov INT8 + reviewed box</option></select></label>
+            <p id="box-caption" class="observation" aria-live="polite">P16 · 285 mm forward and 50 mm to the car’s left. The cube appears at image right.</p>
+            <figcaption>JPEG from the field camera, 26 November. The reviewed box is a solid amber outline when selected. Model replay adds a dashed cyan outline. <a href="vision/frames/2026-11-26-35646.rgb565" download>Original RGB565</a></figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <details class="entry" id="vive">
+        <summary><span>28 November · Stationary field survey</span> Test the field fit away from the corners</summary>
+        <div class="entry-head"><p class="date-line">28 November · Stationary field survey</p><h2>How well does the map work between its calibration points?</h2></div>
+        <div class="story-grid">
+          <div class="story">
+            <p>The two Vive receivers report sweep timings. To turn these into a body position and heading, the team placed the stowed car against known walls on the measured 3.60 × 1.45 m field.</p>
+            <h3>Fit the corners, reserve the interior</h3><p>Four headings at each corner gave 16 fit poses. The team held back four center headings and two tape-measured positions. Each pose had five frames. The largest position error was 1.6 cm on the fit group and 4.9 cm on the reserved group, against a 5 cm limit. Maximum heading error across all poses was 2.1°.</p>
+            <p class="check"><strong>Next measurement</strong> Track a moving car with an independent position reference. These 110 archived readings all came from stationary poses.</p>
+            <div class="entry-links"><a href="field.html#survey">Open the field and all 22 poses</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit/final-vive-evidence-1795917255450.json">Original survey</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit/vive-fit-1795917232292.json">Saved fit</a></div>
+          </div>
+          <figure class="exhibit survey-exhibit">
+            <h3>Held-out position error</h3><p class="plot-explainer">Largest error across the center and both receivers at each pose. Select a bar for the heading result.</p>
+            <div class="plot-scale"><span>0 cm</span><span>5 cm limit</span></div>
+            <div id="pose-bars" class="pose-bars"></div>
+            <p id="pose-caption" class="observation" aria-live="polite">The largest held-out error occurred at field center, heading 270°.</p>
+            <figcaption>Six reserved poses, five frames per pose. Position and heading come from the saved fit.</figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <details class="entry" id="tof">
+        <summary><span>29 November · Measured sweeps and firmware replay</span> Find an obstacle that was never there</summary>
+        <div class="entry-head"><p class="date-line">29 November · Measured sweeps and firmware replay</p><h2>Why did the car still see the board after we removed it?</h2></div>
+        <div class="story-grid">
+          <div class="story">
+            <p>The parked car’s front pair still reported median distances of 220 and 199 mm after the board left. The team swept a board through six range sensors, kept the signal strength and raw distance, and matched each sensor’s sequence to hand-annotated time windows.</p>
+            <h3>Compare the claimed distance with the return light</h3><p>The first rule discarded weak and distant readings together. The revised firmware keeps a distant surface valid, and publishes <code>NoTarget</code> when a near-range claim has too little return light. In the three fitted recordings, near-range claims in far or removed windows fell from 131 to 0. The replay retained 1,036 of 1,039 real near-board readings.</p>
+            <p>Three genuine 300 mm-window readings were dropped and remain in the count. In a separate check the right-rear channel retained all 14 readings after board removal, at 370–383 mm. The background distance was never measured there.</p>
+            <p class="check"><strong>Next measurement</strong> Move dark and angled obstacles through each beam and measure the background independently. The rule was replayed on captures from the earlier firmware.</p>
+            <div class="entry-links"><a href="field.html#tof">Inspect the six recorded traces</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/results/2026-11-29_r6_tof_return/README.md">Window counts and exceptions</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/results/2026-11-29_r6_tof_return/check-field.json.gz">Independent field capture</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/94">Rule change · PR 94</a></div>
+          </div>
+          <figure class="exhibit return-exhibit">
+            <label class="select-tool" for="return-case">Replay one real sensor reading<select id="return-case" disabled><option value="removed">Board removed · front left</option><option value="rejected">300 mm board · left front</option><option value="far">600 mm board · front left</option><option value="background">Unknown background · right rear</option></select></label>
+            <div class="reading-id" id="return-id">Front left · sequence 1614</div>
+            <dl class="return-facts"><div><dt>Raw distance</dt><dd id="return-raw">274 mm</dd></div><div><dt>Return strength</dt><dd id="return-signal">85 counts</dd></div><div><dt>Near-range ceiling</dt><dd id="return-ceiling">521 mm</dd></div><div><dt>Minimum near return</dt><dd id="return-minimum">437 counts</dd></div></dl>
+            <div class="before-after"><div><small>As recorded</small><strong id="return-old">Valid · 217 mm</strong></div><span aria-hidden="true">→</span><div><small>After replay</small><strong id="return-new">NoTarget</strong></div></div>
+            <p id="return-caption" class="observation" aria-live="polite">The front-left sensor still reported a near object after board removal. Its return strength falls below that channel’s minimum.</p>
+            <figcaption>One return count equals 1/128 Mcps. Each sample retains its original sequence, raw distance and optical reading.</figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <details class="entry" id="recovery">
+        <summary><span>30 November · Host field and browser tests</span> Decide when the pilot can keep driving</summary>
+        <div class="entry-head"><p class="date-line">30 November · Host field and browser tests</p><h2>What can the pilot trust after a signal disappears?</h2></div>
+        <div class="story-grid">
+          <div class="story">
+            <p>A Vive dropout takes away the absolute field pose. A sensor-bus fault takes away the obstacle readings themselves. The team gave these failures different responses and exercised each through the pilot or the phone page.</p>
+            <h3>Remove one input and follow the response</h3><p>On the ramp, the pilot can continue beside the outer wall while both side sensors agree with the predicted wall range. In a host lap with 15% wheel slip, it avoided contact but its position along the wall drifted by up to 0.46 m before seeing the end wall.</p>
+            <p>After a recoverable range-bus interruption, the car stops. The autonomous task page (<span lang="zh-Hans">自主任务</span>) can retry when the controller allows a start, within 20 s and at most three times per manual start. A manual STOP cancels the pending retry.</p>
+            <p class="check"><strong>On the car</strong> A supervised bus interruption and a recorded moving Vive dropout are still needed to test the recovery sequence.</p>
+            <div class="entry-links"><a href="electronics.html#software">Controller software</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-pilot-tasks.md">Vehicle task guide</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/102">Wall fallback · PR 102</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/103">Bus recovery · PR 103</a></div>
+          </div>
+          <figure class="exhibit response-exhibit">
+            <label class="select-tool" for="fault-case">Inspect a failure response<select id="fault-case" disabled><option value="wall">Vive lost beside the outer wall</option><option value="edge">Vive lost near the open edge</option><option value="bus">Range-sensor bus interrupted</option><option value="encoder">One wheel encoder loses feedback</option></select></label>
+            <div class="response-step"><small>Available evidence</small><strong id="fault-input">Both outer-flank ranges are fresh.</strong></div>
+            <div class="response-step"><small>Controller or page response</small><strong id="fault-action">Follow the wall at the configured slope speed.</strong></div>
+            <p id="fault-caption" class="observation" aria-live="polite">Both ranges must be within 10 cm of their predicted distances. Wheel slip can still accumulate along the wall.</p>
+            <figcaption>Documented behavior in the November 30 source. The result of the wall-following experiment is from the host field.</figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <details class="entry" id="system" open>
+        <summary><span>Current record · Integrated system</span> Assemble the evidence for a pickup</summary>
+        <div class="entry-head"><p class="date-line">Current record · Integrated system</p><h2>How do we know the cube stayed in the gripper?</h2></div>
+        <div class="story-grid">
+          <div class="story">
+            <p>The hardware record reaches the field boundary with the camera mounted on the moving gripper, stationary Vive measurements, and six recorded range channels. The center pickup can also be replayed through the controller with simulated camera and range inputs.</p>
+            <h3>Give the referee its own view</h3><p>In the center simulation the referee recorded a grasp at 5.110 s and a peak lift of 25.4 mm. At 6.2 s the controller stopped with <code>PayloadUnconfirmed</code>. A separate replay compared a held cube with one that slipped 100 µs before the final exposure. Their camera and range inputs matched through the decision.</p>
+            <p>The November 30 match panel starts the pilot with the phone heartbeat off. Its 30-second opening lock and three-minute STOP run on the phone. The panel has a browser test. Its radio cost in referee points still needs a vehicle measurement.</p>
+            <p class="check"><strong>Next field record</strong> Film one uninterrupted approach, close, lift and release with the cube and gripper visible from the side. Pair that run with its phone log and camera frames so grip and release can be checked independently.</p>
+            <div class="entry-links"><a href="library.html#simulation">Scrub the simulated pickup</a><a href="simulation/referee.csv" download>Referee trace</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/reports/r6_pickup_load_evidence.md">Held and slipped comparison</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/105">Match panel · PR 105</a><a href="index.html#history">Team field records</a></div>
+          </div>
+          <figure class="exhibit evidence-pair">
+            <div class="two-views">
+              <div><img src="media/photos/camera-front.jpg" width="420" height="390" alt="The team’s November 29 photograph of the camera installed at the front of R6." loading="lazy"><strong>On the car</strong><small>Camera installation · 29 Nov</small></div>
+              <div><img src="simulation/frame-006200.png" width="240" height="240" alt="The final simulated gripper-camera image from the center pickup replay." loading="lazy"><strong>In the simulator</strong><small>Final exposure · 6.2 s</small></div>
+            </div>
+            <figcaption>The photograph records the assembly. The synthetic frame is the controller’s last view during the centered pickup. <a href="media/photos/sources.json">Photo record</a> · <a href="simulation/manifest.json">Simulation manifest</a></figcaption>
+          </figure>
+        </div>
+      </details>
+      <div class="entry-pager" id="entry-pager" hidden><button type="button" id="earlier">← Earlier stage</button><output id="chapter-position" aria-live="polite"></output><button type="button" id="later">Later stage →</button></div>
+    </div>
+  </main>
+  <footer class="home-footer"><div class="wrap"><a href="index.html">← Project overview</a><span>R6 · University of Pennsylvania</span><a class="school-footer" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a></div></footer>
+</body>
+</html>

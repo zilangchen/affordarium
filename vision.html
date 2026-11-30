@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inspect the original R6 field-camera image from November 28 and browse the team's archived exposures and offline experiments.">
+  <meta name="theme-color" content="#f2f5f7">
+  <title>R6 camera field notes · MEAM 5100</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="vision.css">
+  <script defer src="vision/gallery-data.js"></script>
+  <script defer src="vision.js"></script>
+</head>
+<body class="vision-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sitebar project-nav"><div class="wrap bar-inner">
+  <a class="brand" href="index.html" aria-label="Field Robot project home"><span class="wheel-mark" aria-hidden="true"></span>Field Robot<span class="brand-course">MEAM 5100</span></a>
+  <nav class="main-links" aria-label="Project navigation">
+    <a href="index.html">Overview</a><a href="development.html">Development</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+  </nav>
+  <a class="repo-link" href="https://github.com/zilangchen/meam5100-field-robot">GitHub <span aria-hidden="true">↗</span></a>
+  <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
+    <a href="index.html">Overview</a><a href="development.html">Development</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/meam5100-field-robot">GitHub ↗</a>
+  </nav></details></div>
+</div></header>
+
+  <main id="main">
+    <section class="container vision-intro">
+      <h1>Camera field notes</h1>
+      <p>The latest archived field session recorded 27 exposures on November 28. The viewer opens on the final camera JPEG, paired with the original 240 × 240 RGB565 pixels.</p>
+    </section>
+    <section class="vision-bench" id="explorer" aria-labelledby="explorer-title">
+      <div class="container vision-inner">
+        <h2 id="explorer-title">Field camera image</h2>
+        <details id="browse-tools" class="browse-tools"><summary>Choose a session, observation or frame</summary>
+        <div class="filters">
+          <label>Capture session
+            <select id="session"><option value="all">Both days</option><option value="2026-11-26">November 26</option><option value="2026-11-28" selected>November 28</option></select>
+          </label>
+          <label>Observation
+            <select id="observation"><option value="all">All observations</option><option value="single">One cube</option><option value="empty">Confirmed empty</option><option value="clipped">Cube at image edge</option><option value="miss">Full-frame rule missed</option><option value="changed">Hand label revised</option><option value="holdout">Historical held-out placement</option><option value="sign">Lateral sign disputed</option></select>
+          </label>
+          <label>Exposure<select id="exposure" aria-label="Camera exposure"></select></label>
+        </div>
+        </details>
+        <p id="frame-status" class="sr-only" aria-live="polite"></p>
+        <noscript>Enable JavaScript to switch exposures and draw annotations. The original data tables remain available below.</noscript>
+        <p id="no-frames" class="empty-message" hidden>No frames match this session and observation. <button type="button" id="reset-filters">Show all frames</button></p>
+        <div id="frame-detail">
+          <div class="viewer-layout">
+            <figure class="camera-view">
+              <div class="frame-backing">
+                <div class="sensor-image">
+                  <img id="frame-image" src="vision/frames/2026-11-28-30390.jpg" width="240" height="240" alt="Original R6 field-camera exposure 30390 showing one white cube.">
+                  <div id="overlays" aria-hidden="true"></div>
+                </div>
+              </div>
+              <figcaption><span id="original-key">Original JPEG · 240 × 240 px</span><span class="legend" hidden><i class="swatch truth"></i>Reviewed label</span><span class="legend" hidden><i class="swatch prediction"></i><span id="prediction-key"></span></span></figcaption>
+            </figure>
+            <div class="frame-notes">
+              <p id="frame-date" class="capture-date">November 28, 2026</p>
+              <h3 id="frame-heading">Exposure #30390</h3>
+              <dl class="exposure-metadata">
+                <div><dt>Placement</dt><dd id="placement">P14 · one cube</dd></div>
+                <div><dt>Measured position</dt><dd id="position">450 mm forward · 50 mm right</dd></div>
+              </dl>
+              <p class="frame-downloads"><a id="jpeg-download" href="vision/frames/2026-11-28-30390.jpg" download>Original JPEG</a>
+                <a id="raw-download" href="vision/frames/2026-11-28-30390.rgb565" download>RGB565 pixels</a></p>
+              <details id="frame-analysis" class="frame-analysis">
+                <summary>Offline annotations and detector replay</summary>
+                <label class="overlay-label">Image overlay
+                  <select id="overlay"><option value="original" selected>Original image</option><option value="reviewed">Reviewed label</option><option value="phone">Phone label and review</option><option value="gripper">Gripper rule and review</option><option value="full">Full-frame rule and review</option><option value="old">Nov 26 Pico INT8 and review</option><option value="new">Nov 28 Pico INT8 and review</option></select>
+                </label>
+                <p id="overlap-reading" class="overlap-reading"></p>
+                <dl class="exposure-metadata"><div><dt>Main Pico split</dt><dd id="training-use"></dd></div></dl>
+                <p id="frame-note" class="frame-note"></p>
+              </details>
+            </div>
+          </div>
+          <div class="strip-nav"><strong id="sample-count"></strong><div>
+            <button id="previous" type="button" aria-label="Previous exposure">← Previous</button>
+            <button id="next" type="button" aria-label="Next exposure">Next →</button>
+          </div></div>
+          <div id="filmstrip" class="filmstrip" aria-label="Matching field exposures"></div>
+        </div>
+      </div>
+    </section>
+    <div class="container vision-history"><details id="results"><summary><span>Experiment history</span><small>Offline model comparisons, annotations and development data</small></summary>
+    <section class="vision-section" aria-labelledby="results-title">
+      <h2 id="results-title">Offline detector results</h2>
+      <p class="results-deck">A detection counts as a match when its bounding box overlaps the reviewed box by at least 0.70 intersection over union (IoU). The camera’s original orientation is preserved throughout the viewer.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Field cohort</th><th scope="col">Gripper rule</th><th scope="col">Full-frame rule</th><th scope="col">Nov 26 INT8</th><th scope="col">Nov 28 INT8</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nov 26 · 14 cube exposures</th><td>0 / 14</td><td>12 / 14</td><td colspan="2">Models scored on the four held-out exposures below.</td></tr>
+          <tr><th scope="row">Nov 26 · 4 held-out exposures</th><td>0 / 4</td><td>2 / 4</td><td>4 / 4</td><td>4 / 4</td></tr>
+          <tr><th scope="row">Nov 28 · 27 reviewed cubes</th><td>0 / 27</td><td>23 / 27</td><td>27 / 27</td><td>27 / 27</td></tr>
+        </tbody>
+      </table></div>
+      <div class="result-notes">
+        <article><h3>How the photos were used</h3><p>Two empty exposures on November 26 came from one training placement. Both rules returned zero boxes there. November 28 had only positives, and 24 of its 27 exposures were used to fit the newer main model. Independent empty placements are still needed to estimate false alarms.</p></article>
+        <article><h3>When a match reaches the edge</h3><p>On the November 26 held-out placements, the earlier INT8 model hit all four cubes, but two P16 boxes reached the image edge. The newer model passed the host-side boundary check on all four. This replay measures the box check. Vehicle distance accuracy, grasp rate and on-board inference speed still need physical measurements.</p></article>
+        <article><h3>A separate diagnostic model</h3><p>The team trained another model while withholding three November 28 placement groups. Against the training-time labels it matched 7 of 7 exposures, compared with 6 of 7 for the earlier INT8 model. Those seven also occur in the main model’s training set. The viewer shows the main model and the later field review.</p></article>
+      </div>
+    </section>
+    <section class="source-band" id="records" aria-labelledby="records-title">
+      <div class="vision-section">
+        <h2 id="records-title">Data and development</h2>
+        <div class="source-grid">
+          <article><h3>Field capture and review</h3><figure class="field-photo"><img loading="lazy" src="media/photos/field-phone.jpg" alt="A ruler, loose white cube and phone beside the R6 robot on the field."><figcaption>The team’s physical capture setup.</figcaption></figure><p>The team recorded a JPEG and big-endian RGB565 pixels for each exposure. The later review added one missing hand label and adjusted 23 others.</p><p><a href="vision/evidence/pilot-frames.csv" download>Nov 26 exposure table</a><br><a href="vision/evidence/reviewed-frames.csv" download>Nov 28 review table</a><br><a href="https://github.com/zilangchen/MEAM5100-final/blob/dac2457e90252f6183ebe4443be1ac0ffe37195f/docs/integration/evidence/r6-camera-field-20261128/README.md">Field review record</a></p></article>
+          <article><h3>Detector evaluation</h3><p>Scores use the same exposure for the annotation and prediction. The historical comparison also records confidence and the host-side boundary check.</p><p><a href="vision/evidence/reviewed-scores.csv" download>Reviewed Nov 28 predictions</a><br><a href="vision/evidence/paired-exposures.csv" download>Paired model predictions</a><br><a href="vision/evidence/paired-totals.csv" download>Paired model totals</a><br><a href="https://github.com/zilangchen/MEAM5100-final/blob/315cf7bbeb3144f218d01bc56aefb52ac57ccba2/docs/integration/r6-pico-progress-report.md">Model development record</a></p></article>
+          <article><h3>Synthetic development set</h3><p>The earlier development comparison used nine synthetic exposures across eight placements. Its images and results form a separate software test.</p><p><a href="vision/evidence/synthetic-development.png">View synthetic contact sheet</a><br><a href="vision/evidence/synthetic-development.csv" download>Development exposure table</a><br><a href="https://github.com/zilangchen/MEAM5100-final/blob/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/docs/reports/r6-camera-field-pilot.md">First field pilot report</a></p></article>
+        </div>
+      </div>
+    </section>
+    </details></div>
+  </main>
+  <footer><div class="container footer-inner"><p>Zilang Chen, Xi Chen &amp; Hengrun Zhao</p><p><a href="index.html">R6 project homepage</a></p><a class="school-footer" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a></div></footer>
+</body>
+</html>
