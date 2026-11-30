@@ -321,7 +321,7 @@
     "tools/sim/showcase/photo_finish.py": "16efcf40e5f54bf821b735f8cd5fe91fdea29a2adee66f8c83ca35db1a17d9f0",
     "tools/sim/showcase/photo_finish_poster.py": "57f9c1719f68a92f588298a41a35b0227495a4a6f89d5f733f41afc1c301eef3",
     "tools/sim/showcase/v4_scene.py": "eb601c965f7fd16d16023ede17af9275f54063ac0c0e7894d886459531da9525",
-    "tools/sim/showcase/cad_v4.py": "4d18e8cdbf62d8c4d6fc0d66252bb9c6bb6f715c4a11d2f84d73f2cb55f00fda",
+    "tools/sim/showcase/cad_v4.py": "2458104ea826a8fdfd6287162a90ce2455ec2b0aae5a91fe9385a634a4d2f96f",
     "tools/sim/showcase/solidworks_preview.py": "76c47d73ddb42a828e12d380ab404f17b6f166036d527991ddf0f7342dc65bad"
   },
   "files": {
