@@ -1,0 +1,18 @@
+{
+  "case": "path-gentle-arc",
+  "scope": "Level-floor navigation using the real pilot code in the C++ host field. All positions are simulated.",
+  "revision": "69899b0340e2a4e9a9c9cde55b75bb321636fc9e",
+  "fixture": "https://github.com/zilangchen/MEAM5100-final/blob/69899b0340e2a4e9a9c9cde55b75bb321636fc9e/tests/cpp/r6_pilot_tests.cpp",
+  "reproduce": "From the repository root at this revision, run python3 -B tools/testing/test_r6_pilot.py --trace /absolute/path/to/traces. The original runner writes path-gentle-arc.csv in that directory.",
+  "startM": [0.20, 0.60],
+  "waypointsM": [[0.70, 0.52], [1.30, 0.42], [1.95, 0.40], [2.60, 0.47], [3.15, 0.62]],
+  "trace": "path-gentle-arc.csv",
+  "sha256": "b90b2a668018c5bdbcb6fabe71dc1b163ac78025a8c041694af26298b2a93918",
+  "samples": 1295,
+  "intervalMs": 10,
+  "endMs": 12940,
+  "countedWaypoints": 5,
+  "contacts": 0,
+  "maxDistanceFromLineMmRounded": 11,
+  "coordinates": "The x and y columns give the simulated body center in metres. The ex and ey columns are the controller's estimate. Distance from the line is the shortest distance from the body center to a segment of the commanded path, including the segment from the initial pose to the first waypoint."
+}

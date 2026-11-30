@@ -68,7 +68,27 @@
 .time-controls input { flex: 1 1 130px; min-width: 0; accent-color: var(--blue); }
 .time-controls output { min-width: 60px; text-align: right; font-variant-numeric: tabular-nums; }
 #atlas-error { padding-block: 12px; font-weight: 700; color: #933a17; }
+.route-experiment { border-top: 1px solid var(--line); }
+.photo-overlay { display: flex; align-items: center; gap: 8px; width: fit-content; margin-top: 10px; padding: 4px 0; font-size: .9rem; cursor: pointer; }
+.photo-overlay input { width: 16px; height: 16px; flex: none; accent-color: #864a28; }
+.route-figure { max-width: 850px; margin: 20px 0 0; }
+.route-figure svg { display: block; width: 100%; height: auto; }
+.route-floor { fill: #f6f3e7; stroke: #98aaa1; }
+.route-deck { fill: #dce7d8; stroke: #90a897; stroke-width: .008; }
+.route-divider { fill: none; stroke: #a9bcaa; stroke-width: .008; }
+.driven-line, .planned-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.driven-line { stroke: #175f51; stroke-width: .038; }
+.planned-line { stroke: #efbf76; stroke-width: .014; stroke-dasharray: .052 .042; }
+.route-waypoint { fill: #fff8de; stroke: #79521d; stroke-width: .01; }
+#route-body { fill: #123f3e; stroke: #fff; stroke-width: .015; }
+.route-map-label { fill: #36534c; font: 8px "Instrument Sans", Arial, sans-serif; }
+.route-planned-key { width: 17px; border-top: 2px dashed #91672e; }
+.route-driven-key { background: #175f51; }
+.route-waypoint-key { width: 9px; height: 9px; border: 1.5px solid #79521d; border-radius: 50%; background: #fff8de; }
+#route-controls { max-width: 850px; margin-bottom: 8px; }
+#route-controls[hidden] { display: none; }
 @media(max-width:760px) {
+  .route-map-label { font-size: 12px; }
   .section-head, .map-columns, .profile-row, .trace-details { grid-template-columns: minmax(0,1fr); gap: 14px; }
   .atlas-controls { gap: 8px 12px; }
   #floor-map { height: clamp(205px,48vw,305px); }

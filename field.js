@@ -11,6 +11,7 @@
   }
 
   const layout = atlas.layout, vive = atlas.vive;
+  const route = atlas.navigationReplay;
   const names = {A: "Corner A", B: "Corner B", C: "Corner C", D: "Corner D", V: "Center", H1: "Measured H1", H2: "Measured H2"};
   const channels = {front_left: "Front left", front_right: "Front right", left_front: "Left front", left_rear: "Left rear", right_front: "Right front", right_rear: "Right rear"};
   const ramp = layout.ramp;
@@ -26,6 +27,45 @@
 
   function options(select, choices) {
     select.replaceChildren(...choices.map(([value, label]) => new Option(label, value)));
+  }
+
+  function enableRouteReplay() {
+    const slider = el("route-cursor"), play = el("route-play"), marker = el("route-body");
+    const last = route.length - 1;
+    const interval = route[1][0] - route[0][0];
+    let animationId = null;
+
+    function show(index) {
+      const [ms, x, y] = route[index];
+      slider.value = index;
+      marker.setAttribute("cx", x);
+      marker.setAttribute("cy", y);
+      const time = (ms / 1000).toFixed(2) + " s";
+      el("route-time").textContent = time;
+      slider.setAttribute("aria-valuetext", time);
+    }
+    function pause() {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+      play.textContent = "Play route";
+    }
+    play.addEventListener("click", () => {
+      if (animationId !== null) { pause(); return; }
+      if (Number(slider.value) === last) show(0);
+      const start = performance.now() - route[Number(slider.value)][0];
+      play.textContent = "Pause route";
+      function tick(now) {
+        const index = Math.min(last, Math.max(0, Math.floor((now - start) / interval)));
+        show(index);
+        if (index === last) pause();
+        else animationId = requestAnimationFrame(tick);
+      }
+      animationId = requestAnimationFrame(tick);
+    });
+    slider.addEventListener("input", () => { pause(); show(Number(slider.value)); });
+    slider.max = last;
+    show(0);
+    el("route-controls").hidden = false;
   }
 
   function readings(list, pairs) {
@@ -121,6 +161,18 @@
     ctx.restore();
     ctx.strokeStyle = "#6b8085";
     ctx.strokeRect(X(0), Y(layout.width), layout.length * scale, layout.width * scale);
+    if (el("photo-layout").checked) {
+      const {starts, gap} = layout.estimated;
+      ctx.save();
+      ctx.setLineDash([6,4]);
+      ctx.strokeStyle = "#864a28";
+      ctx.lineWidth = 1.6;
+      for (const zone of starts) {
+        ctx.strokeRect(X(zone.x1), Y(zone.y2), (zone.x2-zone.x1)*scale, (zone.y2-zone.y1)*scale);
+      }
+      line(ctx, X(gap.x1), Y(gap.y), X(gap.x2), Y(gap.y), "#864a28", 4);
+      ctx.restore();
+    }
     mapHits = vive.poses.map(pose => ({pose, x: X(pose.x), y: Y(pose.y)}));
     const labeled = new Set();
     for (const {pose, x, y} of mapHits) {
@@ -339,6 +391,10 @@
   el("station").addEventListener("change", () => selectPose(vive.poses.find(p=>p.point===el("station").value)));
   el("heading").addEventListener("change", () => selectPose(vive.poses.find(p=>p.point===el("station").value && p.yawDeg===Number(el("heading").value))));
   el("map-zoom").addEventListener("change", drawMap);
+  el("photo-layout").addEventListener("change", event => {
+    el("photo-layout-note").hidden = !event.target.checked;
+    drawMap();
+  });
   el("floor-map").addEventListener("click", event => {
     const rect=event.currentTarget.getBoundingClientRect(), x=event.clientX-rect.left, y=event.clientY-rect.top;
     let nearest = null, distance = 24;
@@ -377,6 +433,7 @@
   });
   setRole();
   drawProfile();
+  enableRouteReplay();
   const observer = new ResizeObserver(() => { drawMap(); drawProfile(); drawPlot(); });
   for (const id of ["floor-map","ramp-profile","range-plot"]) observer.observe(el(id));
 })();

@@ -25,7 +25,7 @@
   <aside class="reading-nav">
     <div class="reading-label">On this page</div>
     <nav aria-label="Reading progress" id="chapter-rail">
-      <a href="#overview" aria-current="location">Overview</a><a href="#summary">Project film</a><a href="#development">Development</a><a href="#systems">Explore the robot</a><a href="#simulation">Simulation</a><a href="#assembly">3D assembly</a><a href="#qa">Questions &amp; filming</a><a href="#history">Design history</a>
+      <a href="#overview" aria-current="location">Overview</a><a href="#summary">Project film</a><a href="#systems">Explore the robot</a><a href="#assembly">3D assembly</a><a href="#simulation">Simulation</a><a href="#development">Development</a><a href="#qa">Questions &amp; filming</a><a href="#history">Design history</a>
     </nav>
     <p class="rail-docs"><a href="development.html#build-journal">Build journal ↗</a><a href="docs.html">Build guide ↗</a><a href="library.html#source">Find a file ↗</a></p>
   </aside>
@@ -41,7 +41,7 @@
         <p class="byline">Zilang Chen <span>·</span> Xi Chen <span>·</span> Hengrun Zhao</p></div>
         <div class="intro-text"><p>How does a robot get from seeing an object to knowing it has picked it up?</p>
         <p>Explore R6, our four-wheel mecanum robot, through its field simulator, gripper-camera images and the measurements we took on the real course.</p>
-        <div class="intro-actions"><a class="dark-button" id="watch-film" href="#summary">Watch the film <span aria-hidden="true">↓</span></a><a class="quiet-link" href="docs.html">Read the build guide ↗</a></div></div>
+        <div class="intro-actions"><a class="dark-button" id="watch-film" href="#summary">Watch the film <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#assembly">Rotate in 3D <span aria-hidden="true">↓</span></a></div></div>
       </div>
     </section>
     <section id="summary" class="film-chapter" aria-labelledby="film-title">
@@ -56,6 +56,49 @@
 <a href="media/r6-story.mp4#t=33" data-film-time="33"><span class="timecode">0:33</span>Can weak returns look like a near wall?</a>
 <a href="media/r6-story.mp4#t=40" data-film-time="40"><span class="timecode">0:40</span>Did the cube lift?</a>
 <a href="media/r6-story.mp4#t=55" data-film-time="55"><span class="timecode">0:55</span>The next hardware check</a></div>
+    </section>
+    <section id="systems" class="chapter" aria-labelledby="systems-title">
+      <div class="kicker">Hardware &amp; datasets</div><div class="section-heading"><h2 id="systems-title">Explore the robot.</h2><p>Pick a subsystem to see what the camera sees, where the robot is on the field, or how the parts fit together.</p></div>
+      <div class="atlas-grid">
+        <a href="field.html" class="tile"><div class="tile-image"><img src="media/photos/field-corner.jpg" alt="The robot at the edge of the measured competition field." loading="lazy"></div><div class="tile-heading"><h3>Field &amp; localization</h3><span>↗</span></div><p>Course geometry, ramp height, 22 Vive poses and six-channel ranging.</p></a>
+        <a href="vision.html" class="tile"><div class="tile-image"><img src="media/vision-contact.jpg" alt="Six exposures from the robot's gripper camera." loading="lazy"></div><div class="tile-heading"><h3>Machine vision</h3><span>↗</span></div><p>43 field exposures, reviewed labels and offline detector comparisons.</p></a>
+        <a href="electronics.html" class="tile"><div class="tile-image"><img src="media/photos/camera-front.jpg" alt="The real camera board and wiring on the front of the chassis." loading="lazy"></div><div class="tile-heading"><h3>Electronics &amp; control</h3><span>↗</span></div><p>Motor boards, controller–camera communication, Top Hat and the beacon receiver.</p></a>
+        <a href="fabrication.html" class="tile"><div class="tile-image"><img src="media/black-acrylic-detail.jpg" alt="CAD detail of the current black acrylic decks and wheel mounts." loading="lazy"></div><div class="tile-heading"><h3>Design &amp; fabrication</h3><span>↗</span></div><p>Native assembly, mount drawings, current gripper STEP files and earlier cutting drawings.</p></a>
+      </div>
+    </section>
+    <section id="assembly" class="chapter" aria-labelledby="cad-title">
+      <div class="kicker">Mechanical iteration R6 · saved v4 assembly</div><div class="section-heading"><h2 id="cad-title">Inside the chassis.</h2><p>Rotate the chassis to look between its three black acrylic decks. The saved assembly shows the gripper hidden. Use the buttons below to inspect each of the three installed gripper parts.</p></div>
+      <div id="gripper" class="model-strip" role="group" aria-label="Choose a 3D model"><button data-model="vehicle" aria-pressed="true">Vehicle assembly</button><button data-model="Jaws" aria-pressed="false">Jaws</button><button data-model="Gripper_body" aria-pressed="false">Gripper body</button><button data-model="Servo_rack" aria-pressed="false">Servo rack</button></div>
+      <div class="orbit-shell" id="orbit-shell">
+        <img class="orbit-poster" src="media/r6-v4-color.jpg" alt="Field-matched assembly finish showing black acrylic decks, two-tone mecanum wheels and the pale Top Hat." width="1920" height="1080" loading="lazy">
+        <canvas id="orbit" hidden tabindex="0" aria-label="3D model. Drag to rotate. Shift-drag or use two fingers to pan. Pinch or use plus and minus to zoom. Arrow keys rotate, Shift and arrow keys pan, Home resets."></canvas>
+        <button type="button" id="orbit-retry" class="orbit-start" hidden>Retry 3D</button>
+        <div class="orbit-tools" hidden><button id="orbit-left" aria-label="Rotate left">↶</button><button id="orbit-right" aria-label="Rotate right">↷</button><button id="pan-mode" aria-pressed="false">Pan</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="orbit-reset">Reset</button></div>
+        <p id="orbit-status" class="orbit-status" role="status"></p>
+      </div>
+      <div class="model-note"><p id="model-description">V4 assembly · visible finishes matched to field photographs</p><p>Drag to rotate. Shift-drag or select Pan to move. Pinch to zoom.</p></div>
+      <details class="finish-photos" id="finish-photos"><summary>Compare the assembly with the real robot <span>Two field photographs · Nov 29</span></summary>
+        <div class="finish-comparison">
+          <figure><a href="media/photos/field-corner.jpg"><img src="media/photos/field-corner.jpg" alt="Field-side view of the black decks, dark rollers, silver wheel plates and pale Top Hat." loading="lazy"></a><figcaption>Field-side view · wheel plates, rollers and Top Hat</figcaption></figure>
+          <figure><a href="media/photos/camera-front.jpg"><img src="media/photos/camera-front.jpg" alt="Front of the real chassis with a dark sensor bracket and silver deck posts." loading="lazy"></a><figcaption>Front view · sensor supports and deck posts</figcaption></figure>
+        </div><p class="finish-source">The saved assembly contains 252 visible instances. Each deck is cut from 1/8 in (3.175 mm) black acrylic. Surfaces hidden in the photographs use neutral CAD shading. <a href="evidence/cad-v4.json">Original CAD conversion record ↗</a></p>
+      </details>
+      <div class="film-links"><a id="model-original" href="fabrication/robot-model-v4.zip" download>Native SolidWorks assembly ↓</a><a id="model-download" href="media/r6-v4-color.glb" download>Browser mesh ↓</a><a id="model-record" href="evidence/photo-finish.json">Model record ↗</a><a href="fabrication.html#latest-gripper">Manufacturing files ↗</a></div>
+      <details class="cad-film"><summary>Watch the neutral-finish geometry turntable</summary><video controls playsinline preload="none" poster="media/r6-v4.jpg" aria-label="R6 v4 SolidWorks turntable"><source src="media/r6-v4.mp4" type="video/mp4"></video></details>
+    </section>
+    <section id="simulation" class="chapter" aria-labelledby="sim-title">
+      <div class="kicker">MuJoCo development model · 30 November</div>
+      <div class="section-heading"><h2 id="sim-title">Two views of the same cube.</h2><p>Look across the simulated field, then through the camera on the gripper. Both views show the same stationary instant. This version pairs an earlier chassis model with the three installed gripper designs.</p></div>
+      <div class="sim-views">
+        <figure class="sim-exterior"><a href="experiments/mujoco-exterior.jpg"><img src="experiments/mujoco-exterior.jpg" width="1600" height="900" loading="lazy" alt="MuJoCo's external view of the robot and a white cube beside the field ramp and the two basket goals."></a><figcaption>Field view <span>MuJoCo · 0.40 s</span></figcaption></figure>
+        <figure class="sim-eyepiece"><a href="experiments/mujoco-gripper-camera.png"><img src="experiments/mujoco-gripper-camera.png" width="240" height="240" loading="lazy" alt="The simulated gripper camera sees the white cube centered above a dark field marking."></a><figcaption>Gripper camera <span>Simulated exposure · 240 × 240 px</span></figcaption></figure>
+      </div>
+      <div class="film-links"><a href="field.html#drawn-route">Replay the five-waypoint navigation test ↗</a><a href="vision.html#camera-fit">Compare real camera exposures ↗</a><a href="experiments/mujoco-snapshot.json">Scene and camera settings ↗</a></div>
+      <details class="pickup-replay" id="pickup-replay"><summary>Watch the earlier pickup test <span>15 s · camera, lift height and controller state</span></summary>
+        <p>The referee in this host simulation measured a 25.4 mm lift. The controller still reported an unknown load and stopped. The film aligns the simulated camera, height trace and controller decision.</p>
+        <figure class="project-movie"><div class="movie-frame"><video id="diagnostic-video" tabindex="0" controls playsinline preload="metadata" width="1920" height="1080" poster="media/r6-host-pickup.jpg" aria-label="Simulated pickup and controller diagnosis"><source src="media/r6-host-pickup.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/r6-host-pickup.vtt"><track kind="chapters" srclang="en" label="Chapters" src="media/r6-host-pickup.chapters.vtt"><a href="media/r6-host-pickup.mp4">Download the MP4</a></video></div><figcaption><span>0:15 · Host simulation · synchronized camera, referee and controller</span><span><a href="media/r6-host-pickup.mp4" download>Download film</a> · <a href="evidence/story.json">Film sources</a></span></figcaption></figure>
+        <div class="film-links"><a href="library.html#simulation">Inspect all 63 exposures ↗</a><a href="simulation/referee.csv" download>Download referee trace ↓</a><a href="docs.html#simulation">Reproduce this run ↗</a></div>
+      </details>
     </section>
     <section id="development" class="chapter" aria-labelledby="journey-title">
       <div class="kicker">Engineering notebook</div>
@@ -73,40 +116,6 @@
         <p>Moving the left-rear range sensor cleared its view. The new position also put it in the wheel’s path. We spent the night tracing a controller restart back to that adjustment.</p></div>
         <span class="journal-arrow" aria-hidden="true">↗</span>
       </a>
-    </section>
-    <section id="systems" class="chapter" aria-labelledby="systems-title">
-      <div class="kicker">Hardware &amp; datasets</div><div class="section-heading"><h2 id="systems-title">Explore the robot.</h2><p>Start with a subsystem. Each chapter pairs a physical measurement, photograph or drawing with its source.</p></div>
-      <div class="atlas-grid">
-        <a href="field.html" class="tile"><div class="tile-image"><img src="media/photos/field-corner.jpg" alt="The robot at the edge of the measured competition field." loading="lazy"></div><div class="tile-heading"><h3>Field &amp; localization</h3><span>↗</span></div><p>Course geometry, ramp height, 22 Vive poses and six-channel ranging.</p></a>
-        <a href="vision.html" class="tile"><div class="tile-image"><img src="media/vision-contact.jpg" alt="Six exposures from the robot's gripper camera." loading="lazy"></div><div class="tile-heading"><h3>Machine vision</h3><span>↗</span></div><p>43 field exposures, reviewed labels and offline detector comparisons.</p></a>
-        <a href="electronics.html" class="tile"><div class="tile-image"><img src="media/photos/camera-front.jpg" alt="The real camera board and wiring on the front of the chassis." loading="lazy"></div><div class="tile-heading"><h3>Electronics &amp; control</h3><span>↗</span></div><p>Motor boards, controller–camera communication, Top Hat and the beacon receiver.</p></a>
-        <a href="fabrication.html" class="tile"><div class="tile-image"><img src="media/black-acrylic-detail.jpg" alt="CAD detail of the current black acrylic decks and wheel mounts." loading="lazy"></div><div class="tile-heading"><h3>Design &amp; fabrication</h3><span>↗</span></div><p>Native assembly, mount drawings, current gripper STEP files and earlier cutting drawings.</p></a>
-      </div>
-    </section>
-    <section id="simulation" class="chapter" aria-labelledby="sim-title">
-      <div class="kicker">Software simulation</div><div class="section-heading"><h2 id="sim-title">Did the robot know<br> it had the cube?</h2><p>The host simulated a lift of 25.4 mm. The controller still reported an unknown load and stopped. Follow the same attempt through its simulated camera and independent height trace.</p></div>
-      <figure class="project-movie"><div class="movie-frame"><video id="diagnostic-video" tabindex="0" controls playsinline preload="metadata" width="1920" height="1080" poster="media/r6-host-pickup.jpg" aria-label="Simulated pickup and controller diagnosis"><source src="media/r6-host-pickup.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/r6-host-pickup.vtt"><track kind="chapters" srclang="en" label="Chapters" src="media/r6-host-pickup.chapters.vtt"><a href="media/r6-host-pickup.mp4">Download the MP4</a></video></div><figcaption><span>0:15 · Host simulation · synchronized camera, referee and controller</span><span><a href="media/r6-host-pickup.mp4" download>Download film</a> · <a href="evidence/story.json">Film sources</a></span></figcaption></figure>
-      <div class="film-links"><a href="library.html#simulation">Inspect all 63 exposures ↗</a><a href="simulation/referee.csv" download>Download referee trace ↓</a><a href="docs.html#simulation">Reproduce this run ↗</a></div>
-    </section>
-    <section id="assembly" class="chapter" aria-labelledby="cad-title">
-      <div class="kicker">Mechanical iteration R6 · saved v4 assembly</div><div class="section-heading"><h2 id="cad-title">Inside the chassis.</h2><p>Compare the dark wheel rollers, silver wheel plates and milky-white Top Hat with the team’s field photographs. Three laser-cut, 1/8 in (3.175 mm) black acrylic decks carry the hardware. The saved assembly has 252 visible instances. The saved configuration suppresses its gripper. The three installed gripper parts open separately below.</p></div>
-      <div id="gripper" class="model-strip" role="group" aria-label="Choose a 3D model"><button data-model="vehicle" aria-pressed="true">Vehicle assembly</button><button data-model="Jaws" aria-pressed="false">Jaws</button><button data-model="Gripper_body" aria-pressed="false">Gripper body</button><button data-model="Servo_rack" aria-pressed="false">Servo rack</button></div>
-      <div class="orbit-shell" id="orbit-shell">
-        <img class="orbit-poster" src="media/r6-v4-color.jpg" alt="Field-matched assembly finish showing black acrylic decks, two-tone mecanum wheels and the pale Top Hat." width="1920" height="1080" loading="lazy">
-        <canvas id="orbit" hidden tabindex="0" aria-label="3D model. Drag to rotate. Shift-drag or use two fingers to pan. Pinch or use plus and minus to zoom. Arrow keys rotate, Shift and arrow keys pan, Home resets."></canvas>
-        <button type="button" id="orbit-retry" class="orbit-start" hidden>Retry 3D</button>
-        <div class="orbit-tools" hidden><button id="orbit-left" aria-label="Rotate left">↶</button><button id="orbit-right" aria-label="Rotate right">↷</button><button id="pan-mode" aria-pressed="false">Pan</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="orbit-reset">Reset</button></div>
-        <p id="orbit-status" class="orbit-status" role="status"></p>
-      </div>
-      <div class="model-note"><p id="model-description">V4 assembly · visible finishes matched to field photographs</p><p>Drag to rotate. Shift-drag or select Pan to move. Pinch to zoom.</p></div>
-      <details class="finish-photos" id="finish-photos"><summary>Compare the assembly with the real robot <span>Two field photographs · Nov 29</span></summary>
-        <div class="finish-comparison">
-          <figure><a href="media/photos/field-corner.jpg"><img src="media/photos/field-corner.jpg" alt="Field-side view of the black decks, dark rollers, silver wheel plates and pale Top Hat." loading="lazy"></a><figcaption>Field-side view · wheel plates, rollers and Top Hat</figcaption></figure>
-          <figure><a href="media/photos/camera-front.jpg"><img src="media/photos/camera-front.jpg" alt="Front of the real chassis with a dark sensor bracket and silver deck posts." loading="lazy"></a><figcaption>Front view · sensor supports and deck posts</figcaption></figure>
-        </div><p class="finish-source">Surfaces hidden in these photographs use neutral CAD shading. <a href="evidence/cad-v4.json">Original CAD conversion record ↗</a></p>
-      </details>
-      <div class="film-links"><a id="model-original" href="fabrication/robot-model-v4.zip" download>Native SolidWorks assembly ↓</a><a id="model-download" href="media/r6-v4-color.glb" download>Browser mesh ↓</a><a id="model-record" href="evidence/photo-finish.json">Model record ↗</a><a href="fabrication.html#latest-gripper">Manufacturing files ↗</a></div>
-      <details class="cad-film"><summary>Watch the neutral-finish geometry turntable</summary><video controls playsinline preload="none" poster="media/r6-v4.jpg" aria-label="R6 v4 SolidWorks turntable"><source src="media/r6-v4.mp4" type="video/mp4"></video></details>
     </section>
     <section id="qa" class="chapter" aria-labelledby="qa-title">
       <div class="kicker">Q&amp;A</div><div class="section-heading"><h2 id="qa-title">What did we verify?</h2><p>Jump to an answer in the project film, then open the corresponding measurements or run.</p></div>
