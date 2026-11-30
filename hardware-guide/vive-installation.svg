@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="232" viewBox="0 0 230 232" role="img" aria-labelledby="title desc">
+  <title id="title">Fitted positions of the two Vive receivers on R6</title>
+  <desc id="desc">Top view with the front at the top. Receiver 0 on GPIO17 sits forward right, receiver 1 on GPIO20 sits rear left. Their 232.7 millimetre separation is fitted from the stationary survey.</desc>
+  <style>text { font-family: Arial, sans-serif; fill: #243e38; } .label { font-size: 13px; } .strong { font-size: 15px; font-weight: bold; }</style>
+  <rect width="230" height="232" rx="4" fill="#edf2e8"/>
+  <text class="strong" x="115" y="23" text-anchor="middle">Receiver fit</text>
+  <text class="label" x="115" y="46" text-anchor="middle">Front</text>
+  <rect x="41.84" y="54.00" width="146.32" height="112.57" rx="3" fill="#f9faf3" stroke="#648474" stroke-width="2"/>
+  <path d="M 169.88 78.55 L 64.06 166.01" stroke="#496c61" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="169.88" cy="78.55" r="7" fill="#276a55"/>
+  <text class="label" x="157.88" y="82.55" text-anchor="end">GPIO17</text>
+  <circle cx="64.06" cy="166.01" r="7" fill="#276a55"/>
+  <text class="label" x="76.06" y="157.01" text-anchor="start">GPIO20</text>
+  <path d="M 110 113 h 10 M 115 108 v 10" stroke="#688079" stroke-width="1.4"/>
+  <text x="115" y="198" text-anchor="middle" class="strong">232.7 mm</text>
+  <text x="115" y="219" text-anchor="middle" class="label">Fitted separation</text>
+</svg>

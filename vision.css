@@ -70,7 +70,23 @@
 .vision-history .source-band { margin: 0; background: transparent; border-top: 1px solid var(--line); }
 .vision-history .vision-section { padding-block: clamp(25px, 3vw, 45px); }
 .vision-page footer { border-top: 1px solid var(--line); }
+.fit-comparison { display: grid; grid-template-columns: 1fr 1.1fr; grid-template-areas: "heading frames" "copy frames"; align-content: center; gap: 12px clamp(20px, 5vw, 70px); }
+.fit-comparison > h2 { grid-area: heading; max-width: 17ch; align-self: end; }
+.fit-copy { grid-area: copy; }
+.fit-copy p { margin-top: 12px; max-width: 53ch; color: var(--muted); }
+.fit-copy details { margin-top: 14px; }
+.fit-copy a { font-weight: 650; }
+.fit-frames { grid-area: frames; align-self: center; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2vw, 20px); }
+.fit-frames figure { margin: 0; }
+.fit-frame { position: relative; display: block; }
+.fit-frame img, .fit-frame svg { display: block; width: 100%; height: auto; border-radius: 4px; }
+.fit-frame svg { position: absolute; inset: 0; }
+.fit-frame rect { fill: none; stroke: #ffcb70; stroke-width: 2; }
+.fit-frames figcaption { display: grid; margin-top: 6px; font-size: .88rem; }
+.fit-frames figcaption strong { font-size: 1.1rem; }
 @media (max-width: 760px) {
+  .fit-comparison { grid-template-columns: 1fr; grid-template-areas: "heading" "frames" "copy"; }
+  .fit-comparison > h2 { max-width: none; }
   .vision-intro { grid-template-columns: minmax(0,1fr); gap: 12px; }
   .viewer-layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .result-notes, .source-grid { grid-template-columns: minmax(0, 1fr); }

@@ -87,6 +87,18 @@
         </div>
       </div>
     </section>
+    <section id="camera-fit" class="container vision-section fit-comparison" aria-labelledby="fit-title">
+      <h2 id="fit-title">The same cube at two distances</h2>
+      <div class="fit-copy">
+        <p>These are two exposures from the gripper camera on 26 November. The outlines are the team's hand-reviewed boxes. Doubling the recorded distance from the nose of the car to the cube center nearly halved its width in the image.</p>
+        <details><summary>How the simulated camera was fitted</summary><p>The fit used 14 single-cube exposures and assumed a level gripper. It matched the four edges of each projected cube to its reviewed box. The fitted horizontal field of view was 34.1°, with a root-mean-square error of 1.95 pixels on those edges.</p></details>
+        <p><a href="vision/evidence/pilot-frames.csv" download>Download the original frame table</a> · <a href="index.html#simulation">See the simulated camera</a></p>
+      </div>
+      <div class="fit-frames">
+        <figure><a class="fit-frame" href="vision/frames/2026-11-26-29777.jpg"><img src="vision/frames/2026-11-26-29777.jpg" width="240" height="240" loading="lazy" alt="The centered white cube fills much of the camera frame at the 200 mm placement."><svg viewBox="0 0 240 240" aria-hidden="true"><rect x="70" y="104" width="106" height="109"/></svg></a><figcaption><strong>200 mm</strong><span>106 × 109 px · P11</span></figcaption></figure>
+        <figure><a class="fit-frame" href="vision/frames/2026-11-26-25375.jpg"><img src="vision/frames/2026-11-26-25375.jpg" width="240" height="240" loading="lazy" alt="The centered cube appears about half as wide at the 400 mm placement."><svg viewBox="0 0 240 240" aria-hidden="true"><rect x="104" y="82" width="52" height="53"/></svg></a><figcaption><strong>400 mm</strong><span>52 × 53 px · P09</span></figcaption></figure>
+      </div>
+    </section>
     <div class="container vision-history"><details id="results"><summary><span>Experiment history</span><small>Offline model comparisons, annotations and development data</small></summary>
     <section class="vision-section" aria-labelledby="results-title">
       <h2 id="results-title">Offline detector results</h2>
