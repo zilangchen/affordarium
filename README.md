@@ -7,7 +7,7 @@ Affordarium documents a Penn Engineering team's R6 mecanum robot. The project si
 - [Watch the project film](https://zilangchen.github.io/affordarium/#summary)
 - [Compare the interactive assembly with the real robot](https://zilangchen.github.io/affordarium/#assembly)
 - [Identify the installed electronics and trace the two I²C buses](https://zilangchen.github.io/affordarium/electronics.html#i2c)
-- [See the two MuJoCo camera views](https://zilangchen.github.io/affordarium/#simulation) and [replay a five-waypoint navigation run](https://zilangchen.github.io/affordarium/field.html#drawn-route)
+- [Play the dual-view MuJoCo pickup with synchronized wheel, jaw and range readings](https://zilangchen.github.io/affordarium/#simulation) and [replay a five-waypoint navigation run](https://zilangchen.github.io/affordarium/field.html#drawn-route)
 - [Read the team's build journal](https://zilangchen.github.io/affordarium/development.html#build-journal)
 - [Explore the field data](https://zilangchen.github.io/affordarium/field.html) and [gripper-camera exposures](https://zilangchen.github.io/affordarium/vision.html)
 - [Read the deployment guide](https://zilangchen.github.io/affordarium/docs.html)

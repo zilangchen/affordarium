@@ -1,0 +1,227 @@
+/* The native occurrence tree and the color GLB use the same stable node order. */
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const index = JSON.parse(byId("fab-record").textContent);
+  const groups = new Map(index.groups.map(part => [part.id, part]));
+  const nodeParts = new Map();
+  for (const part of index.groups.filter(item => item.kind === "part")) {
+    part.occurrences.forEach((occurrence, number) => {
+      if (occurrence.nodes.length !== 1 || nodeParts.has(occurrence.nodes[0])) throw Error("Ambiguous visible CAD part.");
+      nodeParts.set(occurrence.nodes[0], {part,number});
+    });
+  }
+  if (nodeParts.size !== index.nodeNames.length) throw Error("The parts index does not cover the vehicle.");
+  const picker = byId("fab-type"), finder = byId("fab-find"), copies = byId("fab-instance");
+  const slide = byId("fab-explode"), output = byId("fab-explode-value");
+  const whole = byId("fab-whole"), isolate = byId("fab-isolate"), locate = byId("fab-locate");
+  const params = new URLSearchParams(location.search);
+  let chosen = groups.get(params.get("part")) || null;
+  let copy = params.get("instance") === "all" ? "all" : Number(params.get("instance") || 1) - 1;
+  if (copy !== "all" && (!Number.isInteger(copy) || copy < 0 || copy >= (chosen?.occurrences.length || 1))) copy=0;
+  let mode = params.get("view") === "locate" ? "locate" : "isolate";
+  let model = "vehicle", source = null, sourceFile = null, preview = null, viewer, percent = 0;
+  const grippers = {Jaws:"Jaws",Gripper_body:"Gripper body",Servo_rack:"Servo rack"};
+
+  function fileLink(path,label) {
+    const link=document.createElement("a");
+    link.href=path;link.download="";link.textContent=label;return link;
+  }
+  function fillPicker() {
+    const value=finder.value.trim().toLocaleLowerCase();
+    picker.replaceChildren(new Option("Complete v4 vehicle",""));
+    let matches=0;
+    index.systems.forEach((system,number) => {
+      const options=document.createElement("optgroup");options.label=system;
+      for (const entry of index.groups.filter(g=>g.system===number)) {
+        if (value && ![system,entry.name,entry.label,...entry.originals].join(" ").toLocaleLowerCase().includes(value)) continue;
+        const count=entry.occurrences.length;
+        options.append(new Option(entry.label+(count>1?" ("+count+")":""),entry.id));matches++;
+      }
+      if (options.children.length) picker.append(options);
+    });
+    if (chosen && !Array.from(picker.options).some(option=>option.value===chosen.id)) {
+      const current=document.createElement("optgroup");current.label="Current selection";
+      current.append(new Option(chosen.label,chosen.id));picker.append(current);
+    }
+    picker.value=chosen?.id || "";
+    byId("fab-filter-note").textContent=value ? (matches===0?"No components match.":matches+" matching component"+(matches===1?"":"s")+".") : "";
+  }
+  function selectionNodes() {
+    if (!chosen) return null;
+    const occ=copy==="all" ? chosen.occurrences : [chosen.occurrences[copy]];
+    return new Set(occ.flatMap(item=>item.nodes));
+  }
+  function updateAddress() {
+    const url=new URL(location.href);
+    for (const key of ["model","part","instance","view"]) url.searchParams.delete(key);
+    if (model!=="vehicle") url.searchParams.set("model",model);
+    if (chosen) {
+      url.searchParams.set("part",chosen.id);
+      if (copy!==0) url.searchParams.set("instance",copy==="all"?"all":String(copy+1));
+      if (mode==="locate") url.searchParams.set("view","locate");
+    }
+    url.hash="assembly";history.replaceState(null,"",url);
+  }
+  function showInspector() {
+    const external=model!=="vehicle";
+    whole.hidden=!chosen && !external;
+    picker.value=chosen?.id || "";
+    byId("fab-instance-row").hidden=!chosen || chosen.occurrences.length===1;
+    byId("fab-inspection-mode").hidden=!chosen;
+    isolate.setAttribute("aria-pressed",String(mode==="isolate"));
+    locate.setAttribute("aria-pressed",String(mode==="locate"));
+    const native=byId("fab-instance-path"), links=byId("fab-downloads"), summary=byId("fab-summary");
+    native.hidden=true;
+    links.replaceChildren();
+    if (external) {
+      byId("fab-name").textContent=grippers[model];
+      summary.textContent="Team-confirmed final gripper part in its original STEP coordinates.";
+      links.append(fileLink("fabrication/gripper-latest/"+model+".step","Original STEP ↓"),fileLink("media/gripper/"+model+".glb","Browser mesh ↓"));
+    } else if (!chosen) {
+      byId("fab-name").textContent="Vehicle assembly v4.0";
+      summary.textContent="The visible finishes follow the field photographs. The saved configuration suppresses the gripper.";
+      links.append(fileLink("fabrication/robot-model-v4.zip","Original assembly ZIP ↓"),fileLink("media/r6-v4-color.glb","Color GLB ↓"));
+    } else {
+      byId("fab-name").textContent=chosen.label;
+      copies.replaceChildren();
+      chosen.occurrences.forEach((occ,n)=>copies.append(new Option("Instance "+(n+1)+" of "+chosen.occurrences.length,n)));
+      if(chosen.occurrences.length>1) copies.append(new Option("All "+chosen.occurrences.length+" instances","all"));
+      copies.value=String(copy);
+      const count=chosen.occurrences.length;
+      let text=count+" saved "+(count===1?"instance":"instances")+". ";
+      if(chosen.system===6) text+="This is the CAD ground reference.";
+      else if(!chosen.native) text+="This embedded "+(chosen.kind==="assembly"?"subassembly":"body")+" is supplied in the original controller-board STEP.";
+      else text+="Native "+(chosen.kind==="assembly"?"subassembly":"part")+" in the saved v4 configuration.";
+      if(mode==="locate") text+=" The selection is drawn through the pale surrounding parts.";
+      summary.textContent=text;
+      native.hidden=false;
+      native.querySelector("code").textContent=copy==="all" ? chosen.occurrences.map(o=>o.path).join("\n") : chosen.occurrences[copy].path;
+      for(const file of chosen.originals) {
+        const ext=file.split(".").pop().toUpperCase();
+        const label=file===chosen.native?"Original "+ext+" ↓":chosen.native?"Source "+ext+" ↓":"Parent "+ext+" ↓";
+        const link=fileLink("fabrication/cad/"+encodeURIComponent(file),label);
+        link.title=file;links.append(link);
+      }
+      const exported=document.createElement("button");
+      exported.type="button";exported.className="mesh-export";exported.disabled=!sourceFile;
+      exported.textContent="Selected geometry · GLB ↓";
+      exported.title="Original selected meshes, materials and saved placements in metres.";
+      exported.addEventListener("click",()=> {
+        try {
+          const blob=globalThis.R6FabricationGLB(sourceFile,selectionNodes(),index.modelSha256);
+          const href=URL.createObjectURL(blob), link=document.createElement("a");
+          link.href=href;link.download="r6-v4-"+chosen.id+"-"+(copy==="all"?"all":"instance-"+(copy+1))+".glb";
+          document.body.append(link);link.click();link.remove();
+          setTimeout(()=>URL.revokeObjectURL(href),30000);
+        } catch(error) {
+          byId("orbit-status").textContent="The selected geometry could not be exported. "+error.message;
+        }
+      });
+      links.append(exported);
+    }
+  }
+
+  function createBounds() { return {low:[Infinity,Infinity,Infinity],high:[-Infinity,-Infinity,-Infinity]}; }
+  function extend(box,node,delta=[0,0,0]) {
+    for(let a=0;a<3;a++) {
+      box.low[a]=Math.min(box.low[a],node.low[a]+delta[a]);box.high[a]=Math.max(box.high[a],node.high[a]+delta[a]);
+    }
+  }
+  function center(box) {return box.low.map((v,a)=>(v+box.high[a])/2);}
+  function redraw() {
+    if(!source||model!=="vehicle") { preview=null;slide.disabled=true;output.value="0%";viewer?.redraw();return; }
+    const selected=selectionNodes(),isIsolated=selected && mode==="isolate";
+    const nodes=isIsolated?source.nodes.filter(node=>selected.has(node.id)):source.nodes;
+    slide.disabled=nodes.length<2;
+    const amount=slide.disabled?0:percent/100;
+    slide.value=String(amount*100);output.value=Math.round(amount*100)+"%";
+    if(!selected && amount===0) {preview=source;viewer?.redraw();return;}
+    const drawing=createBounds(), wholeBounds=createBounds(), clusters=new Map();
+    // Keep the board's tiny terminals together in the overview. Isolating a subassembly exposes its own next level.
+    const commonPrefix=(isIsolated && chosen.kind==="assembly" && copy!=="all") ? chosen.occurrences[copy].path+"/" : "";
+    const paths=new Map();
+    for(const node of nodes) {
+      const path=commonPrefix && node.name.startsWith(commonPrefix)?node.name.slice(commonPrefix.length):node.name;
+      const key=path.split("/")[0];
+      paths.set(node.id,key);
+      if(!clusters.has(key)) clusters.set(key,createBounds());
+      extend(clusters.get(key),node);extend(wholeBounds,node);
+    }
+    const origin=center(wholeBounds);
+    const visible=nodes.map(node=>{
+      const root=center(clusters.get(paths.get(node.id))), local=center(node);
+      const board=node.name.startsWith("YD-ESP32-S3-") && !commonPrefix;
+      const delta=root.map((c,a)=>amount*((c-origin[a])*(a===1?1.45:.98)+(board?0:(local[a]-c)*.56)));
+      const matrix=node.matrix.slice();
+      for(let a=0;a<3;a++) matrix[12+a]+=delta[a];
+      extend(drawing,node,delta);
+      return {...node,matrix,muted:!!(selected && mode==="locate" && !selected.has(node.id))};
+    });
+    // The renderer draws a located component through its surroundings without changing its native transform.
+    if(selected && mode==="locate") visible.sort((a,b)=>Number(b.muted)-Number(a.muted));
+    preview={nodes:visible,center:center(drawing),span:Math.hypot(...drawing.high.map((v,a)=>v-drawing.low[a]))};
+    viewer?.redraw();
+  }
+  function selectPart(part, instance=0, display="isolate", fromLink=false) {
+    chosen=part;copy=instance;mode=display;
+    if(!part) {percent=0;finder.value="";}
+    if(fromLink || (part && !Array.from(picker.options).some(o=>o.value===part.id))) finder.value="";
+    if(model!=="vehicle") viewer.select("vehicle");
+    else if(!source && part && byId("orbit-shell").getAttribute("aria-busy")!=="true") viewer?.load();
+    fillPicker();showInspector();redraw();updateAddress();
+    if(display==="isolate") viewer?.reset();
+  }
+  globalThis.R6FabricationExplorer={
+    connect(controls){viewer=controls;byId("fab-selection").hidden=false;fillPicker();},
+    selectModel(name) {
+      model=name;
+      if(name!=="vehicle") {chosen=null;copy=0;mode="isolate";percent=0;finder.value="";fillPicker();}
+      showInspector();
+    },
+    loading(){source=null;sourceFile=null;preview=null;slide.disabled=true;showInspector();},
+    ready(name,scene,raw) {
+      if(name==="vehicle" && (scene.nodes.length!==index.nodeNames.length ||
+         scene.nodes.some((n,i)=>n.name!==index.nodeNames[i] || n.id!==i))) {
+        throw Error("The source index and vehicle geometry reference different CAD instances.");
+      }
+      source=scene;sourceFile=name==="vehicle"?raw:null;showInspector();redraw();
+    },
+    view(){return preview;},
+    pick(id) {
+      const hit=nodeParts.get(id);
+      if(hit) selectPart(hit.part,hit.number,"locate");
+    }
+  };
+  finder.addEventListener("input",fillPicker);
+  finder.addEventListener("keydown",e=>{
+    const found=Array.from(picker.options).filter(o=>o.value && o.parentElement.label!=="Current selection");
+    if(e.key==="Enter" && found.length===1) {e.preventDefault();selectPart(groups.get(found[0].value));}
+  });
+  picker.addEventListener("change",()=>selectPart(groups.get(picker.value)||null));
+  copies.addEventListener("change",()=>selectPart(chosen,copies.value==="all"?"all":Number(copies.value),mode));
+  whole.addEventListener("click",()=>selectPart(null));
+  isolate.addEventListener("click",()=>selectPart(chosen,copy,"isolate"));
+  locate.addEventListener("click",()=>selectPart(chosen,copy,"locate"));
+  slide.addEventListener("input",()=>{percent=Number(slide.value);redraw();});
+  for(const link of document.querySelectorAll("[data-fab-part]")) link.addEventListener("click",event=>{
+    if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+    event.preventDefault();selectPart(groups.get(link.dataset.fabPart)||null,0,"isolate",true);
+    byId("assembly").scrollIntoView({block:"start"});
+  });
+  const rows=Array.from(document.querySelectorAll(".source-table tbody tr")),fileFilter=byId("fab-file-search");
+  fileFilter.addEventListener("input",()=>{
+    const term=fileFilter.value.trim().toLocaleLowerCase();
+    let count=0;
+    for(const row of rows){row.hidden=!row.textContent.toLocaleLowerCase().includes(term);if(!row.hidden) count++;}
+    byId("fab-file-count").textContent=term?count+" of "+rows.length+" source files.":"";
+  });
+  function reveal() {
+    const id=location.hash.slice(1);
+    if(!id) return;
+    const target=document.getElementById(id);
+    if(!target) return;
+    for(let element=target;element;element=element.parentElement) if(element.tagName==="DETAILS") element.open=true;
+  }
+  addEventListener("hashchange",reveal);reveal();
+})();
