@@ -5,8 +5,9 @@
   <meta name="theme-color" content="#f7f7f1">
   <meta name="description" content="Affordarium is a low-cost mobile manipulation project at Penn. Explore its R6 mecanum robot, field simulator, embedded vision, and build journal.">
   <title>Affordarium · Simulation and Embedded Vision for Low-Cost Mobile Manipulation</title>
-  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="overview.css">
-  <script src="orbit.js" defer></script><script src="history.js" defer></script><script src="overview.js" defer></script>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=c3f8f91b3b23"><link rel="stylesheet" href="overview.css?v=e339c9dd446d">
+  <link rel="stylesheet" href="pickup-replay.css?v=766f69e8b40b"><script defer src="pickup-replay.js?v=1b8102b57270"></script>
+  <script src="orbit.js?v=5a6a0931521d" defer></script><script src="history.js?v=991576216a0b" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -60,10 +61,10 @@
     <section id="systems" class="chapter" aria-labelledby="systems-title">
       <div class="kicker">Hardware &amp; datasets</div><div class="section-heading"><h2 id="systems-title">Explore the robot.</h2><p>Pick a subsystem to see what the camera sees, where the robot is on the field, or how the parts fit together.</p></div>
       <div class="atlas-grid">
-        <a href="field.html" class="tile"><div class="tile-image"><img src="media/photos/field-corner.jpg" alt="The robot at the edge of the measured competition field." loading="lazy"></div><div class="tile-heading"><h3>Field &amp; localization</h3><span>↗</span></div><p>Course geometry, ramp height, 22 Vive poses and six-channel ranging.</p></a>
-        <a href="vision.html" class="tile"><div class="tile-image"><img src="media/vision-contact.jpg" alt="Six exposures from the robot's gripper camera." loading="lazy"></div><div class="tile-heading"><h3>Machine vision</h3><span>↗</span></div><p>43 field exposures, reviewed labels and offline detector comparisons.</p></a>
-        <a href="electronics.html" class="tile"><div class="tile-image"><img src="media/photos/camera-front.jpg" alt="The real camera board and wiring on the front of the chassis." loading="lazy"></div><div class="tile-heading"><h3>Electronics &amp; control</h3><span>↗</span></div><p>Motor boards, controller–camera communication, Top Hat and the beacon receiver.</p></a>
-        <a href="fabrication.html" class="tile"><div class="tile-image"><img src="media/black-acrylic-detail.jpg" alt="CAD detail of the current black acrylic decks and wheel mounts." loading="lazy"></div><div class="tile-heading"><h3>Design &amp; fabrication</h3><span>↗</span></div><p>Native assembly, mount drawings, current gripper STEP files and earlier cutting drawings.</p></a>
+        <a href="field.html" class="tile"><div class="tile-image field-pair"><img src="media/photos/field-corner.jpg" width="1440" height="1920" alt="The robot beside a surveyed corner on the competition field." loading="lazy"><img src="media/photos/field-layout.jpg" width="1440" height="1920" alt="The car seen across the field with the ramp and a loose cube." loading="lazy"></div><div class="tile-heading"><h3>Field &amp; localization</h3><span>↗</span></div><p>Course geometry, ramp height, 22 Vive poses and six-channel ranging.</p></a>
+        <a href="vision.html" class="tile"><div class="tile-image"><img src="media/vision-contact.jpg" width="754" height="502" alt="Six full exposures from the robot's gripper camera." loading="lazy"></div><div class="tile-heading"><h3>Machine vision</h3><span>↗</span></div><p>Field images, camera calibration and training a lightweight cube detector.</p></a>
+        <a href="electronics.html" class="tile"><div class="tile-image"><img src="media/photos/camera-front.jpg" width="1920" height="1440" alt="The real camera board and wiring on the front of the chassis." loading="lazy"></div><div class="tile-heading"><h3>Electronics &amp; control</h3><span>↗</span></div><p>Motor boards, controller–camera communication, Top Hat and the beacon receiver.</p></a>
+        <a href="fabrication.html" class="tile"><div class="tile-image"><img src="media/r6-v4-color.jpg" width="1920" height="1080" alt="Complete v4 chassis with black acrylic decks, wheel hardware and Top Hat." loading="lazy"></div><div class="tile-heading"><h3>Design &amp; fabrication</h3><span>↗</span></div><p>Explore the assembled chassis, its individual parts and the final gripper.</p></a>
       </div>
     </section>
     <section id="assembly" class="chapter" aria-labelledby="cad-title">
@@ -87,13 +88,35 @@
       <details class="cad-film"><summary>Watch the neutral-finish geometry turntable</summary><video controls playsinline preload="none" poster="media/r6-v4.jpg" aria-label="R6 v4 SolidWorks turntable"><source src="media/r6-v4.mp4" type="video/mp4"></video></details>
     </section>
     <section id="simulation" class="chapter" aria-labelledby="sim-title">
-      <div class="kicker">MuJoCo development model · 30 November</div>
-      <div class="section-heading"><h2 id="sim-title">Two views of the same cube.</h2><p>Look across the simulated field, then through the camera on the gripper. Both views show the same stationary instant. This version pairs an earlier chassis model with the three installed gripper designs.</p></div>
-      <div class="sim-views">
-        <figure class="sim-exterior"><a href="experiments/mujoco-exterior.jpg"><img src="experiments/mujoco-exterior.jpg" width="1600" height="900" loading="lazy" alt="MuJoCo's external view of the robot and a white cube beside the field ramp and the two basket goals."></a><figcaption>Field view <span>MuJoCo · 0.40 s</span></figcaption></figure>
-        <figure class="sim-eyepiece"><a href="experiments/mujoco-gripper-camera.png"><img src="experiments/mujoco-gripper-camera.png" width="240" height="240" loading="lazy" alt="The simulated gripper camera sees the white cube centered above a dark field marking."></a><figcaption>Gripper camera <span>Simulated exposure · 240 × 240 px</span></figcaption></figure>
-      </div>
-      <div class="film-links"><a href="field.html#drawn-route">Replay the five-waypoint navigation test ↗</a><a href="vision.html#camera-fit">Compare real camera exposures ↗</a><a href="experiments/mujoco-snapshot.json">Scene and camera settings ↗</a></div>
+      <div class="kicker">MuJoCo · scripted mechanism demonstration</div>
+      <div class="section-heading"><h2 id="sim-title">A pickup, frame by frame.</h2><p>Watch the cube from the gripper as the robot approaches, closes its jaws and raises the mechanism. The field camera shows the same instant from outside.</p></div>
+      <figure class="pickup-console" id="sim-player" data-view="both">
+        <div class="pickup-top"><div class="pickup-view-names"><span class="camera-name">Gripper camera</span><span class="field-name">Field view</span></div>
+          <div class="pickup-switch" role="group" aria-label="Simulation view" hidden><button type="button" data-pickup-view="both" aria-pressed="true">Both</button><button type="button" data-pickup-view="camera" aria-pressed="false">Camera</button><button type="button" data-pickup-view="field" aria-pressed="false">Field</button></div>
+        </div>
+        <div class="pickup-viewport"><video id="pickup-video" controls playsinline muted preload="metadata" width="1440" height="720" poster="experiments/mujoco-pickup.jpg" aria-label="MuJoCo pickup sequence with gripper camera on the left and the field view on the right"><source src="experiments/mujoco-pickup.mp4" type="video/mp4"><a href="experiments/mujoco-pickup.mp4">Download the pickup simulation</a></video></div>
+        <div class="pickup-transport" hidden>
+          <button type="button" id="pickup-play" aria-controls="pickup-video">Play</button>
+          <input type="range" id="pickup-seek" aria-label="Simulation frame" min="0" max="0" step="1" value="0">
+          <span class="pickup-clock" id="pickup-clock"></span>
+        </div>
+        <div class="pickup-instruments" hidden aria-live="off">
+          <div class="pickup-action"><span class="pickup-legend">Scripted action</span><strong id="pickup-phase"></strong><div id="pickup-phases" role="group" aria-label="Jump to an action"></div>
+            <div class="pickup-history"><div><span>Body speed over time</span><span id="pickup-speed-scale"></span></div>
+              <svg viewBox="0 0 300 54" preserveAspectRatio="none" role="img" aria-label="Planar body speed through the run, with the selected video frame marked"><path class="speed-guide" d="M1 52H299"></path><path id="pickup-speed-line"></path><line id="pickup-speed-cursor" y1="1" y2="52"></line><circle id="pickup-speed-dot" r="3"></circle></svg>
+            </div>
+          </div>
+          <div class="pickup-readings"><h3 class="pickup-legend">Vehicle telemetry</h3>
+            <dl class="pickup-metrics"><div><dt>Body speed</dt><dd><span id="pickup-speed"></span> <small>m/s</small></dd></div><div><dt>Gripper pitch</dt><dd id="pickup-pitch"></dd></div><div><dt>Jaws · L / R</dt><dd id="pickup-jaws"></dd></div></dl>
+            <div class="pickup-range-title"><span>Range sensors</span><span>mm · 1,200 full scale</span></div>
+            <dl class="pickup-ranges" id="pickup-ranges"></dl>
+            <details class="pickup-wheels"><summary>Wheel speeds · target and actual</summary><table><caption>Revolutions per second</caption><thead><tr><th>Wheel</th><th>Target</th><th>Actual</th></tr></thead><tbody id="pickup-wheels"></tbody></table></details>
+          </div>
+        </div>
+        <figcaption>The script starts with a known cube position. The simulation uses the three final gripper designs on a rev3 chassis.</figcaption>
+      </figure>
+      <p class="pickup-error" id="pickup-error" role="status" hidden></p>
+      <div class="film-links"><a href="experiments/mujoco-pickup.mp4" download>Download the replay ↓</a><a href="experiments/mujoco-pickup.json" download>Frame-by-frame telemetry ↓</a><a href="experiments/mujoco-pickup-source.json">Simulation setup ↗</a><a href="field.html#drawn-route">Replay the navigation test ↗</a><a href="vision.html#camera-fit">Compare real camera exposures ↗</a></div>
       <details class="pickup-replay" id="pickup-replay"><summary>Watch the earlier pickup test <span>15 s · camera, lift height and controller state</span></summary>
         <p>The referee in this host simulation measured a 25.4 mm lift. The controller still reported an unknown load and stopped. The film aligns the simulated camera, height trace and controller decision.</p>
         <figure class="project-movie"><div class="movie-frame"><video id="diagnostic-video" tabindex="0" controls playsinline preload="metadata" width="1920" height="1080" poster="media/r6-host-pickup.jpg" aria-label="Simulated pickup and controller diagnosis"><source src="media/r6-host-pickup.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/r6-host-pickup.vtt"><track kind="chapters" srclang="en" label="Chapters" src="media/r6-host-pickup.chapters.vtt"><a href="media/r6-host-pickup.mp4">Download the MP4</a></video></div><figcaption><span>0:15 · Host simulation · synchronized camera, referee and controller</span><span><a href="media/r6-host-pickup.mp4" download>Download film</a> · <a href="evidence/story.json">Film sources</a></span></figcaption></figure>

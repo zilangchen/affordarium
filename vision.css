@@ -102,3 +102,111 @@
   .exposure-metadata > div { grid-template-columns: 7rem minmax(0, 1fr); }
   .table-wrap th, .table-wrap td { padding-right: 10px; }
 }
+
+.vision-nav { grid-column: 1 / -1; flex-wrap: wrap; gap: 0 1.35rem; padding-top: .1rem; }
+.vision-nav a { min-height: 32px; font-size: .87rem; text-decoration: underline; text-underline-offset: .25em; }
+.vision-intro { row-gap: 12px; }
+.perception { padding-bottom: 0; }
+.perception > h2, .method-heading > h2 { max-width: 17ch; }
+.sensor-path { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(18px,3vw,52px); margin: 1.45rem 0; }
+.sensor-path article { border-top: 2px solid #557c73; padding-top: .68rem; }
+.sensor-path h3, .training-layout h3 { font-size: clamp(1.12rem,1.55vw,1.45rem); }
+.sensor-path p, .training-layout p, .training-recipe li, .method-heading > p, .paired-controls p,
+.method-prose, .fit-detail-copy p, .hardware-note p, .table-note { color: var(--muted); }
+.sensor-path p { max-width: 52ch; margin-top: .35rem; }
+.trace-note { padding: 1rem 1.15rem; border-left: 3px solid #446f65; background: #f1f4f1; }
+.trace-note p { max-width: 95ch; }
+.trace-note a, .method-links a, .paired-controls > a, .hardware-note a { display: inline-block; margin-top: .45rem; font-size: .89rem; font-weight: 700; }
+.fit-comparison { grid-template-areas: "heading frames" "copy frames" "inspect inspect"; }
+.fit-readouts { display: flex; align-items: start; flex-wrap: wrap; gap: 12px clamp(20px,3vw,48px); margin-top: 1rem; }
+.fit-readouts div { display: flex; flex-direction: column-reverse; }
+.fit-readouts dt { font-size: .82rem; color: var(--muted); }
+.fit-readouts dd { font-size: clamp(1.7rem,2.5vw,2.6rem); line-height: 1.1; font-weight: 700; letter-spacing: -.04em; }
+.method-fold { margin-top: 1.55rem; border-block: 1px solid var(--line); padding: .8rem 0; }
+.method-fold > summary { line-height: 1.4; min-height: 26px; }
+.fit-inspector { grid-area: inspect; }
+.fit-detail { display: grid; grid-template-columns: minmax(200px, .74fr) minmax(0,1.6fr); gap: clamp(20px,4vw,65px); align-items: center; padding-block: 1rem; }
+.fit-lab-figure { max-width: 350px; }
+.method-photo { position: relative; overflow: hidden; background: #263b3b; border-radius: 4px; }
+.method-photo img, .method-photo svg { display: block; width: 100%; height: auto; }
+.method-photo svg { position: absolute; inset: 0; }
+.method-photo .review-box { fill: none; stroke: #ffda80; stroke-width: 1.65; }
+.method-photo .detector-box { fill: none; stroke: #69f5f2; stroke-width: 1.7; stroke-dasharray: 5 2; }
+.method-photo .cube-lines { fill: none; stroke: #64f4ec; stroke-width: 1.15; }
+.fit-lab-figure figcaption, .paired-legend { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .5rem; margin-top: .55rem; color: var(--muted); font-size: .83rem; }
+.method-swatch { background: #264039; width: 17px; height: 10px; display: inline-block; }
+.method-swatch.reference { border: 2px solid #ffda80; outline: 1px solid #5e5844; }
+.method-swatch.projected, .method-swatch.output { border: 2px solid #60ede6; outline: 1px solid #315652; }
+.method-swatch.output { border-style: dashed; }
+.method-swatch + .method-swatch, .method-swatch:not(:first-child) { margin-left: .5rem; }
+.fit-detail-copy label { max-width: 28rem; }
+.fit-detail-copy p, .method-prose p { margin-top: .7rem; max-width: 75ch; }
+#fit-reading, #paired-reading { color: var(--ink); font-weight: 700; }
+.method-links { display: flex; flex-wrap: wrap; gap: .1rem 1rem; }
+.training-section { background: #eaf1ed; }
+.method-heading { display: grid; grid-template-columns: .95fr 1fr; gap: clamp(18px,5vw,84px); align-items: end; margin-bottom: clamp(24px,3vw,45px); }
+.method-heading p { max-width: 67ch; font-size: clamp(1rem,1.3vw,1.2rem); line-height: 1.48; }
+.training-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px,6vw,95px); }
+.training-layout > div { border-top: 1px solid #a6b9af; padding-top: .9rem; }
+.split-intro { margin-top: .55rem; }
+.split-chart { margin: 1rem 0; }
+.split-row { display: grid; grid-template-columns: 6.2rem minmax(0,1fr); align-items: center; gap: .65rem; margin-bottom: .6rem; }
+.split-row > span { font-weight: 700; }
+.split-row small { display: block; font-size: .76rem; font-weight: 400; margin-top: -.15rem; }
+.split-bar { height: 2.25rem; display: flex; overflow: hidden; border-radius: 3px; }
+.split-bar > span { display: grid; place-items: center; min-width: 1.55rem; font-size: .89rem; font-weight: 700; border-right: 1px solid #f4f5f1; }
+.split-bar > span:last-child { border-right: 0; }
+.fit-group { background: #21584d; color: white; }
+.val-group { background: #e9bc75; color: #362d21; }
+.held-group { background: #91b7cf; color: #173243; }
+.excluded-group { background: repeating-linear-gradient(135deg,#d6dad8 0 4px,#c4ceca 4px 6px); color: #24332d; }
+.split-key { margin: .7rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .85rem; list-style: none; }
+.split-key li { display: flex; align-items: center; gap: .35rem; font-size: .79rem; line-height: 1.35; }
+.split-key i { display: inline-block; width: .65rem; height: .65rem; }
+.split-foot { font-size: .91rem; }
+.training-recipe ol { margin: .55rem 0 0; padding-left: 1.3rem; }
+.training-recipe li { padding-left: .25rem; margin-bottom: .65rem; }
+.training-layout strong { color: var(--ink); }
+.paired-layout { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: clamp(24px,4.5vw,70px); align-items: center; }
+.paired-photos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem clamp(8px,1.5vw,20px); }
+.paired-photos figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px .6rem; margin-top: .35rem; font-size: .88rem; }
+.paired-photos figcaption span { font-variant-numeric: tabular-nums; color: var(--muted); }
+.paired-legend { grid-column: 1 / -1; }
+.paired-controls { min-width: 0; }
+.backend-options { margin: .7rem 0; padding: 0; border: 0; min-width: 0; }
+.backend-options legend { margin-bottom: .35rem; padding: 0; font-size: .88rem; font-weight: 700; }
+.backend-options > div { display: flex; gap: .25rem; flex-wrap: wrap; }
+.backend-options label { display: flex; flex-direction: row; align-items: center; gap: .25rem; border: 1px solid #a6b9af; border-radius: 4px; padding: .32rem .45rem; cursor: pointer; font-size: .82rem; font-weight: 400; }
+.backend-options label:has(input:checked) { color: #133c36; background: #e4efea; border-color: #38675e; font-weight: 700; }
+.backend-options input { margin: 0; accent-color: #24574d; }
+.paired-definition, .table-note { font-size: .9rem; }
+.paired-definition { margin-top: .5rem; }
+.score-table { margin-top: clamp(25px,3vw,45px); }
+.score-table caption { text-align: left; font-size: 1.15rem; font-weight: 700; margin-bottom: .38rem; }
+.score-table tr:nth-child(3) th, .score-table tr:nth-child(3) td { border-top: 2px solid #9eafa8; }
+.table-note { margin-top: .55rem; max-width: 95ch; }
+.hardware-note { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0,1.7fr); gap: .25rem 2rem; margin-top: clamp(24px,3vw,40px); padding: clamp(15px,2vw,27px); border-left: 3px solid #54796d; background: #edf2ef; }
+.hardware-note h3 { font-size: clamp(1.12rem,1.6vw,1.5rem); }
+.hardware-note a { grid-column: 2; justify-self: start; }
+.vision-history { padding-top: 0; }
+@media (max-width:760px) {
+  .vision-intro { gap: .75rem; }
+  .vision-nav { gap: .1rem 1rem; }
+  .sensor-path, .method-heading, .training-layout, .paired-layout, .hardware-note { grid-template-columns: minmax(0,1fr); }
+  .sensor-path { gap: .95rem; }
+  .sensor-path p { max-width: none; }
+  .fit-comparison { grid-template-areas: "heading" "frames" "copy" "inspect"; }
+  .fit-detail { grid-template-columns: minmax(0, .8fr) minmax(0,1.2fr); }
+  .method-heading { gap: .65rem; }
+  .perception > h2, .method-heading > h2 { max-width: none; }
+  .paired-layout { align-items: start; }
+  .hardware-note a { grid-column: 1; }
+}
+@media (max-width:520px) {
+  .fit-detail { grid-template-columns: minmax(0,1fr); }
+  .fit-lab-figure { width: min(100%,300px); }
+  .split-row { grid-template-columns: 4.3rem minmax(0,1fr); }
+  .split-row small { font-size: .68rem; }
+  .score-table th, .score-table td { min-width: 4.5rem; }
+  .score-table th:first-child { min-width: 8.4rem; }
+}

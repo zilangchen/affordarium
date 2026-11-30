@@ -9,10 +9,11 @@
   const shell = document.getElementById("orbit-shell");
   const poster = document.querySelector(".orbit-poster");
   const controls = document.querySelector(".orbit-tools");
+  const explorer = globalThis.R6FabricationExplorer;
   const urls = {vehicle: "media/r6-v4-color.glb", Jaws: "media/gripper/Jaws.glb",
     Gripper_body: "media/gripper/Gripper_body.glb", Servo_rack: "media/gripper/Servo_rack.glb"};
   const identity = [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
-  let gl, program, scene, pending, sequence = 0;
+  let gl, program, scene, pending, pickTarget, sequence = 0;
   let chosen = "vehicle", mounted = null, request;
   let yaw, pitch, zoom, panX = 0, panY = 0, panMode = false;
   const uniforms = {};
@@ -37,12 +38,15 @@
   uniform vec3 eyeAxis;
   uniform vec3 baseColor;
   uniform float metallic, roughness;
+  uniform int displayMode;
+  uniform vec3 pickColor;
   out vec4 color;
   vec3 toSRGB(vec3 linearColor) {
     return mix(12.92*linearColor, 1.055*pow(linearColor,vec3(1./2.4))-.055,
                step(vec3(.0031308),linearColor));
   }
   void main() {
+    if(displayMode==2) { color=vec4(pickColor,1.); return; }
     vec3 normal = normalize(n);
     if(dot(normal,eyeAxis)<0.) normal=-normal;
     vec3 light=normalize(vec3(-.33,.92,-.56));
@@ -55,6 +59,7 @@
     vec3 reflectance=mix(vec3(.04),baseColor,metallic);
     vec3 reflected=reflectance*(shine*mix(.90,.24,roughness)+metallic*(.08+.22*sky+.18*rim));
     color=vec4(toSRGB(body+reflected),1.);
+    if(displayMode==1) color.rgb=mix(vec3(.875,.907,.882),color.rgb,.24);
   }`;
   function shader(type, source) {
     const object=gl.createShader(type);
@@ -71,7 +76,7 @@
     gl.linkProgram(program);
     for(const s of shaders) gl.deleteShader(s);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
-    for(const name of ["model","center","eyeAxis","rightAxis","upAxis","halfSize","pan","depth","baseColor","metallic","roughness"])
+    for(const name of ["model","center","eyeAxis","rightAxis","upAxis","halfSize","pan","depth","baseColor","metallic","roughness","displayMode","pickColor"])
       uniforms[name]=gl.getUniformLocation(program,name);
     gl.enable(gl.DEPTH_TEST);
   }
@@ -129,14 +134,18 @@
           throw Error("Expected the CAD exporter's resolved assembly transforms.");
         const matrix=node.matrix||identity;
         const primitives=geometries[node.mesh];
+        const low=[Infinity,Infinity,Infinity],high=[-Infinity,-Infinity,-Infinity];
         for(const {bounds} of primitives) {
           for(const x of [bounds.min[0],bounds.max[0]]) for(const y of [bounds.min[1],bounds.max[1]])
             for(const z of [bounds.min[2],bounds.max[2]]) {
               const p=projectPoint(matrix,[x,y,z]);
-              p.forEach((v,k)=>{min[k]=Math.min(min[k],v);max[k]=Math.max(max[k],v);});
+              p.forEach((v,k)=>{
+                min[k]=Math.min(min[k],v);max[k]=Math.max(max[k],v);
+                low[k]=Math.min(low[k],v);high[k]=Math.max(high[k],v);
+              });
             }
         }
-        return {matrix,primitives};
+        return {id:i,name:node.name,matrix,primitives,low,high};
       });
       const center=min.map((v,k)=>(v+max[k])/2), span=Math.hypot(...max.map((v,k)=>v-min[k]));
       if(!Number.isFinite(span)||span<=0) throw Error("Empty model bounds.");
@@ -151,22 +160,62 @@
     for(const vao of model.vaos) gl.deleteVertexArray(vao);
     for(const buffer of model.buffers) gl.deleteBuffer(buffer);
   }
-  function draw() {
+  function discardPickTarget() {
+    if(!pickTarget) return;
+    gl.deleteFramebuffer(pickTarget.framebuffer);
+    gl.deleteRenderbuffer(pickTarget.color);gl.deleteRenderbuffer(pickTarget.depth);
+    pickTarget=null;
+  }
+  function bindPickTarget() {
+    if(!pickTarget) {
+      pickTarget={framebuffer:gl.createFramebuffer(),color:gl.createRenderbuffer(),depth:gl.createRenderbuffer()};
+      gl.bindFramebuffer(gl.FRAMEBUFFER,pickTarget.framebuffer);
+      for(const [buffer,format,attachment] of [[pickTarget.color,gl.RGBA8,gl.COLOR_ATTACHMENT0],
+          [pickTarget.depth,gl.DEPTH_COMPONENT16,gl.DEPTH_ATTACHMENT]]) {
+        gl.bindRenderbuffer(gl.RENDERBUFFER,buffer);
+        // One coverage sample per pixel keeps a silhouette from mixing two valid component IDs.
+        gl.renderbufferStorage(gl.RENDERBUFFER,format,canvas.width,canvas.height);
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER,attachment,gl.RENDERBUFFER,buffer);
+      }
+      if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE) {
+        discardPickTarget();throw Error("The part-selection buffer is unavailable.");
+      }
+    } else gl.bindFramebuffer(gl.FRAMEBUFFER,pickTarget.framebuffer);
+  }
+  function draw(picking=false) {
     if(!scene || canvas.hidden || gl.isContextLost()) return;
     const scale=Math.min(window.devicePixelRatio||1,1.6);
-    const width=Math.max(1,Math.round(canvas.clientWidth*scale)),height=Math.max(1,Math.round(canvas.clientHeight*scale));
-    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
-    gl.viewport(0,0,width,height);gl.clearColor(.875,.907,.882,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const width=picking?canvas.width:Math.max(1,Math.round(canvas.clientWidth*scale));
+    const height=picking?canvas.height:Math.max(1,Math.round(canvas.clientHeight*scale));
+    if(canvas.width!==width||canvas.height!==height){
+      discardPickTarget();canvas.width=width;canvas.height=height;
+    }
+    gl.viewport(0,0,width,height);
+    if(picking) {gl.disable(gl.DITHER);gl.clearColor(0,0,0,1);}
+    else {gl.enable(gl.DITHER);gl.clearColor(.875,.907,.882,1);}
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const view=explorer?.view()||scene;
     const sin=Math.sin(yaw),cos=Math.cos(yaw),up=Math.sin(pitch),flat=Math.cos(pitch);
-    const aspect=width/height, extent=scene.span*.49/zoom;
-    gl.useProgram(program);gl.uniform3fv(uniforms.center,scene.center);
+    const aspect=width/height, extent=view.span*.49/zoom;
+    gl.useProgram(program);gl.uniform3fv(uniforms.center,view.center);
     gl.uniform3f(uniforms.eyeAxis,sin*flat,up,cos*flat);gl.uniform3f(uniforms.rightAxis,cos,0,-sin);
     gl.uniform3f(uniforms.upAxis,-sin*up,flat,-cos*up);
     gl.uniform2f(uniforms.halfSize,extent*Math.max(1,aspect),extent/Math.min(1,aspect));
-    gl.uniform1f(uniforms.depth,scene.span);
+    gl.uniform1f(uniforms.depth,view.span);
     gl.uniform2f(uniforms.pan,panX,panY);
     let activeMaterial=null;
-    for(const node of scene.nodes) {
+    let previousMode=-1,previousMuted=false;
+    for(const node of view.nodes) {
+      const mode=picking?2:node.muted?1:0;
+      if(previousMuted && !node.muted) gl.clear(gl.DEPTH_BUFFER_BIT);
+      previousMuted=!!node.muted;
+      if(mode!==previousMode) {
+        gl.uniform1i(uniforms.displayMode,mode);previousMode=mode;
+      }
+      if(picking) {
+        const id=node.id+1;
+        gl.uniform3f(uniforms.pickColor,id/255,(255-id)/255,97/255);
+      }
       gl.uniformMatrix4fv(uniforms.model,false,node.matrix);
       for(const part of node.primitives) {
         if (part.material!==activeMaterial) {
@@ -198,6 +247,7 @@
   function describe(name) {
     const vehicle=name==="vehicle";
     options.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.model===name)));
+    if(explorer) { explorer.selectModel(name); return; }
     document.getElementById("finish-photos").hidden=!vehicle;
     document.getElementById("model-download").href=urls[name];
     const source=document.getElementById("model-original");
@@ -216,6 +266,7 @@
     request=new AbortController();
     const signal=request.signal;
     shell.setAttribute("aria-busy","true");
+    explorer?.loading();
     delete canvas.dataset.model;
     controls.hidden=true; canvas.hidden=true; poster.hidden=name!=="vehicle"; retry.hidden=true;
     status.textContent="Loading "+(name==="vehicle"?"the saved assembly":name.replaceAll("_"," "))+"…";
@@ -225,7 +276,8 @@
       if (!response.ok) throw Error("The browser mesh could not be loaded.");
       const bytes=await response.arrayBuffer();
       if (id!==sequence) return;
-      const next=upload(readGlb(bytes));
+      const raw=readGlb(bytes),next=upload(raw);
+      try { explorer?.ready(name,next,raw); } catch(error) { release(next); throw error; }
       release(scene); scene=next; mounted=name; canvas.dataset.model=name;
       poster.hidden=true; canvas.hidden=false; controls.hidden=false;
       reset(); status.textContent="";
@@ -242,12 +294,18 @@
     describe(name);
     if (updateUrl) {
       const url=new URL(location.href);
-      url.searchParams.set("model",name); url.hash="gripper";
+      url.searchParams.set("model",name); url.hash=explorer?"assembly":"gripper";
+      if(explorer) for(const key of ["part","instance","view"]) url.searchParams.delete(key);
       history.replaceState(null,"",url);
     }
     openModel();
   }
-  options.forEach(button=>button.addEventListener("click",()=>select(button.dataset.model,true)));
+  explorer?.connect({select:name=>select(name,false),load:openModel,redraw:schedule,reset});
+  options.forEach(button=>button.addEventListener("click",e=>{
+    if(button.tagName==="A" && (e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)) return;
+    e.preventDefault();select(button.dataset.model,true);
+    if(explorer) shell.scrollIntoView({block:"start"});
+  }));
   retry.addEventListener("click",openModel);
   document.getElementById("orbit-reset").onclick=reset;
   document.getElementById("orbit-left").onclick=()=>orbit(-.25,0);
@@ -275,7 +333,9 @@
   },{passive:false});
   canvas.onpointerdown=e=>{
     canvas.setPointerCapture(e.pointerId);
-    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.button===2||e.shiftKey});
+    const tap=!!explorer && mounted==="vehicle" && !panMode && e.button===0 && !e.shiftKey && !pointers.size;
+    for(const pointer of pointers.values()) pointer.tap=false;
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,tap,pan:e.button===2||e.shiftKey});
   };
   canvas.onpointermove=e=>{
     const last=pointers.get(e.pointerId);
@@ -283,6 +343,7 @@
     const multi=pointers.size===2;
     const before=multi?pair():null;
     const dx=e.clientX-last.x,dy=e.clientY-last.y;
+    if(Math.hypot(e.clientX-last.startX,e.clientY-last.startY)>5) last.tap=false;
     last.x=e.clientX;last.y=e.clientY;
     if (multi) {
       const after=pair();
@@ -292,6 +353,28 @@
       if (panMode||last.pan||e.shiftKey) pan(dx,dy);
       else orbit(-dx*.009,dy*.008);
     }
+  };
+  canvas.onpointerup=e=>{
+    const pointer=pointers.get(e.pointerId);
+    if(!pointer?.tap||!scene||canvas.hidden) return;
+    draw(); // Resize the normal drawing surface before binding the single-sample pick target.
+    const rect=canvas.getBoundingClientRect(),pixel=new Uint8Array(4);
+    const x=Math.floor((e.clientX-rect.left)*canvas.width/rect.width);
+    const y=canvas.height-1-Math.floor((e.clientY-rect.top)*canvas.height/rect.height);
+    if(x<0||y<0||x>=canvas.width||y>=canvas.height) return;
+    const previous={draw:gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING),read:gl.getParameter(gl.READ_FRAMEBUFFER_BINDING),
+      render:gl.getParameter(gl.RENDERBUFFER_BINDING),viewport:gl.getParameter(gl.VIEWPORT),dither:gl.isEnabled(gl.DITHER)};
+    try {
+      bindPickTarget();draw(true);gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+    } catch(error) {
+      status.textContent=error.message+" Choose a part by name in the inspector.";
+      return;
+    } finally {
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,previous.draw);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,previous.read);
+      gl.bindRenderbuffer(gl.RENDERBUFFER,previous.render);gl.viewport(...previous.viewport);
+      if(previous.dither) gl.enable(gl.DITHER); else gl.disable(gl.DITHER);
+    }
+    if(pixel[2]===97 && pixel[0]+pixel[1]===255 && pixel[0]>0) explorer.pick(pixel[0]-1);
   };
   canvas.onlostpointercapture=e=>pointers.delete(e.pointerId);
   canvas.onkeydown=e=>{
@@ -304,7 +387,8 @@
   canvas.addEventListener("webglcontextlost",e=>{
     e.preventDefault(); ++sequence;
     if (request) request.abort();
-    request=null; mounted=null; scene=null; gl=null; pointers.clear();
+    request=null; mounted=null; scene=null; pickTarget=null;gl=null; pointers.clear();
+    explorer?.loading();
     delete canvas.dataset.model; shell.setAttribute("aria-busy","false");
     poster.hidden=chosen!=="vehicle"; canvas.hidden=true; controls.hidden=true;
     retry.hidden=false; status.textContent="Graphics were interrupted. Retry or download the source model.";
@@ -313,9 +397,13 @@
   const initial=new URLSearchParams(location.search).get("model");
   if (initial && Object.hasOwn(urls,initial)) chosen=initial;
   describe(chosen);
-  const visible=new IntersectionObserver(entries=>{
-    if (entries.some(entry=>entry.isIntersecting)) {visible.disconnect();if (!request) openModel();}
-  },{rootMargin:"320px"});
-  visible.observe(canvas.parentElement);
+  if(explorer && (!location.hash || location.hash==="#assembly" || initial || new URLSearchParams(location.search).has("part"))) {
+    openModel();
+  } else {
+    const visible=new IntersectionObserver(entries=>{
+      if (entries.some(entry=>entry.isIntersecting)) {visible.disconnect();if (!request) openModel();}
+    },{rootMargin:"320px"});
+    visible.observe(canvas.parentElement);
+  }
   new ResizeObserver(schedule).observe(canvas.parentElement);
 })();

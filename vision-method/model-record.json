@@ -1,0 +1,255 @@
+{
+  "sources": {
+    "pilot": {
+      "revision": "24aeeac096b6bb1a4088a77cf6e83806f2a1abd7",
+      "path": "docs/evidence/camera/r6-camera-field-20261126/frames.csv",
+      "sha256": "a2ff651dbf26d676e92fda91286ada214d45c918bb276d80dde586a490e028b7"
+    },
+    "curveFit": {
+      "revision": "0783d3ac1b899f58a1da6a418d54415fd2a20c55",
+      "path": "tools/sim/mujoco3d/cad/fit_camera.py",
+      "sha256": "41798d9c1c9adb43ade37e0a2878dd9bc0a56bbbbf0cb4abff0b26881a4497da"
+    },
+    "checkerboard": {
+      "revision": "d7fb9748b7e3f8aa2c2e0ed9a8c304d24b525f6e",
+      "path": "docs/integration/r6-camera-checkerboard-letter-20mm.pdf",
+      "sha256": "ade3d1656cc5bb5455d9c7f80eaa666358a2c6798e14bda5adb517178d02e849"
+    },
+    "pairedScores": {
+      "revision": "315cf7bbeb3144f218d01bc56aefb52ac57ccba2",
+      "path": "docs/integration/evidence/r6-pico-combined-20261128/paired-model-exposures.csv",
+      "sha256": "82ad66d82066ecfbf14b95bc06b233918c15210fd69d454cebeab0e63a786805"
+    },
+    "frozenWeights": {
+      "revision": "315cf7bbeb3144f218d01bc56aefb52ac57ccba2",
+      "path": "docs/integration/evidence/r6-pico-combined-20261128/combined-20261128-models.zip",
+      "bytes": 3463894,
+      "sha256": "b835f9603c7f7ec43b06572ca0a0d660192e5392abdc6686c1baf23fb99396a4"
+    },
+    "reviewedExposures": {
+      "revision": "dac2457e90252f6183ebe4443be1ac0ffe37195f",
+      "path": "docs/integration/evidence/r6-camera-field-20261128/frames.csv",
+      "sha256": "16d8803b28b33876599c672ac73fa2825a455803cf86f3431167e08020697a38"
+    },
+    "detectorTrainingPlan": {
+      "revision": "680e6e2a670de28dec2019059e914b7a79dc080e",
+      "path": "docs/integration/r6-espdet-pico-training-plan.md",
+      "sha256": "e297828a7e61c963a6dc399a1f486c39115dfcaf4023b785c26560ca52cde5e4"
+    },
+    "trainingReceipt": {
+      "revision": "315cf7bbeb3144f218d01bc56aefb52ac57ccba2",
+      "path": "docs/integration/evidence/r6-pico-combined-20261128/training.json",
+      "sha256": "41d490f7ada03dfc8f929ad097d0e8c1778e11791007dfb94e3b35ac720f2161"
+    },
+    "boardReceipt": {
+      "revision": "315cf7bbeb3144f218d01bc56aefb52ac57ccba2",
+      "path": "docs/integration/evidence/r6-pico-combined-20261128/camera2-build.json",
+      "sha256": "0221e63a24728a00a602c9b675324a65308306f8802a5ec2e44690e0607c6041"
+    },
+    "trainingProgram": {
+      "revision": "315cf7bbeb3144f218d01bc56aefb52ac57ccba2",
+      "path": "tools/r6_pico/model.py",
+      "sha256": "c1b471b5bd80edb484b640b186537d5e87a1d2a9effd6ddd8881a540be94bf8d"
+    },
+    "pixelObservation": {
+      "revision": "315cf7bbeb3144f218d01bc56aefb52ac57ccba2",
+      "path": "firmware/camera_pico/main/pico_frame.hpp",
+      "sha256": "e1b8b88307902397ba16f7c8b23cdd72c6bcf6cc1142c8cddc191ce9e014bb3f"
+    },
+    "rangeObserver": {
+      "revision": "97d4da48d1b7ba380c8d9a97748cfc70eafcdb3f",
+      "path": "firmware/controller/web/cube-geometry.mjs",
+      "sha256": "37f08a56fdd40e04e6d1318a9db09a37257e3158cffd948f1a0d4aae88918bdc"
+    },
+    "simulatedDetectors": {
+      "revision": "0783d3ac1b899f58a1da6a418d54415fd2a20c55",
+      "path": "tools/sim/mujoco3d/r6sim/detectors.py",
+      "sha256": "954193cad6cc3a652928adffb66c13379d9344d570010ee6ae197bb297ebf8d6"
+    }
+  },
+  "cameraFit": {
+    "sideMm": 50.8,
+    "focalPx": 391.805367143487,
+    "setbackMm": 11.931572259066211,
+    "heightMm": 79.41971481545549,
+    "pitchDownRad": 0.16573607605506274,
+    "u0Px": 136.05844384243858,
+    "v0Px": 120,
+    "lensLeftMm": 6.100201764127286,
+    "horizontalFovDeg": 34.05698330506811,
+    "edgeRmsPx": 1.954532273652771,
+    "exposures": 14,
+    "positivePlacements": 5,
+    "imageRightIsBodyLeft": true
+  },
+  "training": {
+    "primary": {
+      "training": {
+        "dataset_sha256": "87f48e66a4d527fcafbe2b8ae7df2c53aaf740186e1ad4ebf8c3c2a0265cf0f6",
+        "upstream_sha": "28de5902a357d99dd9a5db0f52905255641c5a78",
+        "initialization_sha256": "7afca1564f45c3087e39758049412337ff4cec6f63a8f7a5380d50999e4924c5",
+        "seed": 5100,
+        "device": "cpu",
+        "hardware": "macOS-26.6-arm64-arm-64bit",
+        "cpu_threads": 5,
+        "epochs": 40,
+        "batch": 4,
+        "patience": 40,
+        "python": "3.9.6",
+        "versions": {
+          "torch": "2.2.0",
+          "torchvision": "0.17.0",
+          "ultralytics": "8.4.21",
+          "onnx": "1.17.0",
+          "onnxruntime": "1.19.2",
+          "esp-ppq": "1.2.4",
+          "numpy": "1.24.4",
+          "opencv-python": "4.11.0.86"
+        },
+        "train_reload_seconds": 38.818529834,
+        "peak_rss_bytes": 543866880,
+        "best_sha256": "f5822a51b6c22a10924c39fa3b575ebc51328402afa3fc770cb57be7bb3a6359"
+      },
+      "quantization": {
+        "target": "esp32s3",
+        "bits": 8,
+        "input": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "equalization": true,
+        "calib_steps": 34,
+        "dispatch_platforms": [
+          "ESPDL_S3_INT8"
+        ],
+        "wall_seconds": 2.879618417,
+        "peak_rss_bytes": 415842304
+      },
+      "espdl_sha256": "593e6631db26694fe40a72f7d1ca56a6a9c77f374a2c28cb7c763f044a7623ad",
+      "freeze_sha256": "ca022ff6837e7136ad37d1eff29e7ac52f9ef7fc487137f39b354f28be72b83e"
+    },
+    "diagnostic": {
+      "training": {
+        "dataset_sha256": "38ded0476020ceb4253fb0d8b5db6c5d64c2482a76f43b0b744a39226d799f1c",
+        "upstream_sha": "28de5902a357d99dd9a5db0f52905255641c5a78",
+        "initialization_sha256": "7afca1564f45c3087e39758049412337ff4cec6f63a8f7a5380d50999e4924c5",
+        "seed": 5100,
+        "device": "cpu",
+        "hardware": "macOS-26.6-arm64-arm-64bit",
+        "cpu_threads": 5,
+        "epochs": 40,
+        "batch": 4,
+        "patience": 40,
+        "python": "3.9.6",
+        "versions": {
+          "torch": "2.2.0",
+          "torchvision": "0.17.0",
+          "ultralytics": "8.4.21",
+          "onnx": "1.17.0",
+          "onnxruntime": "1.19.2",
+          "esp-ppq": "1.2.4",
+          "numpy": "1.24.4",
+          "opencv-python": "4.11.0.86"
+        },
+        "train_reload_seconds": 31.4531165,
+        "peak_rss_bytes": 549814272,
+        "best_sha256": "14952d29a79dadabfd99e9715d2aa3b1b4fa526a139824d19ad9f46685e2b814"
+      },
+      "quantization": {
+        "target": "esp32s3",
+        "bits": 8,
+        "input": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "equalization": true,
+        "calib_steps": 27,
+        "dispatch_platforms": [
+          "ESPDL_S3_INT8"
+        ],
+        "wall_seconds": 2.713384834,
+        "peak_rss_bytes": 411598848
+      },
+      "espdl_sha256": "7c4e5b6cb82d0f74deadbe1da6cba16fd42fa7294ff44b1963d9be42fae81766",
+      "freeze_sha256": "0fe13dcb3054049343f3b245d118ecd7fc7a9be3880b44f0a08b98780815f843"
+    },
+    "field": {
+      "board_fps": null,
+      "phone_fps": null,
+      "forward_error_mm": null,
+      "lateral_error_mm": null,
+      "fresh_blind_positive_placements": 0,
+      "fresh_blind_distractor_or_unmeasurable_placements": 0
+    }
+  },
+  "modelFiles": {
+    "model.onnx": {
+      "bytes": 1583040,
+      "sha256": "dc16fa37b2c066629ae1d8e1347fe2e4467e25abd55093d0e1e5558b15b08cf6"
+    },
+    "model-simplified.onnx": {
+      "bytes": 1472843,
+      "sha256": "7969ff8ebcde059b56328273d776a57ddb5f93af6669f7538da31f5a23f1bdd8"
+    },
+    "white_cube_s3.espdl": {
+      "bytes": 505648,
+      "sha256": "593e6631db26694fe40a72f7d1ca56a6a9c77f374a2c28cb7c763f044a7623ad"
+    },
+    "white_cube_state.pt": {
+      "bytes": 1674058,
+      "sha256": "c6e6c5d854a58be3998bcc62ac4588053cd2cfde03584b8ca24a0df46d930c5f"
+    },
+    "policy.json": {
+      "bytes": 168,
+      "sha256": "a435fafceecd7bb4811abe56326c997b336d77e9774f8efc84955b21d0842c65"
+    }
+  },
+  "validation": {
+    "tensor_count_bitwise_equal": 628,
+    "heads_bitwise_equal": 36,
+    "onnx_runtime": {
+      "model.onnx": {
+        "nodes": 356,
+        "initializers": 533
+      },
+      "model-simplified.onnx": {
+        "nodes": 219,
+        "initializers": 208
+      }
+    },
+    "maximum_abs_difference_against_torch": {
+      "model.onnx": 7.534027099609375e-05,
+      "model-simplified.onnx": 0.00018143653869628906
+    },
+    "postprocess": {
+      "score": 0.4,
+      "nms": 0.5
+    }
+  },
+  "firmware": {
+    "board_profile": "ESP32-S3 N8R8",
+    "idf_version": "v5.5.2",
+    "app": {
+      "file": "r6_camera_pico.bin",
+      "bytes": 2419344,
+      "sha256": "2e93ef73feab3fc0c1470467e7d275e19e54762d05e4e58f9991636dded3bb8f",
+      "image_checksum_and_validation_hash_verified": true
+    },
+    "unique_embedded_model": {
+      "bytes": 505648,
+      "offset_in_app": 133221,
+      "sha256": "593e6631db26694fe40a72f7d1ca56a6a9c77f374a2c28cb7c763f044a7623ad"
+    },
+    "unique_embedded_rgb565": {
+      "bytes": 115200,
+      "offset_in_app": 638873,
+      "sha256": "463d6e03ffadc9b2a1d443e6a2b5afb110567df18d71e90e9bb7eae005858332"
+    },
+    "golden_frame_seq": 25375,
+    "hardware_run": false
+  }
+}

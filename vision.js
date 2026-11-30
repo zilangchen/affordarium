@@ -107,6 +107,18 @@
     byId("placement").textContent = frame.placement + (frame.scene === "empty" ? " · empty floor" : " · one cube");
     byId("position").textContent = positionText(frame);
     byId("training-use").textContent = cohorts[frame.cohort];
+    const candidates = frame.predictions.gripper.candidates;
+    const parts = ["The gripper rule returned " + candidates + (candidates === 1 ? " candidate." : " candidates.")];
+    for (const [mode, title] of [["full", "Full-frame rule"], ["new", "Nov 28 INT8"]]) {
+      const output = frame.predictions[mode];
+      if (output) parts.push(title + (output.box.length && output.iou !== undefined
+          ? " IoU " + output.iou.toFixed(3) + "." : " returned no box."));
+    }
+    byId("selected-trace-title").textContent = "Exposure #" + frame.seq + ".";
+    byId("selected-trace").textContent = parts.join(" ");
+    const currentLink = document.querySelector('[data-frame-link="current"]');
+    currentLink.dataset.overlay = frame.predictions.new ? "new" : "full";
+    currentLink.textContent = frame.scene === "empty" ? "Inspect the empty scene ↑" : "Compare the boxes on this frame ↑";
     const notes = [];
     if (frame.note) notes.push(frame.note);
     if (frame.clipped) notes.push("The lower image edge clips the cube. Its full height is unavailable for ranging.");
@@ -194,5 +206,93 @@
       if (next) showFrame(next.id, true);
     });
   }
+  for (const link of document.querySelectorAll("[data-frame-link]")) {
+    link.addEventListener("click", () => {
+      const id = link.dataset.frameLink === "current" ? selected : link.dataset.frameLink;
+      const frame = frames.find(item => item.id === id);
+      if (!frame) return;
+      selected = frame.id;
+      session.value = frame.day;
+      observation.value = "all";
+      overlay.value = link.dataset.overlay;
+      byId("frame-analysis").open = true;
+      filterFrames();
+    });
+  }
   filterFrames();
+})();
+
+(() => {
+  const {calibration, paired} = window.R6_VISION_STUDY;
+  const byId = id => document.getElementById(id);
+  const svgNS = "http://www.w3.org/2000/svg";
+  function shape(tag, style, attributes) {
+    const element = document.createElementNS(svgNS, tag);
+    element.setAttribute("class", style);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, String(value));
+    return element;
+  }
+
+  function rect(box, style) {
+    const [x, y, right, bottom] = box;
+    return shape("rect", style, {x, y, width: right - x, height: bottom - y});
+  }
+
+  function locationText(frame) {
+    if (!frame.left) return frame.forward + " mm forward, centered";
+    return frame.forward + " mm forward, " + Math.abs(frame.left) + " mm " + (frame.left > 0 ? "left" : "right");
+  }
+
+  const fitSelector = byId("fit-exposure");
+  for (const frame of calibration) {
+    fitSelector.add(new Option(frame.placement + " · #" + frame.seq + " · " + locationText(frame), frame.seq));
+  }
+  function showFit() {
+    const frame = calibration.find(sample => sample.seq === fitSelector.value);
+    const photo = byId("fit-photo");
+    photo.src = "vision/frames/2026-11-26-" + frame.seq + ".jpg";
+    photo.alt = "Field exposure " + frame.seq + ", " + locationText(frame) + ".";
+    // Corners are indexed by three binary signs. Adjacent cube corners differ by exactly one bit.
+    const lines = [];
+    frame.corners.forEach(([x, y], index) => {
+      for (const bit of [1, 2, 4]) {
+        const other = index ^ bit;
+        if (other > index) lines.push("M" + x + "," + y + "L" + frame.corners[other].join(","));
+      }
+    });
+    byId("fit-drawing").replaceChildren(shape("path", "cube-lines", {d: lines.join(" ")}), rect(frame.truth, "review-box"));
+    byId("fit-reading").textContent = "Exposure #" + frame.seq + " · " + locationText(frame) +
+      ". RMS across the four box edges: " + frame.rms.toFixed(2) + " px.";
+  }
+
+  const pairSelector = byId("paired-exposure");
+  for (const frame of paired) pairSelector.add(new Option(frame.placement + " · #" + frame.seq, frame.seq));
+  const backendNames = {pytorch: "PyTorch FP32", onnx: "ONNX FP32", "int8-sim": "Host INT8"};
+  function showPair() {
+    const frame = paired.find(sample => sample.seq === pairSelector.value);
+    const backend = document.querySelector('input[name="backend"]:checked').value;
+    const results = frame.backends[backend];
+    for (const model of ["old", "new"]) {
+      const photo = byId(model + "-photo");
+      photo.src = "vision/frames/2026-11-28-" + frame.seq + ".jpg";
+      photo.alt = "Exposure " + frame.seq + " at " + frame.placement + ", with " +
+                  (model === "old" ? "the November 26 model’s" : "the November 28 diagnostic model’s") + " prediction.";
+      byId(model + "-drawing").replaceChildren(rect(frame.truth, "review-box"), rect(results[model].box, "detector-box"));
+      byId(model + "-metric").textContent = "IoU " + results[model].iou.toFixed(3);
+    }
+    const hits = [results.old.iou, results.new.iou].map(value => value >= 0.70);
+    const message = hits.every(Boolean) ? "Both models match the annotated cube." :
+                    hits[1] ? "The earlier model falls below 0.70. The diagnostic model matches the annotated cube." :
+                    hits[0] ? "Only the earlier model matches the annotated cube." : "Both boxes fall below 0.70.";
+    byId("paired-reading").textContent = "Exposure #" + frame.seq + " · " + backendNames[backend] + ". " + message;
+    byId("paired-gallery-link").dataset.frameLink = "2026-11-28-" + frame.seq;
+  }
+
+  fitSelector.value = "29777";
+  fitSelector.addEventListener("change", showFit);
+  pairSelector.value = "17636";
+  pairSelector.addEventListener("change", showPair);
+  for (const control of document.querySelectorAll('input[name="backend"]')) control.addEventListener("change", showPair);
+  showFit();
+  showPair();
 })();
