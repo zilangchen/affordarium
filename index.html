@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7f1">
-  <meta name="description" content="How a Penn MEAM 5100 team built a mecanum field robot. Watch the project film and explore original field data, calibration, hardware and reproducible software.">
-  <title>Building a field robot · Penn MEAM 5100</title>
+  <meta name="description" content="Affordarium is a low-cost mobile manipulation project at Penn. Explore its R6 mecanum robot, field simulator, embedded vision, and build journal.">
+  <title>Affordarium · Simulation and Embedded Vision for Low-Cost Mobile Manipulation</title>
   <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="overview.css">
   <script src="orbit.js" defer></script><script src="history.js" defer></script><script src="overview.js" defer></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
-  <a class="brand" href="index.html" aria-label="Field Robot project home"><span class="wheel-mark" aria-hidden="true"></span>Field Robot<span class="brand-course">MEAM 5100</span></a>
+  <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
   <nav class="main-links" aria-label="Project navigation">
     <a href="index.html" aria-current="page">Overview</a><a href="development.html">Development</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
-  <a class="repo-link" href="https://github.com/zilangchen/meam5100-field-robot">GitHub <span aria-hidden="true">↗</span></a>
+  <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
   <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html" aria-current="page">Overview</a><a href="development.html">Development</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/meam5100-field-robot">GitHub ↗</a>
+    <a href="index.html" aria-current="page">Overview</a><a href="development.html">Development</a><a href="development.html#build-journal">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
 
@@ -27,7 +27,7 @@
     <nav aria-label="Reading progress" id="chapter-rail">
       <a href="#overview" aria-current="location">Overview</a><a href="#summary">Project film</a><a href="#development">Development</a><a href="#systems">Explore the robot</a><a href="#simulation">Simulation</a><a href="#assembly">3D assembly</a><a href="#qa">Questions &amp; filming</a><a href="#history">Design history</a>
     </nav>
-    <p class="rail-docs"><a href="docs.html">Build guide ↗</a><a href="library.html#source">Find a file ↗</a></p>
+    <p class="rail-docs"><a href="development.html#build-journal">Build journal ↗</a><a href="docs.html">Build guide ↗</a><a href="library.html#source">Find a file ↗</a></p>
   </aside>
   <div class="mobile-progress"><details id="mobile-toc"><summary id="mobile-chapter">Overview</summary><nav aria-label="Page chapters on mobile"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
   <main class="chapters" id="main">
@@ -36,10 +36,11 @@
         <a class="penn-affiliation" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a>
         <p class="eyebrow">MEAM 5100 <span aria-hidden="true">/</span> Final project</p>
       </div>
-      <div class="intro-copy"><div><h1 id="name">Building a<br> field robot.</h1>
+      <div class="intro-copy"><div class="project-identity"><h1 id="name">Affordarium</h1>
+        <p class="project-subtitle">Simulation and Embedded Vision for Low-Cost Mobile Manipulation</p>
         <p class="byline">Zilang Chen <span>·</span> Xi Chen <span>·</span> Hengrun Zhao</p></div>
-        <div class="intro-text"><p>How do four wheels, two controllers and a handful of sensors become a robot that can find its way around a competition field?</p>
-        <p>Follow the team from the first motor tests to field calibration, camera captures and the software behind the current vehicle.</p>
+        <div class="intro-text"><p>How does a robot get from seeing an object to knowing it has picked it up?</p>
+        <p>Explore R6, our four-wheel mecanum robot, through its field simulator, gripper-camera images and the measurements we took on the real course.</p>
         <div class="intro-actions"><a class="dark-button" id="watch-film" href="#summary">Watch the film <span aria-hidden="true">↓</span></a><a class="quiet-link" href="docs.html">Read the build guide ↗</a></div></div>
       </div>
     </section>
@@ -66,6 +67,12 @@
         <a href="development.html#system"><span class="journey-name">Integrate the system</span><span>Trace how sensor readings enter navigation, what was exercised and what still needs a field run.</span><i aria-hidden="true">↗</i></a>
       </div>
       <a class="section-action" href="development.html">Explore all seven stages <span aria-hidden="true">→</span></a>
+      <a class="journal-feature" href="development.html#build-journal">
+        <img src="media/photos/field-corner.jpg" alt="The assembled robot beside the edge of the field, with its wheels and sensors installed." width="216" height="144" loading="lazy">
+        <div><span class="kicker">Build journal</span><h3>The night a sensor stopped a wheel</h3>
+        <p>Moving the left-rear range sensor cleared its view. The new position also put it in the wheel’s path. We spent the night tracing a controller restart back to that adjustment.</p></div>
+        <span class="journal-arrow" aria-hidden="true">↗</span>
+      </a>
     </section>
     <section id="systems" class="chapter" aria-labelledby="systems-title">
       <div class="kicker">Hardware &amp; datasets</div><div class="section-heading"><h2 id="systems-title">Explore the robot.</h2><p>Start with a subsystem. Each chapter pairs a physical measurement, photograph or drawing with its source.</p></div>
@@ -82,17 +89,23 @@
       <div class="film-links"><a href="library.html#simulation">Inspect all 63 exposures ↗</a><a href="simulation/referee.csv" download>Download referee trace ↓</a><a href="docs.html#simulation">Reproduce this run ↗</a></div>
     </section>
     <section id="assembly" class="chapter" aria-labelledby="cad-title">
-      <div class="kicker">Mechanical iteration R6 · saved v4 assembly</div><div class="section-heading"><h2 id="cad-title">Inside the chassis.</h2><p>Three laser-cut, 1/8 in (3.175 mm) black acrylic decks carry the hardware. The v4 SolidWorks file saves the gripper suppressed. Explore its 252 visible component instances or select one of the three confirmed installed gripper parts.</p></div>
+      <div class="kicker">Mechanical iteration R6 · saved v4 assembly</div><div class="section-heading"><h2 id="cad-title">Inside the chassis.</h2><p>Compare the dark wheel rollers, silver wheel plates and milky-white Top Hat with the team’s field photographs. Three laser-cut, 1/8 in (3.175 mm) black acrylic decks carry the hardware. The saved assembly has 252 visible instances. The saved configuration suppresses its gripper. The three installed gripper parts open separately below.</p></div>
       <div id="gripper" class="model-strip" role="group" aria-label="Choose a 3D model"><button data-model="vehicle" aria-pressed="true">Vehicle assembly</button><button data-model="Jaws" aria-pressed="false">Jaws</button><button data-model="Gripper_body" aria-pressed="false">Gripper body</button><button data-model="Servo_rack" aria-pressed="false">Servo rack</button></div>
       <div class="orbit-shell" id="orbit-shell">
-        <img class="orbit-poster" src="media/black-acrylic-cover.jpg" alt="Saved v4 CAD with the team-confirmed black deck finish." width="1920" height="1080" loading="lazy">
+        <img class="orbit-poster" src="media/r6-v4-color.jpg" alt="Field-matched assembly finish showing black acrylic decks, two-tone mecanum wheels and the pale Top Hat." width="1920" height="1080" loading="lazy">
         <canvas id="orbit" hidden tabindex="0" aria-label="3D model. Drag to rotate. Shift-drag or use two fingers to pan. Pinch or use plus and minus to zoom. Arrow keys rotate, Shift and arrow keys pan, Home resets."></canvas>
         <button type="button" id="orbit-retry" class="orbit-start" hidden>Retry 3D</button>
         <div class="orbit-tools" hidden><button id="orbit-left" aria-label="Rotate left">↶</button><button id="orbit-right" aria-label="Rotate right">↷</button><button id="pan-mode" aria-pressed="false">Pan</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="orbit-reset">Reset</button></div>
         <p id="orbit-status" class="orbit-status" role="status"></p>
       </div>
-      <div class="model-note"><p id="model-description">Saved SolidWorks v4 configuration · three black acrylic decks</p><p>Drag to rotate. Shift-drag or select Pan to move. Pinch to zoom.</p></div>
-      <div class="film-links"><a id="model-original" href="fabrication/robot-model-v4.zip" download>Native SolidWorks assembly ↓</a><a id="model-download" href="media/r6-v4.glb" download>Browser mesh ↓</a><a id="model-record" href="evidence/cad-v4.json">Conversion record ↗</a><a href="fabrication.html#latest-gripper">Manufacturing files ↗</a></div>
+      <div class="model-note"><p id="model-description">V4 assembly · visible finishes matched to field photographs</p><p>Drag to rotate. Shift-drag or select Pan to move. Pinch to zoom.</p></div>
+      <details class="finish-photos" id="finish-photos"><summary>Compare the assembly with the real robot <span>Two field photographs · Nov 29</span></summary>
+        <div class="finish-comparison">
+          <figure><a href="media/photos/field-corner.jpg"><img src="media/photos/field-corner.jpg" alt="Field-side view of the black decks, dark rollers, silver wheel plates and pale Top Hat." loading="lazy"></a><figcaption>Field-side view · wheel plates, rollers and Top Hat</figcaption></figure>
+          <figure><a href="media/photos/camera-front.jpg"><img src="media/photos/camera-front.jpg" alt="Front of the real chassis with a dark sensor bracket and silver deck posts." loading="lazy"></a><figcaption>Front view · sensor supports and deck posts</figcaption></figure>
+        </div><p class="finish-source">Surfaces hidden in these photographs use neutral CAD shading. <a href="evidence/cad-v4.json">Original CAD conversion record ↗</a></p>
+      </details>
+      <div class="film-links"><a id="model-original" href="fabrication/robot-model-v4.zip" download>Native SolidWorks assembly ↓</a><a id="model-download" href="media/r6-v4-color.glb" download>Browser mesh ↓</a><a id="model-record" href="evidence/photo-finish.json">Model record ↗</a><a href="fabrication.html#latest-gripper">Manufacturing files ↗</a></div>
       <details class="cad-film"><summary>Watch the neutral-finish geometry turntable</summary><video controls playsinline preload="none" poster="media/r6-v4.jpg" aria-label="R6 v4 SolidWorks turntable"><source src="media/r6-v4.mp4" type="video/mp4"></video></details>
     </section>
     <section id="qa" class="chapter" aria-labelledby="qa-title">
@@ -101,7 +114,7 @@
 <details><summary>Can the camera see the cube?</summary><div class="qa-answer"><p>The reviewed box and offline INT8 box have 0.970 IoU on fitted field exposure #30390.</p><div class="film-links"><a href="media/r6-story.mp4#t=26" data-film-time="26">Watch at 0:26 ↗</a><a href="vision.html">Open the field exposures ↗</a></div></div></details>
 <details><summary>Can a weak return look like a near wall?</summary><div class="qa-answer"><p>An offline rule removed 131 of 131 false-near claims on the formal captures and retained 1,036 of 1,039 known near-board returns.</p><div class="film-links"><a href="media/r6-story.mp4#t=33" data-film-time="33">Watch at 0:33 ↗</a><a href="development.html#tof">Inspect the parked range experiment ↗</a></div></div></details>
 <details><summary>Did the cube lift?</summary><div class="qa-answer"><p>The simulated referee saw a 25.4 mm lift. The controller stopped with an unknown payload and zero confirmed grasps.</p><div class="film-links"><a href="media/r6-story.mp4#t=40" data-film-time="40">Watch at 0:40 ↗</a><a href="library.html#simulation">Inspect the synchronized run ↗</a></div></div></details></div>
-      <div class="recording"><div><h3>Next field recordings</h3><p>The team tracks each shot and its matching log on GitHub.</p></div>
+      <div class="recording"><div><h3>Next field recordings</h3><p>The two shot lists below are public here. Their GitHub tracking issues require team access.</p></div>
         <ul><li><a href="https://github.com/zilangchen/MEAM5100-final/issues/106">Vive localization <span>↗</span></a><p>Film two measured marks and a turn with the live position and heading in view.</p></li>
         <li><a href="https://github.com/zilangchen/MEAM5100-final/issues/107">Autonomous wall following <span>↗</span></a><p>Capture one uninterrupted run from start to stop and save its six-sensor and drive log.</p></li></ul>
       </div>
@@ -120,5 +133,5 @@
     </section>
   </main>
 </div>
-<footer class="home-footer"><div class="wrap"><b>Field Robot · MEAM 5100</b><span>Zilang Chen, Xi Chen &amp; Hengrun Zhao</span><a href="docs.html">Documentation ↗</a></div></footer>
+<footer class="home-footer"><div class="wrap"><b>Affordarium · Penn Engineering</b><span>Zilang Chen, Xi Chen &amp; Hengrun Zhao</span><a href="docs.html">Documentation ↗</a></div></footer>
 </body></html>

@@ -9,7 +9,7 @@
   const shell = document.getElementById("orbit-shell");
   const poster = document.querySelector(".orbit-poster");
   const controls = document.querySelector(".orbit-tools");
-  const urls = {vehicle: "media/r6-v4.glb", Jaws: "media/gripper/Jaws.glb",
+  const urls = {vehicle: "media/r6-v4-color.glb", Jaws: "media/gripper/Jaws.glb",
     Gripper_body: "media/gripper/Gripper_body.glb", Servo_rack: "media/gripper/Servo_rack.glb"};
   const identity = [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
   let gl, program, scene, pending, sequence = 0;
@@ -35,18 +35,26 @@
   precision highp float;
   in vec3 n;
   uniform vec3 eyeAxis;
-  uniform bool blackDeck;
+  uniform vec3 baseColor;
+  uniform float metallic, roughness;
   out vec4 color;
+  vec3 toSRGB(vec3 linearColor) {
+    return mix(12.92*linearColor, 1.055*pow(linearColor,vec3(1./2.4))-.055,
+               step(vec3(.0031308),linearColor));
+  }
   void main() {
     vec3 normal = normalize(n);
     if(dot(normal,eyeAxis)<0.) normal=-normal;
     vec3 light=normalize(vec3(-.33,.92,-.56));
     float diffuse=max(0.,dot(normal,light));
     float fill=max(0.,dot(normal,normalize(vec3(.71,.21,.67))));
-    float shine=pow(max(0.,dot(normal,normalize(light+eyeAxis))),30.);
-    vec3 shaded = vec3(.36,.39,.39)+diffuse*vec3(.43,.45,.44)+fill*vec3(.09,.11,.11)+shine*.15;
-    if (blackDeck) shaded=vec3(.043,.05,.055)+diffuse*vec3(.052,.058,.062)+fill*.025+shine*.20;
-    color=vec4(shaded,1.);
+    float sky=normal.y*.5+.5;
+    float shine=pow(max(0.,dot(normal,normalize(light+eyeAxis))),mix(100.,9.,roughness));
+    float rim=pow(1.-max(0.,dot(normal,eyeAxis)),3.);
+    vec3 body=baseColor*(.21+.24*sky+.53*diffuse+.14*fill)*(1.-.54*metallic);
+    vec3 reflectance=mix(vec3(.04),baseColor,metallic);
+    vec3 reflected=reflectance*(shine*mix(.90,.24,roughness)+metallic*(.08+.22*sky+.18*rim));
+    color=vec4(toSRGB(body+reflected),1.);
   }`;
   function shader(type, source) {
     const object=gl.createShader(type);
@@ -56,14 +64,14 @@
   }
   function initialize() {
     gl=canvas.getContext("webgl2",{alpha:false, antialias:true, powerPreference:"low-power"});
-    if(!gl) throw Error("WebGL 2 is unavailable. Open the turntable or download the model.");
+    if(!gl) throw Error("WebGL 2 is unavailable. Download the selected model below.");
     program=gl.createProgram();
     const shaders=[shader(gl.VERTEX_SHADER,vertex),shader(gl.FRAGMENT_SHADER,fragment)];
     for(const s of shaders) gl.attachShader(program,s);
     gl.linkProgram(program);
     for(const s of shaders) gl.deleteShader(s);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
-    for(const name of ["model","center","eyeAxis","rightAxis","upAxis","halfSize","pan","depth","blackDeck"])
+    for(const name of ["model","center","eyeAxis","rightAxis","upAxis","halfSize","pan","depth","baseColor","metallic","roughness"])
       uniforms[name]=gl.getUniformLocation(program,name);
     gl.enable(gl.DEPTH_TEST);
   }
@@ -96,6 +104,8 @@
         gl.bindBuffer(target, buffer);
         gl.bufferData(target, bin.subarray(view.byteOffset || 0, (view.byteOffset || 0) + view.byteLength), gl.STATIC_DRAW);
       }
+      const materials=(doc.materials||[]).map(material=>material.pbrMetallicRoughness||{});
+      const defaultMaterial={};
       for(const mesh of doc.meshes) {
         geometries.push(mesh.primitives.map(prim=>{
           const vao=gl.createVertexArray();vaos.push(vao);gl.bindVertexArray(vao);
@@ -107,7 +117,9 @@
           }
           const index=doc.accessors[prim.indices];
           gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buffers[index.bufferView]);
-          return {vao,count:index.count,type:index.componentType,offset:index.byteOffset||0,
+          const material=prim.material===undefined?defaultMaterial:materials[prim.material];
+          if(!material) throw Error("The CAD mesh references a missing surface material.");
+          return {vao,material,count:index.count,type:index.componentType,offset:index.byteOffset||0,
             bounds:doc.accessors[prim.attributes.POSITION]};
         }));
       }
@@ -124,8 +136,7 @@
               p.forEach((v,k)=>{min[k]=Math.min(min[k],v);max[k]=Math.max(max[k],v);});
             }
         }
-        const blackDeck = /^(base1-1|base2-2|base3-2)@Mecanum Robot Assembly$/.test(node.name);
-        return {matrix,primitives,blackDeck};
+        return {matrix,primitives};
       });
       const center=min.map((v,k)=>(v+max[k])/2), span=Math.hypot(...max.map((v,k)=>v-min[k]));
       if(!Number.isFinite(span)||span<=0) throw Error("Empty model bounds.");
@@ -154,10 +165,20 @@
     gl.uniform2f(uniforms.halfSize,extent*Math.max(1,aspect),extent/Math.min(1,aspect));
     gl.uniform1f(uniforms.depth,scene.span);
     gl.uniform2f(uniforms.pan,panX,panY);
+    let activeMaterial=null;
     for(const node of scene.nodes) {
       gl.uniformMatrix4fv(uniforms.model,false,node.matrix);
-      gl.uniform1i(uniforms.blackDeck, node.blackDeck ? 1 : 0);
-      for(const part of node.primitives) {gl.bindVertexArray(part.vao);gl.drawElements(gl.TRIANGLES,part.count,part.type,part.offset);}
+      for(const part of node.primitives) {
+        if (part.material!==activeMaterial) {
+          activeMaterial=part.material;
+          const [r,g,b]=activeMaterial.baseColorFactor||[1,1,1];
+          gl.uniform3f(uniforms.baseColor,r,g,b);
+          gl.uniform1f(uniforms.metallic,activeMaterial.metallicFactor??1);
+          gl.uniform1f(uniforms.roughness,activeMaterial.roughnessFactor??1);
+        }
+        gl.bindVertexArray(part.vao);
+        gl.drawElements(gl.TRIANGLES,part.count,part.type,part.offset);
+      }
     }
     gl.bindVertexArray(null);
   }
@@ -177,13 +198,14 @@
   function describe(name) {
     const vehicle=name==="vehicle";
     options.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.model===name)));
+    document.getElementById("finish-photos").hidden=!vehicle;
     document.getElementById("model-download").href=urls[name];
     const source=document.getElementById("model-original");
     source.href=vehicle?"fabrication/robot-model-v4.zip":"fabrication/gripper-latest/"+name+".step";
     source.textContent=vehicle?"Native SolidWorks assembly ↓":"Original STEP ↓";
-    document.getElementById("model-record").href=vehicle?"evidence/cad-v4.json":"evidence/gripper.json";
+    document.getElementById("model-record").href=vehicle?"evidence/photo-finish.json":"evidence/gripper.json";
     document.getElementById("model-description").textContent=vehicle?
-      "Saved SolidWorks v4 configuration · three black acrylic decks":
+      "V4 assembly · visible finishes matched to field photographs":
       options.find(button=>button.dataset.model===name).textContent+" · final gripper · original STEP coordinates";
   }
   async function openModel() {
