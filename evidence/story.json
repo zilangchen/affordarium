@@ -56,7 +56,8 @@
         }
       ],
       "posterSeconds": 13,
-      "chapterTrack": "r6-host-pickup.chapters.vtt"
+      "chapterTrack": "r6-host-pickup.chapters.vtt",
+      "audio": "Offline synthesized English narration, macOS Samantha"
     },
     "story": {
       "file": "r6-story.mp4",
@@ -206,7 +207,21 @@
       "chapterTrack": "r6-story.chapters.vtt",
       "posterSourceIds": [
         "photoFinishedCAD"
-      ]
+      ],
+      "narration": {
+        "voice": "af_heart",
+        "language": "en-US",
+        "model": "Kokoro-82M v1.0",
+        "modelCard": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "license": "Apache-2.0",
+        "masterSha256": "4d5d5b8f31463443acd8b7bbad35a4cf997a0b9ad585252dcfd47db7ce544d34",
+        "captionCues": 15,
+        "levels": {
+          "integratedLUFS": -18.02,
+          "truePeakDBTP": -1.97,
+          "loudnessRangeLU": 3.0
+        }
+      }
     }
   },
   "sources": {
@@ -596,7 +611,7 @@
     }
   },
   "fieldPresentation": "team motion footage",
-  "audio": "Offline synthesized English narration, macOS Samantha",
+  "audio": "Heart narrates the project film using Kokoro-82M. See the pickup diagnostic entry for its soundtrack.",
   "generatorFiles": {
     "tools/sim/showcase/render_story.py": "2727cd542fe04e7605bffc6b4870a5f35a550525d009cbd11eb7ecfb4c8c53db",
     "tools/sim/showcase/story_art.py": "5ed7e6f65db49cbb774c193ce189d1e849497b05361cc9ce2ae94fec5e0e0bca",
@@ -613,11 +628,10 @@
     "r6-host-pickup.vtt": "0ec96d0f0a34c1b83f2073caf0273efa11ccdfc862d75bf0d9774c46b46a0892",
     "r6-story.chapters.vtt": "129a254ffcca035043d0f2740c2ecf5ecfdf0a8f6a73d2528712b004715f51a8",
     "r6-story.jpg": "60d6350ffb09dd4ad6d799df939e191556ac7ba0d37ef60e7b56ff4a375da11e",
-    "r6-story.mp4": "20dd4d3f2defa5bcf6c1f57b4409df92d5d6922f102ab3868a125e06817dbac9",
-    "r6-story.vtt": "f50035c97185dead1628a7fb85ca582f2b8720be3a908f1254b0340a7122a8d7"
+    "r6-story.mp4": "e38cadb95918a636e14212687aa58873f01862072a3c49fcbf4e17ced237ba0f",
+    "r6-story.vtt": "5be3f445885260a5edc78797c2ef96b98e9e62024a45a38902fe421e9b81d238"
   },
   "narrationCopiedFrom": {
-    "r6-host-pickup.mp4": "e11a0ee25c01203ae5de05fd00ac6fcaf2d696f8f3010739442cd604c909b07a",
-    "r6-story.mp4": "c90b9ae20ca7eafe41eb9bf21a91ed447ee5a438b8e86c3fd85084c06ee2a32e"
+    "r6-host-pickup.mp4": "e11a0ee25c01203ae5de05fd00ac6fcaf2d696f8f3010739442cd604c909b07a"
   }
 }
