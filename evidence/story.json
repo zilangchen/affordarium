@@ -499,7 +499,7 @@
     },
     "photoFinishedCAD": {
       "manifest": "docs/media/vehicle/photo-finish.json",
-      "manifestSha256": "f4754066c9916fd5515de18051533d764ef74e011af38afb0eb6968ff33f0272",
+      "manifestSha256": "8147582ec722835ea1faf9cb15e3fab43b612f765c613e3aad0ba2dcddb22bdc",
       "poster": "docs/media/vehicle/r6-v4-color.jpg",
       "posterSha256": "8c4113a1b5481386ef27848225fac7572e11b9aa70c08ba04af0842e9b76aa35",
       "modelSha256": "ba86719beef369886a8103f1e11e5b0eb440f6c42fe8901f2c57f8b6c79e6675",
