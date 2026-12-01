@@ -2,7 +2,34 @@
 (() => {
   "use strict";
   const byId = id => document.getElementById(id);
-  const index = JSON.parse(byId("fab-record").textContent);
+  const params = new URLSearchParams(location.search);
+  // Links saved before v5 used unversioned part identifiers from the v4 index.
+  const historical = params.get("cad")==="v4" || (!params.has("cad") &&
+    (params.has("part") || location.hash==="#v4-workbench"));
+  const revision = historical ? "v4" : "v5";
+  const meshURL = historical ? "media/r6-v4-color.glb" : "vehicle-v5/assembly.glb";
+  const archiveURL = historical ? "fabrication/robot-model-v4.zip" : "vehicle-v5/assembly.zip";
+  const index = JSON.parse(byId(historical ? "fab-record" : "fab-record-v5").textContent);
+  document.body.dataset.cadRevision=revision;
+  byId("orbit-shell").dataset.vehicleUrl=meshURL;
+  if (historical) {
+    const template=byId("v4-catalogue").content;
+    byId("catalog-rows").replaceChildren(...template.querySelectorAll("tr"));
+    byId("fab-exclusions").replaceChildren(...template.querySelectorAll("li"));
+    byId("fab-caption").replaceChildren(...template.querySelector("p").childNodes);
+    byId("catalog-count").textContent="58 original v4 files";
+    byId("catalog-description").textContent="The earlier assembly saves its gripper suppressed. Its 58 source files include original parts, assemblies and STEP references.";
+    byId("catalog-links").replaceChildren(fileLink("fabrication/v4-inventory.json","V4 file checksums"),
+      fileLink("fabrication/assembly-index.json","V4 occurrence and source index"));
+    byId("fab-intro-copy").textContent="This earlier vehicle revision saves its gripper suppressed. Rotate or explode its remaining components, or switch to v5 to see the installed front module.";
+    byId("fab-package").href=archiveURL;
+    byId("fab-package").textContent="Download v4 CAD ↓";
+    byId("v5-workbench").removeAttribute("aria-current");
+    byId("v4-workbench").setAttribute("aria-current","page");
+    byId("installed-spots").hidden=true;
+    const poster=document.querySelector(".orbit-poster");
+    poster.src="media/r6-v4-color.jpg";poster.alt="Earlier v4 chassis assembly with its gripper suppressed.";
+  }
   const groups = new Map(index.groups.map(part => [part.id, part]));
   const nodeParts = new Map();
   for (const part of index.groups.filter(item => item.kind === "part")) {
@@ -15,7 +42,6 @@
   const picker = byId("fab-type"), finder = byId("fab-find"), copies = byId("fab-instance");
   const slide = byId("fab-explode"), output = byId("fab-explode-value");
   const whole = byId("fab-whole"), isolate = byId("fab-isolate"), locate = byId("fab-locate");
-  const params = new URLSearchParams(location.search);
   let chosen = groups.get(params.get("part")) || null;
   let copy = params.get("instance") === "all" ? "all" : Number(params.get("instance") || 1) - 1;
   if (copy !== "all" && (!Number.isInteger(copy) || copy < 0 || copy >= (chosen?.occurrences.length || 1))) copy=0;
@@ -29,7 +55,7 @@
   }
   function fillPicker() {
     const value=finder.value.trim().toLocaleLowerCase();
-    picker.replaceChildren(new Option("Complete v4 vehicle",""));
+    picker.replaceChildren(new Option("Complete "+revision+" vehicle",""));
     let matches=0;
     index.systems.forEach((system,number) => {
       const options=document.createElement("optgroup");options.label=system;
@@ -55,6 +81,7 @@
   function updateAddress() {
     const url=new URL(location.href);
     for (const key of ["model","part","instance","view"]) url.searchParams.delete(key);
+    url.searchParams.set("cad",revision);
     if (model!=="vehicle") url.searchParams.set("model",model);
     if (chosen) {
       url.searchParams.set("part",chosen.id);
@@ -65,6 +92,8 @@
   }
   function showInspector() {
     const external=model!=="vehicle";
+    for (const button of byId("installed-spots").querySelectorAll("[data-spot]"))
+      button.setAttribute("aria-pressed",String(!external && chosen?.name===button.dataset.spot));
     whole.hidden=!chosen && !external;
     picker.value=chosen?.id || "";
     byId("fab-instance-row").hidden=!chosen || chosen.occurrences.length===1;
@@ -72,35 +101,45 @@
     isolate.setAttribute("aria-pressed",String(mode==="isolate"));
     locate.setAttribute("aria-pressed",String(mode==="locate"));
     const native=byId("fab-instance-path"), links=byId("fab-downloads"), summary=byId("fab-summary");
+    const coordinates=byId("fab-coordinate");
     native.hidden=true;
+    coordinates.hidden=true;
     links.replaceChildren();
     if (external) {
       byId("fab-name").textContent=grippers[model];
       summary.textContent="Team-confirmed final gripper part in its original STEP coordinates.";
       links.append(fileLink("fabrication/gripper-latest/"+model+".step","Original STEP ↓"),fileLink("media/gripper/"+model+".glb","Browser mesh ↓"));
     } else if (!chosen) {
-      byId("fab-name").textContent="Vehicle assembly v4.0";
-      summary.textContent="The visible finishes follow the field photographs. The saved configuration suppresses the gripper.";
-      links.append(fileLink("fabrication/robot-model-v4.zip","Original assembly ZIP ↓"),fileLink("media/r6-v4-color.glb","Color GLB ↓"));
+      byId("fab-name").textContent="Vehicle assembly "+revision+".0";
+      summary.textContent=historical ? "The visible finishes follow the field photographs. The saved v4 configuration suppresses the gripper." :
+        "267 visible CAD instances include the installed gripper and camera, plus the gray CAD ground reference beneath the wheels.";
+      links.append(fileLink(archiveURL,"Original assembly ZIP ↓"),fileLink(meshURL,"Color GLB ↓"));
     } else {
       byId("fab-name").textContent=chosen.label;
       copies.replaceChildren();
-      chosen.occurrences.forEach((occ,n)=>copies.append(new Option("Instance "+(n+1)+" of "+chosen.occurrences.length,n)));
+      chosen.occurrences.forEach((occ,n)=>copies.append(new Option(occ.label || "Instance "+(n+1)+" of "+chosen.occurrences.length,n)));
       if(chosen.occurrences.length>1) copies.append(new Option("All "+chosen.occurrences.length+" instances","all"));
       copies.value=String(copy);
       const count=chosen.occurrences.length;
       let text=count+" saved "+(count===1?"instance":"instances")+". ";
       if(chosen.system===6) text+="This is the CAD ground reference.";
       else if(!chosen.native) text+="This embedded "+(chosen.kind==="assembly"?"subassembly":"body")+" is supplied in the original controller-board STEP.";
-      else text+="Native "+(chosen.kind==="assembly"?"subassembly":"part")+" in the saved v4 configuration.";
+      else if (!historical && chosen.name==="TOF200C") text+="The CAD places two forward-facing units at the same height and two along each side. Instance names describe their CAD locations.";
+      else if (!historical && ["Jaws","Gripper_body.step","Servo_rack"].includes(chosen.name)) text+="Team-confirmed installed gripper component. The separate STEP matches the v5 package.";
+      else text+="Native "+(chosen.kind==="assembly"?"subassembly":"part")+" in the saved "+revision+" configuration.";
       if(mode==="locate") text+=" The selection is drawn through the pale surrounding parts.";
       summary.textContent=text;
       native.hidden=false;
       native.querySelector("code").textContent=copy==="all" ? chosen.occurrences.map(o=>o.path).join("\n") : chosen.occurrences[copy].path;
+      if(copy!=="all" && chosen.occurrences[copy].originMm) {
+        const [x,y,z]=chosen.occurrences[copy].originMm;
+        coordinates.textContent="CAD origin (mm) · X "+x+" / Y "+y+" / Z "+z+". +X is right, +Y is up, −Z faces front.";
+        coordinates.hidden=false;
+      }
       for(const file of chosen.originals) {
         const ext=file.split(".").pop().toUpperCase();
         const label=file===chosen.native?"Original "+ext+" ↓":chosen.native?"Source "+ext+" ↓":"Parent "+ext+" ↓";
-        const link=fileLink("fabrication/cad/"+encodeURIComponent(file),label);
+        const link=fileLink(historical ? "fabrication/cad/"+encodeURIComponent(file) : index.files[file].href,label);
         link.title=file;links.append(link);
       }
       const exported=document.createElement("button");
@@ -109,9 +148,9 @@
       exported.title="Original selected meshes, materials and saved placements in metres.";
       exported.addEventListener("click",()=> {
         try {
-          const blob=globalThis.R6FabricationGLB(sourceFile,selectionNodes(),index.modelSha256);
+          const blob=globalThis.R6FabricationGLB(sourceFile,selectionNodes(),index.modelSha256,meshURL,revision);
           const href=URL.createObjectURL(blob), link=document.createElement("a");
-          link.href=href;link.download="r6-v4-"+chosen.id+"-"+(copy==="all"?"all":"instance-"+(copy+1))+".glb";
+          link.href=href;link.download="r6-"+revision+"-"+chosen.id+"-"+(copy==="all"?"all":"instance-"+(copy+1))+".glb";
           document.body.append(link);link.click();link.remove();
           setTimeout(()=>URL.revokeObjectURL(href),30000);
         } catch(error) {
@@ -204,9 +243,17 @@
   isolate.addEventListener("click",()=>selectPart(chosen,copy,"isolate"));
   locate.addEventListener("click",()=>selectPart(chosen,copy,"locate"));
   slide.addEventListener("input",()=>{percent=Number(slide.value);redraw();});
+  if(!historical) {
+    const byName=new Map(index.groups.map(group=>[group.name,group]));
+    for(const button of byId("installed-spots").querySelectorAll("[data-spot]")) {
+      const group=byName.get(button.dataset.spot);
+      if(!group) throw Error("The v5 catalogue is missing "+button.dataset.spot);
+      button.addEventListener("click",()=>selectPart(group,button.hasAttribute("data-all")?"all":0,"locate",true));
+    }
+  }
   for(const link of document.querySelectorAll("[data-fab-part]")) link.addEventListener("click",event=>{
     if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
-    event.preventDefault();selectPart(groups.get(link.dataset.fabPart)||null,0,"isolate",true);
+    event.preventDefault();selectPart(groups.get(link.dataset.fabPart)||null,0,link.hasAttribute("data-locate")?"locate":"isolate",true);
     byId("assembly").scrollIntoView({block:"start"});
   });
   const rows=Array.from(document.querySelectorAll(".source-table tbody tr")),fileFilter=byId("fab-file-search");
@@ -219,6 +266,10 @@
   function reveal() {
     const id=location.hash.slice(1);
     if(!id) return;
+    if(id==="v4-workbench" && !historical) {
+      location.assign("?cad=v4#assembly");
+      return;
+    }
     const target=document.getElementById(id);
     if(!target) return;
     for(let element=target;element;element=element.parentElement) if(element.tagName==="DETAILS") element.open=true;

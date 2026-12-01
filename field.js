@@ -20,7 +20,10 @@
     {name:"Red-end slope", x1:ramp.x0, x2:ramp.x1, y1:ramp.innerY, y2:layout.width, elevation:[0,ramp.rise]},
     {name:"Level deck", x1:ramp.x1, x2:ramp.x2, y1:ramp.innerY, y2:layout.width, elevation:[ramp.rise,ramp.rise]},
     {name:"Blue-end slope", x1:ramp.x2, x2:ramp.x3, y1:ramp.innerY, y2:layout.width, elevation:[ramp.rise,0]},
-    ...layout.baskets.map(b => ({...b, name: {"红框":"Red basket","蓝框":"Blue basket"}[b.name]}))
+    ...layout.baskets.map(b => ({...b, name: {"红框":"Red basket","蓝框":"Blue basket"}[b.name]})),
+    ...layout.starts.map((box, i) => ({...box, name: i ? "Blue starting box" : "Red starting box", note: "Measured to the inside edge of 26 mm tape."})),
+    {name:"Guardrail", x1:ramp.x0, x2:ramp.x3, y1:layout.rail.y1, y2:layout.rail.y2, note:"The bar stands about 90 mm high with 75 mm clear beneath it. Four posts beside the baskets were measured."},
+    ...[0,layout.length].map((x, i) => ({name:i ? "Blue low goal" : "Red low goal", x1:x, x2:x, ...layout.lowGoal, note:"128 mm opening in the end wall. Its center is known to within 5 mm."}))
   ];
   let selected = vive.poses.find(pose => pose.point === "V" && pose.yawDeg === 270) || vive.poses[0];
   let mapHits = [], featureHits = [], trace = null, rows = [], cursor = 0, plot = null, animation = null;
@@ -155,22 +158,23 @@
       ctx.strokeStyle = "#354e32";
       ctx.lineWidth = 2;
       ctx.setLineDash([4,3]);
-      ctx.strokeRect(ext.left,ext.top,ext.right-ext.left,ext.bottom-ext.top);
+      ctx.strokeRect(ext.left,ext.top,Math.max(3,ext.right-ext.left),ext.bottom-ext.top);
       ctx.setLineDash([]);
     }
     ctx.restore();
     ctx.strokeStyle = "#6b8085";
     ctx.strokeRect(X(0), Y(layout.width), layout.length * scale, layout.width * scale);
     if (el("photo-layout").checked) {
-      const {starts, gap} = layout.estimated;
       ctx.save();
       ctx.setLineDash([6,4]);
       ctx.strokeStyle = "#864a28";
       ctx.lineWidth = 1.6;
-      for (const zone of starts) {
+      for (const zone of layout.starts) {
         ctx.strokeRect(X(zone.x1), Y(zone.y2), (zone.x2-zone.x1)*scale, (zone.y2-zone.y1)*scale);
       }
-      line(ctx, X(gap.x1), Y(gap.y), X(gap.x2), Y(gap.y), "#864a28", 4);
+      for (const x of [0,layout.length]) line(ctx,X(x),Y(layout.lowGoal.y1),X(x),Y(layout.lowGoal.y2),"#ad521e",5);
+      line(ctx,X(ramp.x0),Y(layout.rail.y2),X(ramp.x3),Y(layout.rail.y2),"#64503f",2);
+      for (const post of layout.rail.posts) box(post.x1,layout.rail.y1,post.x2,layout.rail.y2,"#433728");
       ctx.restore();
     }
     mapHits = vive.poses.map(pose => ({pose, x: X(pose.x), y: Y(pose.y)}));
@@ -252,6 +256,7 @@
       " m. Coordinates run from x = " + f.x1.toFixed(3) + " to " + f.x2.toFixed(3) +
       " m and y = " + f.y1.toFixed(3) + " to " + f.y2.toFixed(3) + " m.";
     if (f.elevation) description += " Elevation along +x runs from " + f.elevation[0].toFixed(2) + " to " + f.elevation[1].toFixed(2) + " m.";
+    if (f.note) description += " " + f.note;
     el("feature-detail").textContent = description;
     drawMap();
   }

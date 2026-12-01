@@ -7,23 +7,29 @@
   <meta name="theme-color" content="#edf2ec">
   <title>Electronics and control · Affordarium</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="home.css">
-  <link rel="stylesheet" href="electronics.css">
-  <script src="electronics.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=72d7d4833965">
+  <link rel="stylesheet" href="home.css?v=dc0c61e9a148">
+  <link rel="stylesheet" href="electronics.css?v=262df9d2b241">
+  <script src="electronics.js?v=9e9c7761a8c3" defer></script>
 </head>
 <body class="electronics-page">
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="sitebar project-nav"><div class="wrap bar-inner">
   <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
   <nav class="main-links" aria-label="Project navigation">
-    <a href="index.html">Overview</a><a href="development.html">Development</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+    <a href="index.html">Overview</a>
+    <details class="robot-nav"><summary>Robot systems</summary><div>
+      <a href="fabrication.html">Design and fabrication</a><a href="electronics.html" aria-current="page">Electronics and control</a>
+      <a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a>
+    </div></details>
+    <a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
   <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html">Overview</a><a href="development.html">Development</a><a href="development.html#build-journal">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+    <a href="index.html">Overview</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html" aria-current="page">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
+<script defer src="navigation.js?v=f9c3db999e9b"></script>
 
   <main id="content">
     <section class="electro-cover" aria-labelledby="cover-title">
@@ -77,6 +83,7 @@
         </article>
         <article id="camera" class="board" aria-labelledby="camera-title">
           <h3 id="camera-title">Gripper camera</h3>
+          <p>Follow a field exposure through the camera and the wired target report, then see how navigation interprets a box. <a href="#camera-path">Follow frame 19176</a>.</p>
           <p class="role">ESP32S3-CAM N8R8 <span lang="zh-Hans">夹爪根部相机</span></p>
           <p>Tilts with the gripper and sends a target box and white-pixel count from the same exposure.</p>
           <figure class="guide-figure board-portrait">
@@ -101,6 +108,19 @@
           </details>
         </article>
       </div>
+    </section>
+
+    <section class="wrap exposure-path" id="camera-path" aria-labelledby="camera-path-title">
+      <h2 id="camera-path-title">From pixels to a steering decision</h2>
+      <div class="exposure-path-grid">
+        <a class="exposure-original" href="vision.html?frame=2026-11-30-19176#explorer"><img src="vision/frames/2026-11-30-19176.jpg" width="240" height="240" loading="lazy" alt="Gripper camera exposure 19176 showing the white cube on the competition floor."><span>Open field frame #19176 ↗</span></a>
+        <ol>
+          <li><strong>Camera exposure</strong><p>With the cube measured 330 mm forward and 35 mm to the car’s left, the gripper camera captured this 240 × 240 image.</p></li>
+          <li><strong>Wired target report</strong><p>The on-car rule recorded zero candidates. The controller had no detected cube box for this exposure.</p></li>
+          <li><strong>Navigation replay</strong><p>When we supplied the hand-labeled box offline, the controller’s conversion placed the cube 406 mm forward and 31 mm to the right. The sign of that lateral error explained why this case needed a physical side check.</p></li>
+        </ol>
+      </div>
+      <div class="resource-links"><a href="development.html#camera-handedness">Read the debugging journal</a><a href="vision.html#camera-fit">Explore the camera geometry</a><a href="vision.html#model-check">Compare the host models</a></div>
     </section>
 
     <section class="connection-band" id="i2c" aria-labelledby="i2c-title">
@@ -163,6 +183,7 @@
         <div class="installed-systems">
           <section id="range" class="system" aria-labelledby="range-title">
             <h2 id="range-title">Six range sensors</h2>
+            <p>Two beams face forward. The other four look sideways from the front and rear of each flank. Their placement on the <a href="fabrication.html?cad=v5&amp;part=tof200c-range-sensor-fe419d2&amp;instance=all&amp;view=locate#assembly">v5 assembly</a> explains which wheel and bracket sits beside each beam. <a href="field-replay/?t=37">Read all six during a real strafe</a>.</p>
             <p class="system-intro">Two time-of-flight sensors face forward. Two on each flank measure the walls beside the wheels.</p>
             <figure class="guide-figure range-pair">
               <a href="media/photos/camera-front.jpg"><img src="hardware-guide/forward-ranging.jpg" alt="Two small TOF200C modules face forward from separate black mounts below the camera." width="900" height="264" loading="lazy"></a>
@@ -178,6 +199,7 @@
           </section>
           <section id="drive" class="system" aria-labelledby="drive-title">
             <h2 id="drive-title">Motor drive</h2>
+            <p>At 37 seconds into the field log, the four requested speeds are +1.25, −1.25, −1.25 and +1.25 rev/s, in front-left, front-right, rear-left, rear-right order. <a href="field-replay/?t=37">See the matching encoder feedback</a>.</p>
             <p class="system-intro">Four MG513 geared motors turn four mecanum wheels. One D24A board powers all four, and each wheel has its own magnetic encoder.</p>
             <figure class="guide-figure drive-plate">
               <a href="media/photos/drive-bench.jpg"><img src="media/photos/drive-bench.jpg" alt="Four wheel and gearmotor assemblies arranged around the D24A driver with their encoder cables connected." width="1920" height="1440" loading="lazy"></a>

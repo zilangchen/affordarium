@@ -1,5 +1,205 @@
 {
   "films": {
+    "story": {
+      "file": "r6-story.mp4",
+      "poster": "r6-story.jpg",
+      "captions": "r6-story.vtt",
+      "chapterTrack": "r6-story.chapters.vtt",
+      "fps": 24,
+      "durationSeconds": 60,
+      "posterSeconds": 1.125,
+      "chapters": [
+        {
+          "id": "opening",
+          "title": "From the workshop to the field",
+          "startSeconds": 0,
+          "endSeconds": 6,
+          "sourceIds": [
+            "fieldFootage"
+          ]
+        },
+        {
+          "id": "decks",
+          "title": "Inside the v5 chassis",
+          "startSeconds": 6,
+          "endSeconds": 12,
+          "sourceIds": [
+            "currentCAD"
+          ]
+        },
+        {
+          "id": "drive",
+          "title": "How does it move sideways?",
+          "startSeconds": 12,
+          "endSeconds": 21,
+          "sourceIds": [
+            "manualRun"
+          ]
+        },
+        {
+          "id": "vive",
+          "title": "How accurately can it locate itself?",
+          "startSeconds": 21,
+          "endSeconds": 28,
+          "sourceIds": [
+            "vive"
+          ]
+        },
+        {
+          "id": "camera",
+          "title": "What does the camera see?",
+          "startSeconds": 28,
+          "endSeconds": 36,
+          "sourceIds": [
+            "eveningCamera"
+          ]
+        },
+        {
+          "id": "pickup",
+          "title": "Did it lift the cube?",
+          "startSeconds": 36,
+          "endSeconds": 52,
+          "sourceIds": [
+            "pilot"
+          ]
+        },
+        {
+          "id": "closing",
+          "title": "The next field recording",
+          "startSeconds": 52,
+          "endSeconds": 60,
+          "sourceIds": [
+            "fieldFootage"
+          ]
+        }
+      ],
+      "qa": [
+        {
+          "question": "How does it move sideways?",
+          "answer": "During this manual strafe, the two diagonal wheel pairs turned in opposite directions. The phone export preserves all four targets and all four encoder speeds.",
+          "startSeconds": 12,
+          "endSeconds": 21,
+          "sourceIds": [
+            "manualRun"
+          ]
+        },
+        {
+          "question": "How accurately can it locate itself?",
+          "answer": "In the stationary survey, the largest error over the six reserved poses was 4.92 cm across the chassis center and two receivers.",
+          "startSeconds": 21,
+          "endSeconds": 28,
+          "sourceIds": [
+            "vive"
+          ]
+        },
+        {
+          "question": "What does the camera see?",
+          "answer": "The original rule missed the cube in six development frames that included a white beacon. On exposure 30752 its recorded main box covers the distractor. The hand label identifies the cube.",
+          "startSeconds": 28,
+          "endSeconds": 36,
+          "sourceIds": [
+            "eveningCamera"
+          ]
+        },
+        {
+          "question": "Did it lift the cube?",
+          "answer": "In this MuJoCo run the jaws started closing at 10.26 s. At the 15.36 s check the designated cube was still held, with its underside 23.17 mm above the floor.",
+          "startSeconds": 36,
+          "endSeconds": 52,
+          "sourceIds": [
+            "pilot"
+          ]
+        }
+      ],
+      "narration": {
+        "voice": "af_heart",
+        "language": "English",
+        "model": "Kokoro-82M v1.0",
+        "modelCard": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "license": "Apache-2.0",
+        "artifacts": {
+          "onnx/model_quantized.onnx": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+          "tokenizer.json": "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34",
+          "voices/af_heart.bin": "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b"
+        },
+        "masterSha256": "edb6de35c9d7e5c8d7c4e78fe3aab6846ebf737f1018b9e9b0400672f77b9aa0",
+        "cues": [
+          {
+            "start": 0.09,
+            "end": 4.674916666666666,
+            "caption": "We built Affordarium to explore how a low-cost robot can find and lift a cube.",
+            "tempo": 1.0
+          },
+          {
+            "start": 6.09,
+            "end": 10.9255,
+            "caption": "Four mecanum wheels carry three black acrylic decks. The camera rides on the gripper.",
+            "tempo": 1.0
+          },
+          {
+            "start": 12.09,
+            "end": 15.361208333333334,
+            "caption": "How does it move sideways? The diagonal wheels turn together.",
+            "tempo": 1.0
+          },
+          {
+            "start": 16.59,
+            "end": 20.287791666666667,
+            "caption": "These are the encoder readings from one real, manually driven run.",
+            "tempo": 1.0
+          },
+          {
+            "start": 21.09,
+            "end": 22.979291666666665,
+            "caption": "How accurately can it locate itself?",
+            "tempo": 1.0
+          },
+          {
+            "start": 24.09,
+            "end": 27.906041666666667,
+            "caption": "Across six held-out poses, the largest error was just under five centimeters.",
+            "tempo": 1.2231
+          },
+          {
+            "start": 28.09,
+            "end": 31.073041666666665,
+            "caption": "What does the camera see? A white cube beside a beacon.",
+            "tempo": 1.0
+          },
+          {
+            "start": 32.09,
+            "end": 34.993375,
+            "caption": "In six such frames, the original rule missed the cube.",
+            "tempo": 1.0
+          },
+          {
+            "start": 36.09,
+            "end": 40.90354166666667,
+            "caption": "Can the robot lift what it sees? In simulation, a small vision model guides the approach.",
+            "tempo": 1.0924
+          },
+          {
+            "start": 42.09,
+            "end": 45.118125,
+            "caption": "The jaws start closing just over ten seconds into the run.",
+            "tempo": 1.0
+          },
+          {
+            "start": 47.59,
+            "end": 51.32033333333333,
+            "caption": "After settling, the cube clears the floor by twenty-three millimeters.",
+            "tempo": 1.0
+          },
+          {
+            "start": 52.39,
+            "end": 58.687416666666664,
+            "caption": "Our next field check pairs a clear view of the cube in the jaws with the camera and sensor readings from that same run.",
+            "tempo": 1.0
+          }
+        ],
+        "captionCues": 12
+      }
+    },
     "diagnostic": {
       "file": "r6-host-pickup.mp4",
       "poster": "r6-host-pickup.jpg",
@@ -58,173 +258,64 @@
       "posterSeconds": 13,
       "chapterTrack": "r6-host-pickup.chapters.vtt",
       "audio": "Offline synthesized English narration, macOS Samantha"
-    },
-    "story": {
-      "file": "r6-story.mp4",
-      "poster": "r6-story.jpg",
-      "captions": "r6-story.vtt",
-      "durationSeconds": 60,
-      "fps": 24,
-      "chapters": [
-        {
-          "id": "opening",
-          "title": "From bench to field",
-          "startSeconds": 0,
-          "endSeconds": 5,
-          "sourceIds": [
-            "photoFinishedCAD",
-            "fieldFootage"
-          ],
-          "openingCadSeconds": 1.25,
-          "sourceWindowSeconds": [
-            1.25,
-            5
-          ]
-        },
-        {
-          "id": "decks",
-          "title": "Three black acrylic decks",
-          "startSeconds": 5,
-          "endSeconds": 8.5,
-          "sourceIds": [
-            "acrylicCAD"
-          ]
-        },
-        {
-          "id": "gripper",
-          "title": "Three installed gripper parts",
-          "startSeconds": 8.5,
-          "endSeconds": 12,
-          "sourceIds": [
-            "gripperCAD"
-          ]
-        },
-        {
-          "id": "field",
-          "title": "Field localization",
-          "startSeconds": 12,
-          "endSeconds": 17,
-          "sourceIds": [
-            "fieldFootage"
-          ],
-          "sourceLocalDate": "2026-11-29",
-          "dateSource": "supplied recording's QuickTime content date",
-          "sourceWindowSeconds": [
-            5.3,
-            10.3
-          ]
-        },
-        {
-          "id": "vive",
-          "title": "How accurately did Vive locate R6?",
-          "startSeconds": 17,
-          "endSeconds": 26,
-          "sourceIds": [
-            "vive"
-          ]
-        },
-        {
-          "id": "camera",
-          "title": "Can the camera see the cube?",
-          "startSeconds": 26,
-          "endSeconds": 33,
-          "sourceIds": [
-            "fieldCamera"
-          ]
-        },
-        {
-          "id": "tof",
-          "title": "Can weak returns look like a near wall?",
-          "startSeconds": 33,
-          "endSeconds": 40,
-          "sourceIds": [
-            "tof"
-          ]
-        },
-        {
-          "id": "pickup",
-          "title": "Did the cube lift?",
-          "startSeconds": 40,
-          "endSeconds": 55,
-          "sourceIds": [
-            "simulation"
-          ]
-        },
-        {
-          "id": "closing",
-          "title": "The next hardware check",
-          "startSeconds": 55,
-          "endSeconds": 60,
-          "sourceIds": [
-            "fieldFootage"
-          ],
-          "sourceWindowSeconds": [
-            12.03,
-            16.13
-          ],
-          "closingHoldSeconds": 0.9
-        }
-      ],
-      "qa": [
-        {
-          "question": "How accurately did Vive locate R6?",
-          "answer": "Six held-out static poses had a maximum position error of 4.92 cm against a 5.00 cm limit.",
-          "startSeconds": 17,
-          "endSeconds": 26,
-          "sourceIds": [
-            "vive"
-          ]
-        },
-        {
-          "question": "Can the camera see the cube?",
-          "answer": "The reviewed box and offline INT8 box have 0.970 IoU on fitted field exposure #30390.",
-          "startSeconds": 26,
-          "endSeconds": 33,
-          "sourceIds": [
-            "fieldCamera"
-          ]
-        },
-        {
-          "question": "Can a weak return look like a near wall?",
-          "answer": "An offline rule removed 131 of 131 false-near claims on the formal captures and retained 1,036 of 1,039 known near-board returns.",
-          "startSeconds": 33,
-          "endSeconds": 40,
-          "sourceIds": [
-            "tof"
-          ]
-        },
-        {
-          "question": "Did the cube lift?",
-          "answer": "The simulated referee saw a 25.4 mm lift. The controller stopped with an unknown payload and zero confirmed grasps.",
-          "startSeconds": 40,
-          "endSeconds": 55,
-          "sourceIds": [
-            "simulation"
-          ]
-        }
-      ],
-      "posterSeconds": 0.5,
-      "chapterTrack": "r6-story.chapters.vtt",
-      "posterSourceIds": [
-        "photoFinishedCAD"
-      ],
-      "narration": {
-        "voice": "af_heart",
-        "language": "en-US",
-        "model": "Kokoro-82M v1.0",
-        "modelCard": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
-        "license": "Apache-2.0",
-        "masterSha256": "4d5d5b8f31463443acd8b7bbad35a4cf997a0b9ad585252dcfd47db7ce544d34",
-        "captionCues": 15,
-        "levels": {
-          "integratedLUFS": -18.02,
-          "truePeakDBTP": -1.97,
-          "loudnessRangeLU": 3.0
-        }
-      }
     }
   },
   "sources": {
+    "fieldFootage": {
+      "originalSHA256": {
+        "2503_raw.MP4": "3f92ec59dab8a858fa311815eb9317b75dd1ef3e7694050c8303a824cc3841a1",
+        "IMG_1597.MOV": "117b88040aec7c470dd8fc96c976be7f0560e0f0595a42c046539ac6cf99b180",
+        "IMG_1248.MOV": "8e207da6150180bb51e6a743415f4aed49cfac19547ca2488f1fba0f325c0082"
+      },
+      "windows": [
+        [
+          "2503_raw.MP4",
+          13.5,
+          19.5
+        ],
+        [
+          "IMG_1248.MOV",
+          6,
+          10
+        ],
+        [
+          "IMG_1597.MOV",
+          0.35,
+          4.35
+        ]
+      ]
+    },
+    "currentCAD": {
+      "publicPath": "vehicle-v5/assembly.jpg",
+      "sha256": "a1599ddb7dfb729b06d80005381257046b15a6eecca9447a3a6f289a239b1ae6"
+    },
+    "manualRun": {
+      "publicPath": "field-replay/telemetry.json",
+      "sha256": "8f8c13af4eb050aa07d801283e41cbc8917ed66fd919033c090850eeb3199112",
+      "seconds": [
+        31,
+        40
+      ]
+    },
+    "vive": {
+      "source": "28 November field survey, 16 fit and six validation poses",
+      "teamRevision": "edf4ff9225e3e5f438924ea4883a2ef062e60ef0"
+    },
+    "eveningCamera": {
+      "publicPath": "vision/frames/2026-12-01-30752.png",
+      "sha256": "5ce934d48a2c5f655807116214ad61156b85a8690a600317343a4e77b1be0b6d",
+      "teamRevision": "da81ae0eb8a26b3ac66f4e87c666b3df22d28785",
+      "frame": 30752
+    },
+    "pilot": {
+      "publicPath": "experiments/pickup-pilot/pickup.mp4",
+      "sha256": "c73d80bbe36c8e87ef9d76101f91d09c5e3d49786ec8619988483d53ed51037f",
+      "seconds": [
+        0,
+        16
+      ],
+      "source": "experiments/pickup-pilot/source.json"
+    },
     "simulation": {
       "kind": "host simulation / standard center station",
       "commit": "7c49d29035361f1779d95f764d9d93dff86b72c8",
@@ -368,270 +459,17 @@
         "6.50–12.50 s plays source 5.00–6.20 s at 0.20×.",
         "12.50–15.00 s holds the terminal 6.20 s shutter."
       ]
-    },
-    "fieldCamera": {
-      "kind": "real field exposure and offline INT8 comparison",
-      "frame": "2026-11-28-30390",
-      "cohort": "fitted",
-      "reviewedBox": [
-        150,
-        151,
-        191,
-        196
-      ],
-      "predictedBox": [
-        150.0,
-        151.07142857142856,
-        191.25,
-        195.0
-      ],
-      "iou": 0.9704142011834325,
-      "jpegSha256": "cf49bfd9c5871e1597ae179fdfa5940392af95cb68cd567c4d938923ad72a8b4",
-      "rawSha256": "4e6e9685f1d0f6d942a9d01d6d7a11d52302d28fc4023d23f0274657b922f4ae",
-      "archiveCommit": "dac2457e90252f6183ebe4443be1ac0ffe37195f",
-      "scoreCommit": "315cf7bbeb3144f218d01bc56aefb52ac57ccba2",
-      "reviewedArchive": "docs/integration/evidence/r6-camera-field-20261128/field-reviewed.zip",
-      "scoresFile": "docs/integration/evidence/r6-pico-combined-20261128/gallery/scores.csv"
-    },
-    "tof": {
-      "kind": "Nov 29 parked measurements / offline rule replay",
-      "folder": "results/2026-11-29_r6_tof_return",
-      "files": {
-        "front.json.gz": "fcd452ba99fd1b7faa968bae0c6825a308d3667cc3ae3535c312f8550ed27bcf",
-        "left.json.gz": "00c9d78bf3570db016d17019ee834d189c0442ed4c5ad8feba5bf25afe37c81d",
-        "right.json.gz": "26adfd80c19845ec6dcc7147998a5ff56d0eee9f148146861be19cfd0b214c93"
-      },
-      "windowsSha256": "1f7f8294b7bd4b8d154a61c636d46229f3c1d3062393f5e5d56709b94b262288",
-      "replaySha256": "62d159ddefbe96709731761e685ea79466d5471b6d0a2a615fb3023eda1b1108",
-      "nearRetained": 1036,
-      "nearTotal": 1039,
-      "falseNearBefore": 131,
-      "falseNearAfter": 0,
-      "frontLeftCorrectedMediansMm": {
-        "60": 55.0,
-        "150": 146.0,
-        "300": 303.5,
-        "400": 394.0,
-        "600": 546.0,
-        "removed": 220.0
-      }
-    },
-    "vive": {
-      "file": "results/2026-11-28_r6_vive_field_fit/vive-fit-1795917232292.json",
-      "sha256": "9312d196b2c43b67c62288d3fbc0d28b627cb953dd2fb94469a7a284fa5023e4",
-      "sourceSha256": "d7c630b22ca33a723213373869b1757dad7a9530aab780c7035f1dbe935dc371",
-      "metrics": {
-        "positionMaxM": 0.04920154533937175,
-        "bodyPositionMaxM": 0.04868341658903013,
-        "receiverMaxM": 0.04920154533937175,
-        "yawMaxDeg": 2.0743539929984536,
-        "baselineMaxM": 0.005381711478004342,
-        "yawMaxRad": 0.036204307029714416,
-        "fitPositionMaxM": 0.015893860175888008,
-        "fitYawMaxDeg": 2.0743539929984536,
-        "fitGroups": 16,
-        "fitSamples": 80,
-        "validationPositionMaxM": 0.04920154533937175,
-        "validationYawMaxDeg": 1.799023383828569,
-        "validationGroups": 6,
-        "validationSamples": 30,
-        "normalCondition": 31.337726915104536,
-        "iterations": 3,
-        "baselineM": 0.23268538330372912
-      },
-      "scope": "Static planar H and receiver offsets only. Tolerances are acceptance targets; sync and dynamic gates remain unqualified."
-    },
-    "fieldFootage": {
-      "sha256": "4e679ffbe0d9a80961ec9cd5910ee8a7c25472737e4978fddf07afef5417ed29",
-      "shots": [
-        {
-          "clip": "IMG_1248.MOV",
-          "sourceSha256": "8e207da6150180bb51e6a743415f4aed49cfac19547ca2488f1fba0f325c0082",
-          "inSeconds": 6.0,
-          "clipContentCreatedAt": "2026-11-23T21:10:16-05:00",
-          "clipContainerCreatedAt": "2026-11-24T02:10:16.000000Z",
-          "seconds": 5.0,
-          "still": "bench-side.jpg",
-          "stillSha256": "2809fa61701c2146a657c02994e00542d64c4f64f00f3f1952f0abda35e2d788",
-          "stillCapturedLocal": "2026:11:23 22:06:13"
-        },
-        {
-          "clip": "2503_raw.MP4",
-          "sourceSha256": "3f92ec59dab8a858fa311815eb9317b75dd1ef3e7694050c8303a824cc3841a1",
-          "inSeconds": 13.5,
-          "clipContentCreatedAt": "2026-11-29T04:01:51-05:00",
-          "clipContainerCreatedAt": "2026-11-30T04:45:49.000000Z",
-          "seconds": 7.0,
-          "still": "field-phone.jpg",
-          "stillSha256": "10b164d5c130c5135c151c07ae0d6575c139633ea22bd1fb4ca78ca8f2235f4e",
-          "stillCapturedLocal": "2026:11:28 16:28:00"
-        },
-        {
-          "clip": "IMG_1597.MOV",
-          "sourceSha256": "117b88040aec7c470dd8fc96c976be7f0560e0f0595a42c046539ac6cf99b180",
-          "inSeconds": 0.35,
-          "clipContentCreatedAt": "2026-11-29T14:47:29-05:00",
-          "clipContainerCreatedAt": "2026-11-29T19:47:29.000000Z",
-          "seconds": 4.2,
-          "still": "camera-front.jpg",
-          "stillSha256": "14dd4cda88b404a41641ae5c5942ff9a10a020a9bcb5ecfb82317dbc4b5e55d5",
-          "stillCapturedLocal": "2026:11:29 16:46:47"
-        }
-      ],
-      "openingCaptureLocal": "2026-11-23T21:10:16-05:00",
-      "phoneContentCreatedAt": "2026-11-29T04:01:51-05:00",
-      "phoneDateSource": "2503_raw.MP4 · com.apple.quicktime.creationdate",
-      "phoneDateScope": "Content date in the supplied file. The phone in frame shows 21:33 without a calendar date.",
-      "crop": "Left 696 x 914 live footage panel; source runs at real time."
-    },
-    "bench-side": {
-      "source": "IMG_1251.HEIC",
-      "capturedLocal": "2026:11:23 22:06:13",
-      "sourceSha256": "ddbf5a4526b76c7669c62065ff67747ce6c7334da856e6297058eea02c5ae461",
-      "sha256": "2809fa61701c2146a657c02994e00542d64c4f64f00f3f1952f0abda35e2d788",
-      "caption": "Side view of the assembled chassis, jaws and mecanum wheels."
-    },
-    "field-layout": {
-      "source": "IMG_1580.HEIC",
-      "capturedLocal": "2026:11:28 17:06:08",
-      "sourceSha256": "333f68ff855e369b3e9b753a8fb51cd57a776a1c5976e4d4d16b646bf0e5edcb",
-      "sha256": "b088835b8f8f13df4f5a7aa9ce6a9f4efcf9c5dd33f1e07f4a844062826ace92",
-      "caption": "The vehicle and a loose cube inside the marked field."
-    },
-    "field-corner": {
-      "source": "IMG_1596.HEIC",
-      "capturedLocal": "2026:11:29 14:47:23",
-      "sourceSha256": "eb5a2a4b8fdc61c2af479fc49ffd387a85a58e250c505c96d1b1213707f161fb",
-      "sha256": "93b07c5c7e34add3bc128e36c6c140fc3907729570b254c750b8ab649d87b67f",
-      "caption": "The vehicle beside a wooden field boundary."
-    },
-    "camera-front": {
-      "source": "IMG_1599.HEIC",
-      "capturedLocal": "2026:11:29 16:46:47",
-      "sourceSha256": "8c2886134162ec8b175b85e335ce735b79065d9220c7afec093b6f6a1c52db56",
-      "sha256": "14dd4cda88b404a41641ae5c5942ff9a10a020a9bcb5ecfb82317dbc4b5e55d5",
-      "caption": "The camera board mounted at the front of the vehicle."
-    },
-    "photoFinishedCAD": {
-      "manifest": "docs/media/vehicle/photo-finish.json",
-      "manifestSha256": "8147582ec722835ea1faf9cb15e3fab43b612f765c613e3aad0ba2dcddb22bdc",
-      "poster": "docs/media/vehicle/r6-v4-color.jpg",
-      "posterSha256": "8c4113a1b5481386ef27848225fac7572e11b9aa70c08ba04af0842e9b76aa35",
-      "modelSha256": "ba86719beef369886a8103f1e11e5b0eb440f6c42fe8901f2c57f8b6c79e6675",
-      "sourceArchiveSha256": "31f2114fcde036e7b455adbcf84da2d7615394b36888a7bc9cf16fa80068934d"
-    },
-    "acrylicCAD": {
-      "manifest": "docs/media/vehicle/black-acrylic-cover.json",
-      "sha256": "800f1426c4eee5049d01c131805d7f2bb5a046acbfc3ee3232fea78f12f77710",
-      "files": {
-        "black-acrylic-cover.jpg": "b5709b9b47ea987516d089b2174c0f8e0fef907ed74c95653a6ecec8e677a612",
-        "black-acrylic-detail.jpg": "8495c98c9b85aad929804894d2f34100a9b1ffd82e17e6b931a18a0829875c68"
-      },
-      "materialSource": "Team confirmation: final laser-cut base and decks use 1/8-inch black acrylic.",
-      "materialScope": {
-        "base1-1@Mecanum Robot Assembly": {
-          "mesh": "4ad7903b42e59408",
-          "cadThicknessMm": 3.1750015914440155
-        },
-        "base2-2@Mecanum Robot Assembly": {
-          "mesh": "85644e30ef7aa035",
-          "cadThicknessMm": 3.17499996162951
-        },
-        "base3-2@Mecanum Robot Assembly": {
-          "mesh": "1929141d9594e00b",
-          "cadThicknessMm": 3.1750015914440155
-        }
-      }
-    },
-    "gripperCAD": {
-      "manifest": "docs/media/gripper/gripper.json",
-      "sha256": "7fdc0464ebfd26ce92de904bfba5dca13f78092dbd85165b6d206c4fb24fc768",
-      "commit": "6b32170b27955b439d02a9a0aaf1d61005ce1c79",
-      "parts": {
-        "Jaws": {
-          "sourceSha256": "c9d53ea61d8aa706e7bfd4e9d4c56ff69677aabbfbfd4873b78d953a29e3c105",
-          "boundsMeters": [
-            [
-              -0.04798836633563042,
-              -0.018811676651239395,
-              -0.03500000014901161
-            ],
-            [
-              0.04798836633563042,
-              0.0684484988451004,
-              0.0
-            ]
-          ],
-          "solidCount": 2,
-          "triangles": 1532,
-          "maxSourceVertexErrorMeters": 2.7287727896680418e-09
-        },
-        "Gripper_body": {
-          "sourceSha256": "795a79fe7a387a26e4c84036d6c69c40d1918c95bffec0e909c74837e35f9c97",
-          "boundsMeters": [
-            [
-              -0.05149857699871063,
-              -0.048569899052381516,
-              -0.009079886600375175
-            ],
-            [
-              0.05149857699871063,
-              -0.006519578862935305,
-              0.011719903908669949
-            ]
-          ],
-          "solidCount": 1,
-          "triangles": 2758,
-          "maxSourceVertexErrorMeters": 2.2297382001393978e-09
-        },
-        "Servo_rack": {
-          "sourceSha256": "8bf438957243404c9f1e8ac52e5aa65452164b96fc6f8111743a3818b681592f",
-          "boundsMeters": [
-            [
-              -0.01507666613906622,
-              -0.03787500038743019,
-              -0.059537000954151154
-            ],
-            [
-              0.043923333287239075,
-              -0.009874999523162842,
-              0.056467000395059586
-            ]
-          ],
-          "solidCount": 1,
-          "triangles": 2238,
-          "maxSourceVertexErrorMeters": 2.4871532668041053e-09
-        }
-      },
-      "files": {
-        "Gripper_body.glb": "0b95165c01545f3c61e1577055678743208e07e2bf129d61e4206044ac9ec964",
-        "Jaws.glb": "4e3cec87e6fc17c2120f73487446aced239af76838e871a3fe1429240d22978f",
-        "Servo_rack.glb": "40044ef9f2f054aedf39c8962a3820ace5e54805c1a5b67841bc628891971cbe"
-      }
     }
   },
-  "fieldPresentation": "team motion footage",
-  "audio": "Heart narrates the project film using Kokoro-82M. See the pickup diagnostic entry for its soundtrack.",
-  "generatorFiles": {
-    "tools/sim/showcase/render_story.py": "2727cd542fe04e7605bffc6b4870a5f35a550525d009cbd11eb7ecfb4c8c53db",
-    "tools/sim/showcase/story_art.py": "5ed7e6f65db49cbb774c193ce189d1e849497b05361cc9ce2ae94fec5e0e0bca",
-    "tools/sim/showcase/story_sources.py": "e8fa60cc2155610327374593c2d5151d57f4daba9869dfd58a22e9dcad9cd014",
-    "tools/build/prepare_vision_gallery.py": "9040f56034f89fcff508e70d42c662d30795b82da6bca42833cb522e58d995cd",
-    "site/fonts/InstrumentSans-Regular.ttf": "a22cb26e48fd79bcb01bf2fc92d36785474dce36d9c544ab0a8868c2657c4a87",
-    "site/fonts/InstrumentSans-Bold.ttf": "444f85bf1c4b0e1ce1ca624f6be54bcd832207714ccaf4ea99ee531341683bdf"
-  },
-  "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "audio": "Kokoro Heart narrates the December project film. The archived host diagnostic has its own soundtrack.",
   "files": {
-    "r6-host-pickup.chapters.vtt": "28689d4225085d6e0ee2aa43d7de708ebd339648893a698894a472377d33ee21",
-    "r6-host-pickup.jpg": "249d381ca654a61ea456a2fbaef53e27d00f98610fa568846d4327fcb610406e",
+    "r6-story.mp4": "e661eddb5f96fb8139fc924c373c4d382c67df5c011ad8b1fa6f03d584e57fde",
+    "r6-story.jpg": "f121666c293b3076172993bd6db9b1b625e3da04ab1d44eadc0bfeeb880d833c",
+    "r6-story.vtt": "277b461da40eb08069f2bd97402fcc6792b3e49408f6222f94d5a62dc2832be2",
+    "r6-story.chapters.vtt": "f42dfccf8e3661c70a5419e824a7185eaafea0b9df67a75483a4a7415cab1a28",
     "r6-host-pickup.mp4": "e11a0ee25c01203ae5de05fd00ac6fcaf2d696f8f3010739442cd604c909b07a",
-    "r6-host-pickup.vtt": "0ec96d0f0a34c1b83f2073caf0273efa11ccdfc862d75bf0d9774c46b46a0892",
-    "r6-story.chapters.vtt": "129a254ffcca035043d0f2740c2ecf5ecfdf0a8f6a73d2528712b004715f51a8",
-    "r6-story.jpg": "60d6350ffb09dd4ad6d799df939e191556ac7ba0d37ef60e7b56ff4a375da11e",
-    "r6-story.mp4": "e38cadb95918a636e14212687aa58873f01862072a3c49fcbf4e17ced237ba0f",
-    "r6-story.vtt": "5be3f445885260a5edc78797c2ef96b98e9e62024a45a38902fe421e9b81d238"
-  },
-  "narrationCopiedFrom": {
-    "r6-host-pickup.mp4": "e11a0ee25c01203ae5de05fd00ac6fcaf2d696f8f3010739442cd604c909b07a"
+    "r6-host-pickup.jpg": "249d381ca654a61ea456a2fbaef53e27d00f98610fa568846d4327fcb610406e",
+    "r6-host-pickup.vtt": "fd9612528ea6e4aa39a8d769893ffab8c6f5090410e64722728f62847a8d6dc1",
+    "r6-host-pickup.chapters.vtt": "c156b6ffa86f8710d293e0f389c0e0ca56f9eef2332e2dca293e17ffd40a2ebf"
   }
 }

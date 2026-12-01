@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="50.000000mm" height="10.500000mm" viewBox="-25.000000 -5.250000 50.000000 10.500000">
-<path id="CUT_OUTLINE_outline" d="M -25.000000,5.250000 L 25.000000,5.250000 L 25.000000,-5.250000 L -25.000000,-5.250000 L -25.000000,5.250000 Z" fill="none" stroke="#ff0000" stroke-width="0.01"/>
-<path id="CUT_INTERNAL_deck_mount_0" d="M -18.400000,0.250000 A 1.600000,1.600000 0 1 0 -21.600000,0.250000 A 1.600000,1.600000 0 1 0 -18.400000,0.250000 Z" fill="none" stroke="#ff0000" stroke-width="0.01"/>
-<path id="CUT_INTERNAL_deck_mount_1" d="M 21.600000,0.250000 A 1.600000,1.600000 0 1 0 18.400000,0.250000 A 1.600000,1.600000 0 1 0 21.600000,0.250000 Z" fill="none" stroke="#ff0000" stroke-width="0.01"/>
-<path id="CUT_INTERNAL_carrier_slot_-8" d="M -11.000000,1.250000 L -5.000000,1.250000 L -5.000000,-1.925000 L -11.000000,-1.925000 L -11.000000,1.250000 Z" fill="none" stroke="#ff0000" stroke-width="0.01"/>
-<path id="CUT_INTERNAL_carrier_slot_8" d="M 5.000000,1.250000 L 11.000000,1.250000 L 11.000000,-1.925000 L 5.000000,-1.925000 L 5.000000,1.250000 Z" fill="none" stroke="#ff0000" stroke-width="0.01"/>
-</svg>

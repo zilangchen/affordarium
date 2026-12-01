@@ -7,33 +7,73 @@
   <meta name="theme-color" content="#edf2ec">
   <title>Field atlas · Affordarium</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="home.css">
-  <link rel="stylesheet" href="field.css">
-  <script defer src="data/field-atlas.js"></script>
-  <script defer src="field.js"></script>
+  <link rel="stylesheet" href="styles.css?v=72d7d4833965">
+  <link rel="stylesheet" href="home.css?v=dc0c61e9a148">
+  <link rel="stylesheet" href="field.css?v=a986007f9e1f">
+  <script defer src="data/field-atlas.js?v=f3c891bab72d"></script>
+  <script defer src="field.js?v=369c608ca95b"></script>
+  <script defer src="field-ramp.js?v=8fe5b252f855"></script>
 </head>
 <body class="atlas">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="sitebar project-nav"><div class="wrap bar-inner">
   <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
   <nav class="main-links" aria-label="Project navigation">
-    <a href="index.html">Overview</a><a href="development.html">Development</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+    <a href="index.html">Overview</a>
+    <details class="robot-nav"><summary>Robot systems</summary><div>
+      <a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a>
+      <a href="vision.html">Machine vision</a><a href="field.html" aria-current="page">Field and localization</a>
+    </div></details>
+    <a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
   <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html">Overview</a><a href="development.html">Development</a><a href="development.html#build-journal">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+    <a href="index.html">Overview</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html" aria-current="page">Field and localization</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
+<script defer src="navigation.js?v=f9c3db999e9b"></script>
 
   <main id="main">
     <div class="atlas-heading"><div class="container">
       <h1>Field atlas</h1>
-      <p>Explore the course that R6 sees, with the measured ramp geometry, the robot’s surveyed positions and three separate range-sensor experiments.</p>
-      <div class="atlas-nav"><a href="#survey">Field and Vive poses</a><a href="#tof">Range recordings</a><a href="#drawn-route">Simulated route</a><a href="#history">Development history</a></div>
+      <p>Follow two real ramp crossings, replay a mecanum strafe and compare the robot’s Vive position with the team’s tape measurements.</p>
+      <div class="atlas-nav"><a href="field-replay/">Replay a real strafe and turn</a><a href="#ramp-crossings">Drive across the ramp</a><a href="#survey">Field and Vive poses</a><a href="#tof">Range recordings</a><a href="#drawn-route">Simulated route</a><a href="#history">Development history</a></div>
     </div></div>
     <p id="atlas-error" class="container" role="alert" hidden></p>
     <noscript><p class="container">JavaScript displays the interactive measurements. The original field files and recordings are linked below.</p></noscript>
+
+    <section id="ramp-crossings" class="container atlas-section" aria-labelledby="crossing-title">
+      <div class="section-head"><div><h2 id="crossing-title">Across the ramp</h2><p class="measurement-date">30 November · Manual driving, two directions</p></div>
+        <p>We drove across the raised deck from each end of the course. Choose a run to follow its wheel feedback and see where the controller had a position fix. The path uses a floor-plane reconstruction of the Vive signals. Its coordinates on the slope are approximate.</p></div>
+      <div class="crossing-wrap">
+        <div class="crossing-switch" role="group" aria-label="Ramp recording"><button type="button" data-crossing="blue-to-red" aria-pressed="true">Blue to red · 33.17 s</button><button type="button" data-crossing="red-to-blue" aria-pressed="false">Red to blue · 23.99 s</button></div>
+        <svg id="crossing-map" viewBox="0 0 400 174" role="img" aria-label="Overhead course with a reconstructed manual driving path. Gaps in the line are missing optical observations."></svg>
+        <div class="crossing-time"><button id="crossing-play" type="button" disabled>Play</button><label for="crossing-seek">Run time</label><input id="crossing-seek" type="range" min="0" max="1" step="1" value="0" disabled><output id="crossing-clock" for="crossing-seek">0.00 s</output></div>
+        <p id="crossing-state" role="status">Loading the ramp recording…</p>
+        <details class="crossing-instruments" id="crossing-instruments" hidden>
+          <summary>Wheel targets, six range sensors and Vive position</summary>
+          <div class="crossing-wheel-pose">
+            <section aria-labelledby="crossing-wheel-title">
+              <h3 id="crossing-wheel-title">What did each wheel do?</h3>
+              <table id="crossing-wheels"><caption>Wheel speed in revolutions per second</caption><thead><tr><th scope="col">Wheel</th><th scope="col">Target</th><th scope="col">Encoder</th></tr></thead><tbody></tbody></table>
+              <p id="crossing-wheel-time" class="crossing-help"></p>
+            </section>
+            <section aria-labelledby="crossing-pose-title">
+              <h3 id="crossing-pose-title">Where was the robot?</h3>
+              <div class="crossing-pose"><h4>Onboard fix</h4><p id="crossing-onboard-pose"></p></div>
+              <div class="crossing-pose"><h4>Offline floor-plane estimate</h4><p id="crossing-offline-pose"></p></div>
+              <p class="crossing-help">The reconstruction uses both Vive receivers. Each needs a usable horizontal and vertical sweep no older than 60 ms. Projecting onto the survey floor makes the slope coordinates approximate.</p>
+            </section>
+          </div>
+          <section aria-labelledby="crossing-range-title">
+            <h3 id="crossing-range-title">What did the range sensors see?</h3>
+            <p class="crossing-help">Each channel updates when its event enters the log. Age is measured from the sensor’s original reading. A reading can predate the first control tick.</p>
+            <div id="crossing-ranges" class="crossing-ranges"></div>
+          </section>
+        </details>
+      </div>
+      <div class="record-links"><a id="crossing-file" href="field-replay/blue-to-red.json" download>Download this run</a><a href="field-replay/?t=37">Compare the flat-ground strafe</a><a href="experiments/field-layout.json" download>Measured course geometry</a></div>
+    </section>
 
     <section id="survey" class="container atlas-section" aria-labelledby="field-title">
       <div class="section-head"><div><h2 id="field-title">Field and Vive poses</h2><p class="measurement-date"><time datetime="2026-11-28">28 November 2026</time> · Measured stationary calibration</p></div>
@@ -48,8 +88,8 @@
         <div class="map-wrapper">
           <canvas id="floor-map" aria-label="Measured overhead field map. The station and heading selectors provide keyboard access to each pose.">Survey stations are selectable above.</canvas>
           <div class="chart-key"><span><i class="dot fit"></i>Fit reference</span><span><i class="diamond"></i>Held-out reference</span><span><i class="dot estimate"></i>Vive body estimate</span></div>
-          <label class="photo-overlay"><input id="photo-layout" type="checkbox">Show photo-estimated starting zones and wall opening</label>
-          <p id="photo-layout-note" class="map-help" hidden>The dashed outlines and opening come from 28 November photographs. The 30 November field model records them separately from the tape measurements. <a href="experiments/field-layout.json" download>Download the field geometry</a>.</p>
+          <label class="photo-overlay"><input id="photo-layout" type="checkbox" checked>Show measured start boxes, low goals and guardrail</label>
+          <p id="photo-layout-note" class="map-help">On 30 November we measured both starting boxes to the inside of the 26 mm tape. Each end wall has a 128 mm goal opening. Four posts beside the baskets were measured. The rail leaves 75 mm clear underneath. Its overhang and the other post positions still need a measurement. <a href="experiments/field-layout.json" download>Download the measured geometry</a>.</p>
           <p class="map-help">Select a survey point, ramp or basket on the map or use the selectors. Zoom centers on the selected pose. The outline shows the surveyed car with its gripper stowed. The five teal marks are individual Vive estimates.</p>
           <p class="feature-description" id="feature-detail" aria-live="polite"></p>
         </div>
@@ -66,7 +106,7 @@
         <canvas id="ramp-profile" aria-label="Longitudinal elevation profile through the ramp and its level deck.">Measured ramp profile.</canvas>
       </div>
       <div class="survey-records"><h3>Survey records</h3><p id="survey-total"></p><p>The overhead outline and baskets use the dimensional file shared with the vehicle display. Survey coordinates start at the red end’s right corner, with positive x toward the blue end and positive y to the left. On the robot’s current phone interface, the <span lang="zh-Hans">自主任务</span> tab accepts map targets. Vive data collection is on the <span lang="zh-Hans">标定</span> tab.</p>
-          <div class="record-links"><a href="experiments/field-layout.json">Field dimensions and photo estimates</a><a href="https://github.com/zilangchen/MEAM5100-final/tree/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit">Original survey and saved fit</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/web/vive-fit.mjs">Calibration implementation</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-pilot-tasks.md">Vehicle map and target controls</a></div>
+          <div class="record-links"><a href="data/vive-stationary.json" download>Download the stationary Vive measurements</a><a href="experiments/field-layout.json">Measured field dimensions</a><a href="https://github.com/zilangchen/MEAM5100-final/tree/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit">Original survey and saved fit <small>(team source)</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/web/vive-fit.mjs">Calibration implementation <small>(team source)</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-pilot-tasks.md">Vehicle map and target controls <small>(team source)</small></a></div>
       </div>
     </section>
 
@@ -83,7 +123,7 @@
       <div class="time-controls"><button id="range-play" type="button">Play trace</button><label for="range-cursor">Sample</label><input id="range-cursor" type="range" min="0" step="1" value="0"><output id="sample-time" for="range-cursor"></output></div>
       <div class="trace-details"><div><h3 id="range-name">Sensor observation</h3><dl class="readings" id="range-readings"></dl></div>
         <div><h3>Reading this trace</h3><p id="capture-summary"></p><p>Each sensor sequence appears once. Gaps mark missed sequences or invalid returns. Shaded intervals are manually assigned board positions. The background distance after removal was unmeasured.</p><p>These traces retain the collection firmware’s recorded status. Source time is relative to the first controller snapshot. A sensor reading can predate that snapshot by a few milliseconds.</p>
-          <div class="record-links"><a id="capture-download" href="https://github.com/zilangchen/MEAM5100-final/tree/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return">Original capture</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return/windows.json">Annotated time windows</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return/README.md">Measurement and replay report</a></div>
+          <div class="record-links"><a href="data/tof-bench.json" download>Download the six bench traces</a><a id="capture-download" href="https://github.com/zilangchen/MEAM5100-final/tree/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return">Original capture <small>(team source)</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return/windows.json">Annotated time windows <small>(team source)</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return/README.md">Measurement and replay report <small>(team source)</small></a></div>
         </div>
       </div>
     </div></section>

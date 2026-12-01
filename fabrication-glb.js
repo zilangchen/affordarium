@@ -1,6 +1,6 @@
 /* Export only the selected placed nodes from our indexed, texture-free vehicle GLB. */
-globalThis.R6FabricationGLB = (model, selection, sourceHash) => {
-  "use strict";
+"use strict";
+globalThis.R6FabricationGLB = (model, selection, sourceHash, source="r6-v4-color.glb", revision="v4") => {
   const {doc,bin}=model,ids=[...new Set(selection)].sort((a,b)=>a-b);
   if(!ids.length || ids.some(id=>!Number.isInteger(id)||!doc.nodes[id])) throw Error("Select a saved CAD instance first.");
   if(doc.buffers.length!==1 || doc.images || doc.textures || doc.extensionsRequired) throw Error("Unsupported source model resources.");
@@ -38,7 +38,8 @@ globalThis.R6FabricationGLB = (model, selection, sourceHash) => {
     return {...a,bufferView:viewIds.get(a.bufferView)};
   });
   const result={asset:{version:"2.0",generator:"Affordarium · selected CAD geometry",
-      extras:{source:"r6-v4-color.glb",sourceSha256:sourceHash,sourceNodeIds:ids,coordinates:"Saved v4 vehicle placement, metres"}},
+      extras:{source:revision==="v4"?"r6-v4-color.glb":source,sourceSha256:sourceHash,sourceNodeIds:ids,
+        coordinates:"Saved "+revision+" vehicle placement, metres"}},
     scene:0,scenes:[{nodes:nodes.map((_,i)=>i)}],nodes,meshes,
     materials:Array.from(materialIds.keys(),id=>doc.materials[id]),accessors,bufferViews,buffers:[{byteLength:offset}]};
   const json=new TextEncoder().encode(JSON.stringify(result)), jsonLength=align(json.length);

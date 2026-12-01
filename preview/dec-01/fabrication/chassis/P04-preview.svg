@@ -1,6 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-76.3 -31.3 152.6 37.6">
-<path id="CUT_OUTLINE_outline" d="M -70.000000,-0.000000 L 70.000000,-0.000000 L 70.000000,-25.000000 L -70.000000,-25.000000 L -70.000000,-0.000000 Z" fill="none" stroke="#214e66" stroke-width="0.7" />
-<path id="CUT_INTERNAL_foot_slot_-48" d="M -52.000000,-3.000000 L -44.000000,-3.000000 L -44.000000,-6.175000 L -52.000000,-6.175000 L -52.000000,-3.000000 Z" fill="none" stroke="#ad592e" stroke-width="0.7" />
-<path id="CUT_INTERNAL_foot_slot_48" d="M 44.000000,-3.000000 L 52.000000,-3.000000 L 52.000000,-6.175000 L 44.000000,-6.175000 L 44.000000,-3.000000 Z" fill="none" stroke="#ad592e" stroke-width="0.7" />
-</svg>

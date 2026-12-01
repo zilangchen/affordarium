@@ -3,21 +3,29 @@
   const data=window.r6Repository, frames=window.r6Simulation;
   const query=document.getElementById("query"),scope=document.getElementById("scope");
   const more=document.getElementById("more"),list=document.getElementById("file-list");
-  const finalDirectory="hardware/mechanical/Robot Model/";
-  const finalSources=new Set(["Finalproject model version4.0.zip","Gripper/Jaws.step","Gripper/Gripper_body.step","Gripper/Servo_rack.step"].map(name=>finalDirectory+name));
+  const downloads=Array.from(list.children);
   let limit=22;
+
+  function snapshotRow([path,bytes]) {
+    const item=document.createElement("li"),link=document.createElement("a"),size=document.createElement("span");
+    link.textContent=path.endsWith("/Finalproject model version4.0.zip") ? path+" · historical v4 assembly" : path;
+    link.href=data.sourceRoot+"/"+path.split("/").map(encodeURIComponent).join("/");
+    size.className="file-size";size.textContent=bytes<1024?bytes+" B":bytes<1024**2?(bytes/1024).toFixed(1)+" KiB":(bytes/1024**2).toFixed(1)+" MiB";
+    item.append(link,size);
+    return item;
+  }
+
   function renderFiles() {
     const words=query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    const matchesScope = path => scope.value === "final" ? finalSources.has(path) : !scope.value || path.startsWith(scope.value+"/");
-    const results=data.files.filter(([path])=>matchesScope(path)&&words.every(word=>path.toLowerCase().includes(word)));
-    const fragment=document.createDocumentFragment();
-    for(const [path,bytes] of results.slice(0,limit)) {
-      const item=document.createElement("li"),link=document.createElement("a"),size=document.createElement("span");
-      link.textContent=path;link.href=data.sourceRoot+"/"+path.split("/").map(encodeURIComponent).join("/");
-      size.className="file-size";size.textContent=bytes<1024?bytes+" B":bytes<1024**2?(bytes/1024).toFixed(1)+" KiB":(bytes/1024**2).toFixed(1)+" MiB";
-      item.append(link,size);fragment.append(item);
-    }
-    list.replaceChildren(fragment);more.hidden=limit>=results.length;
+    const matches=text=>words.every(word=>text.toLowerCase().includes(word));
+    const bundled=scope.value==="final";
+    const results=bundled ? downloads.filter(item=>{
+      const link=item.querySelector("a");
+      return matches(item.dataset.path+" "+link.textContent+" "+link.getAttribute("href"));
+    }) : data.files.filter(([path])=>(!scope.value||path.startsWith(scope.value+"/"))&&matches(path));
+    const visible=results.slice(0,limit);
+    list.replaceChildren(...(bundled ? visible : visible.map(snapshotRow)));
+    more.hidden=limit>=results.length;
     document.getElementById("file-count").textContent=results.length?Math.min(limit,results.length)+" of "+results.length+" files":"No files match this search.";
     document.getElementById("search-hint").hidden = results.length > 0 || scope.value === "";
   }
