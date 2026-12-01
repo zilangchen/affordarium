@@ -439,6 +439,13 @@
   setRole();
   drawProfile();
   enableRouteReplay();
-  const observer = new ResizeObserver(() => { drawMap(); drawProfile(); drawPlot(); });
+  function redrawCharts() {
+    drawMap();
+    drawProfile();
+    drawPlot();
+  }
+  const observer = new ResizeObserver(redrawCharts);
   for (const id of ["floor-map","ramp-profile","range-plot"]) observer.observe(el(id));
+  // Canvas text keeps the font used at draw time, including the browser's initial fallback.
+  document.fonts.ready.then(redrawCharts);
 })();
