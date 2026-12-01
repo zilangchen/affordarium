@@ -1,0 +1,119 @@
+{
+  "sourceCommit": "0fa52214603868fa2c614d73aac138a08162a4c9",
+  "sourceArchive": "hardware/mechanical/Robot Model/Finalproject model version5.0.zip",
+  "sourceArchiveSha256": "4cfbefbb397932d4111a52c26f06c232d969265b8bb99171e1a05d0da177a48f",
+  "sourceAssembly": "Mecanum Robot Assembly.SLDASM",
+  "sourceAssemblySha256": "a44330daac6118b9a82d9558fd40f1b7f890f878135c9845464cbddf686d8eb8",
+  "fileCount": 71,
+  "configuration": "默认",
+  "boundsMeters": [
+    [
+      -0.12400000001302908,
+      -0.07984682154267608,
+      -0.17958544625082157
+    ],
+    [
+      0.12400000001302906,
+      0.12835318140227137,
+      0.0919999994337559
+    ]
+  ],
+  "hiddenOrSuppressedRoots": [
+    "Standoff(25+25+25)-1@Mecanum Robot Assembly",
+    "Standoff(25+25+25)-2@Mecanum Robot Assembly",
+    "power bank-1@Mecanum Robot Assembly",
+    "Gripper-1@Mecanum Robot Assembly",
+    "MG996R Servo Motor - 3D Model-1@Mecanum Robot Assembly",
+    "Gripper_System-2@Mecanum Robot Assembly",
+    "Standoff(25+25+25)-3@Mecanum Robot Assembly",
+    "Standoff(25+25+25)-4@Mecanum Robot Assembly"
+  ],
+  "partNameCount": 98,
+  "rangeSensorCount": 6,
+  "geometry": {
+    "sha256": "3303cd4af32aa1c083083be1db18811a1028555a156a5c787d1f4c5a69fc31c6",
+    "visibleInstances": 267,
+    "uniqueMeshes": 103,
+    "uniqueTriangles": 600631,
+    "placedTriangles": 828003
+  },
+  "geometryCheck": "Original node matrices, local positions, normals and oriented triangles checked after material assignment.",
+  "individualGripperViews": {
+    "Jaws": {
+      "installedStepSha256": "c9d53ea61d8aa706e7bfd4e9d4c56ff69677aabbfbfd4873b78d953a29e3c105",
+      "individualGlbSha256": "4e3cec87e6fc17c2120f73487446aced239af76838e871a3fe1429240d22978f"
+    },
+    "Gripper_body": {
+      "installedStepSha256": "795a79fe7a387a26e4c84036d6c69c40d1918c95bffec0e909c74837e35f9c97",
+      "individualGlbSha256": "0b95165c01545f3c61e1577055678743208e07e2bf129d61e4206044ac9ec964"
+    },
+    "Servo_rack": {
+      "installedStepSha256": "8bf438957243404c9f1e8ac52e5aa65452164b96fc6f8111743a3818b681592f",
+      "individualGlbSha256": "40044ef9f2f054aedf39c8962a3820ace5e54805c1a5b67841bc628891971cbe"
+    }
+  },
+  "photographs": {
+    "field-corner.jpg": {
+      "sha256": "93b07c5c7e34add3bc128e36c6c140fc3907729570b254c750b8ab649d87b67f",
+      "source": "IMG_1596.HEIC",
+      "captureLocal": "2026:11:29 14:47:23"
+    },
+    "camera-front.jpg": {
+      "sha256": "14dd4cda88b404a41641ae5c5942ff9a10a020a9bcb5ecfb82317dbc4b5e55d5",
+      "source": "IMG_1599.HEIC",
+      "captureLocal": "2026:11:29 16:46:47"
+    },
+    "field-layout.jpg": {
+      "sha256": "b088835b8f8f13df4f5a7aa9ce6a9f4efcf9c5dd33f1e07f4a844062826ace92",
+      "source": "IMG_1580.HEIC",
+      "captureLocal": "2026:11:28 17:06:08"
+    },
+    "field-phone.jpg": {
+      "sha256": "10b164d5c130c5135c151c07ae0d6575c139633ea22bd1fb4ca78ca8f2235f4e",
+      "source": "IMG_1577.HEIC",
+      "captureLocal": "2026:11:28 16:28:00"
+    }
+  },
+  "appearance": {
+    "placedTrianglesByFinish": {
+      "neutral": 573197,
+      "sensor": 20882,
+      "print": 4160,
+      "fitting": 45984,
+      "metal": 135822,
+      "rubber": 33480,
+      "acrylic": 10736,
+      "white": 666,
+      "board": 6,
+      "lens": 48,
+      "datum": 12,
+      "motor": 1272,
+      "microservo": 1738
+    },
+    "reference": "The team identifies the final deck stock as 1/8-inch black acrylic. Field and bench photographs show silver wheel plates and standoffs, dark rollers, a pale Top Hat, black jaw pads and a black camera board. The front photograph resolves bright micro-servo output shafts and dark housings. The gripper body and servo rack use the charcoal of the exposed prints. Their concealed surfaces have approximate finishes. The CAD datum and unidentified components use neutral studio colors."
+  },
+  "generatorFiles": {
+    "tools/build/prepare_vehicle_v5_preview.py": "bb3317938765c51a18bb8b57454ab5c2ab17f3aa0b963328b9e32fd77f72ac27",
+    "tools/sim/showcase/cad_v4.py": "2458104ea826a8fdfd6287162a90ce2455ec2b0aae5a91fe9385a634a4d2f96f",
+    "tools/sim/showcase/solidworks_preview.py": "76c47d73ddb42a828e12d380ab404f17b6f166036d527991ddf0f7342dc65bad",
+    "tools/sim/showcase/photo_finish.py": "16efcf40e5f54bf821b735f8cd5fe91fdea29a2adee66f8c83ca35db1a17d9f0",
+    "tools/sim/showcase/v4_scene.py": "eb601c965f7fd16d16023ede17af9275f54063ac0c0e7894d886459531da9525"
+  },
+  "poster": {
+    "engine": "Cycles",
+    "blender": "4.5.0",
+    "samples": 40,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "azimuthDeg": 51,
+    "elevationDeg": 23,
+    "orthoWidthM": 0.6080943942070007
+  },
+  "files": {
+    "assembly.glb": "1f41317200f3f4cc489dda1d3abc851ef63d447913752a723a08f2837ac9de82",
+    "assembly.jpg": "a1599ddb7dfb729b06d80005381257046b15a6eecca9447a3a6f289a239b1ae6",
+    "assembly.zip": "4cfbefbb397932d4111a52c26f06c232d969265b8bb99171e1a05d0da177a48f"
+  }
+}

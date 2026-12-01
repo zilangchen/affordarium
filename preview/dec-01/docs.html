@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R6 deployment and field guide · Affordarium</title>
+  <meta name="description" content="Reproduce the R6 simulation, build both ESP32-S3 boards and follow the vehicle commissioning and data workflows.">
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sitebar project-nav"><div class="wrap bar-inner">
+  <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
+  <nav class="main-links" aria-label="Project navigation">
+    <a href="index.html">Overview</a><a href="simulation.html">Simulation</a><a href="development.html">Development</a><a href="docs.html" aria-current="page">Documentation</a><a href="library.html">Source library</a>
+  </nav>
+  <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
+  <div class="mobile-links"><a href="docs.html" aria-current="page">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
+    <a href="index.html">Overview</a><a href="simulation.html">Simulation results</a><a href="development.html">Development</a><a href="development.html#build-journal">Build journal</a><a href="docs.html" aria-current="page">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+  </nav></details></div>
+</div></header>
+
+  <main id="main" class="wrap docs-shell">
+    <aside class="docs-rail" aria-label="Guide contents">
+      <details id="docs-menu" open><summary>In this guide</summary>
+        <nav aria-label="Documentation chapters">
+          <a href="#source">Get the source</a><a href="#simulation">Run the first replay</a>
+          <a href="#assembly">Assemble and check wiring</a><a href="#firmware">Build both boards</a>
+          <a href="#bringup">Bring up the robot</a><a href="#calibration">Calibrate the installation</a>
+          <a href="#capture">Capture and replay data</a><a href="#troubleshooting">Troubleshoot</a>
+          <a href="#versions">Versions and originals</a>
+        </nav>
+      </details>
+    </aside>
+    <div class="docs-content">
+      <div class="docs-intro"><p class="doc-kicker">R6 · Operator and developer guide</p><h1>Documentation</h1>
+        <p>Start at a laptop, build the two board images, then check the vehicle and recover a field recording. Commands run from the repository root unless a step specifies a different directory.</p>
+        <div class="doc-shortcuts"><a href="#simulation">I have a laptop</a><a href="#assembly">I have the robot</a><a href="#capture">I have a recording</a></div>
+      </div>
+
+      <section class="chapter" id="source"><h2>Get the source</h2>
+        <p>Anyone can <a href="simulation.html#pickup">watch the autonomous pickup film</a>, <a href="library.html#source">download the v5 vehicle and final gripper files</a> or <a href="https://github.com/zilangchen/affordarium">run a local copy of this public website</a>.</p>
+        <p><strong class="doc-label">Team source checkout</strong> The firmware commands and centered host replay in this guide use the following revision of the access-controlled engineering repository. The mechanical instructions below use the later v5 CAD download.</p>
+        <pre><code>git clone https://github.com/zilangchen/MEAM5100-final.git
+cd MEAM5100-final
+git checkout --detach 7c49d29035361f1779d95f764d9d93dff86b72c8
+git rev-parse HEAD</code></pre>
+        <p><strong class="doc-label">Check</strong> The last line must print the full hash above. An existing checkout can use a separate worktree to keep local edits intact.</p>
+        <pre><code>git worktree add --detach ../r6-guide 7c49d29035361f1779d95f764d9d93dff86b72c8
+cd ../r6-guide</code></pre>
+        <details class="doc-extra"><summary>Set up a new development computer</summary>
+          <p>Install Git, Python and a C++ compiler using the normal tools for your operating system. The basic host simulation uses Python’s standard library. For firmware builds and optional MP4 rendering, a POSIX shell with Python 3.11 can use this isolated environment once internet access is available.</p>
+          <pre><code>python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install "platformio==6.2.0" Pillow
+pio --version</code></pre>
+          <p>On Windows activate the environment with <code>.venv\Scripts\Activate.ps1</code> in PowerShell and use its <code>python</code>. FFmpeg is a separate system executable for MP4 export. The first online PlatformIO build can populate the platform and board tools. Its package cache must already be available for an offline build.</p>
+        </details>
+        <p><strong class="doc-label">If the commit is missing</strong> Run <code>git fetch origin main</code> in the repository first. A browser-only reader can open the bundled replay and source index directly.</p>
+        <p class="doc-links"><a href="library.html#simulation">Open the included replay</a><a href="library.html#directories">Find a source directory</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/README.md">Snapshot README</a></p>
+      </section>
+
+      <section class="chapter" id="simulation"><h2>Run the first replay</h2>
+        <p><strong class="doc-label">What you need</strong> Python 3.9 or later and a C++14 compiler. The runner looks for <code>clang++</code> by default. Set <code>CXX</code> to another compatible compiler if needed. This workflow runs entirely on the computer.</p>
+        <pre><code>python3 -B tests/python/field_r6_camera_pickup.py --case center --frames --output build/r6-pickup</code></pre>
+        <p><strong class="doc-label">Check</strong> The checked run printed <code>center 0 PayloadUnconfirmed 25.4 mm</code> and the path to <code>build/r6-pickup/manifest.json</code>. Inside <code>center/</code>, 63 RGB565 images span 0–6200 ms. The simulated cube reached 25.4 mm above the floor. The controller finished <code>Stopped</code> with load <code>unknown</code>.</p>
+        <p>Scrub the same centered case in the library, or render your own run to a new MP4. For the MP4, use a Python environment with Pillow, an <code>ffmpeg</code> executable on PATH and a readable TrueType font. The renderer supplies a macOS font path by default. On other systems append <code>--font /path/to/font.ttf</code> for an installed font.</p>
+        <pre><code>python3 -B tools/sim/field_sim/render_r6_pickup.py build/r6-pickup/center build/r6-pickup/center.mp4</code></pre>
+        <p>Open <code>center.mp4</code> in a local video player. The checked export contains 63 frames at 1080 × 640 and runs for 6.3 seconds.</p>
+        <p><strong class="doc-label">If the run stops</strong> A pre-existing output directory requires a new <code>--output</code> path. A missing image during rendering means the original run needs <code>--frames</code>. The CSVs and library player work without Pillow or FFmpeg.</p>
+        <p class="doc-links"><a href="library.html#simulation">Interactive centered host replay</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tests/python/field_r6_camera_pickup.py">Pickup runner</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tools/sim/field_sim/render_r6_pickup.py">MP4 renderer</a></p>
+      </section>
+
+      <section class="chapter" id="assembly"><h2>Assemble and check the wiring</h2>
+        <p><strong class="doc-label">What you need</strong> The v5 SolidWorks archive, wiring table, BOM and the two identified ESP32-S3 boards. The final chassis base and decks use laser-cut 1/8 in (3.175 mm) black acrylic.</p>
+        <p class="doc-links"><a href="vehicle-v5/assembly.zip" download="Finalproject model version5.0.zip">Download the v5 assembly ZIP</a><a href="fabrication/gripper-latest/Jaws.step" download>Jaws.step</a><a href="fabrication/gripper-latest/Gripper_body.step" download>Gripper_body.step</a><a href="fabrication/gripper-latest/Servo_rack.step" download>Servo_rack.step</a></p>
+        <ol>
+          <li>Extract all 71 files together, then open <code>Mecanum Robot Assembly.SLDASM</code>. Its saved v5 configuration places the jaws, gripper body, servo rack and camera on the vehicle. The three separate STEP downloads match the installed gripper files in the archive byte for byte.</li>
+          <li>With motor VM and servo power disconnected, check supply polarity, common ground, logic levels and the external STBY pull-down. Face the robot’s forward direction to identify the motors and encoders as front-left C, front-right B, rear-left D and rear-right A.</li>
+          <li>Trace the sensor bus from controller SDA/SCL GPIO8/9 to the six ToF sensors, MCP23017 and Camera2. The camera board uses GPIO47/48 for SDA/SCL. Top Hat has its own 40 kHz bus on controller GPIO5/6. Check the gripper-root camera harness throughout the jaw and pitch travel.</li>
+        </ol>
+        <p><strong class="doc-label">Check before motor power</strong> Compare the label on each wheel, XSHUT lead and USB port against the electrical guide. The installed controller targets the MCP at <code>0x27</code>. A different board strap changes the address to build for.</p>
+        <p><strong class="doc-label">If a drawing differs</strong> Compare it with the <a href="index.html#assembly">installed positions in v5</a>. The earlier 1/8 in MDF chassis and older gripper designs have dated entries in <a href="fabrication.html#history">Design history</a>.</p>
+        <p class="doc-links"><a href="vehicle-v5/record.json">V5 assembly and finish record</a><a href="electronics.html">Wiring and board overview</a><a href="evidence/bom.csv" download>Parts list</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/electrical/competition-mcp-rev6.md">R6 connector and pin tables</a></p>
+      </section>
+
+      <section class="chapter" id="firmware"><h2>Build both boards</h2>
+        <p><strong class="doc-label">What you need</strong> PlatformIO Core with its <code>pio</code> command on PATH and the Espressif32 6.5.0 toolchain specified by the project. An offline machine needs the SDK and tool packages cached already. The team’s direct-build environments use the installation configuration supplied with each board.</p>
+        <pre><code>pio --version
+python3 -B tools/build/prepare_competition_platformio.py check-cache --revision 6
+pio run -d firmware/controller -e r6_car
+pio run -d firmware/camera -e r6_car_camera</code></pre>
+        <div class="doc-table"><table><thead><tr><th>Board</th><th>PlatformIO target</th><th>Application to expect</th></tr></thead><tbody>
+          <tr><th>Controller · ESP32-S3 N16R8</th><td><code>r6_car</code></td><td><code>firmware/controller/.pio/build/r6_car/firmware.bin</code></td></tr>
+          <tr><th>Camera2 · ESP32-S3 N8R8</th><td><code>r6_car_camera</code></td><td><code>firmware/camera/.pio/build/r6_car_camera/firmware.bin</code></td></tr>
+        </tbody></table></div>
+        <p><strong class="doc-label">Check</strong> Both targets compiled successfully from this snapshot with PlatformIO Core 6.2.0 and the cached 6.5.0 platform. Look for <code>SUCCESS</code> for each target and the two binaries in their own project directories. These are compilation checks. The next chapter covers observations on an attached board.</p>
+        <p><strong class="doc-label">If a dependency is missing</strong> Read the package named by <code>check-cache</code> and prepare the specified SDK in the operator’s approved PlatformIO environment. An exported public source package uses the template targets <code>final_s3_competition_r6_operational</code> and <code>camera_s3_preview</code>. Use the documented package workflow when producing a manifest-backed bundle for another vehicle.</p>
+        <p class="doc-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tools/build/competition_platformio/rev6.md">Direct and portable builds</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/platformio.ini">Controller environments</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/camera/platformio.ini">Camera environments</a></p>
+      </section>
+
+      <section class="chapter" id="bringup"><h2>Bring up the robot</h2>
+        <p><strong class="doc-label">What you need</strong> Verified images, physical access, USB data cables, known board ports, stopped vehicle and motor/servo power disconnected for the initial check. Use the controller’s CH343 USB–UART port and the camera board’s own download port. Identify them by unplugging one board at a time.</p>
+        <pre><code>pio device list</code></pre>
+        <p>Set <code>R6_CONTROLLER_PORT</code> and <code>R6_CAMERA_PORT</code> in your shell to the two confirmed port paths. Run the next commands only for a planned physical deployment. Each upload writes the corresponding board.</p>
+        <pre><code>pio run -d firmware/controller -e r6_car -t upload --upload-port "$R6_CONTROLLER_PORT"
+pio run -d firmware/camera -e r6_car_camera -t upload --upload-port "$R6_CAMERA_PORT"
+pio device monitor --port "$R6_CONTROLLER_PORT" --baud 115200</code></pre>
+        <ol><li>After controller boot, read <code>FINAL PAGE http://&lt;address&gt;/</code> from the serial monitor. Connect the phone to the same vehicle LAN and open that current address.</li>
+          <li>In <strong>Calibration / 标定</strong>, verify <code>competition_mcp</code> and wiring revision <code>6</code>. Check <code>cameraLink.responding</code>, <code>configMatch</code>, <code>paired</code>, the current <code>boot</code> and a populated camera <code>ip</code>. While parked, connect preview and check that a newly decoded image arrives.</li>
+          <li>Cover each of the six ToF sensors in turn and confirm the corresponding role and update. Identify the two Vive inputs separately and hand-turn each wheel to check its own encoder. Inspect the state returned by <code>/api/state</code> if a reading is missing.</li></ol>
+        <p><strong class="doc-label">If the page or camera is missing</strong> Re-read the address after each boot. Compare wired identity and configuration first, then inspect the phone’s HTTP preview and last decoded frame. The direct controller and camera targets are a pair.</p>
+        <p class="doc-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/getting-started/bringup.md">Vehicle bring-up sequence</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/reference/vehicle-http.md">State and camera-link fields</a></p>
+      </section>
+
+      <section class="chapter" id="calibration"><h2>Calibrate the installation</h2>
+        <p><strong class="doc-label">What you need</strong> A stopped, supported chassis, clear mechanism travel, ruler, matching board identities and a known field layout. The phone’s maintenance page owns the live controls.</p>
+        <ol><li>Raise the four wheels. Open <strong>标定 → R6 前部装盘与现场参数 → 进入本页维护</strong>. Confirm clearance, wiring and current limiting before enabling horn alignment. Use horizontal pitch and installation-center positions, stop output and disconnect servo power before fastening a horn.</li>
+          <li>In <code>commissioning</code>, record <code>driveSource</code> and <code>paddleSource</code>. <code>minimum_reference</code> identifies inherited settings and <code>sealed_nvs</code> a sealed vehicle record. Follow the single-channel, save, seal and reboot sequence before treating a draft as active.</li>
+          <li>Open <strong>标定 → Vive 采点与标定</strong>. Confirm receiver 0 on GPIO17 and receiver 1 on GPIO20. The survey uses five fresh readings at each pose. Collect four headings at each corner for fitting, then four headings at the center and two separately measured positions for independent checks. Export the evidence with its wiring and receiver identities.</li></ol>
+        <p><strong class="doc-label">Reproduce an existing check on a laptop</strong> This command checks the team’s archived 22-pose evidence. Use a new output filename. The recorded result is <code>Independent check PASS</code>. A different installation needs its own measurements.</p>
+        <pre><code>python3 -B tools/capture/final_vive_calibration.py results/2026-11-28_r6_vive_field_fit/final-vive-evidence-1795917255450.json --output checked-fit.json</code></pre>
+        <p><strong class="doc-label">If a receiver or extent fails</strong> Check receiver order, height, stale axes and the independent center/holdout measurements. Retake the affected physical pose. Preserve the exported evidence and inspect the reported residual before saving a calibration.</p>
+        <p class="doc-links"><a href="field.html#survey">Explore the measured poses</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/competition-vive-field.md">Vive survey and acceptance</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-gripper-camera.md">Servos, camera and measurement steps</a></p>
+      </section>
+
+      <section class="chapter" id="capture"><h2>Capture and replay data</h2>
+        <h3>Camera images on a parked vehicle</h3>
+        <p><strong class="doc-label">What you need</strong> The paired boards, phone, real cube and a ruler. Open <strong>标定 → 相机抓取标定 → 进入本页维护</strong> and connect the preview. Record an empty scene and a centered cube, then offset the cube and record its actual position. For a grasp trial retain the before-close, after-lift and after-release frames, a side view and the observed physical outcome.</p>
+        <p>Export the phone’s complete sample ZIP. To learn this offline, import the supplied field pilot first. For a new capture, replace the ZIP argument with your export.</p>
+        <pre><code>python3 -B tools/sim/cube_field/start_shift.py build/camera-review docs/evidence/camera/r6-camera-field-20261126/field-pilot-body-frame.zip</code></pre>
+        <p><strong class="doc-label">Check</strong> A fresh import of the supplied ZIP reports <code>inserted: 16</code>, <code>duplicates: 0</code> and <code>baseline: verified snapshot</code>. Open <code>build/camera-review/review.html</code> for the offline review. Use the source file, session and measured placement to identify samples.</p>
+        <h3>A frozen navigation run</h3>
+        <p><strong class="doc-label">What you need</strong> A complete phone run export, or a parked controller with a frozen run and a computer on the same LAN. On the vehicle, the attended phone starts, monitors and stops field capture in <strong>自主任务</strong>. Start with the documented short, flat run, note the <code>boot/run</code> identity, layout and stop reason, and keep the phone in the foreground. Stops and aborted runs belong in the record.</p>
+        <pre><code>python3 tools/analysis/nav_field.py collect --file phone-download.json --out runs</code></pre>
+        <p>For a live download, set <code>R6_CAR_HOST</code> to the controller address shown at boot. A protected deployment reads <code>R6_VEHICLE_TOKEN</code> from the operator’s environment. The collector uses read-only GET requests. Use either import or live collection for a given run.</p>
+        <pre><code>python3 tools/analysis/nav_field.py collect --host "$R6_CAR_HOST" --latest --out runs</code></pre>
+        <p>Set <code>RUN_A</code> to the exact raw <code>runs/boot-…-run-…</code> directory printed by the collector. Rebuild its report at a new output path and open the generated <code>index.html</code>.</p>
+        <pre><code>python3 tools/analysis/nav_field.py report --run "$RUN_A" --out reports/run-a</code></pre>
+        <p><strong class="doc-label">Check</strong> The collector verifies chunk order and CRC. The report offers the timeline, <code>tick.csv</code>, <code>wheels.csv</code>, <code>tof.csv</code> and <code>summary.json</code>. The repository’s import-and-report fixture also exercises an aborted run.</p>
+        <p><strong class="doc-label">If collection breaks</strong> Reconnect and repeat the same read for the frozen run. Release the on-vehicle storage only after checking the local run identity and completeness.</p>
+        <p class="doc-links"><a href="vision.html">Original field camera frames</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-field-run-capture.md">Field capture, recovery and replay</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tests/python/test_nav_field.py">Offline import fixture</a></p>
+      </section>
+
+      <section class="chapter" id="troubleshooting"><h2>Troubleshoot</h2>
+        <p>Start with the exact failing stage and keep the serial log, source revision or run manifest with it.</p>
+        <div class="doc-table"><table><thead><tr><th>Symptom</th><th>Check next</th></tr></thead><tbody>
+          <tr><th>The simulator will not start</th><td>Check <code>python3 --version</code>, <code>clang++ --version</code>, the repository root and a fresh output path. A compiler diagnostic occurs before any camera exposure is produced. <a href="#simulation">Simulation</a></td></tr>
+          <tr><th>A board build fails</th><td>Check the PlatformIO environment, 6.5.0 SDK cache and board capacity. Keep the first compiler or tool-package error. <a href="#firmware">Firmware builds</a></td></tr>
+          <tr><th>Upload cannot find or sync a board</th><td>Disconnect the other board, identify the returning port, use a data cable and check power. The controller uses CH343. Confirm the 16 MB / 8 MB board identity before retrying. <a href="#bringup">Bring-up</a></td></tr>
+          <tr><th>Camera pairs but the phone shows no image</th><td>Read the current camera address, <code>lastDecoded</code> and diagnostics while parked. Repeated <code>503 preview_unavailable</code> can trigger the single-JPEG fallback. Preserve the status and boot identity. <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-gripper-camera.md">Camera diagnostics</a></td></tr>
+          <tr><th>Drive controls remain unavailable</th><td>Inspect <code>driveAllowed</code>, <code>reason</code>, SP, current feedback and the saved calibration source. The operator must meet the vehicle’s permit and ARM conditions. <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-pilot-tasks.md">Pilot task controls</a></td></tr>
+          <tr><th>An old run or CRC appears</th><td>Compare <code>boot/run</code> to the phone, confirm it is frozen, then retry the same collector. Preserve incomplete and aborted records with their reported status. <a href="#capture">Data recovery</a></td></tr>
+        </tbody></table></div>
+      </section>
+      <section class="chapter" id="versions"><h2>Versions and originals</h2>
+        <p>The software commands and centered host replay use snapshot <code>7c49d290</code>. The v5 vehicle archive comes from <code>0fa52214</code>. Its gripper files match the three separate originals from <code>6b32170</code>. Use the <a href="vehicle-v5/record.json">v5 source and checksums</a> when exporting the installed geometry. The <a href="fabrication.html#v4-workbench">earlier v4 assembly</a> from <code>c27d9c6</code> saves its gripper suppressed.</p>
+        <p><strong>Autonomous visual pickup.</strong> Follow one pilot run from the gripper camera’s first detection to the simulator referee’s final check. <a href="simulation.html#pickup">Watch the autonomous replay</a> · <a href="simulation.html#scores">Explore all 840 trials</a>.</p>
+        <h3 id="navigation-updates">Navigation and simulation · 30 November</h3>
+        <p><strong>Following a drawn route.</strong> A driver can trace a path on the field map. The phone reduces the stroke to at most eight waypoints. The pilot drives through gentle bends and turns to face the next leg at sharper corners. The five-waypoint example in the field atlas runs the controller on a simulated floor. <a href="field.html#drawn-route">Explore the recorded route</a>.</p>
+        <p><strong>Recovering after a restart.</strong> During the opening 30 seconds, a controller reset can preserve the task and its elapsed time in RTC memory. The controller checks for a fresh Vive pose, sufficient time and permission to drive before it replans. A full power loss clears that memory. The change includes automated tests. Physical restart and recovery still need a field recording. <a href="https://github.com/zilangchen/MEAM5100-final/blob/e8bc6876ae98df71b3ed37977626076066d6a7d4/docs/guides/r6-pilot-tasks.md#the-match-tab">Team operating guide</a>.</p>
+        <p><strong>Earlier scripted mechanism replay.</strong> This ten-second MuJoCo run exercises the three final gripper designs on a rev3 chassis. A script starts with a known cube position. Each of its 300 frames pairs the simulated gripper image with a field camera and samples the same joint, wheel and range-sensor state. <a href="index.html#mechanism-replay">Play or scrub the scripted run</a> · <a href="experiments/mujoco-pickup-source.json">Scene and camera settings</a> · <a href="experiments/record_mujoco_pickup.py" download>Recording script</a> · <a href="https://github.com/zilangchen/MEAM5100-final/tree/0783d3ac1b899f58a1da6a418d54415fd2a20c55/tools/sim/mujoco3d">Team simulator at the recorded revision</a>.</p>
+        <h3 id="match-tab">Pilot match panel · 4114d42f</h3>
+        <p>Main revision <code>4114d42f</code> adds the pilot panel at the top of <strong>比赛</strong>. Its 30-second lock and three-minute stop are timed by the phone page. The original guide records that the on-vehicle SP cost of a request still needs measurement. The build and replay checks in this tutorial apply to <code>7c49d290</code>.</p>
+        <p class="doc-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/4114d42f4b0ab4a3b81432260bda540f2e848817/docs/guides/r6-pilot-tasks.md#the-match-tab">Original match-tab operating guide</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/105">Match-tab change</a></p>
+        <p>Final build materials and installed parts are team-confirmed. The project separately records simulation results, physical field observations and offline detector replays. Each record links to its original inputs and validation scope.</p>
+        <p class="doc-links"><a href="library.html#source">Mechanical downloads and pinned file index</a><a href="fabrication.html#history">Earlier mechanical designs</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/results/README.md">Field results index</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="home-footer"><div class="wrap"><a href="index.html">← Project overview</a><a href="library.html">Engineering library →</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a></div></footer>
+</body></html>

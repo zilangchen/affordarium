@@ -1,0 +1,25 @@
+study,capture_date,denominator,backend,model,score_threshold,nms_iou_threshold,match_iou_threshold,total,reviewed,unreviewed,tp,fp,fn,exact,empty,empty_with_fp,int8_fresh_gate,int8_positive_hit_and_gate
+main_historical_regression,2026-11-26,all exposures,pytorch,published_Nov26,0.4,0.5,0.7,4,4,0,4,0,0,4,0,0,,
+main_historical_regression,2026-11-26,all exposures,pytorch,main_Nov28,0.4,0.5,0.7,4,4,0,4,0,0,4,0,0,,
+main_historical_regression,2026-11-26,all exposures,onnx,published_Nov26,0.4,0.5,0.7,4,4,0,4,0,0,4,0,0,,
+main_historical_regression,2026-11-26,all exposures,onnx,main_Nov28,0.4,0.5,0.7,4,4,0,4,0,0,4,0,0,,
+main_historical_regression,2026-11-26,all exposures,int8-sim,published_Nov26,0.4,0.5,0.7,4,4,0,4,0,0,4,0,0,2,2
+main_historical_regression,2026-11-26,all exposures,int8-sim,main_Nov28,0.4,0.5,0.7,4,4,0,4,0,0,4,0,0,4,4
+main_historical_regression,2026-11-26,one per placement,pytorch,published_Nov26,0.4,0.5,0.7,2,2,0,2,0,0,2,0,0,,
+main_historical_regression,2026-11-26,one per placement,pytorch,main_Nov28,0.4,0.5,0.7,2,2,0,2,0,0,2,0,0,,
+main_historical_regression,2026-11-26,one per placement,onnx,published_Nov26,0.4,0.5,0.7,2,2,0,2,0,0,2,0,0,,
+main_historical_regression,2026-11-26,one per placement,onnx,main_Nov28,0.4,0.5,0.7,2,2,0,2,0,0,2,0,0,,
+main_historical_regression,2026-11-26,one per placement,int8-sim,published_Nov26,0.4,0.5,0.7,2,2,0,2,0,0,2,0,0,1,1
+main_historical_regression,2026-11-26,one per placement,int8-sim,main_Nov28,0.4,0.5,0.7,2,2,0,2,0,0,2,0,0,2,2
+auxiliary_heldout_positives,2026-11-28,all exposures,pytorch,published_Nov26,0.4,0.5,0.7,7,7,0,7,0,0,7,0,0,,
+auxiliary_heldout_positives,2026-11-28,all exposures,pytorch,auxiliary_Nov28,0.4,0.5,0.7,7,7,0,7,0,0,7,0,0,,
+auxiliary_heldout_positives,2026-11-28,all exposures,onnx,published_Nov26,0.4,0.5,0.7,7,7,0,7,0,0,7,0,0,,
+auxiliary_heldout_positives,2026-11-28,all exposures,onnx,auxiliary_Nov28,0.4,0.5,0.7,7,7,0,7,0,0,7,0,0,,
+auxiliary_heldout_positives,2026-11-28,all exposures,int8-sim,published_Nov26,0.4,0.5,0.7,7,7,0,6,1,1,6,0,0,7,6
+auxiliary_heldout_positives,2026-11-28,all exposures,int8-sim,auxiliary_Nov28,0.4,0.5,0.7,7,7,0,7,0,0,7,0,0,7,7
+auxiliary_heldout_positives,2026-11-28,one per placement,pytorch,published_Nov26,0.4,0.5,0.7,3,3,0,3,0,0,3,0,0,,
+auxiliary_heldout_positives,2026-11-28,one per placement,pytorch,auxiliary_Nov28,0.4,0.5,0.7,3,3,0,3,0,0,3,0,0,,
+auxiliary_heldout_positives,2026-11-28,one per placement,onnx,published_Nov26,0.4,0.5,0.7,3,3,0,3,0,0,3,0,0,,
+auxiliary_heldout_positives,2026-11-28,one per placement,onnx,auxiliary_Nov28,0.4,0.5,0.7,3,3,0,3,0,0,3,0,0,,
+auxiliary_heldout_positives,2026-11-28,one per placement,int8-sim,published_Nov26,0.4,0.5,0.7,3,3,0,2,1,1,2,0,0,3,2
+auxiliary_heldout_positives,2026-11-28,one per placement,int8-sim,auxiliary_Nov28,0.4,0.5,0.7,3,3,0,3,0,0,3,0,0,3,3

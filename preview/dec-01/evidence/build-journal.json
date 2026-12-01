@@ -1,0 +1,226 @@
+{
+  "scope": "Repository activity and time-stamped field captures. These sources do not record person-hours.",
+  "repository": {
+    "revision": "69899b0340e2a4e9a9c9cde55b75bb321636fc9e",
+    "timezone": "America/New_York",
+    "firstDate": "2026-11-03",
+    "lastDate": "2026-11-30",
+    "calendarDays": 28,
+    "daysWithCommits": 21,
+    "method": "All commits reachable from the recorded revision, including merges and automated contributions, grouped by committer date.",
+    "daily": [
+      {
+        "date": "2026-11-03",
+        "commits": 7
+      },
+      {
+        "date": "2026-11-04",
+        "commits": 9
+      },
+      {
+        "date": "2026-11-05",
+        "commits": 2
+      },
+      {
+        "date": "2026-11-06",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-07",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-08",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-09",
+        "commits": 15
+      },
+      {
+        "date": "2026-11-10",
+        "commits": 5
+      },
+      {
+        "date": "2026-11-11",
+        "commits": 17
+      },
+      {
+        "date": "2026-11-12",
+        "commits": 4
+      },
+      {
+        "date": "2026-11-13",
+        "commits": 1
+      },
+      {
+        "date": "2026-11-14",
+        "commits": 6
+      },
+      {
+        "date": "2026-11-15",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-16",
+        "commits": 18
+      },
+      {
+        "date": "2026-11-17",
+        "commits": 6
+      },
+      {
+        "date": "2026-11-18",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-19",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-20",
+        "commits": 20
+      },
+      {
+        "date": "2026-11-21",
+        "commits": 25
+      },
+      {
+        "date": "2026-11-22",
+        "commits": 35
+      },
+      {
+        "date": "2026-11-23",
+        "commits": 16
+      },
+      {
+        "date": "2026-11-24",
+        "commits": 38
+      },
+      {
+        "date": "2026-11-25",
+        "commits": 69
+      },
+      {
+        "date": "2026-11-26",
+        "commits": 54
+      },
+      {
+        "date": "2026-11-27",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-28",
+        "commits": 27
+      },
+      {
+        "date": "2026-11-29",
+        "commits": 60
+      },
+      {
+        "date": "2026-11-30",
+        "commits": 28
+      }
+    ]
+  },
+  "viveSourceDirectory": "results/2026-11-28_r6_vive_field_fit",
+  "viveSessions": [
+    {
+      "source": "vive-survey-1795910565111.json",
+      "role": "earlier survey",
+      "poses": 20,
+      "samples": 100,
+      "start": "2026-11-28T18:52:29.794-05:00",
+      "end": "2026-11-28T19:02:02.638-05:00",
+      "milliseconds": 572844
+    },
+    {
+      "source": "final-vive-evidence-1795917255450.json",
+      "role": "signed final survey",
+      "poses": 22,
+      "samples": 110,
+      "start": "2026-11-28T20:40:51.272-05:00",
+      "end": "2026-11-28T20:53:38.700-05:00",
+      "milliseconds": 767428
+    }
+  ],
+  "tofRecordings": {
+    "sourceDirectory": "results/2026-11-29_r6_tof_return",
+    "windows": [
+      {
+        "source": "check-front.json.gz",
+        "historical": false,
+        "snapshots": 536,
+        "start": "2026-11-29T14:48:23.516-05:00",
+        "end": "2026-11-29T14:49:02.738-05:00",
+        "milliseconds": 39222
+      },
+      {
+        "source": "history/left-short.json.gz",
+        "historical": true,
+        "snapshots": 301,
+        "start": "2026-11-29T14:55:09.431-05:00",
+        "end": "2026-11-29T14:55:32.301-05:00",
+        "milliseconds": 22870
+      },
+      {
+        "source": "front.json.gz",
+        "historical": false,
+        "snapshots": 664,
+        "start": "2026-11-29T15:35:37.804-05:00",
+        "end": "2026-11-29T15:36:32.591-05:00",
+        "milliseconds": 54787
+      },
+      {
+        "source": "history/left-original.json.gz",
+        "historical": true,
+        "snapshots": 735,
+        "start": "2026-11-29T15:44:03.233-05:00",
+        "end": "2026-11-29T15:45:07.747-05:00",
+        "milliseconds": 64514
+      },
+      {
+        "source": "right.json.gz",
+        "historical": false,
+        "snapshots": 786,
+        "start": "2026-11-29T15:45:47.302-05:00",
+        "end": "2026-11-29T15:46:55.742-05:00",
+        "milliseconds": 68440
+      },
+      {
+        "source": "check-field.json.gz",
+        "historical": false,
+        "snapshots": 594,
+        "start": "2026-11-29T15:54:46.499-05:00",
+        "end": "2026-11-29T15:55:36.440-05:00",
+        "milliseconds": 49941
+      },
+      {
+        "source": "history/left-replacement.json.gz",
+        "historical": true,
+        "snapshots": 772,
+        "start": "2026-11-29T16:13:07.241-05:00",
+        "end": "2026-11-29T16:14:08.210-05:00",
+        "milliseconds": 60969
+      },
+      {
+        "source": "check-left.json.gz",
+        "historical": false,
+        "snapshots": 544,
+        "start": "2026-11-29T16:20:07.051-05:00",
+        "end": "2026-11-29T16:20:56.635-05:00",
+        "milliseconds": 49584
+      },
+      {
+        "source": "left.json.gz",
+        "historical": false,
+        "snapshots": 995,
+        "start": "2026-11-29T16:28:11.294-05:00",
+        "end": "2026-11-29T16:29:19.354-05:00",
+        "milliseconds": 68060
+      }
+    ],
+    "totalMilliseconds": 478387,
+    "excluded": "history/left-600-single.json.gz is a single untimed snapshot."
+  }
+}

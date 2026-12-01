@@ -1,0 +1,45 @@
+{
+  "kind": "team development footage",
+  "audio": "omitted",
+  "clipDateSource": "com.apple.quicktime.creationdate (America/New_York)",
+  "stillDateSource": "EXIF DateTimeOriginal",
+  "shots": [
+    {
+      "clip": "IMG_1248.MOV",
+      "sourceSha256": "8e207da6150180bb51e6a743415f4aed49cfac19547ca2488f1fba0f325c0082",
+      "inSeconds": 6.0,
+      "clipContentCreatedAt": "2026-11-23T21:10:16-05:00",
+      "clipContainerCreatedAt": "2026-11-24T02:10:16.000000Z",
+      "seconds": 5.0,
+      "still": "bench-side.jpg",
+      "stillSha256": "2809fa61701c2146a657c02994e00542d64c4f64f00f3f1952f0abda35e2d788",
+      "stillCapturedLocal": "2026:11:23 22:06:13"
+    },
+    {
+      "clip": "2503_raw.MP4",
+      "sourceSha256": "3f92ec59dab8a858fa311815eb9317b75dd1ef3e7694050c8303a824cc3841a1",
+      "inSeconds": 13.5,
+      "clipContentCreatedAt": "2026-11-29T04:01:51-05:00",
+      "clipContainerCreatedAt": "2026-11-30T04:45:49.000000Z",
+      "seconds": 7.0,
+      "still": "field-phone.jpg",
+      "stillSha256": "10b164d5c130c5135c151c07ae0d6575c139633ea22bd1fb4ca78ca8f2235f4e",
+      "stillCapturedLocal": "2026:11:28 16:28:00"
+    },
+    {
+      "clip": "IMG_1597.MOV",
+      "sourceSha256": "117b88040aec7c470dd8fc96c976be7f0560e0f0595a42c046539ac6cf99b180",
+      "inSeconds": 0.35,
+      "clipContentCreatedAt": "2026-11-29T14:47:29-05:00",
+      "clipContainerCreatedAt": "2026-11-29T19:47:29.000000Z",
+      "seconds": 4.2,
+      "still": "camera-front.jpg",
+      "stillSha256": "14dd4cda88b404a41641ae5c5942ff9a10a020a9bcb5ecfb82317dbc4b5e55d5",
+      "stillCapturedLocal": "2026:11:29 16:46:47"
+    }
+  ],
+  "sha256": {
+    "field-film.mp4": "4e679ffbe0d9a80961ec9cd5910ee8a7c25472737e4978fddf07afef5417ed29",
+    "field-film.jpg": "845fdd917f45acad2c18010695f8c4ef475106654b43af5a35c361a574c574af"
+  }
+}

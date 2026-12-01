@@ -1,0 +1,12 @@
+{
+  "beacon-lab2-schematic.png": {
+    "source": "final_circuit_user.png",
+    "sourceSha256": "4c0e638f683962cfd71203e67fbd00a9fe64b6ae88c570f3c433b9d805aa8cd6",
+    "sha256": "4c532a74d42353fe364a085fa2bb1d9c97ab768daa562cb509c4b5a158035c00"
+  },
+  "beacon-lab2-scope.jpg": {
+    "source": "scope_final_24.jpg",
+    "sourceSha256": "2dbcdaa9b7426645aa62e586a7bc8c22ad01e0cdd735b9f08ea22474b2c1af15",
+    "sha256": "24e8eece7c5903b5ce10cecf44d9cc6d7d5d45a3f1ad1d07f209b8567d3500b5"
+  }
+}

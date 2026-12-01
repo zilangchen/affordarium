@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.900
+We built a competition robot and tested it on the field.
+
+00:00:04.900 --> 00:00:08.320
+Three black acrylic decks carry the drive and sensors.
+
+00:00:08.320 --> 00:00:12.720
+The installed gripper uses jaws, a body, and a servo rack.
+
+00:00:12.720 --> 00:00:17.000
+The first question on the field is where the robot is.
+
+00:00:17.000 --> 00:00:20.692
+Two Vive receivers were fitted at sixteen stationary poses.
+
+00:00:20.692 --> 00:00:26.000
+Across six held-out poses, the worst position error was 4.92 centimeters.
+
+00:00:26.000 --> 00:00:29.555
+This real, fitted exposure compares a reviewed cube with an offline detector.
+
+00:00:29.555 --> 00:00:33.000
+The two boxes overlap with an IoU of 0.970.
+
+00:00:33.000 --> 00:00:35.383
+Removing a board could still produce a near-distance reading.
+
+00:00:35.383 --> 00:00:40.000
+An offline rule rejected all 131 false-near claims in the formal captures.
+
+00:00:40.000 --> 00:00:43.849
+The field position, jaw section, and camera image share one shutter time.
+
+00:00:43.849 --> 00:00:46.840
+R6 approaches a 50.8 millimeter cube.
+
+00:00:46.840 --> 00:00:50.379
+The referee first detects a grip at 5.11 seconds.
+
+00:00:50.379 --> 00:00:55.000
+The cube rises 25.4 millimeters. The controller stops with an unknown payload.
+
+00:00:55.000 --> 00:01:00.000
+The next field test is whether the robot can confirm a loaded gripper.
+
