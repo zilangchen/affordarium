@@ -18,7 +18,7 @@ Affordarium documents a Penn Engineering team's R6 mecanum robot. The project si
 From the root of this website repository, start a static server.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 serve_preview.py . --port 8000
 ```
 
 Open [the local site](http://127.0.0.1:8000/) in a WebGL 2 browser. The videos, browser models, final assembly downloads and data exhibits are bundled with the site. Pinned links into the team's development repository require team access.
