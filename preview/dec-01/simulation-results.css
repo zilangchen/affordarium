@@ -98,6 +98,14 @@
 .course-results a,.grip-experiment>a {font-size:.89rem;font-weight:700;}
 .grip-experiment>p {margin:8px 0 14px;max-width:77ch;}.grip-pair {gap:20px;padding:16px 0;border-block:1px solid var(--rule);margin:15px 0;}
 .grip-pair span,.grip-pair p {color:var(--quiet);font-size:.88rem;}.grip-pair b {display:block;font-size:1.9rem;line-height:1.15;letter-spacing:-.04em;}
+#grip-geometry {margin-top:clamp(30px,5vw,62px);}
+.geometry-table {width:100%;max-width:39rem;border-collapse:collapse;font-variant-numeric:tabular-nums;}
+.geometry-table caption {text-align:left;color:var(--quiet);font-size:.85rem;margin:12px 0 4px;}
+.geometry-table th,.geometry-table td {text-align:left;padding:.55em .3em;border-bottom:1px solid var(--rule);font-size:.9rem;}
+.geometry-table td {white-space:nowrap;}
+.geometry-example {max-width:32rem;margin:20px 0;padding:12px;border:1px solid var(--rule);border-radius:8px;}
+.geometry-example svg {width:100%;max-height:255px;display:block;}
+.geometry-example figcaption {font-size:.85rem;color:var(--quiet);margin:5px 4px;}
 .results-footer {margin-top:64px;border-top:1px solid var(--rule);}
 .results-footer .results-wrap {display:flex;justify-content:space-between;gap:12px;padding-block:20px;flex-wrap:wrap;font-size:.85rem;}
 .home .field-run-feature {display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:clamp(15px,3vw,42px);border-block:1px solid var(--rule);padding-block:16px;margin-top:clamp(26px,4vw,48px);color:inherit;text-decoration:none;}

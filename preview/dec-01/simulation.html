@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#f7f7f1">
   <meta name="description" content="Watch the R6 robot find a cube in MuJoCo, then inspect every seed across seven tasks and five field conditions.">
   <title>Simulation results · Affordarium</title><link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=c3f8f91b3b23"><link rel="stylesheet" href="simulation-results.css?v=30e207204750">
+  <link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=c3f8f91b3b23"><link rel="stylesheet" href="simulation-results.css?v=1063f4ace7aa">
   <script defer src="pilot-player.js?v=28c5bd17f553"></script><script defer src="simulation-results.js?v=c1b86d520d5d"></script>
 </head><body class="results-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
@@ -101,6 +101,35 @@
       <p>On seed 4 the extra check suppressed a false success. On seed 7, the cube and gripper moved together for about 249 mm while reversing, but both front ToFs then lost their returns. The extra check also suppressed the lift on this real hold in simulation.</p>
       <div class="result-links"><a href="simulation-results/camera-grip-study.json" download>Per-seed grip results ↓</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/eae21862a05fa6b31569259d6eaeaa50b10332e7/results/sim-loop/2026-12-01-vision-replay/grip-trace/README.md">Team trace analysis ↗</a></div>
     </details>
+    <article class="grip-experiment" id="grip-geometry">
+      <h3>Did the robot pick up the right cube?</h3>
+      <p>The simulator can identify every cube after the jaws lift. Across the same 120 starts with the November 30 camera, changing how the controller checked its grip produced these results.</p>
+      <div class="grip-pair"><div><span>Front-range check</span><b>12 / 120</b><p>Held the target. The controller reported completion on none.</p></div><div><span>Lift and settle check</span><b>22 / 120</b><p>Held the target. The controller reported 18 completions, all on the correct cube.</p></div></div>
+      <details class="method-note"><summary>What changed when the camera calibration moved?</summary>
+        <p>A separate experiment changed how the pilot converted image coordinates into forward and sideways distances. Each row used the same 24 starts on each of two field levels.</p>
+        <table class="geometry-table"><caption>Trials ending with the designated cube in the jaws</caption><thead><tr><th scope="col">Camera calibration</th><th scope="col">L1</th><th scope="col">L3</th></tr></thead><tbody>
+          <tr data-calibration="vehicle"><th scope="row">Vehicle settings</th><td>5 / 24</td><td>5 / 24</td></tr>
+          <tr data-calibration="lateral"><th scope="row">Sideways distance changed</th><td>6 / 24</td><td>6 / 24</td></tr>
+          <tr data-calibration="forward"><th scope="row">Forward distance changed</th><td>0 / 24</td><td>0 / 24</td></tr>
+          <tr data-calibration="photo"><th scope="row">Both distances changed</th><td>0 / 24</td><td>0 / 24</td></tr>
+        </tbody></table>
+        <figure class="geometry-example">
+          <svg viewBox="0 0 310 214" role="img" aria-labelledby="close-plot-title close-plot-desc">
+            <title id="close-plot-title">Where was the target when the jaws started to close?</title>
+            <desc id="close-plot-desc">Level one, seed seven. With the sideways fit the cube was 1 mm ahead and 13 mm right of the jaw center. With the forward fit it was 50 mm ahead and 42 mm right.</desc>
+            <path d="M52 30H178V180 M52 177H91V180" fill="none" stroke="#9ba99e" stroke-dasharray="3 4"/>
+            <path d="M52 15V180H218" fill="none" stroke="#62746a"/>
+            <g font-size="11" fill="#425b52"><text x="47" y="34" text-anchor="end">50 mm</text><text x="56" y="14">Forward</text><text x="216" y="197" text-anchor="end">Right</text><text x="48" y="198" text-anchor="end">Jaws</text></g>
+            <circle cx="52" cy="180" r="3" fill="#20372d"/>
+            <circle data-fit="lateral" cx="91" cy="177" r="5" fill="#286447"/><text x="96" y="165" font-size="12" fill="#234f39">Sideways fit</text>
+            <rect data-fit="forward" x="173" y="25" width="10" height="10" fill="#a65226"/><text x="187" y="34" font-size="12" fill="#824320">Forward fit</text>
+          </svg>
+          <figcaption>L1, seed 7. Each marker is the target’s position relative to the center of the jaws at the first close. Both axes use the same scale.</figcaption>
+        </figure>
+        <p>At L3, seed 12, the sideways-only change led the controller to signal success at 73.86 s. The jaws held cube 1. The designated target, cube 2, was still on the floor.</p>
+        <div class="result-links"><a href="simulation-results/pickup-geometry.json" download>Download the paired seed outcomes ↓</a></div>
+      </details>
+    </article>
   </section>
 </main><footer class="results-footer"><div class="results-wrap"><a class="school-footer" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering"></a><a href="field-replay/?t=26">Replay the real robot on the field ↗</a></div></footer>
 </body></html>
