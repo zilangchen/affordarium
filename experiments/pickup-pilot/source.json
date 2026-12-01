@@ -1,0 +1,102 @@
+{
+  "experiment": "Autonomous Pico pickup, empty-field level 1, seed 1",
+  "scope": "Software in the loop",
+  "repository": "zilangchen/MEAM5100-final",
+  "firmware": "828e8057ae45b053cfad5112878eb9518c12114b",
+  "simulatorBase": "81897697a5ac8652c666323cbacbaf89d826b891",
+  "simulatorPatched": "21aa7ca3f7c4210ed151af735b3f437c187294eb",
+  "evidenceCommit": "e522c1729a169a69c4f5292fb0cde14ad9ed0619",
+  "evidencePath": "results/sim-loop/2026-12-01-828e805/json/pickup_L1.json",
+  "scoreUrl": "https://github.com/zilangchen/MEAM5100-final/blob/e522c1729a169a69c4f5292fb0cde14ad9ed0619/results/sim-loop/2026-12-01-828e805/json/pickup_L1.json",
+  "simulatorUrl": "https://github.com/zilangchen/MEAM5100-final/tree/81897697a5ac8652c666323cbacbaf89d826b891/tools/sim/mujoco3d",
+  "patchUrl": "https://github.com/zilangchen/MEAM5100-final/blob/e522c1729a169a69c4f5292fb0cde14ad9ed0619/results/sim-loop/sim-patches/0001-camera-noise-per-run-and-whole-build-files.patch",
+  "scoredInputs": {
+    "scoreCellSha256": "eed32839d46c2cf3cf54f84537c034784be1f847f7b76e8060e4d82438c7f272",
+    "patchSha256": "f92c55ee55b103239f9d6cf09300c40a4dd027e048d7f4d5a0f0b894535e9ae9",
+    "drive": "recover",
+    "seed": 1,
+    "level": 1,
+    "limitSeconds": 120,
+    "firmwareCubeFit": "compiled default"
+  },
+  "geometry": "Rev3 chassis/wheels and v5 gripper placement. Simulation CAD, inertial and contact parameters are those used by this scored firmware build.",
+  "detector": {
+    "id": "pico_nov28",
+    "modelGitBlobOfZip": "94e42fd2da317f2524bc1014b251eb7fde423306",
+    "onnxSha256": "dc16fa37b2c066629ae1d8e1347fe2e4467e25abd55093d0e1e5558b15b08cf6",
+    "policySha256": "a435fafceecd7bb4811abe56326c997b336d77e9774f8efc84955b21d0842c65",
+    "input": "Simulated mirrored 240 \u00d7 240 grip_cam exposure including upstream sensor noise, before the detector's RGB565 round trip and 224 px input resize.",
+    "periodMs": 250,
+    "latencyMs": 250,
+    "clockScope": "Simulation parameters. The classifier runs on the host CPU.",
+    "edgePolicy": "For this build all 16 delivered detections touch an image border. Frames without a detection remain unmarked."
+  },
+  "video": {
+    "width": 1440,
+    "height": 720,
+    "leftWidth": 720,
+    "fps": 25,
+    "duration": 16.0,
+    "posterTime": 0.16,
+    "finishT": 14.36,
+    "lastPhysicsT": 15.36,
+    "audio": false,
+    "left": "Uninterpolated exposures held until the next shutter. Mint corners mark the top actual detection in that exposure. Its board packet reaches the controller later.",
+    "right": "Continuous observer view of the same model and physics state. Camera tracks car and cube, moving from a 24\u00b0 to 15\u00b0 downward view. Only observer luminance is adjusted. The gauge projects the distance between the lowest vertex of the actual cube mesh and the floor.",
+    "tail": "After the last physics step, both pictures and all sensor values hold to the end. Media time advances; simulation time stays fixed."
+  },
+  "fieldDefinitions": {
+    "t": "Seconds on the MP4 timeline; one sample per video frame.",
+    "simT": "Seconds since the start of the simulated trial. Paused in the final presentation hold.",
+    "tofMm": "Latest signed millimetres per sensor in tofOrder. A null value means NoReturn. On a ray hit, the simulator adds Gaussian noise with a 3 mm standard deviation and rounds to the nearest millimetre. Short returns can yield zero or a negative sample. Both reach the controller as Hit. Its driving and pickup distance checks skip negative samples and accept zero at the range validity check. Sampling stops at pilot termination.",
+    "cubeCenterMm": "Height of cube centre above the floor (MuJoCo ground truth).",
+    "cubeClearanceMm": "Signed height of lowest vertex of the oriented rounded cube mesh relative to the floor plane; contact solver penetration can be slightly negative.",
+    "motion_tool": "Latest firmware motion and tool command. Before the first tick these show initialization and the mechanical open posture.",
+    "speedMps": "Planar magnitude of actual simulated chassis velocity; joint angles are actual MuJoCo positions in degrees.",
+    "exposure_features": "Zero-based index of the camera exposure visible in the left view, and separately the latest packet received by the pilot. bbox is detector xyxy in 240 x 240; wireBox is [cx,cy,width,height] after integer clipping, from the actual protocol. arrivalT is null for an exposure pending at termination.",
+    "held": "null until the scored post-terminal settling step. The boolean then follows the upstream off-floor and between-jaws criterion."
+  },
+  "score": {
+    "task": "pickup",
+    "level": 1,
+    "seed": 1,
+    "terminalT": 14.36,
+    "adjudicationT": 15.36,
+    "held": true,
+    "lifted": true,
+    "cubeEnd": {
+      "fwd_m": 0.021,
+      "left_m": -0.0,
+      "yaw_err_deg": -0.3,
+      "z_m": 0.056
+    },
+    "hits": {},
+    "startDistanceM": 0.348,
+    "startBearingDeg": 1.7,
+    "cameraFramesDelivered": 57,
+    "boxesDelivered": 16,
+    "boxesTouchingImageEdge": 16,
+    "exposuresCaptured": 58
+  },
+  "verification": {
+    "matched": "Complete canonical batch row excluding machine wall time; compared after observing and recording the run.",
+    "recorderSha256": "114a9c59d00a9e0834b5d6a0c976918ac72d55f8afb93359857a32f989ce764f",
+    "cameraOriginalRgbSha256InExposureOrder": "5acff244ca6208d4bead6a00fbdc996e205cfc04376003eb686d35643986c5b6",
+    "qposSha256InPhysicsSampleOrder": "1aa8ff5a3d3324d8b3790e0e466dad62e6ec9c9a45b0c35334cfe6fcc49dd12f",
+    "videoSha256": "c73d80bbe36c8e87ef9d76101f91d09c5e3d49786ec8619988483d53ed51037f",
+    "posterSha256": "f7a6701c7738ac589c367566f9a01ca097dbd45e3ac8b685227d77e363367aa3",
+    "telemetrySha256": "2cfec771e01b9b484563d804de563fa4e8a545514e9852ae2ee12bd0b27dbb79",
+    "decoded": "All 400 H.264 frames decoded with ffmpeg; ffprobe verified 1440x720, 25 fps, 16.0 s."
+  },
+  "runtime": {
+    "python": "3.11.8",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "onnxruntime": "1.24.2",
+    "system": "Darwin",
+    "cpu": "arm64",
+    "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "reproduce": "From a developer clone containing the pinned objects and detector bundle, run python site/experiments/pickup-pilot/record_pickup.py --repository . --build build/pickup-pilot --output build/new-pickup. A build directory may supply the exact pinned score cell as pickup_L1.json and simulation patch as repro.patch. Both files are verified by SHA-256. Use --check-only for the independent score comparison."
+}

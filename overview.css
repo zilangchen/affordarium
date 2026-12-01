@@ -130,3 +130,11 @@
 .film-play span {margin-left:4px;border-block:8px solid transparent;border-left:13px solid white;}
 .film-play:hover {background:#1b473c;}
 .film-status:empty {display:none;}
+
+.field-film-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin:24px 0 30px;}
+.field-film-pair a {display:grid;align-content:start;gap:5px;text-decoration:none;color:inherit;}
+.field-film-pair img {display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#183b33;border-radius:8px;}
+.field-film-pair span {font-weight:700;font-size:clamp(1.1rem,1.6vw,1.6rem);margin-top:6px;line-height:1.15;}
+.field-film-pair small {color:#455e54;}
+.field-film-pair a:hover span,.field-film-pair a:focus-visible span {text-decoration:underline;text-underline-offset:.15em;}
+@media(max-width:620px){.field-film-pair {grid-template-columns:1fr;}}

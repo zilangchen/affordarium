@@ -11,6 +11,17 @@
   background: var(--paper);
 }
 .electronics-page .wrap { max-width: 1470px; }
+.exposure-path {padding-block:clamp(30px,5vw,74px);}
+.exposure-path-grid {display:grid;grid-template-columns:minmax(170px, .55fr) 1.2fr;gap:clamp(24px,5vw,84px);align-items:center;margin-block:25px;}
+.exposure-original {max-width:390px;color:var(--blue);font-weight:650;}
+.exposure-original img {display:block;width:100%;height:auto;border-radius:8px;margin-bottom:8px;image-rendering:pixelated;}
+.exposure-path ol {list-style:none;margin:0;padding:0 0 0 20px;border-left:2px solid #8ba799;}
+.exposure-path li {position:relative;margin:0;padding:0 0 17px 6px;}
+.exposure-path li:last-child {padding-bottom:0;}
+.exposure-path li::before {content:"";position:absolute;left:-26px;top:.45em;width:9px;height:9px;border-radius:50%;background:var(--blue);}
+.exposure-path li strong {font-size:clamp(1.17rem,2.1vw,1.75rem);color:var(--ink);}
+.exposure-path li p {margin:.25em 0 0;color:var(--muted);max-width:57ch;}
+@media(max-width:650px){.exposure-path-grid{grid-template-columns:1fr;}.exposure-original{width:min(100%,300px);}}
 .electronics-page main [id] { scroll-margin-top: 18px; }
 .electronics-page .skip-link { z-index: 10; }
 .electronics-page h1, .electronics-page h2, .electronics-page h3 { text-wrap: balance; }

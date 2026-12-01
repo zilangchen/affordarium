@@ -1,0 +1,10 @@
+{
+  "bundle_sha256": "148ae0e4f9ddfaf30ed4a7b52a561c6e1f20d632c059f63faee2a3cd8b1b2e1e",
+  "white_cube_s3_sha256": "3e58d8f2092afc47d17a956ee2cd364b1f89236d80e083982cdb52fe2de18799",
+  "checkpoint_sha256": "1f76ec7886868fc02cb352cf55605e17f97c7db0ebad525fd832408fe2d190c7",
+  "policy_sha256": "25a59ac4c78dabc5201785d93cb894eb312c246f037f389b34ed89f3fdb8442d",
+  "eval_source_sha256": "2fbab44324c4262fced5836c48ddae690dba137447e413482243e01ad9957284",
+  "data_receipt_sha256": "afb8b0f36b5d50f84f8824befff71373aef576ea687709925d95246b721ac169",
+  "development_roster_sha256": "9fa5a87e8f3d98d9411ffb4888df8531bae0892a861b2f5285817f58ce11a4c3",
+  "historical_test_count": 0
+}

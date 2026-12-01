@@ -1,298 +1,262 @@
 "use strict";
-(() => {
-  const frames = window.R6_FIELD_FRAMES;
-  const byId = id => document.getElementById(id);
-  const session = byId("session");
-  const observation = byId("observation");
-  const exposure = byId("exposure");
-  const overlay = byId("overlay");
-  const filmstrip = byId("filmstrip");
-  const overlayNames = {phone: "Phone label", gripper: "Gripper rule", full: "Full-frame rule",
-                        old: "Nov 26 Pico INT8", new: "Nov 28 Pico INT8"};
-  const cohorts = {fitted: "Training and INT8 calibration", train: "Training and INT8 calibration",
-                   cropped: "Excluded from training · cropped", unreviewed: "Excluded from training · initially unlabeled",
-                   holdout: "Historical held-out placement", validation: "Checkpoint selection"};
-  let matching = [];
-  let selected = frames[frames.length - 1].id;
-
-  function matchesObservation(frame, key) {
-    switch (key) {
-      case "single": return frame.scene === "single";
-      case "empty": return frame.scene === "empty";
-      case "clipped": return frame.clipped;
-      case "changed": return frame.changed;
-      case "holdout": return frame.cohort === "holdout";
-      case "sign": return frame.signConflict;
-      case "miss": return frame.scene === "single" && (frame.predictions.full.iou ?? 0) < 0.70;
-      default: return true;
-    }
-  }
-
-  function addBox(box, kind) {
-    const [x0, y0, x1, y1] = box;
-    const element = document.createElement("span");
-    element.className = "box " + kind;
-    element.style.left = (x0 / 240 * 100) + "%";
-    element.style.top = (y0 / 240 * 100) + "%";
-    element.style.width = ((x1 - x0) / 240 * 100) + "%";
-    element.style.height = ((y1 - y0) / 240 * 100) + "%";
-    byId("overlays").append(element);
-  }
-
-  function paintOverlay(frame) {
-    const mode = overlay.value;
-    byId("overlays").replaceChildren();
-    const legends = document.querySelectorAll(".camera-view .legend");
-    byId("original-key").hidden = mode !== "original";
-    legends[0].hidden = mode === "original";
-    legends[1].hidden = !overlayNames[mode];
-    if (overlayNames[mode]) byId("prediction-key").textContent = overlayNames[mode];
-    if (mode !== "original") frame.truth.forEach(box => addBox(box, "truth"));
-    let reading;
-    if (mode === "original") {
-      reading = "Original camera JPEG · 240 × 240 px";
-    } else if (mode === "reviewed") {
-      reading = frame.truth.length ? "The reviewed outline covers the visible cube." : "Review confirmed an empty scene.";
-    } else if (mode === "phone") {
-      frame.phone.forEach(box => addBox(box, "prediction"));
-      if (!frame.phone.length) {
-        reading = frame.truth.length ? "The phone saved no box on this exposure." : "Both labels record an empty scene.";
-      } else {
-        reading = frame.changed ? "The field review revised the phone annotation." : "The field review retained the phone annotation.";
-      }
-    } else {
-      const output = frame.predictions[mode];
-      if (!output) {
-        reading = "This model has no published result for this exposure.";
-      } else {
-        if (output.box.length) addBox(output.box, "prediction");
-        if (output.iou !== undefined) {
-          const state = output.iou >= 0.70 ? "Match" : "Below the match threshold";
-          reading = state + " · IoU " + output.iou.toFixed(3);
-        } else {
-          reading = frame.truth.length ? "No predicted box on the cube" : "No predicted box on the empty scene";
-        }
-        if (output.candidates !== undefined) {
-          reading += " · " + output.candidates + (output.candidates === 1 ? " candidate" : " candidates");
-        }
-        if (output.score !== undefined) reading += " · confidence " + output.score.toFixed(3);
-        if (output.gate !== undefined) reading += output.gate ? " · host boundary check passed" : " · host boundary check rejected";
-      }
-    }
-    byId("overlap-reading").textContent = reading;
-  }
-
-  function positionText(frame) {
-    if (!frame.forward) return "Empty placement";
-    let left = "centered";
-    if (Number(frame.left) > 0) left = frame.left + " mm left";
-    else if (Number(frame.left) < 0) left = Math.abs(Number(frame.left)) + " mm right";
-    if (frame.signConflict) left += " (recorded sign disputed)";
-    return frame.forward + " mm forward · " + left;
-  }
-
-  function showFrame(id, scrollStrip = false) {
-    const index = matching.findIndex(f => f.id === id);
-    const frame = matching[index];
-    if (!frame) return;
-    selected = id;
-    const day = frame.day === "2026-11-26" ? "November 26" : "November 28";
-    exposure.value = frame.id;
-    byId("frame-date").textContent = day + ", 2026";
-    byId("frame-heading").textContent = "Exposure #" + frame.seq;
-    const image = byId("frame-image");
-    image.src = frame.jpeg;
-    image.alt = "R6 camera exposure " + frame.seq + " at placement " + frame.placement + " with " +
-                (frame.scene === "empty" ? "an empty course floor." : "one white cube.");
-    byId("placement").textContent = frame.placement + (frame.scene === "empty" ? " · empty floor" : " · one cube");
-    byId("position").textContent = positionText(frame);
-    byId("training-use").textContent = cohorts[frame.cohort];
-    const candidates = frame.predictions.gripper.candidates;
-    const parts = ["The gripper rule returned " + candidates + (candidates === 1 ? " candidate." : " candidates.")];
-    for (const [mode, title] of [["full", "Full-frame rule"], ["new", "Nov 28 INT8"]]) {
-      const output = frame.predictions[mode];
-      if (output) parts.push(title + (output.box.length && output.iou !== undefined
-          ? " IoU " + output.iou.toFixed(3) + "." : " returned no box."));
-    }
-    byId("selected-trace-title").textContent = "Exposure #" + frame.seq + ".";
-    byId("selected-trace").textContent = parts.join(" ");
-    const currentLink = document.querySelector('[data-frame-link="current"]');
-    currentLink.dataset.overlay = frame.predictions.new ? "new" : "full";
-    currentLink.textContent = frame.scene === "empty" ? "Inspect the empty scene ↑" : "Compare the boxes on this frame ↑";
-    const notes = [];
-    if (frame.note) notes.push(frame.note);
-    if (frame.clipped) notes.push("The lower image edge clips the cube. Its full height is unavailable for ranging.");
-    if (frame.signConflict) notes.push("The field review excluded this lateral offset from fitting because its sign conflicts with the paired placements.");
-    byId("frame-note").textContent = notes.join(" ");
-    byId("frame-note").hidden = !notes.length;
-    const jpegDownload = byId("jpeg-download");
-    jpegDownload.href = location.protocol === "file:" ? "data:image/jpeg;base64," + frame.jpegData : frame.jpeg;
-    jpegDownload.download = frame.id + ".jpg";
-    byId("raw-download").href = frame.rgb565;
-    byId("previous").disabled = index === 0;
-    byId("next").disabled = index === matching.length - 1;
-    byId("sample-count").textContent = (index + 1) + " of " + matching.length + " matching frames";
-    for (const button of filmstrip.children) {
-      const active = button.dataset.frame === frame.id;
-      button.setAttribute("aria-pressed", String(active));
-      if (active && scrollStrip) {
-        const offset = button.getBoundingClientRect().left - filmstrip.getBoundingClientRect().left;
-        if (offset < 0 || offset + button.offsetWidth > filmstrip.clientWidth) {
-          filmstrip.scrollLeft += offset - (filmstrip.clientWidth - button.offsetWidth) / 2;
-        }
-      }
-    }
-    byId("frame-status").textContent = day + ", exposure " + frame.seq + ". " + byId("sample-count").textContent + ".";
-    paintOverlay(frame);
-  }
-
-  function filterFrames() {
-    matching = frames.filter(frame => (session.value === "all" || frame.day === session.value) &&
-                                      matchesObservation(frame, observation.value));
-    exposure.replaceChildren();
-    filmstrip.replaceChildren();
-    for (const frame of matching) {
-      const label = "Nov " + frame.day.slice(-2) + " · " + frame.placement + " · #" + frame.seq;
-      exposure.add(new Option(label, frame.id));
-      const thumb = document.createElement("button");
-      thumb.type = "button";
-      thumb.dataset.frame = frame.id;
-      thumb.setAttribute("aria-label", "Show " + label);
-      const picture = document.createElement("img");
-      picture.src = frame.jpeg;
-      picture.loading = "lazy";
-      picture.width = 60;
-      picture.height = 60;
-      picture.alt = "";
-      thumb.append(picture, "#" + frame.seq);
-      filmstrip.append(thumb);
-    }
-    const none = !matching.length;
-    byId("frame-detail").hidden = none;
-    byId("no-frames").hidden = !none;
-    exposure.disabled = none;
-    if (none) {
-      byId("frame-status").textContent = "No matching frames.";
-      return;
-    }
-    const current = matching.some(frame => frame.id === selected) ? selected : matching[0].id;
-    showFrame(current, true);
-  }
-
-  session.addEventListener("change", filterFrames);
-  observation.addEventListener("change", filterFrames);
-  exposure.addEventListener("change", () => showFrame(exposure.value, true));
-  overlay.addEventListener("change", () => paintOverlay(matching.find(f => f.id === selected)));
-  byId("frame-analysis").addEventListener("toggle", event => {
-    if (!event.currentTarget.open && matching.length) {
-      overlay.value = "original";
-      paintOverlay(matching.find(frame => frame.id === selected));
-    }
-  });
-  filmstrip.addEventListener("click", event => {
-    const button = event.target.closest("button[data-frame]");
-    if (button) showFrame(button.dataset.frame, true);
-  });
-  byId("reset-filters").addEventListener("click", () => {
-    session.value = "all";
-    observation.value = "all";
-    filterFrames();
-    session.focus();
-  });
-  for (const [id, offset] of [["previous", -1], ["next", 1]]) {
-    byId(id).addEventListener("click", () => {
-      const index = matching.findIndex(frame => frame.id === selected);
-      const next = matching[index + offset];
-      if (next) showFrame(next.id, true);
-    });
-  }
-  for (const link of document.querySelectorAll("[data-frame-link]")) {
-    link.addEventListener("click", () => {
-      const id = link.dataset.frameLink === "current" ? selected : link.dataset.frameLink;
-      const frame = frames.find(item => item.id === id);
-      if (!frame) return;
-      selected = frame.id;
-      session.value = frame.day;
-      observation.value = "all";
-      overlay.value = link.dataset.overlay;
-      byId("frame-analysis").open = true;
-      filterFrames();
-    });
-  }
-  filterFrames();
-})();
 
 (() => {
-  const {calibration, paired} = window.R6_VISION_STUDY;
-  const byId = id => document.getElementById(id);
-  const svgNS = "http://www.w3.org/2000/svg";
-  function shape(tag, style, attributes) {
-    const element = document.createElementNS(svgNS, tag);
-    element.setAttribute("class", style);
-    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, String(value));
-    return element;
-  }
+  const atlas = window.R6_CAMERA_ATLAS;
+  const get = id => document.getElementById(id);
+  const frames = atlas.frames;
+  const byId = new Map(frames.map(f => [f.id, f]));
+  const photos = frames.filter(f => f.image);
+  const caseLayer = {"2026-12-01-30320": "baseline", "2026-12-01-29338": "dec-int8",
+                     "2026-12-01-19552": "dec-int8", "2026-12-01-16532": "nov28-int8-sim"};
+  const stories = {
+    "2026-12-01-30320": "One cube shares the frame with a white beacon. Only the cube is a pickup target. Switch to the shape template to see what the recorded rule missed.",
+    "2026-12-01-29338": "The cube was 250 mm ahead and 25 mm to the right. Compare the shape template’s box with the frozen December Pico output.",
+    "2026-12-01-19552": "Two cubes sit on opposite sides of the frame. The December detector returned both outlines on this held-out development placement.",
+    "2026-12-01-16532": "A green obstacle occupies the course. The November 28 model predicted a cube here. Both later INT8 models left the image clear.",
+    "2026-11-30-25156": "Both detectors found two cubes. Compare the outlines on the right-hand cube using the two November model versions.",
+    "2026-11-26-35646": "The cube was physically on the car’s left. The older installation put it near the right edge of the stored image."
+  };
+  const names = {
+    original: "Original pixels", reviewed: "Human annotation", baseline: "General rule replay", gripper:"On-car gripper rule",
+    shape: "Shape template", integer: "Integer tree", recorded: "Recorded rule",
+    fullframe: "Full-frame rule", "nov28-pytorch":"Nov 28 PyTorch FP32", "nov28-onnx":"Nov 28 ONNX FP32",
+    "nov28-int8-sim":"Nov 28 host INT8", "nov30-pytorch":"Nov 30 PyTorch FP32", "nov30-onnx":"Nov 30 ONNX FP32",
+    "nov30-int8-sim":"Nov 30 host INT8", "dec-pytorch":"Dec 1 PyTorch FP32", "dec-onnx":"Dec 1 ONNX FP32", "dec-int8":"Dec 1 host INT8"
+  };
+  const scenes = {single:"one cube", multiple:"multiple cubes", empty:"no cube", tape:"tape, no cube", beacon:"beacon, no cube"};
+  const details = {"纯空地":"empty floor", "两个白块":"two cubes", "三个白块":"three cubes", "白胶带":"white tape",
+    "灰胶带":"grey tape", "灰白胶带同框":"white and grey tape", "绿色立体物":"green obstacle", "蓝色立体物":"blue obstacle",
+    "白色圆柱 Beacon":"white cylindrical beacon", white_cube_with_beacon:"white cube with a beacon"};
+  const verdict = {single_fail:"Single-cube criterion missed.",single_hit:"Single-cube criterion met.",
+    negative_fp:"False cube detection.",negative_clear:"Correctly left clear.", multiple_primary_hit:"The primary box matched a cube.",
+    multiple_primary_fail:"The primary box missed the overlap threshold."};
+  const dateLabel = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", {month:"long",day:"numeric",timeZone:"UTC"});
+  const sceneText = f => details[f.detail] || scenes[f.kind] || "field placement";
+  const timeLabel = f => dateLabel(f.day) + (f.session === "dec-evening" ? " · evening session" : "");
+  const session = get("session"), observation = get("observation"), exposure = get("exposure");
+  const thumbs = get("filmstrip");
+  let selected = byId.get("2026-12-01-30320");
+  let layer = "baseline";
+  let matching = photos;
 
-  function rect(box, style) {
-    const [x, y, right, bottom] = box;
-    return shape("rect", style, {x, y, width: right - x, height: bottom - y});
+  function svg(tag, attrs) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+    return node;
   }
-
-  function locationText(frame) {
-    if (!frame.left) return frame.forward + " mm forward, centered";
-    return frame.forward + " mm forward, " + Math.abs(frame.left) + " mm " + (frame.left > 0 ? "left" : "right");
-  }
-
-  const fitSelector = byId("fit-exposure");
-  for (const frame of calibration) {
-    fitSelector.add(new Option(frame.placement + " · #" + frame.seq + " · " + locationText(frame), frame.seq));
-  }
-  function showFit() {
-    const frame = calibration.find(sample => sample.seq === fitSelector.value);
-    const photo = byId("fit-photo");
-    photo.src = "vision/frames/2026-11-26-" + frame.seq + ".jpg";
-    photo.alt = "Field exposure " + frame.seq + ", " + locationText(frame) + ".";
-    // Corners are indexed by three binary signs. Adjacent cube corners differ by exactly one bit.
-    const lines = [];
-    frame.corners.forEach(([x, y], index) => {
-      for (const bit of [1, 2, 4]) {
-        const other = index ^ bit;
-        if (other > index) lines.push("M" + x + "," + y + "L" + frame.corners[other].join(","));
-      }
-    });
-    byId("fit-drawing").replaceChildren(shape("path", "cube-lines", {d: lines.join(" ")}), rect(frame.truth, "review-box"));
-    byId("fit-reading").textContent = "Exposure #" + frame.seq + " · " + locationText(frame) +
-      ". RMS across the four box edges: " + frame.rms.toFixed(2) + " px.";
-  }
-
-  const pairSelector = byId("paired-exposure");
-  for (const frame of paired) pairSelector.add(new Option(frame.placement + " · #" + frame.seq, frame.seq));
-  const backendNames = {pytorch: "PyTorch FP32", onnx: "ONNX FP32", "int8-sim": "Host INT8"};
-  function showPair() {
-    const frame = paired.find(sample => sample.seq === pairSelector.value);
-    const backend = document.querySelector('input[name="backend"]:checked').value;
-    const results = frame.backends[backend];
-    for (const model of ["old", "new"]) {
-      const photo = byId(model + "-photo");
-      photo.src = "vision/frames/2026-11-28-" + frame.seq + ".jpg";
-      photo.alt = "Exposure " + frame.seq + " at " + frame.placement + ", with " +
-                  (model === "old" ? "the November 26 model’s" : "the November 28 diagnostic model’s") + " prediction.";
-      byId(model + "-drawing").replaceChildren(rect(frame.truth, "review-box"), rect(results[model].box, "detector-box"));
-      byId(model + "-metric").textContent = "IoU " + results[model].iou.toFixed(3);
+  function draw(target, truth, output) {
+    const boxes = [];
+    for (const [rows, kind] of [[truth, "review-box"], [output, "detector-box"]]) {
+      for (const [x,y,x1,y1] of rows)
+        boxes.push(svg("rect", {x, y, width:x1-x, height:y1-y, class:kind}));
     }
-    const hits = [results.old.iou, results.new.iou].map(value => value >= 0.70);
-    const message = hits.every(Boolean) ? "Both models match the annotated cube." :
-                    hits[1] ? "The earlier model falls below 0.70. The diagnostic model matches the annotated cube." :
-                    hits[0] ? "Only the earlier model matches the annotated cube." : "Both boxes fall below 0.70.";
-    byId("paired-reading").textContent = "Exposure #" + frame.seq + " · " + backendNames[backend] + ". " + message;
-    byId("paired-gallery-link").dataset.frameLink = "2026-11-28-" + frame.seq;
+    target.replaceChildren(...boxes);
   }
+  function measure(f) {
+    if (f.disputed) return "The signed side label is disputed at this 285 mm placement.";
+    if (!f.measured) return f.truth.length ? "No ruler measurement recorded for this exposure." : "No measured cube position.";
+    const {forwardMm: fwd, leftMm: left} = f.measured;
+    const object = f.truth.length ? "Cube" : "Scene object";
+    if (!Number.isFinite(fwd) || !Number.isFinite(left)) return "No complete two-axis ruler measurement.";
+    return object + " · " + fwd + " mm forward, " + (left === 0 ? "centered" : Math.abs(left) + " mm " + (left > 0 ? "left" : "right")) + ".";
+  }
+  function readOutput(f, key) {
+    if (key === "original") return "The image is shown in its as-captured orientation.";
+    if (key === "reviewed") return f.truth.length ? f.truth.length + (f.truth.length === 1 ? " cube outlined" : " cubes outlined") + " by the field review." : "Field review confirmed no white cube.";
+    if (key === "gripper") return "0 candidates. This is the observation saved by the on-car gripper rule at capture time.";
+    const m = f.outputs[key];
+    const count = m.count + (m.count === 1 ? " candidate." : " candidates.");
+    const judgement = typeof m.strict === "boolean" ? (m.strict ? "Correct for this exposure." : "Missed the strict match criterion.") : verdict[m.verdict] || "";
+    const overlap = m.iou && m.iou.length ? " Best overlap per cube " + m.iou.map(x => x.toFixed(3)).join(" / ") + "." : "";
+    return count + " " + judgement + overlap + (m.count > m.boxes.length ? " Only the primary box coordinates were recorded." : "");
+  }
+  function paint() {
+    const m = selected.outputs[layer];
+    draw(get("overlays"), layer === "original" ? [] : selected.truth, m ? m.boxes : []);
+    for (const button of get("layer-buttons").querySelectorAll("button")) button.setAttribute("aria-pressed",String(button.dataset.layer === layer));
+    const more = get("other-layer");
+    if (more) more.value = [...more.options].some(o=>o.value === layer) ? layer : "";
+    get("overlap-reading").textContent = readOutput(selected, layer);
+    const lights = document.querySelectorAll(".camera-view .photo-legend");
+    lights[0].hidden = layer === "original";
+    lights[1].hidden = !m;
+  }
+  function setLayerControls(f) {
+    const group = get("layer-buttons");
+    group.replaceChildren();
+    const primary = ["original","reviewed",...(f.outputs.gripper ? ["gripper"] : []),"baseline","shape",...(f.outputs["dec-int8"] ? ["dec-int8"] : [])];
+    for (const key of primary) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.layer = key;
+      button.textContent = key === "baseline" && f.session === "dec-evening" ? "Recorded rule" : names[key];
+      group.append(button);
+    }
+    const otherKeys = Object.keys(f.outputs).filter(key => !primary.includes(key) && key !== "recorded");
+    if (otherKeys.length) {
+      const label = document.createElement("label");
+      label.className = "additional-model";
+      label.append("Other detectors");
+      const more = document.createElement("select"); more.id = "other-layer";
+      more.add(new Option("Choose detector", ""));
+      for (const key of otherKeys) more.add(new Option(names[key],key));
+      more.addEventListener("change", () => { if (more.value) layer = more.value; paint(); });
+      label.append(more); group.append(label);
+    }
+  }
+  function selectFrame(f, preferred, scroll = false) {
+    selected = f;
+    layer = preferred || (!f.outputs[layer] && !["original","reviewed"].includes(layer) ? "baseline" : layer);
+    exposure.value = f.id;
+    const img = get("frame-image");
+    img.src = f.image; img.alt = "Gripper camera, exposure " + f.seq + ", " + sceneText(f) + ".";
+    get("frame-heading").textContent = "Exposure #" + f.seq;
+    get("frame-date").textContent = timeLabel(f) + " · " + sceneText(f);
+    get("frame-story").textContent = stories[f.id] || ("The gripper camera recorded " + sceneText(f) + " at this placement. Inspect its hand annotation and the detector outputs on the same pixels.");
+    get("position").textContent = measure(f);
+    get("placement").textContent = f.group;
+    get("training-use").textContent = (f.picoRole === "fit" ? "December Pico fitting" : "December Pico development check after freezing") +
+      " · " + ({fit:"rule fitting",validation:"rule development check",regression:"historical rule regression"}[f.ruleRole] || f.ruleRole);
+    const acquisition = f.session === "dec-evening" ?
+      "The PNG preserves the RGB565 pixels. The general rule replay reproduces the camera's recorded primary box and count on all 54 evening images." :
+      "The JPEG and RGB565 come from the same shutter. The on-car gripper layer shows its recorded observation. The general rule and template were replayed on the host.";
+    get("frame-note").textContent = acquisition + (f.clipped ? " The lower image edge clips the cube." : "");
+    get("jpeg-download").href = f.image;
+    get("jpeg-download").textContent = f.image.endsWith(".png") ? "Lossless sensor PNG" : "Original camera JPEG";
+    get("raw-download").href = f.raw;
+    get("pixel-kind").textContent = f.image.endsWith(".png") ? "240 × 240 · decoded RGB565" : "240 × 240 · camera JPEG";
+    const idx = matching.indexOf(f);
+    get("previous").disabled = idx <= 0; get("next").disabled = idx === matching.length-1;
+    get("sample-count").textContent = (idx+1) + " of " + matching.length + " matching photographs";
+    for (const b of document.querySelectorAll("[data-case]")) b.setAttribute("aria-pressed",String(b.dataset.case === f.id));
+    for (const b of thumbs.children) {
+      const active = b.dataset.frame === f.id;
+      b.setAttribute("aria-pressed",String(active));
+      if (scroll && active && get("browse-tools").open) {
+        const delta = b.getBoundingClientRect().left - thumbs.getBoundingClientRect().left;
+        if (delta < 0 || delta + b.offsetWidth > thumbs.clientWidth) thumbs.scrollLeft += delta - thumbs.clientWidth/2 + b.offsetWidth/2;
+      }
+    }
+    setLayerControls(f); paint();
+  }
+  function accepts(f, mode) {
+    if (mode === "single" || mode === "multiple") return f.kind === mode;
+    if (mode === "negative") return !f.truth.length;
+    if (mode === "beacon") return f.kind === "beacon" || f.detail.toLowerCase().includes("beacon");
+    if (mode === "geometry") return Boolean(f.measured) && !f.disputed;
+    if (mode === "disputed") return f.disputed;
+    if (mode === "validation") return f.picoRole === "validation";
+    return true;
+  }
+  function filter(preferred) {
+    matching = photos.filter(f => (session.value === "all" || f.session === session.value) && accepts(f, observation.value));
+    get("explorer").classList.toggle("no-matches",!matching.length);
+    get("no-frames").hidden = Boolean(matching.length);
+    exposure.disabled = !matching.length;
+    exposure.replaceChildren(); thumbs.replaceChildren();
+    for (const f of matching) {
+      const label = timeLabel(f) + " · #" + f.seq + " · " + sceneText(f);
+      exposure.add(new Option(label,f.id));
+      const button = document.createElement("button"); button.type = "button";
+      button.setAttribute("aria-label","Show " + label); button.dataset.frame = f.id;
+      const img = document.createElement("img"); img.loading="lazy"; img.width=56; img.height=56; img.alt=""; img.src=f.image;
+      button.append(img, "#" + f.seq); thumbs.append(button);
+    }
+    if (matching.length) selectFrame(matching.includes(selected) ? selected : matching[0],preferred);
+    else {
+      get("sample-count").textContent="0 matching photographs";
+      get("previous").disabled = get("next").disabled = true;
+    }
+  }
+  function jump(id, mode) {
+    const f = byId.get(id); if (!f || !f.image) return false;
+    selected = f; session.value="all"; observation.value="all"; filter(mode);
+    return true;
+  }
+  session.addEventListener("change",()=>filter());
+  observation.addEventListener("change",()=>filter());
+  exposure.addEventListener("change",()=>selectFrame(byId.get(exposure.value),null,true));
+  get("layer-buttons").addEventListener("click",e=>{const b=e.target.closest("button[data-layer]");if(b){layer=b.dataset.layer;paint();}});
+  get("reset-filters").addEventListener("click",()=>{session.value="all";observation.value="all";filter();session.focus();});
+  document.querySelectorAll("[data-case]").forEach(b=>b.addEventListener("click",()=>jump(b.dataset.case,caseLayer[b.dataset.case])));
+  thumbs.addEventListener("click",e=>{const b=e.target.closest("[data-frame]");if(b)selectFrame(byId.get(b.dataset.frame),null,true);});
+  for(const [id,offset] of [["previous",-1],["next",1]]) get(id).addEventListener("click",()=>{
+    const f=matching[matching.indexOf(selected)+offset]; if(f)selectFrame(f,null,true);
+  });
+  const link = new URLSearchParams(location.search).get("frame");
+  if (!jump(link,caseLayer[link])) filter("baseline");
 
-  fitSelector.value = "29777";
-  fitSelector.addEventListener("change", showFit);
-  pairSelector.value = "17636";
-  pairSelector.addEventListener("change", showPair);
-  for (const control of document.querySelectorAll('input[name="backend"]')) control.addEventListener("change", showPair);
-  showFit();
-  showPair();
+  const pairSelect=get("paired-exposure");
+  const paired=photos.filter(f=>f.outputs["nov30-onnx"]);
+  for(const f of paired)pairSelect.add(new Option("#"+f.seq+" · "+sceneText(f),f.id));
+  pairSelect.value="2026-11-30-25156";
+  function compare(){
+    const f=byId.get(pairSelect.value);
+    const backend=document.querySelector('[name="backend"]:checked').value;
+    for(const [key,model] of [["old","nov28"],["new","nov30"]]){
+      const m=f.outputs[model+"-"+backend],img=get(key+"-photo");
+      img.src=f.image;img.alt="Exposure "+f.seq+" showing "+sceneText(f)+", "+(key==="old"?"November 28":"November 30")+" detector overlay.";
+      draw(get(key+"-drawing"),f.truth,m.boxes);
+      get(key+"-metric").textContent=m.count ? "IoU "+m.iou.map(x=>x.toFixed(3)).join(" / ") : "No boxes";
+      if(!f.truth.length && m.count)get(key+"-metric").textContent=m.count+" false "+(m.count===1?"detection":"detections");
+    }
+    const old=f.outputs["nov28-"+backend], now=f.outputs["nov30-"+backend];
+    const summary=old.strict && now.strict ? "Both models meet the whole-frame criterion." :
+      old.strict ? "Only the November 28 model passes the whole-frame criterion." :
+      now.strict ? "Only the November 30 model passes the whole-frame criterion." : "Both models miss the whole-frame criterion.";
+    get("paired-reading").textContent="Exposure #"+f.seq+" · "+summary+
+      (f.seq===25156 && backend==="int8-sim"?" The right-hand overlap falls from 0.714 to 0.673 against the 0.70 threshold.":"");
+  }
+  pairSelect.addEventListener("change",compare);
+  document.querySelectorAll('[name="backend"]').forEach(b=>b.addEventListener("change",compare));
+  get("paired-gallery-link").addEventListener("click",()=>{
+    jump(pairSelect.value,"nov30-"+document.querySelector('[name="backend"]:checked').value);
+  });
+  compare();
+
+  const cal=window.R6_VISION_STUDY.calibration.filter(r=>byId.has("2026-11-26-"+r.seq));
+  const fitSelect=get("fit-exposure");
+  for(const r of cal)fitSelect.add(new Option(r.placement+" · #"+r.seq+" · "+r.forward+" mm forward",r.seq));
+  fitSelect.value="29777";
+  function projectCad(f) {
+    // fit_camera_cad.py projects the 50.8 mm cube in its measured chassis frame.
+    // The v5 axle is at (83,58.5) mm. Lens offsets (42,32.2) rotate with the gripper.
+    const pitch=7.5*Math.PI/180, total=.0396+pitch;
+    const lensX=83+42*Math.cos(pitch)+32.2*Math.sin(pitch);
+    const lensZ=58.5-42*Math.sin(pitch)+32.2*Math.cos(pitch);
+    const points=[];
+    for(const dx of [-25.4,25.4])for(const dy of [-25.4,25.4])for(const dz of [0,50.8]){
+      const x=f.forward+163-lensX+dx,y=f.left+8.1+dy,z=dz-lensZ;
+      const depth=x*Math.cos(total)-z*Math.sin(total);
+      points.push([116+424*y/depth,120-424*(x*Math.sin(total)+z*Math.cos(total))/depth]);
+    }
+    return points;
+  }
+  function fit(){
+    const r=cal.find(row=>row.seq===fitSelect.value),isCad=document.querySelector('[name="geometry"]:checked').value==="cad";
+    const points=isCad?projectCad(r):r.corners;
+    const us=points.map(p=>p[0]),vs=points.map(p=>p[1]);
+    const box=[Math.min(...us),Math.min(...vs),Math.max(...us),Math.max(...vs)];
+    const rms=Math.sqrt(box.reduce((sum,v,i)=>sum+(v-r.truth[i])**2,0)/4);
+    draw(get("fit-drawing"),[r.truth],[]);
+    const edges=[];
+    points.forEach(([u,v],i)=>{for(const bit of [1,2,4]){const j=i^bit;if(j>i)edges.push("M"+u+","+v+"L"+points[j].join(","));}});
+    get("fit-drawing").append(svg("path",{class:"wire-cube",d:edges.join(" ")}));
+    get("fit-photo").src=byId.get("2026-11-26-"+r.seq).image;
+    get("fit-photo").alt="Calibration exposure "+r.seq+", cube "+r.forward+" mm forward.";
+    get("fit-reading").textContent="#"+r.seq+" · "+(isCad?"Published v5 geometry":"Free lens geometry")+" · four-edge RMS on this image "+rms.toFixed(2)+" px.";
+  }
+  fitSelect.addEventListener("change",fit);
+  document.querySelectorAll('[name="geometry"]').forEach(b=>b.addEventListener("change",fit));fit();
+
+  const records=frames.filter(f=>!f.image);
+  const recordSelect=get("record-exposure");
+  for(const f of records)recordSelect.add(new Option("#"+f.seq+" · "+sceneText(f),f.id));
+  function showRecord(){
+    const f=byId.get(recordSelect.value);
+    const tuple=boxes=>boxes.length ? boxes.map(b=>"["+b.join(", ")+"]").join(" · ") : "none";
+    get("record-summary").textContent=timeLabel(f)+" · "+sceneText(f)+". Corners are [left, top, right, bottom] on the original 240 px square.";
+    get("record-boxes").textContent="Reviewed     "+tuple(f.truth)+"\nCamera rule  "+tuple(f.outputs.baseline.boxes)+"\nTemplate     "+tuple(f.outputs.shape.boxes);
+  }
+  recordSelect.addEventListener("change",showRecord);showRecord();
 })();

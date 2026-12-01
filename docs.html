@@ -4,27 +4,33 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>R6 deployment and field guide · Affordarium</title>
   <meta name="description" content="Reproduce the R6 simulation, build both ESP32-S3 boards and follow the vehicle commissioning and data workflows.">
-  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="docs.css">
-  <script src="docs.js" defer></script>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=dc0c61e9a148"><link rel="stylesheet" href="docs.css?v=e7cb419d6114">
+  <script src="docs.js?v=0e9dc09172f2" defer></script>
 </head>
 <body class="docs-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="sitebar project-nav"><div class="wrap bar-inner">
   <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
   <nav class="main-links" aria-label="Project navigation">
-    <a href="index.html">Overview</a><a href="development.html">Development</a><a href="docs.html" aria-current="page">Documentation</a><a href="library.html">Source library</a>
+    <a href="index.html">Overview</a>
+    <details class="robot-nav"><summary>Robot systems</summary><div>
+      <a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a>
+      <a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a>
+    </div></details>
+    <a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html" aria-current="page">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
   <div class="mobile-links"><a href="docs.html" aria-current="page">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html">Overview</a><a href="development.html">Development</a><a href="development.html#build-journal">Build journal</a><a href="docs.html" aria-current="page">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+    <a href="index.html">Overview</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html" aria-current="page">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
+<script defer src="navigation.js?v=f9c3db999e9b"></script>
 
   <main id="main" class="wrap docs-shell">
     <aside class="docs-rail" aria-label="Guide contents">
       <details id="docs-menu" open><summary>In this guide</summary>
         <nav aria-label="Documentation chapters">
-          <a href="#source">Get the source</a><a href="#simulation">Run the first replay</a>
+          <a href="#field-workflows">Field, simulation and vision</a><a href="#source">Get the source</a><a href="#simulation">Run the first replay</a>
           <a href="#assembly">Assemble and check wiring</a><a href="#firmware">Build both boards</a>
           <a href="#bringup">Bring up the robot</a><a href="#calibration">Calibrate the installation</a>
           <a href="#capture">Capture and replay data</a><a href="#troubleshooting">Troubleshoot</a>
@@ -35,12 +41,31 @@
     <div class="docs-content">
       <div class="docs-intro"><p class="doc-kicker">R6 · Operator and developer guide</p><h1>Documentation</h1>
         <p>Start at a laptop, build the two board images, then check the vehicle and recover a field recording. Commands run from the repository root unless a step specifies a different directory.</p>
-        <div class="doc-shortcuts"><a href="#simulation">I have a laptop</a><a href="#assembly">I have the robot</a><a href="#capture">I have a recording</a></div>
+        <div class="doc-shortcuts"><a href="#manual-log">Replay a field log</a><a href="#score-a-run">Score a MuJoCo run</a><a href="#camera-batch">Check a camera sample</a><a href="#firmware">Build the boards</a></div>
       </div>
 
+      <section class="chapter" id="field-workflows"><h2>Start with an experiment</h2>
+        <article id="manual-log"><h3>Replay a field log</h3><p>Open the <a href="field-replay/?t=37">37-second mark in the manual drive</a>. Compare the four requested wheel speeds with the encoders. Move back to 26 s to see the onboard position drop out. You can also <a href="field.html#ramp-crossings">play both ramp crossings</a> on the same measured map.</p>
+          <details class="doc-extra"><summary>Record the same signals on the robot</summary><ol>
+            <li>The November 30 recording workflow is pinned to <code>f93eca8c</code>. On the paired phone open <strong lang="zh">自主任务</strong> and arm the next manual recording with <strong lang="zh">记录下一次手动驾驶</strong>.</li>
+            <li>Open <strong lang="zh">驾驶</strong>. Enable manual control, then hold a directional button to drive. Release the direction to command zero. End the manual control session or press <strong>STOP</strong>. The recorder retains another two seconds.</li>
+            <li>Return to the recording panel, wait for the completed run and use <strong lang="zh">导出本趟</strong>. Match the boot and run identifiers to the export, then check every chunk’s CRC, sequence and sample count. Four wheel targets and four encoder speeds belong to each nominal 10 ms control tick.</li>
+          </ol><p class="doc-links"><a href="field-replay/telemetry.json" download>Public telemetry</a><a href="field-replay/source.json">Recorded channels and checksums</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/f93eca8ccf5507ef3e8c16577676685d3b19e6a1/results/2026-11-30_r6_manual_drive/README.md">Original export and command guide · team access</a></p></details>
+        </article>
+        <article id="score-a-run"><h3>Score a MuJoCo pickup</h3><p>Play <a href="simulation.html#pickup">L1, seed 1</a>. The controller stops at 14.36 s. The referee waits one simulated second before checking which cube is still held. The <a href="experiments/pickup-pilot/telemetry.json" download>public frames and exposures</a> cover both events.</p>
+          <details class="doc-extra"><summary>Reproduce the controller and referee check</summary><p>Download the <a href="experiments/pickup-pilot/record_pickup.py" download>replay script</a>. From a developer clone with the pinned simulator, firmware, model and score archive, run the following. The script verifies the input hashes before comparing the result to the archived seed. Rendering additionally needs FFmpeg and an available MuJoCo graphics backend.</p>
+          <pre><code>python record_pickup.py --repository . --build build/pickup-inputs --check-only
+python record_pickup.py --repository . --build build/pickup-inputs --output build/pickup-film</code></pre>
+          <p class="doc-links"><a href="experiments/pickup-pilot/source.json">Exact versions and model</a><a href="simulation.html#scores">All 35 task and difficulty combinations</a><a href="simulation-results/matrix.json" download>Download the scored matrix</a></p></details>
+        </article>
+        <article id="camera-batch"><h3>Check a gripper-camera sample</h3><p>Open the <a href="vision.html#explorer">field gallery</a>. Compare a hand-labeled cube with the recorded main box on the same exposure. The model comparison shows how the result changes after INT8 quantization.</p>
+          <details class="doc-extra"><summary>Record a comparable field sample</summary><p>With the car stationary, keep the camera in the search posture. Measure forward from the vehicle reference and left from its centerline. Record an empty frame, then a cube to the left, center and right. Match the raw pixels, packet sequence and controller receive time before comparing directions. Keep each placement together when assigning it to fit or validation.</p><p class="doc-links"><a href="vision.html#model-check">Compare model outputs</a><a href="development.html#camera-handedness">Why direction matters</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/139">Field capture and interface guide · team access</a></p></details>
+        </article>
+        <details class="doc-extra"><summary>Open this complete website offline</summary><p>Download the public website repository and extract it. In the directory with <code>index.html</code>, run <code>python3 serve_preview.py . --port 8000</code>. Open <code>http://127.0.0.1:8000/</code> in a WebGL 2 browser. The bundled server supports seeking in the videos.</p></details>
+      </section>
       <section class="chapter" id="source"><h2>Get the source</h2>
-        <p>Anyone can <a href="library.html#simulation">replay the recorded pickup</a>, <a href="fabrication.html">download the final hardware files</a> or <a href="https://github.com/zilangchen/affordarium">run a local copy of this public website</a>.</p>
-        <p><strong class="doc-label">Team source checkout</strong> Building the firmware or running a new simulation uses the access-controlled engineering repository. With team access and Git, check out the revision used in this guide.</p>
+        <p>Anyone can <a href="simulation.html#pickup">watch the autonomous pickup film</a>, <a href="library.html#source">download the v5 vehicle and final gripper files</a> or <a href="https://github.com/zilangchen/affordarium">run a local copy of this public website</a>.</p>
+        <p><strong class="doc-label">Team source checkout</strong> The archived firmware build and centered host replay below use this November 29 revision of the team repository. The newer manual-drive workflow and autonomous MuJoCo experiment have their own pinned revisions above. The mechanical instructions below use the later v5 CAD download.</p>
         <pre><code>git clone https://github.com/zilangchen/MEAM5100-final.git
 cd MEAM5100-final
 git checkout --detach 7c49d29035361f1779d95f764d9d93dff86b72c8
@@ -60,7 +85,7 @@ pio --version</code></pre>
         <p class="doc-links"><a href="library.html#simulation">Open the included replay</a><a href="library.html#directories">Find a source directory</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/README.md">Snapshot README</a></p>
       </section>
 
-      <section class="chapter" id="simulation"><h2>Run the first replay</h2>
+      <section class="chapter" id="simulation"><h2>The earlier centered host replay</h2>
         <p><strong class="doc-label">What you need</strong> Python 3.9 or later and a C++14 compiler. The runner looks for <code>clang++</code> by default. Set <code>CXX</code> to another compatible compiler if needed. This workflow runs entirely on the computer.</p>
         <pre><code>python3 -B tests/python/field_r6_camera_pickup.py --case center --frames --output build/r6-pickup</code></pre>
         <p><strong class="doc-label">Check</strong> The checked run printed <code>center 0 PayloadUnconfirmed 25.4 mm</code> and the path to <code>build/r6-pickup/manifest.json</code>. Inside <code>center/</code>, 63 RGB565 images span 0–6200 ms. The simulated cube reached 25.4 mm above the floor. The controller finished <code>Stopped</code> with load <code>unknown</code>.</p>
@@ -68,19 +93,20 @@ pio --version</code></pre>
         <pre><code>python3 -B tools/sim/field_sim/render_r6_pickup.py build/r6-pickup/center build/r6-pickup/center.mp4</code></pre>
         <p>Open <code>center.mp4</code> in a local video player. The checked export contains 63 frames at 1080 × 640 and runs for 6.3 seconds.</p>
         <p><strong class="doc-label">If the run stops</strong> A pre-existing output directory requires a new <code>--output</code> path. A missing image during rendering means the original run needs <code>--frames</code>. The CSVs and library player work without Pillow or FFmpeg.</p>
-        <p class="doc-links"><a href="library.html#simulation">Interactive centered replay</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tests/python/field_r6_camera_pickup.py">Pickup runner</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tools/sim/field_sim/render_r6_pickup.py">MP4 renderer</a></p>
+        <p class="doc-links"><a href="library.html#simulation">Interactive centered host replay</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tests/python/field_r6_camera_pickup.py">Pickup runner</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tools/sim/field_sim/render_r6_pickup.py">MP4 renderer</a></p>
       </section>
 
       <section class="chapter" id="assembly"><h2>Assemble and check the wiring</h2>
-        <p><strong class="doc-label">What you need</strong> The v4 complete SolidWorks archive, three final gripper STEP files, wiring table, BOM and the two identified ESP32-S3 boards. The final chassis base and decks use laser-cut 1/8 in (3.175 mm) black acrylic.</p>
+        <p><strong class="doc-label">What you need</strong> The v5 SolidWorks archive, wiring table, BOM and the two identified ESP32-S3 boards. The final chassis base and decks use laser-cut 1/8 in (3.175 mm) black acrylic.</p>
+        <p class="doc-links"><a href="vehicle-v5/assembly.zip" download="Finalproject model version5.0.zip">Download the v5 assembly ZIP</a><a href="fabrication/gripper-latest/Jaws.step" download>Jaws.step</a><a href="fabrication/gripper-latest/Gripper_body.step" download>Gripper_body.step</a><a href="fabrication/gripper-latest/Servo_rack.step" download>Servo_rack.step</a></p>
         <ol>
-          <li>Extract the vehicle archive into one folder and open <code>Mecanum Robot Assembly.SLDASM</code>. The saved configuration suppresses its gripper. The body, jaws and servo rack are team-confirmed installed parts supplied as three separate STEP models with their own origins.</li>
+          <li>Extract all 71 files together, then open <code>Mecanum Robot Assembly.SLDASM</code>. Its saved v5 configuration places the jaws, gripper body, servo rack and camera on the vehicle. The three separate STEP downloads match the installed gripper files in the archive byte for byte.</li>
           <li>With motor VM and servo power disconnected, check supply polarity, common ground, logic levels and the external STBY pull-down. Face the robot’s forward direction to identify the motors and encoders as front-left C, front-right B, rear-left D and rear-right A.</li>
           <li>Trace the sensor bus from controller SDA/SCL GPIO8/9 to the six ToF sensors, MCP23017 and Camera2. The camera board uses GPIO47/48 for SDA/SCL. Top Hat has its own 40 kHz bus on controller GPIO5/6. Check the gripper-root camera harness throughout the jaw and pitch travel.</li>
         </ol>
         <p><strong class="doc-label">Check before motor power</strong> Compare the label on each wheel, XSHUT lead and USB port against the electrical guide. The installed controller targets the MCP at <code>0x27</code>. A different board strap changes the address to build for.</p>
-        <p><strong class="doc-label">If a drawing differs</strong> Open the final sources below. The earlier 1/8 in MDF chassis and the older gripper designs have their own dated entries in Design history.</p>
-        <p class="doc-links"><a href="fabrication.html">Final assembly and original parts</a><a href="electronics.html">Wiring and board overview</a><a href="evidence/bom.csv" download>Parts list</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/electrical/competition-mcp-rev6.md">R6 connector and pin tables</a></p>
+        <p><strong class="doc-label">If a drawing differs</strong> Compare it with the <a href="index.html#assembly">installed positions in v5</a>. The earlier 1/8 in MDF chassis and older gripper designs have dated entries in <a href="fabrication.html#history">Design history</a>.</p>
+        <p class="doc-links"><a href="vehicle-v5/record.json">V5 assembly and finish record</a><a href="electronics.html">Wiring and board overview</a><a href="evidence/bom.csv" download>Parts list</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/electrical/competition-mcp-rev6.md">R6 connector and pin tables</a></p>
       </section>
 
       <section class="chapter" id="firmware"><h2>Build both boards</h2>
@@ -153,16 +179,19 @@ pio device monitor --port "$R6_CONTROLLER_PORT" --baud 115200</code></pre>
         </tbody></table></div>
       </section>
       <section class="chapter" id="versions"><h2>Versions and originals</h2>
-        <p>Software paths and command checks above use main snapshot <code>7c49d290</code>. The final mechanical sources are the v4 assembly from <code>c27d9c6</code> and three separate gripper STEP files from <code>6b32170</code>. Keep the original coordinate systems, source revision and assembly references when exporting models.</p>
-        <h3 id="navigation-updates">Navigation and simulation · 30 November</h3>
+        <p>The historical firmware build and centered host replay below the field workflows use snapshot <code>7c49d290</code>. The v5 vehicle archive comes from <code>0fa52214</code>. Its gripper files match the three separate originals from <code>6b32170</code>. Use the <a href="vehicle-v5/record.json">v5 source and checksums</a> when exporting the installed geometry. The <a href="fabrication.html#v4-workbench">earlier v4 assembly</a> from <code>c27d9c6</code> saves its gripper suppressed.</p>
+        <p><strong>Autonomous visual pickup.</strong> Follow one pilot run from the gripper camera’s first detection to the simulator referee’s final check. <a href="simulation.html#pickup">Watch the autonomous replay</a> · <a href="simulation.html#scores">Explore all 840 trials</a>.</p>
+        <h3 id="navigation-updates">Navigation and simulation revisions</h3>
+        <p>On November 30 the driver page adopted a directional pad, and the manual recorder exported four-wheel commands and feedback every 10 ms. The archived electronics and firmware tutorial below the workflows uses the earlier <code>7c49d290</code> phone layout. Follow the <a href="#manual-log">manual log workflow</a> for the newer interface.</p>
+        <details class="doc-extra"><summary>Match experimental features to their builds</summary><p>The Vive fit restore, recorder flash recovery and parked camera capture were developed independently. Record the actual board build and read back its configuration before using a procedure. The field camera gallery distinguishes on-car captures from offline inference.</p><p class="doc-links"><a href="https://github.com/zilangchen/MEAM5100-final/pull/128">Vive configuration restore</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/131">Recorder storage and power cycle</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/136">Parked camera capture</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/137">Detection preview</a></p></details>
         <p><strong>Following a drawn route.</strong> A driver can trace a path on the field map. The phone reduces the stroke to at most eight waypoints. The pilot drives through gentle bends and turns to face the next leg at sharper corners. The five-waypoint example in the field atlas runs the controller on a simulated floor. <a href="field.html#drawn-route">Explore the recorded route</a>.</p>
         <p><strong>Recovering after a restart.</strong> During the opening 30 seconds, a controller reset can preserve the task and its elapsed time in RTC memory. The controller checks for a fresh Vive pose, sufficient time and permission to drive before it replans. A full power loss clears that memory. The change includes automated tests. Physical restart and recovery still need a field recording. <a href="https://github.com/zilangchen/MEAM5100-final/blob/e8bc6876ae98df71b3ed37977626076066d6a7d4/docs/guides/r6-pilot-tasks.md#the-match-tab">Team operating guide</a>.</p>
-        <p><strong>Recording the 3D pickup.</strong> This ten-second MuJoCo run exercises the three final gripper designs on a rev3 chassis. A script starts with a known cube position. Each of its 300 frames pairs the simulated gripper image with a field camera and samples the same joint, wheel and range-sensor state. <a href="index.html#simulation">Play or scrub the run</a> · <a href="experiments/mujoco-pickup-source.json">Scene and camera settings</a> · <a href="experiments/record_mujoco_pickup.py" download>Recording script</a> · <a href="https://github.com/zilangchen/MEAM5100-final/tree/0783d3ac1b899f58a1da6a418d54415fd2a20c55/tools/sim/mujoco3d">Team simulator at the recorded revision</a>.</p>
+        <p><strong>Earlier scripted mechanism replay.</strong> This ten-second MuJoCo run exercises the three final gripper designs on a rev3 chassis. A script starts with a known cube position. Each of its 300 frames pairs the simulated gripper image with a field camera and samples the same joint, wheel and range-sensor state. <a href="index.html#mechanism-replay">Play or scrub the scripted run</a> · <a href="experiments/mujoco-pickup-source.json">Scene and camera settings</a> · <a href="experiments/record_mujoco_pickup.py" download>Recording script</a> · <a href="https://github.com/zilangchen/MEAM5100-final/tree/0783d3ac1b899f58a1da6a418d54415fd2a20c55/tools/sim/mujoco3d">Team simulator at the recorded revision</a>.</p>
         <h3 id="match-tab">Pilot match panel · 4114d42f</h3>
         <p>Main revision <code>4114d42f</code> adds the pilot panel at the top of <strong>比赛</strong>. Its 30-second lock and three-minute stop are timed by the phone page. The original guide records that the on-vehicle SP cost of a request still needs measurement. The build and replay checks in this tutorial apply to <code>7c49d290</code>.</p>
         <p class="doc-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/4114d42f4b0ab4a3b81432260bda540f2e848817/docs/guides/r6-pilot-tasks.md#the-match-tab">Original match-tab operating guide</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/105">Match-tab change</a></p>
         <p>Final build materials and installed parts are team-confirmed. The project separately records simulation results, physical field observations and offline detector replays. Each record links to its original inputs and validation scope.</p>
-        <p class="doc-links"><a href="fabrication.html">Final mechanical sources</a><a href="library.html#source">Search the pinned tree</a><a href="fabrication.html#history">Earlier mechanical designs</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/results/README.md">Field results index</a></p>
+        <p class="doc-links"><a href="library.html#source">Mechanical downloads and pinned file index</a><a href="fabrication.html#history">Earlier mechanical designs</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/results/README.md">Field results index</a></p>
       </section>
     </div>
   </main>

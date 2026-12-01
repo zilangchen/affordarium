@@ -10,9 +10,14 @@
   const poster = document.querySelector(".orbit-poster");
   const controls = document.querySelector(".orbit-tools");
   const explorer = globalThis.R6FabricationExplorer;
-  const urls = {vehicle: "media/r6-v4-color.glb", Jaws: "media/gripper/Jaws.glb",
+  const urls = {vehicle: shell.dataset.vehicleUrl || "media/r6-v4-color.glb", Jaws: "media/gripper/Jaws.glb",
     Gripper_body: "media/gripper/Gripper_body.glb", Servo_rack: "media/gripper/Servo_rack.glb"};
   const identity = [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+  const vehicleLinks = explorer ? null : {
+    source: document.getElementById("model-original").getAttribute("href"),
+    record: document.getElementById("model-record").getAttribute("href"),
+    description: document.getElementById("model-description").textContent
+  };
   let gl, program, scene, pending, pickTarget, sequence = 0;
   let chosen = "vehicle", mounted = null, request;
   let yaw, pitch, zoom, panX = 0, panY = 0, panMode = false;
@@ -213,8 +218,8 @@
         gl.uniform1i(uniforms.displayMode,mode);previousMode=mode;
       }
       if(picking) {
-        const id=node.id+1;
-        gl.uniform3f(uniforms.pickColor,id/255,(255-id)/255,97/255);
+        const id=node.id+1, low=id & 255, high=id >> 8;
+        gl.uniform3f(uniforms.pickColor,low/255,high/255,(low ^ high ^ 97)/255);
       }
       gl.uniformMatrix4fv(uniforms.model,false,node.matrix);
       for(const part of node.primitives) {
@@ -251,11 +256,11 @@
     document.getElementById("finish-photos").hidden=!vehicle;
     document.getElementById("model-download").href=urls[name];
     const source=document.getElementById("model-original");
-    source.href=vehicle?"fabrication/robot-model-v4.zip":"fabrication/gripper-latest/"+name+".step";
+    source.href=vehicle?vehicleLinks.source:"fabrication/gripper-latest/"+name+".step";
     source.textContent=vehicle?"Native SolidWorks assembly ↓":"Original STEP ↓";
-    document.getElementById("model-record").href=vehicle?"evidence/photo-finish.json":"evidence/gripper.json";
+    document.getElementById("model-record").href=vehicle?vehicleLinks.record:"evidence/gripper.json";
     document.getElementById("model-description").textContent=vehicle?
-      "V4 assembly · visible finishes matched to field photographs":
+      vehicleLinks.description:
       options.find(button=>button.dataset.model===name).textContent+" · final gripper · original STEP coordinates";
   }
   async function openModel() {
@@ -374,7 +379,8 @@
       gl.bindRenderbuffer(gl.RENDERBUFFER,previous.render);gl.viewport(...previous.viewport);
       if(previous.dither) gl.enable(gl.DITHER); else gl.disable(gl.DITHER);
     }
-    if(pixel[2]===97 && pixel[0]+pixel[1]===255 && pixel[0]>0) explorer.pick(pixel[0]-1);
+    const id=pixel[0]+256*pixel[1];
+    if(id>0 && id<=scene.nodes.length && pixel[2]===(pixel[0]^pixel[1]^97)) explorer.pick(id-1);
   };
   canvas.onlostpointercapture=e=>pointers.delete(e.pointerId);
   canvas.onkeydown=e=>{

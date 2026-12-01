@@ -1,0 +1,75 @@
+{
+  "title": "R6 manual strafe and turn · 30 November 2026",
+  "evidence": "Physical controller recording exported by phone. Ground-plane Vive track reconstructed offline.",
+  "capture": {
+    "date": "2026-11-30",
+    "mode": "manual",
+    "durationMs": 53449,
+    "nominalControlHz": 100,
+    "chunks": 808,
+    "rawRows": 19380,
+    "dropped": 0,
+    "ticks": 5346,
+    "tofEvents": 3341,
+    "onboardValid": 3410,
+    "offlineAvailable": 5189,
+    "recordedWheelTargetTicks": 5346,
+    "nonzeroWheelTargetTicks": 2205,
+    "maxEncoderAgeMs": 1
+  },
+  "revision": "81897697a5ac8652c666323cbacbaf89d826b891",
+  "uncompressedExportSha256": "bb049d663e462b54e015f59dd23b9808e608e5e6edc71a025fb0fb8720320031",
+  "calibrationFileSha256": "9312d196b2c43b67c62288d3fbc0d28b627cb953dd2fb94469a7a284fa5023e4",
+  "publicJsonBytes": 398338,
+  "publicJsonSha256": "8f8c13af4eb050aa07d801283e41cbc8917ed66fd919033c090850eeb3199112",
+  "teamArchive": "https://github.com/zilangchen/MEAM5100-final/tree/81897697a5ac8652c666323cbacbaf89d826b891/results/2026-11-30_r6_manual_drive_2",
+  "teamFieldCalibration": "https://github.com/zilangchen/MEAM5100-final/tree/81897697a5ac8652c666323cbacbaf89d826b891/results/2026-11-28_r6_vive_field_fit",
+  "controllerPoseSerializer": "https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/firmware/controller/src/final_nav_capture_json.inc#L52-L61",
+  "manualWheelSnapshot": "https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/firmware/controller/src/final_nav_capture.inc#L576-L592",
+  "wheelDataSources": "https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/firmware/controller/src/final_nav_recorder.cpp#L247-L258",
+  "wheelSerializer": "https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/firmware/controller/src/final_nav_capture_json.inc#L69-L74",
+  "vehicleRangeRoles": "https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/firmware/controller/include/final_tof_layout.h#L15-L20",
+  "vehicleRangeStatuses": "https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/firmware/controller/include/final_sensors.h#L15",
+  "controlValidity": "All ticks checked against bit 7, poseValid, Vive reason and presence of three finite coordinates.",
+  "onboardTransitionsElapsedMsAndValid": [
+    [
+      0,
+      true
+    ],
+    [
+      6469,
+      false
+    ],
+    [
+      6640,
+      true
+    ],
+    [
+      8079,
+      false
+    ],
+    [
+      8220,
+      true
+    ],
+    [
+      25469,
+      false
+    ],
+    [
+      35740,
+      true
+    ],
+    [
+      44679,
+      false
+    ]
+  ],
+  "offlineValidity": "Each tick needs two calibrated receivers with all four sweep axes no older than 60 ms at the recorded sensor snapshot. Missing pairs produce null. The saved tangent-space homography projects each receiver onto the survey plane. Both surveyed body offsets determine the chassis center and heading.",
+  "timing": "Time zero is the first control tick. The final tick is at 53449 ms. The controller nominally samples at 100 Hz and the recorded time intervals vary.",
+  "wheelComparison": "Each tick pairs the latest encoder speed (wheelRps) with wheelTargetRps from lastAppliedWheels.target. The encoder age uses ms minus wheelSourceMs. The wheelTargetsRps table preserves the complete original four-value vectors; the index is stored per tick.",
+  "quantization": "1 mm and 0.1 deg for positions, 0.001 rev/s for encoder speeds. Body commands and per-wheel targets retain their recorded values.",
+  "downloadCoverage": "Every control tick and every asynchronous ToF event in this run. Null onboard pose represents a false poseValid. Only status 3 has an available range in mm.",
+  "reproduceFromProjectCheckout": "python3 -B tools/build/prepare_manual_field_replay.py",
+  "poster": "Index page with ?t=37&view=poster at 1280x720, paused at the original 37000 ms tick."
+}
