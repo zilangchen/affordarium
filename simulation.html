@@ -29,7 +29,7 @@
     <div><a class="results-back" href="index.html#simulation">Affordarium / R6</a><h1>Simulation results</h1></div>
     <p>Follow a cube from the gripper camera into the jaws. Then take a lap around the field and watch a preloaded cube fall into the high basket. Each film follows a separate scored MuJoCo run.</p>
   </header>
-  <nav class="results-sections" aria-label="Simulation chapters"><a href="#pickup">Visual pickup</a><a href="#field-tasks">Field films</a><a href="#lap-iterations">Lap iterations</a><a href="#scores">All 840 runs</a><a href="#ramp-study">Ramp experiments</a><a href="#grip-check">Grip experiments</a></nav>
+  <nav class="results-sections" aria-label="Simulation chapters"><a href="#pickup">Visual pickup</a><a href="#field-tasks">Field films</a><a href="#lap-iterations">Lap iterations</a><a href="#cube-iterations">Cube iterations</a><a href="#scores">All 840 runs</a><a href="#ramp-study">Ramp experiments</a><a href="#grip-check">Grip experiments</a></nav>
   <section id="pickup" aria-labelledby="pickup-heading">
     <h2 id="pickup-heading" class="result-subhead">One autonomous pickup</h2>
     <figure class="pilot-player" id="pilot-player" data-view="both">
@@ -169,6 +169,91 @@
             </dl>
             <p>The inset map traces the path. Both films run at 25 frames per second in simulated time, with the controller compiled from the team firmware.</p>
           </details>
+        </div>
+      </li>
+    </ol>
+  </section>
+  <section id="cube-iterations" class="results-section" aria-labelledby="cube-iterations-heading">
+    <div class="result-heading"><h2 id="cube-iterations-heading">Delivering a preloaded cube</h2><p>A cube starts between the jaws. The car takes it to a low basket in an end wall, or onto the raised deck to drop it into a high basket. “Near” is the basket at the car’s own end, “far” the one across the field. Each navigation milestone adds a dated entry here, newest first.</p></div>
+    <ol class="iteration-log" reversed>
+      <li class="iteration" id="cube-2026-12-04-high">
+        <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Cube navigation <code>527c6ac</code> · Empty field</p><h3>High basket from either end</h3></div><span class="iteration-status is-done">4 of 4 scored</span></header>
+        <div class="iteration-films">
+          <figure>
+            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-far.jpg" aria-label="MuJoCo high-basket run from the red start to the far basket">
+              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-far.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-far.mp4">Download the red-start, far-basket film</a>
+            </video>
+            <figcaption><strong>Red start → far basket · 18.7 s</strong></figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-near.jpg" aria-label="MuJoCo high-basket run from the red start to the near basket">
+              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-near.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-near.mp4">Download the red-start, near-basket film</a>
+            </video>
+            <figcaption><strong>Red start → near basket · 17.0 s</strong></figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/high-blue-far.jpg" aria-label="MuJoCo high-basket run from the blue start to the far basket">
+              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/high-blue-far.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/high-blue-far.mp4">Download the blue-start, far-basket film</a>
+            </video>
+            <figcaption><strong>Blue start → far basket · 18.7 s</strong></figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/high-blue-near.jpg" aria-label="MuJoCo high-basket run from the blue start to the near basket">
+              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/high-blue-near.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/high-blue-near.mp4">Download the blue-start, near-basket film</a>
+            </video>
+            <figcaption><strong>Blue start → near basket · 17.1 s</strong></figcaption>
+          </figure>
+        </div>
+        <div class="iteration-notes">
+          <div>
+            <p>The car climbs the ramp with the cube, lowers it at the deck edge and lets go. It then backs off, closes the empty jaws and pushes the cube past the rail into the basket. All four runs scored in 17.0 to 18.7 s.</p>
+            <p>In every run the gripper touched the deck rail one or two times while pushing, for 0.11 to 0.17 s in total. Pushing has to happen right at the edge, so we allow that contact and count any other rail contact. Across 120 runs on ten field layouts with pails, obstacles and other cars, this revision scored 120.</p>
+            <div class="result-links"><a href="https://github.com/zilangchen/MEAM5100-final/commit/527c6ace01756b81a8770c32dc2bc111b5266152">Controller revision ↗</a></div>
+          </div>
+        </div>
+      </li>
+      <li class="iteration" id="cube-2026-12-04-low">
+        <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Cube navigation <code>527c6ac</code> · Empty field</p><h3>Low basket from either end</h3></div><span class="iteration-status is-done">4 of 4 scored</span></header>
+        <div class="iteration-films">
+          <figure>
+            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-far.jpg" aria-label="MuJoCo low-basket run from the red start to the far basket">
+              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-far.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-far.mp4">Download the red-start, far-basket film</a>
+            </video>
+            <figcaption><strong>Red start → far basket · 12.4 s</strong></figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-near.jpg" aria-label="MuJoCo low-basket run from the red start to the near basket">
+              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-near.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-near.mp4">Download the red-start, near-basket film</a>
+            </video>
+            <figcaption><strong>Red start → near basket · 8.5 s</strong></figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/low-blue-far.jpg" aria-label="MuJoCo low-basket run from the blue start to the far basket">
+              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/low-blue-far.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/low-blue-far.mp4">Download the blue-start, far-basket film</a>
+            </video>
+            <figcaption><strong>Blue start → far basket · 12.3 s</strong></figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/low-blue-near.jpg" aria-label="MuJoCo low-basket run from the blue start to the near basket">
+              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/low-blue-near.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/low-blue-near.mp4">Download the blue-start, near-basket film</a>
+            </video>
+            <figcaption><strong>Blue start → near basket · 8.2 s</strong></figcaption>
+          </figure>
+        </div>
+        <div class="iteration-notes">
+          <div>
+            <p>The car drives the cube to the notch in the end wall, holds its nose against the wall for a quarter second and opens the jaws. All four runs scored, in 8.2 to 12.4 s. None touched a rail. Each pressed lightly against the end wall three to six times before release.</p>
+            <p>The same revision scored 87 of 120 on the ten field layouts. It scored every far-basket run on the six layouts with only pails and fixed obstacles. It stalled beside the basket when other cars crowded it or loose cubes blocked the approach, and 48 of 60 near-basket runs scored.</p>
+            <div class="result-links"><a href="https://github.com/zilangchen/MEAM5100-final/commit/527c6ace01756b81a8770c32dc2bc111b5266152">Controller revision ↗</a></div>
+          </div>
         </div>
       </li>
     </ol>
