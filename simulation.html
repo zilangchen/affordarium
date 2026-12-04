@@ -4,7 +4,7 @@
   <meta name="theme-color" content="#f7f7f1">
   <meta name="description" content="Watch a camera-guided pickup, a full ramp lap and a beacon-guided basket delivery in MuJoCo. Explore the trajectories, tests and scoring data behind each run.">
   <title>Simulation results · Affordarium</title><link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=dc0c61e9a148"><link rel="stylesheet" href="simulation-results.css?v=febac41b5384">
+  <link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=dc0c61e9a148"><link rel="stylesheet" href="simulation-results.css?v=07edcfb8edd5">
   <script defer src="pilot-player.js?v=28c5bd17f553"></script><script defer src="simulation-results.js?v=d3af688a5e31"></script>
 </head><body class="results-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
@@ -29,7 +29,7 @@
     <div><a class="results-back" href="index.html#simulation">Affordarium / R6</a><h1>Simulation results</h1></div>
     <p>Follow a cube from the gripper camera into the jaws. Then take a lap around the field and watch a preloaded cube fall into the high basket. Each film follows a separate scored MuJoCo run.</p>
   </header>
-  <nav class="results-sections" aria-label="Simulation chapters"><a href="#pickup">Visual pickup</a><a href="#field-tasks">Field films</a><a href="#scores">All 840 runs</a><a href="#ramp-study">Ramp experiments</a><a href="#grip-check">Grip experiments</a></nav>
+  <nav class="results-sections" aria-label="Simulation chapters"><a href="#pickup">Visual pickup</a><a href="#field-tasks">Field films</a><a href="#lap-iterations">Lap iterations</a><a href="#scores">All 840 runs</a><a href="#ramp-study">Ramp experiments</a><a href="#grip-check">Grip experiments</a></nav>
   <section id="pickup" aria-labelledby="pickup-heading">
     <h2 id="pickup-heading" class="result-subhead">One autonomous pickup</h2>
     <figure class="pilot-player" id="pilot-player" data-view="both">
@@ -100,6 +100,48 @@
       <p>Seed 1 returned home with four completed lap legs. The slowest of the 24 L1 laps took 52.11 s. In the separate beacon task, seed 1 settled at (2.102, 0.872, 0.028) m. Across the five beacon-task levels, 88 of 120 runs reached the goal indicated by the beacon.</p>
       <div class="result-links"><a href="simulation-results/course-traces.json" download>Both 20 Hz trajectories ↓</a><a href="https://github.com/zilangchen/MEAM5100-final/tree/e522c1729a169a69c4f5292fb0cde14ad9ed0619/results/sim-loop/2026-12-01-828e805">Scoring archive ↗</a></div>
     </details>
+  </section>
+  <section id="lap-iterations" class="results-section" aria-labelledby="iterations-heading">
+    <div class="result-heading"><h2 id="iterations-heading">Rebuilding the lap</h2><p>We are rewriting the lap around one rule: keep the right side to the wall and steer around obstacles with the range sensors. Each navigation milestone adds a dated entry here, newest first. These films record development runs. They are not scored results.</p></div>
+    <ol class="iteration-log" reversed>
+      <li class="iteration" id="iteration-2026-12-04">
+        <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Wall-following controller <code>51919fb</code></p><h3>Right-hand wall, three pails</h3></div><span class="iteration-status">Lap not completed</span></header>
+        <div class="iteration-films">
+          <figure>
+            <video controls playsinline preload="metadata" width="1280" height="720" poster="simulation-results/iterations/2026-12-04-wall-lap/red-start.jpg" aria-label="MuJoCo development run of the wall-following lap from the red end">
+              <source src="simulation-results/iterations/2026-12-04-wall-lap/red-start.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-wall-lap/red-start.mp4">Download the red-end film</a>
+            </video>
+            <figcaption><strong>Red end</strong> Followed the west wall south, swung away before the green pail, then drove north and stopped near the start at 26 s.</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="metadata" width="1280" height="720" poster="simulation-results/iterations/2026-12-04-wall-lap/blue-start.jpg" aria-label="MuJoCo development run of the wall-following lap from the blue end">
+              <source src="simulation-results/iterations/2026-12-04-wall-lap/blue-start.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-wall-lap/blue-start.mp4">Download the blue-end film</a>
+            </video>
+            <figcaption><strong>Blue end</strong> Crossed the raised deck and rounded the west end. It turned north at the green pail, climbed the ramp again and stopped mid-deck at 40 s.</figcaption>
+          </figure>
+        </div>
+        <div class="iteration-notes">
+          <div>
+            <p>Both runs reached the green pail near the south-west corner. With only its range sensors to go on, the car turned north instead of passing the pail along the south wall, and each run ended without completing the lap. The overlay counted 7 contacts from the red end and 8 from the blue end.</p>
+            <p>In this scene the pail centers sit 0.22 m from the south wall, at 0.8, 1.8 and 2.8 m along the field. The next milestone moves the pails against the wall, as on the course, and tests Vive position as guidance around a pail without making it a requirement to drive.</p>
+            <div class="result-links"><a href="simulation-results/iterations/2026-12-04-wall-lap/red-start.mp4" download>Red-end film ↓</a><a href="simulation-results/iterations/2026-12-04-wall-lap/blue-start.mp4" download>Blue-end film ↓</a><a href="https://github.com/zilangchen/MEAM5100-final/commit/51919fb43105cb12c220a1c3f340aef0aedea2fa">Controller revision ↗</a></div>
+          </div>
+          <details class="method-note iteration-key"><summary>Reading the on-screen labels</summary>
+            <p>Top, the whole field. Bottom left, a camera following the car. The panel at right is in Chinese and shows the controller’s state at that instant.</p>
+            <dl>
+              <div><dt>阶段</dt><dd>Phase: 转向 face, 贴墙 follow, 转角 corner, 摆头避障 swing around, 回家 home</dd></div>
+              <div><dt>指令</dt><dd>Drive command: forward, sideways and turn rates</dd></div>
+              <div><dt>真值</dt><dd>Simulator pose and Vive status</dd></div>
+              <div><dt>前 · 左 · 右</dt><dd>Six range sensors: front, left and right sides, front and rear</dd></div>
+              <div><dt>接触 · 累计碰撞</dt><dd>Contact now · contacts so far</dd></div>
+            </dl>
+            <p>The inset map traces the path. Both films run at 25 frames per second in simulated time, with the controller compiled from the team firmware.</p>
+          </details>
+        </div>
+      </li>
+    </ol>
   </section>
   <section id="scores" class="results-section" aria-labelledby="scores-heading">
     <div class="result-heading"><h2 id="scores-heading">How often did it work?</h2><p>The December 1 pilot completed <strong>625 of 840</strong> simulated trials. The main-branch baseline completed <strong>186</strong> on the same task and seed grid. Select a cell to inspect its 24 runs.</p></div>

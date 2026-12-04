@@ -127,6 +127,25 @@
 .film-evidence p,.ramp-comparison p {color:var(--quiet);max-width:58ch;line-height:1.55;margin:0 0 12px;}
 .film-evidence figure {width:100%;max-width:29rem;justify-self:end;margin:0;}
 .film-evidence .course-chart {margin:0;}
+.iteration-log {list-style:none;margin:0;padding:0;display:grid;gap:clamp(32px,6vw,72px);}
+.iteration {min-width:0;scroll-margin-top:1rem;}
+.iteration-head {display:flex;justify-content:space-between;align-items:end;gap:10px 15px;flex-wrap:wrap;margin-bottom:12px;}
+.iteration-head p {color:#3b6651;font-weight:700;font-size:.8rem;margin:0 0 .35em;}
+.iteration-head code {font-size:.95em;}
+.iteration-head h3 {font-size:clamp(1.4rem,3.25vw,3.15rem);line-height:1.03;letter-spacing:-.055em;margin:0;}
+.iteration-status {padding:.3em .75em;border:1px solid #c98a6b;border-radius:999px;background:#fbefe6;color:#8a3f1f;font-size:.82rem;font-weight:700;white-space:nowrap;}
+.iteration-films {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);}
+.iteration-films figure {margin:0;min-width:0;}
+.iteration-films video {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#25392e;border-radius:8px;}
+.iteration-films figcaption {margin-top:8px;color:var(--quiet);font-size:.88rem;line-height:1.45;}
+.iteration-films figcaption strong {display:block;color:#20372d;}
+.iteration-notes {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);align-items:start;gap:clamp(18px,5vw,80px);padding-top:18px;}
+.iteration-notes p {color:var(--quiet);max-width:58ch;line-height:1.55;margin:0 0 12px;}
+.iteration-key {margin-top:0;}
+.iteration-key dl {display:grid;gap:6px;margin:10px 0;font-size:.88rem;}
+.iteration-key dl div {display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;}
+.iteration-key dt {font-weight:700;color:#20372d;}
+.iteration-key dd {margin:0;color:var(--quiet);}
 .ramp-comparison {padding:0;align-items:center;}
 .ramp-plot {margin:0;padding:8px;background:#eef1e8;border:1px solid var(--rule);border-radius:8px;}
 .ramp-plot svg {width:100%;height:auto;display:block;overflow:visible;}
@@ -148,7 +167,7 @@
   .results-sections {gap:0 15px;}
   .pilot-board {grid-template-columns:1fr;gap:11px;}
   .home .field-run-feature {grid-template-columns:1fr;}
-  .film-evidence,.ramp-comparison {grid-template-columns:minmax(0,1fr);gap:14px;}
+  .film-evidence,.ramp-comparison,.iteration-films,.iteration-notes {grid-template-columns:minmax(0,1fr);gap:14px;}
   .film-evidence figure {justify-self:start;max-width:29rem;}
 }
 @media(max-width:540px) {

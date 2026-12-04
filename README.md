@@ -8,6 +8,7 @@ Affordarium documents a Penn Engineering team's R6 mecanum robot. The project si
 - [Explore, explode and download the v5 assembly and its individual parts](https://zilangchen.github.io/affordarium/fabrication.html#assembly)
 - [Identify the installed electronics and trace the two I²C buses](https://zilangchen.github.io/affordarium/electronics.html#i2c)
 - [Play the MuJoCo pickup, full lap and beacon-selected basket delivery alongside the 840-trial results](https://zilangchen.github.io/affordarium/simulation.html)
+- [Follow the lap rewrite through its dated milestone films](https://zilangchen.github.io/affordarium/simulation.html#lap-iterations)
 - [Compare two manual ramp crossings against wheel, range and Vive readings](https://zilangchen.github.io/affordarium/field.html#ramp-crossings)
 - [Replay the flat-ground mecanum strafe at full recording resolution](https://zilangchen.github.io/affordarium/field-replay/)
 - [Read the team's build journal](https://zilangchen.github.io/affordarium/development.html#build-journal)
