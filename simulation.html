@@ -263,16 +263,16 @@
   <section id="match-iterations" class="results-section" aria-labelledby="match-iterations-heading">
     <div class="result-heading"><h2 id="match-iterations-heading">Playing a full match</h2><p>Everything above, chained together: three minutes of autonomous play in which the car fetches cubes, reads the beacon and scores wherever it can. The newest milestone is shown here, with the related runs below. These are development runs from the red start with the pails against the wall.</p></div>
     <article class="iteration-feature" id="match-2026-12-04-three-scores">
-      <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Controller <code>4fda0dd</code> · 662 Hz beacon · played at 2× speed</p><h3>Three baskets in three minutes</h3></div><span class="iteration-status is-done">3 scored · 180 s</span></header>
-      <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-full-match/match-red.jpg" aria-label="MuJoCo run of a full 180 second match from the red start, played at double speed">
-            <source src="simulation-results/iterations/2026-12-04-full-match/match-red.mp4" type="video/mp4">
-            <a href="simulation-results/iterations/2026-12-04-full-match/match-red.mp4">Download the film</a>
+      <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Controller <code>6e1e30d</code>, the build frozen for the car · 662 Hz beacon · played at 2× speed</p><h3>Three baskets in three minutes</h3></div><span class="iteration-status is-done">3 scored · 180 s</span></header>
+      <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-full-match/match-red-frozen.jpg" aria-label="MuJoCo run of a full 180 second match from the red start, played at double speed">
+            <source src="simulation-results/iterations/2026-12-04-full-match/match-red-frozen.mp4" type="video/mp4">
+            <a href="simulation-results/iterations/2026-12-04-full-match/match-red-frozen.mp4">Download the film</a>
           </video>
       <div class="iteration-notes">
         <div>
-          <p>Over the full 180 s the car scored once in the low basket and twice in the high basket. It touched the field wall 20 times and never touched the ramp rail. Pushing cubes into the high basket, it touched the rail’s crossbar 7 times, which we allow. Contact with obstacles added up to 0.7 s.</p>
-          <p>The previous match controller, <code>a80f2b4</code>, scored one low and one high, and touched the rail 106 times and the wall 149 times, so it was not published.</p>
-          <div class="result-links"><a href="simulation-results/iterations/2026-12-04-full-match/match-red.mp4" download>Film ↓</a><a href="https://github.com/zilangchen/MEAM5100-final/commit/4fda0dd7f45a72c6e3d0ab772909ae909f145417">Controller revision ↗</a></div>
+          <p>Over the full 180 s the car scored once in the low basket and twice in the high basket. It touched the field wall 24 times and never touched the ramp rail or the beacon. Pushing cubes into the high basket, it touched the rail’s crossbar 8 times, which we allow. Contact with obstacles added up to 0.95 s.</p>
+          <p>This is the build frozen to go on the car. The controller before it, <code>4fda0dd</code>, scored the same three baskets with 20 wall touches. The one before that, <code>a80f2b4</code>, scored one low and one high, and touched the rail 106 times and the wall 149 times.</p>
+          <div class="result-links"><a href="simulation-results/iterations/2026-12-04-full-match/match-red-frozen.mp4" download>Film ↓</a><a href="https://github.com/zilangchen/MEAM5100-final/commit/6e1e30d7ad9e71c97bf70ce133e76b29dfe1cebc">Controller revision ↗</a></div>
         </div>
       </div>
     </article>
