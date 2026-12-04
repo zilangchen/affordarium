@@ -4,7 +4,7 @@
   <meta name="theme-color" content="#f7f7f1">
   <meta name="description" content="Watch a camera-guided pickup, a full ramp lap and a beacon-guided basket delivery in MuJoCo. Explore the trajectories, tests and scoring data behind each run.">
   <title>Simulation results · Affordarium</title><link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=dc0c61e9a148"><link rel="stylesheet" href="simulation-results.css?v=2ee408a9f905">
+  <link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=dc0c61e9a148"><link rel="stylesheet" href="simulation-results.css?v=b15ac1ff1d37">
   <script defer src="pilot-player.js?v=28c5bd17f553"></script><script defer src="simulation-results.js?v=d3af688a5e31"></script>
 </head><body class="results-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
@@ -29,7 +29,7 @@
     <div><a class="results-back" href="index.html#simulation">Affordarium / R6</a><h1>Simulation results</h1></div>
     <p>Follow a cube from the gripper camera into the jaws. Then take a lap around the field and watch a preloaded cube fall into the high basket. Each film follows a separate scored MuJoCo run.</p>
   </header>
-  <nav class="results-sections" aria-label="Simulation chapters"><a href="#pickup">Visual pickup</a><a href="#field-tasks">Field films</a><a href="#lap-iterations">Lap iterations</a><a href="#cube-iterations">Cube iterations</a><a href="#scores">All 840 runs</a><a href="#ramp-study">Ramp experiments</a><a href="#grip-check">Grip experiments</a></nav>
+  <nav class="results-sections" aria-label="Simulation chapters"><a href="#pickup">Visual pickup</a><a href="#field-tasks">Field films</a><a href="#lap-iterations">Lap iterations</a><a href="#cube-iterations">Cube iterations</a><a href="#task-iterations">Beacon and points</a><a href="#scores">All 840 runs</a><a href="#ramp-study">Ramp experiments</a><a href="#grip-check">Grip experiments</a></nav>
   <section id="pickup" aria-labelledby="pickup-heading">
     <h2 id="pickup-heading" class="result-subhead">One autonomous pickup</h2>
     <figure class="pilot-player" id="pilot-player" data-view="both">
@@ -102,161 +102,163 @@
     </details>
   </section>
   <section id="lap-iterations" class="results-section" aria-labelledby="iterations-heading">
-    <div class="result-heading"><h2 id="iterations-heading">Rebuilding the lap</h2><p>We are rewriting the lap around one rule: keep the right side to the wall and steer around obstacles with the range sensors. Each navigation milestone adds a dated entry here, newest first. These films record development runs. They are not scored results.</p></div>
-    <ol class="iteration-log" reversed>
-      <li class="iteration" id="iteration-2026-12-04-sidestep">
-        <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Wall-following controller <code>0b8f5e9</code></p><h3>Sidestep each pail, full lap</h3></div><span class="iteration-status is-done">Full lap · no contact</span></header>
-        <div class="iteration-films">
-          <figure>
-            <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-wall-lap-sidestep/red-start.jpg" aria-label="MuJoCo development run of the sidestepping wall lap from the red end">
-              <source src="simulation-results/iterations/2026-12-04-wall-lap-sidestep/red-start.mp4" type="video/mp4">
-              <a href="simulation-results/iterations/2026-12-04-wall-lap-sidestep/red-start.mp4">Download the red-end film</a>
-            </video>
-            <figcaption><strong>Red end · 48.0 s</strong> Stepped out around each pail along the south wall, climbed the ramp, crossed the deck and returned to the red start.</figcaption>
-          </figure>
-          <figure>
-            <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-wall-lap-sidestep/blue-start.jpg" aria-label="MuJoCo development run of the sidestepping wall lap from the blue end">
-              <source src="simulation-results/iterations/2026-12-04-wall-lap-sidestep/blue-start.mp4" type="video/mp4">
-              <a href="simulation-results/iterations/2026-12-04-wall-lap-sidestep/blue-start.mp4">Download the blue-end film</a>
-            </video>
-            <figcaption><strong>Blue end · 47.1 s</strong> Crossed the deck first, then stepped out around the three pails on the way back to the blue start.</figcaption>
-          </figure>
+    <div class="result-heading"><h2 id="iterations-heading">Rebuilding the lap</h2><p>We are rewriting the lap around one rule: keep the right side to the wall and steer around obstacles with the range sensors. The newest milestone is shown here. Earlier ones are kept below for comparison. These films record development runs, not scored results.</p></div>
+    <article class="iteration-feature" id="iteration-2026-12-04-diagonal">
+      <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Wall-following controller <code>4025e7c</code></p><h3>Slip past each pail on a diagonal</h3></div><span class="iteration-status is-done">Full lap · no contact</span></header>
+      <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-wall-lap-diagonal/red-ramp.jpg" aria-label="MuJoCo development run of the diagonal wall lap from the red end on the ramp route">
+            <source src="simulation-results/iterations/2026-12-04-wall-lap-diagonal/red-ramp.mp4" type="video/mp4">
+            <a href="simulation-results/iterations/2026-12-04-wall-lap-diagonal/red-ramp.mp4">Download the film</a>
+          </video>
+      <div class="iteration-notes">
+        <div>
+          <p>Instead of sliding straight sideways, the car now angles out around a pail and cuts back toward the wall as soon as its right-side sensors lose the pail. It turns corners while still moving, and at the foot of the ramp it lines up against the outer wall before climbing.</p>
+          <p>With the pails against the south wall, the red-end run above took 41.3 s. The blue end took 43.6 s and a red-end lap on the level route took 39.2 s. All three finished with no contact, 3.5 to 6.7 s faster on the ramp route than the previous milestone.</p>
+          <p>Between pails the car still runs farther from the wall than we want, and after a pail it only drifts part of the way back. The next revision aims to hold close to the wall wherever nothing is in the way.</p>
+          <div class="result-links"><a href="simulation-results/iterations/2026-12-04-wall-lap-diagonal/red-ramp.mp4" download>Film ↓</a><a href="https://github.com/zilangchen/MEAM5100-final/commit/4025e7c45a2476df1f419efa705646beda2e3a69">Controller revision ↗</a></div>
         </div>
-        <div class="iteration-notes">
+        <details class="method-note iteration-key"><summary>Reading the panels</summary>
+              <p>Top left, the whole field with the six range beams drawn from the car. Top right, a camera that keeps a fixed world heading, so turns in place stay visible. Below it, the controller’s phase, drive command, range readings and phase history. The map at bottom left draws the car’s outline, wheels and gripper, with each beam’s reading in millimeters. Dashed beams had no echo. Films run at 25 frames per second in simulated time.</p>
+            </details>
+      </div>
+    </article>
+    <details class="iteration-history">
+      <summary>Earlier iterations <span>2</span></summary>
+      <ol class="iteration-list">
+        <li class="iteration-compact" id="iteration-2026-12-04-sidestep">
+          <figure>
+          <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-wall-lap-sidestep/red-start.jpg" aria-label="MuJoCo development run of the sidestepping wall lap from the red end">
+            <source src="simulation-results/iterations/2026-12-04-wall-lap-sidestep/red-start.mp4" type="video/mp4">
+            <a href="simulation-results/iterations/2026-12-04-wall-lap-sidestep/red-start.mp4">Download the film</a>
+          </video>
+          </figure>
           <div>
-            <p>This revision keeps the nose pointed along the wall. When something blocks the way ahead, the car steps sideways, drives past and steps back to the wall. With the pails pushed against the south wall, as on the course, both runs finished the lap with no recorded contact.</p>
-            <p>Each sidestep still carries the car well out toward the middle of the field. With the pails 0.22 m off the wall, as in the earlier entry, the same revision also finished from both ends, in 48.0 s from red and 47.5 s from blue.</p>
-            <div class="result-links"><a href="simulation-results/iterations/2026-12-04-wall-lap-sidestep/red-start.mp4" download>Red-end film ↓</a><a href="simulation-results/iterations/2026-12-04-wall-lap-sidestep/blue-start.mp4" download>Blue-end film ↓</a><a href="https://github.com/zilangchen/MEAM5100-final/commit/0b8f5e922867f769317330181eecd0f3d2b1b138">Controller revision ↗</a></div>
+            <p class="iteration-meta"><time datetime="2026-12-04">4 December 2026</time> · Controller <code>0b8f5e9</code></p>
+            <h4>Sidestep each pail</h4><span class="iteration-status is-done">Full lap · no contact</span>
+            <p>The car kept its nose along the wall and stepped straight sideways around anything ahead, then stepped back. Both ends finished with the pails against the wall and no contact, in 48.0 s from red (shown) and 47.1 s from blue.</p>
+            <p>Each sidestep carried the car well out toward the middle of the field.</p>
           </div>
-          <details class="method-note iteration-key"><summary>Reading the panels</summary>
-            <p>Top left, the whole field with the six range beams drawn from the car. Top right, a camera that keeps a fixed world heading, so turns in place stay visible. Below it, the controller’s phase, drive command, range readings and phase history.</p>
-            <p>The map at bottom left draws the car’s outline, wheels and gripper, with each beam’s reading in millimeters. Dashed beams had no echo. Both films run at 25 frames per second in simulated time.</p>
-          </details>
-        </div>
-      </li>
-      <li class="iteration" id="iteration-2026-12-04">
-        <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Wall-following controller <code>51919fb</code></p><h3>Right-hand wall, three pails</h3></div><span class="iteration-status">Lap not completed</span></header>
-        <div class="iteration-films">
+        </li>
+        <li class="iteration-compact" id="iteration-2026-12-04">
           <figure>
-            <video controls playsinline preload="metadata" width="1280" height="720" poster="simulation-results/iterations/2026-12-04-wall-lap/red-start.jpg" aria-label="MuJoCo development run of the wall-following lap from the red end">
-              <source src="simulation-results/iterations/2026-12-04-wall-lap/red-start.mp4" type="video/mp4">
-              <a href="simulation-results/iterations/2026-12-04-wall-lap/red-start.mp4">Download the red-end film</a>
-            </video>
-            <figcaption><strong>Red end</strong> Followed the west wall south, swung away before the green pail, then drove north and stopped near the start at 26 s.</figcaption>
+          <video controls playsinline preload="metadata" width="1280" height="720" poster="simulation-results/iterations/2026-12-04-wall-lap/red-start.jpg" aria-label="MuJoCo development run of the first wall-following lap from the red end">
+            <source src="simulation-results/iterations/2026-12-04-wall-lap/red-start.mp4" type="video/mp4">
+            <a href="simulation-results/iterations/2026-12-04-wall-lap/red-start.mp4">Download the film</a>
+          </video>
           </figure>
-          <figure>
-            <video controls playsinline preload="metadata" width="1280" height="720" poster="simulation-results/iterations/2026-12-04-wall-lap/blue-start.jpg" aria-label="MuJoCo development run of the wall-following lap from the blue end">
-              <source src="simulation-results/iterations/2026-12-04-wall-lap/blue-start.mp4" type="video/mp4">
-              <a href="simulation-results/iterations/2026-12-04-wall-lap/blue-start.mp4">Download the blue-end film</a>
-            </video>
-            <figcaption><strong>Blue end</strong> Crossed the raised deck and rounded the west end. It turned north at the green pail, climbed the ramp again and stopped mid-deck at 40 s.</figcaption>
-          </figure>
-        </div>
-        <div class="iteration-notes">
           <div>
-            <p>Both runs reached the green pail near the south-west corner. With only its range sensors to go on, the car turned north instead of passing the pail along the south wall, and each run ended without completing the lap. The overlay counted 7 contacts from the red end and 8 from the blue end.</p>
-            <p>In this scene the pail centers sit 0.22 m from the south wall, at 0.8, 1.8 and 2.8 m along the field. The pails on the course stand against the wall. The next entry uses that placement.</p>
-            <div class="result-links"><a href="simulation-results/iterations/2026-12-04-wall-lap/red-start.mp4" download>Red-end film ↓</a><a href="simulation-results/iterations/2026-12-04-wall-lap/blue-start.mp4" download>Blue-end film ↓</a><a href="https://github.com/zilangchen/MEAM5100-final/commit/51919fb43105cb12c220a1c3f340aef0aedea2fa">Controller revision ↗</a></div>
+            <p class="iteration-meta"><time datetime="2026-12-04">4 December 2026</time> · Controller <code>51919fb</code></p>
+            <h4>Right-hand wall, three pails</h4><span class="iteration-status">Lap not completed</span>
+            <p>Both ends reached the green pail near the south-west corner. With only its range sensors to go on, the car turned north instead of passing the pail, and neither run completed the lap. The overlay counted 7 contacts from red (shown) and 8 from blue.</p>
+            <p>The pail centers sat 0.22 m off the south wall. On the course they stand against it, which later entries use.</p>
+            <details class="method-note iteration-key"><summary>Reading the Chinese labels</summary>
+              <dl>
+                <div><dt>阶段</dt><dd>Phase: 转向 face, 贴墙 follow, 转角 corner, 摆头避障 swing around, 回家 home</dd></div>
+                <div><dt>指令</dt><dd>Drive command: forward, sideways and turn rates</dd></div>
+                <div><dt>真值</dt><dd>Simulator pose and Vive status</dd></div>
+                <div><dt>前 · 左 · 右</dt><dd>Six range sensors: front, left and right sides, front and rear</dd></div>
+                <div><dt>接触 · 累计碰撞</dt><dd>Contact now · contacts so far</dd></div>
+              </dl>
+            </details>
           </div>
-          <details class="method-note iteration-key"><summary>Reading the on-screen labels</summary>
-            <p>Top, the whole field. Bottom left, a camera following the car. The panel at right is in Chinese and shows the controller’s state at that instant.</p>
-            <dl>
-              <div><dt>阶段</dt><dd>Phase: 转向 face, 贴墙 follow, 转角 corner, 摆头避障 swing around, 回家 home</dd></div>
-              <div><dt>指令</dt><dd>Drive command: forward, sideways and turn rates</dd></div>
-              <div><dt>真值</dt><dd>Simulator pose and Vive status</dd></div>
-              <div><dt>前 · 左 · 右</dt><dd>Six range sensors: front, left and right sides, front and rear</dd></div>
-              <div><dt>接触 · 累计碰撞</dt><dd>Contact now · contacts so far</dd></div>
-            </dl>
-            <p>The inset map traces the path. Both films run at 25 frames per second in simulated time, with the controller compiled from the team firmware.</p>
-          </details>
-        </div>
-      </li>
-    </ol>
+        </li>
+      </ol>
+    </details>
   </section>
   <section id="cube-iterations" class="results-section" aria-labelledby="cube-iterations-heading">
-    <div class="result-heading"><h2 id="cube-iterations-heading">Delivering a preloaded cube</h2><p>A cube starts between the jaws. The car takes it to a low basket in an end wall, or onto the raised deck to drop it into a high basket. “Near” is the basket at the car’s own end, “far” the one across the field. Each navigation milestone adds a dated entry here, newest first.</p></div>
-    <ol class="iteration-log" reversed>
-      <li class="iteration" id="cube-2026-12-04-high">
-        <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Cube navigation <code>527c6ac</code> · Empty field</p><h3>High basket from either end</h3></div><span class="iteration-status is-done">4 of 4 scored</span></header>
-        <div class="iteration-films">
-          <figure>
-            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-far.jpg" aria-label="MuJoCo high-basket run from the red start to the far basket">
-              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-far.mp4" type="video/mp4">
-              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-far.mp4">Download the red-start, far-basket film</a>
-            </video>
-            <figcaption><strong>Red start → far basket · 18.7 s</strong></figcaption>
-          </figure>
-          <figure>
-            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-near.jpg" aria-label="MuJoCo high-basket run from the red start to the near basket">
-              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-near.mp4" type="video/mp4">
-              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-near.mp4">Download the red-start, near-basket film</a>
-            </video>
-            <figcaption><strong>Red start → near basket · 17.0 s</strong></figcaption>
-          </figure>
-          <figure>
-            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/high-blue-far.jpg" aria-label="MuJoCo high-basket run from the blue start to the far basket">
-              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/high-blue-far.mp4" type="video/mp4">
-              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/high-blue-far.mp4">Download the blue-start, far-basket film</a>
-            </video>
-            <figcaption><strong>Blue start → far basket · 18.7 s</strong></figcaption>
-          </figure>
-          <figure>
-            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/high-blue-near.jpg" aria-label="MuJoCo high-basket run from the blue start to the near basket">
-              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/high-blue-near.mp4" type="video/mp4">
-              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/high-blue-near.mp4">Download the blue-start, near-basket film</a>
-            </video>
-            <figcaption><strong>Blue start → near basket · 17.1 s</strong></figcaption>
-          </figure>
+    <div class="result-heading"><h2 id="cube-iterations-heading">Delivering a preloaded cube</h2><p>A cube starts between the jaws. The car takes it onto the raised deck to drop it into a high basket, or to the low basket in an end wall. “Near” is the basket at the car’s own end, “far” the one across the field.</p></div>
+    <article class="iteration-feature" id="cube-2026-12-04-high">
+      <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Cube navigation <code>527c6ac</code> · Empty field</p><h3>High basket from either end</h3></div><span class="iteration-status is-done">4 of 4 scored</span></header>
+      <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-far.jpg" aria-label="MuJoCo run from the red start to the far high basket">
+            <source src="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-far.mp4" type="video/mp4">
+            <a href="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-far.mp4">Download the film</a>
+          </video>
+      <div class="iteration-notes">
+        <div>
+          <p>The car climbs the ramp with the cube, lowers it at the deck edge and lets go. It then backs off, closes the empty jaws and pushes the cube past the rail into the basket. The red start to the far basket, shown here, took 18.7 s. All four combinations of start and basket scored, in 17.0 to 18.7 s.</p>
+          <p>In every run the gripper touched the deck rail one or two times while pushing, for 0.11 to 0.17 s in total. Pushing has to happen right at the edge, so we allow that contact and count any other rail contact. Across 120 runs on ten field layouts with pails, obstacles and other cars, this revision scored 120.</p>
+          <div class="result-links"><a href="simulation-results/iterations/2026-12-04-preloaded-cube/high-red-far.mp4" download>Film ↓</a><a href="https://github.com/zilangchen/MEAM5100-final/commit/527c6ace01756b81a8770c32dc2bc111b5266152">Controller revision ↗</a></div>
         </div>
-        <div class="iteration-notes">
+      </div>
+    </article>
+    <details class="iteration-history">
+      <summary>Low basket <span>1</span></summary>
+      <ol class="iteration-list">
+        <li class="iteration-compact" id="cube-2026-12-04-low">
+          <figure>
+          <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-far.jpg" aria-label="MuJoCo run from the red start to the far low basket">
+            <source src="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-far.mp4" type="video/mp4">
+            <a href="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-far.mp4">Download the film</a>
+          </video>
+          </figure>
           <div>
-            <p>The car climbs the ramp with the cube, lowers it at the deck edge and lets go. It then backs off, closes the empty jaws and pushes the cube past the rail into the basket. All four runs scored in 17.0 to 18.7 s.</p>
-            <p>In every run the gripper touched the deck rail one or two times while pushing, for 0.11 to 0.17 s in total. Pushing has to happen right at the edge, so we allow that contact and count any other rail contact. Across 120 runs on ten field layouts with pails, obstacles and other cars, this revision scored 120.</p>
-            <div class="result-links"><a href="https://github.com/zilangchen/MEAM5100-final/commit/527c6ace01756b81a8770c32dc2bc111b5266152">Controller revision ↗</a></div>
+            <p class="iteration-meta"><time datetime="2026-12-04">4 December 2026</time> · Cube navigation <code>527c6ac</code> · Empty field</p>
+            <h4>Low basket from either end</h4><span class="iteration-status is-done">4 of 4 scored</span>
+            <p>The car drives the cube to the notch in the end wall, holds its nose against the wall for a quarter second and opens the jaws. All four runs scored in 8.2 to 12.4 s, 12.4 s for the far basket shown. None touched a rail. Each pressed lightly against the end wall three to six times before release.</p>
+            <p>On the ten field layouts it scored 87 of 120. It stalled beside the basket when other cars crowded it or loose cubes blocked the approach.</p>
           </div>
+        </li>
+      </ol>
+    </details>
+  </section>
+  <section id="task-iterations" class="results-section" aria-labelledby="task-iterations-heading">
+    <div class="result-heading"><h2 id="task-iterations-heading">Beacon and waypoint tasks</h2><p>The remaining autonomous tasks: read the infrared beacon and score at the basket it names, or visit three points on the field. The newest milestone is shown here, with the related runs below. These are development runs from the red start with the pails against the wall.</p></div>
+    <article class="iteration-feature" id="task-2026-12-04-beacon-high">
+      <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Controller <code>ae2d22e</code></p><h3>Read the beacon, score in the high basket</h3></div><span class="iteration-status is-done">Scored · 35.8 s</span></header>
+      <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-high.jpg" aria-label="MuJoCo run that reads the 662 Hz beacon and delivers the preloaded cube to the high basket">
+            <source src="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-high.mp4" type="video/mp4">
+            <a href="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-high.mp4">Download the film</a>
+          </video>
+      <div class="iteration-notes">
+        <div>
+          <p>The car carries a preloaded cube to the beacon and reads 662 Hz, which names the high basket. It then climbs onto the deck and pushes the cube in, scoring at 35.8 s. The gripper touched the deck rail three times while pushing, which we allow. It touched nothing else.</p>
+          <div class="result-links"><a href="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-high.mp4" download>Film ↓</a><a href="https://github.com/zilangchen/MEAM5100-final/commit/ae2d22ee6651d90b04e29fe1263661b520bd29fa">Controller revision ↗</a></div>
         </div>
-      </li>
-      <li class="iteration" id="cube-2026-12-04-low">
-        <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Cube navigation <code>527c6ac</code> · Empty field</p><h3>Low basket from either end</h3></div><span class="iteration-status is-done">4 of 4 scored</span></header>
-        <div class="iteration-films">
+      </div>
+    </article>
+    <details class="iteration-history">
+      <summary>Related runs <span>3</span></summary>
+      <ol class="iteration-list">
+        <li class="iteration-compact" id="task-2026-12-04-beacon-low">
           <figure>
-            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-far.jpg" aria-label="MuJoCo low-basket run from the red start to the far basket">
-              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-far.mp4" type="video/mp4">
-              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-far.mp4">Download the red-start, far-basket film</a>
-            </video>
-            <figcaption><strong>Red start → far basket · 12.4 s</strong></figcaption>
+          <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-low.jpg" aria-label="MuJoCo run that reads the 25 Hz beacon and delivers the cube to the low basket">
+            <source src="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-low.mp4" type="video/mp4">
+            <a href="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-low.mp4">Download the film</a>
+          </video>
           </figure>
-          <figure>
-            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-near.jpg" aria-label="MuJoCo low-basket run from the red start to the near basket">
-              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-near.mp4" type="video/mp4">
-              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/low-red-near.mp4">Download the red-start, near-basket film</a>
-            </video>
-            <figcaption><strong>Red start → near basket · 8.5 s</strong></figcaption>
-          </figure>
-          <figure>
-            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/low-blue-far.jpg" aria-label="MuJoCo low-basket run from the blue start to the far basket">
-              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/low-blue-far.mp4" type="video/mp4">
-              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/low-blue-far.mp4">Download the blue-start, far-basket film</a>
-            </video>
-            <figcaption><strong>Blue start → far basket · 12.3 s</strong></figcaption>
-          </figure>
-          <figure>
-            <video controls playsinline preload="none" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-preloaded-cube/low-blue-near.jpg" aria-label="MuJoCo low-basket run from the blue start to the near basket">
-              <source src="simulation-results/iterations/2026-12-04-preloaded-cube/low-blue-near.mp4" type="video/mp4">
-              <a href="simulation-results/iterations/2026-12-04-preloaded-cube/low-blue-near.mp4">Download the blue-start, near-basket film</a>
-            </video>
-            <figcaption><strong>Blue start → near basket · 8.2 s</strong></figcaption>
-          </figure>
-        </div>
-        <div class="iteration-notes">
           <div>
-            <p>The car drives the cube to the notch in the end wall, holds its nose against the wall for a quarter second and opens the jaws. All four runs scored, in 8.2 to 12.4 s. None touched a rail. Each pressed lightly against the end wall three to six times before release.</p>
-            <p>The same revision scored 87 of 120 on the ten field layouts. It scored every far-basket run on the six layouts with only pails and fixed obstacles. It stalled beside the basket when other cars crowded it or loose cubes blocked the approach, and 48 of 60 near-basket runs scored.</p>
-            <div class="result-links"><a href="https://github.com/zilangchen/MEAM5100-final/commit/527c6ace01756b81a8770c32dc2bc111b5266152">Controller revision ↗</a></div>
+            <p class="iteration-meta"><time datetime="2026-12-04">4 December 2026</time> · Controller <code>ae2d22e</code></p>
+            <h4>Read the beacon, score in the low basket</h4><span class="iteration-status is-done">Scored · 17.6 s</span>
+            <p>With the beacon at 25 Hz, the same controller took the cube to the low basket in the end wall and scored at 17.6 s. It pressed against the end wall five times before letting go.</p>
           </div>
-        </div>
-      </li>
-    </ol>
+        </li>
+        <li class="iteration-compact" id="task-2026-12-04-beacon-read">
+          <figure>
+          <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-read.jpg" aria-label="MuJoCo run that drives to the beacon and reads its frequency">
+            <source src="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-read.mp4" type="video/mp4">
+            <a href="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-read.mp4">Download the film</a>
+          </video>
+          </figure>
+          <div>
+            <p class="iteration-meta"><time datetime="2026-12-04">4 December 2026</time> · Controller <code>ae2d22e</code></p>
+            <h4>Read the beacon</h4><span class="iteration-status is-done">Read · 8.9 s</span>
+            <p>Driving to the beacon and reading its frequency on its own took 8.9 s, with no contact.</p>
+          </div>
+        </li>
+        <li class="iteration-compact" id="task-2026-12-04-points">
+          <figure>
+          <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-beacon-and-points/three-points.jpg" aria-label="MuJoCo run that visits three points on the field">
+            <source src="simulation-results/iterations/2026-12-04-beacon-and-points/three-points.mp4" type="video/mp4">
+            <a href="simulation-results/iterations/2026-12-04-beacon-and-points/three-points.mp4">Download the film</a>
+          </video>
+          </figure>
+          <div>
+            <p class="iteration-meta"><time datetime="2026-12-04">4 December 2026</time> · Controller <code>56cb668</code> · Graded field level 2</p>
+            <h4>Visit three points</h4><span class="iteration-status is-done">3 of 3 · 21.3 s</span>
+            <p>The car reached all three points in 21.3 s with no contact. This run uses level 2 of the graded test fields, seed 1.</p>
+          </div>
+        </li>
+      </ol>
+    </details>
   </section>
   <section id="scores" class="results-section" aria-labelledby="scores-heading">
     <div class="result-heading"><h2 id="scores-heading">How often did it work?</h2><p>The December 1 pilot completed <strong>625 of 840</strong> simulated trials. The main-branch baseline completed <strong>186</strong> on the same task and seed grid. Select a cell to inspect its 24 runs.</p></div>
