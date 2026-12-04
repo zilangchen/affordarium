@@ -134,6 +134,7 @@
 .iteration-head code {font-size:.95em;}
 .iteration-head h3 {font-size:clamp(1.4rem,3.25vw,3.15rem);line-height:1.03;letter-spacing:-.055em;margin:0;}
 .iteration-status {padding:.3em .75em;border:1px solid #c98a6b;border-radius:999px;background:#fbefe6;color:#8a3f1f;font-size:.82rem;font-weight:700;white-space:nowrap;}
+.iteration-status.is-done {border-color:#7fb08f;background:#e6f2e6;color:#1d5b37;}
 .iteration-films {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);}
 .iteration-films figure {margin:0;min-width:0;}
 .iteration-films video {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#25392e;border-radius:8px;}
