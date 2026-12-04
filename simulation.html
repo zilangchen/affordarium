@@ -29,7 +29,7 @@
     <div><a class="results-back" href="index.html#simulation">Affordarium / R6</a><h1>Simulation results</h1></div>
     <p>Follow a cube from the gripper camera into the jaws. Then take a lap around the field and watch a preloaded cube fall into the high basket. Each film follows a separate scored MuJoCo run.</p>
   </header>
-  <nav class="results-sections" aria-label="Simulation chapters"><a href="#pickup">Visual pickup</a><a href="#field-tasks">Field films</a><a href="#lap-iterations">Lap iterations</a><a href="#cube-iterations">Cube iterations</a><a href="#task-iterations">Beacon and points</a><a href="#scores">All 840 runs</a><a href="#ramp-study">Ramp experiments</a><a href="#grip-check">Grip experiments</a></nav>
+  <nav class="results-sections" aria-label="Simulation chapters"><a href="#pickup">Visual pickup</a><a href="#field-tasks">Field films</a><a href="#lap-iterations">Lap iterations</a><a href="#cube-iterations">Cube iterations</a><a href="#task-iterations">Beacon and points</a><a href="#match-iterations">Full match</a><a href="#scores">All 840 runs</a><a href="#ramp-study">Ramp experiments</a><a href="#grip-check">Grip experiments</a></nav>
   <section id="pickup" aria-labelledby="pickup-heading">
     <h2 id="pickup-heading" class="result-subhead">One autonomous pickup</h2>
     <figure class="pilot-player" id="pilot-player" data-view="both">
@@ -255,6 +255,41 @@
             <p class="iteration-meta"><time datetime="2026-12-04">4 December 2026</time> · Controller <code>56cb668</code> · Graded field level 2</p>
             <h4>Visit three points</h4><span class="iteration-status is-done">3 of 3 · 21.3 s</span>
             <p>The car reached all three points in 21.3 s with no contact. This run uses level 2 of the graded test fields, seed 1.</p>
+          </div>
+        </li>
+      </ol>
+    </details>
+  </section>
+  <section id="match-iterations" class="results-section" aria-labelledby="match-iterations-heading">
+    <div class="result-heading"><h2 id="match-iterations-heading">Playing a full match</h2><p>Everything above, chained together: three minutes of autonomous play in which the car fetches cubes, reads the beacon and scores wherever it can. The newest milestone is shown here, with the related runs below. These are development runs from the red start with the pails against the wall.</p></div>
+    <article class="iteration-feature" id="match-2026-12-04-three-scores">
+      <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Controller <code>4fda0dd</code> · 662 Hz beacon · played at 2× speed</p><h3>Three baskets in three minutes</h3></div><span class="iteration-status is-done">3 scored · 180 s</span></header>
+      <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-full-match/match-red.jpg" aria-label="MuJoCo run of a full 180 second match from the red start, played at double speed">
+            <source src="simulation-results/iterations/2026-12-04-full-match/match-red.mp4" type="video/mp4">
+            <a href="simulation-results/iterations/2026-12-04-full-match/match-red.mp4">Download the film</a>
+          </video>
+      <div class="iteration-notes">
+        <div>
+          <p>Over the full 180 s the car scored once in the low basket and twice in the high basket. It touched the field wall 20 times and never touched the ramp rail. Pushing cubes into the high basket, it touched the rail’s crossbar 7 times, which we allow. Contact with obstacles added up to 0.7 s.</p>
+          <p>The previous match controller, <code>a80f2b4</code>, scored one low and one high, and touched the rail 106 times and the wall 149 times, so it was not published.</p>
+          <div class="result-links"><a href="simulation-results/iterations/2026-12-04-full-match/match-red.mp4" download>Film ↓</a><a href="https://github.com/zilangchen/MEAM5100-final/commit/4fda0dd7f45a72c6e3d0ab772909ae909f145417">Controller revision ↗</a></div>
+        </div>
+      </div>
+    </article>
+    <details class="iteration-history">
+      <summary>Related runs <span>1</span></summary>
+      <ol class="iteration-list">
+        <li class="iteration-compact" id="match-2026-12-04-three-cubes">
+          <figure>
+          <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-full-match/three-cubes.jpg" aria-label="MuJoCo run that searches the field for three loose cubes, played at one and a half times speed">
+            <source src="simulation-results/iterations/2026-12-04-full-match/three-cubes.mp4" type="video/mp4">
+            <a href="simulation-results/iterations/2026-12-04-full-match/three-cubes.mp4">Download the film</a>
+          </video>
+          </figure>
+          <div>
+            <p class="iteration-meta"><time datetime="2026-12-04">4 December 2026</time> · Controller <code>bc69fa3</code> · played at 1.5× speed</p>
+            <h4>Find and score three loose cubes</h4><span class="iteration-status">2 of 3 cubes</span>
+            <p>The car searches the field with its camera, picks up each cube it finds and carries it to a basket. It completed two of the three cubes and brushed the wall 9 times. The earlier controller, <code>ae2d22e</code>, did worse on the same task and was not published.</p>
           </div>
         </li>
       </ol>
