@@ -4,7 +4,7 @@
   <meta name="theme-color" content="#f7f7f1">
   <meta name="description" content="Watch a camera-guided pickup, a full ramp lap and a beacon-guided basket delivery in MuJoCo. Explore the trajectories, tests and scoring data behind each run.">
   <title>Simulation results · Affordarium</title><link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=dc0c61e9a148"><link rel="stylesheet" href="simulation-results.css?v=07edcfb8edd5">
+  <link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=dc0c61e9a148"><link rel="stylesheet" href="simulation-results.css?v=2ee408a9f905">
   <script defer src="pilot-player.js?v=28c5bd17f553"></script><script defer src="simulation-results.js?v=d3af688a5e31"></script>
 </head><body class="results-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
@@ -104,6 +104,36 @@
   <section id="lap-iterations" class="results-section" aria-labelledby="iterations-heading">
     <div class="result-heading"><h2 id="iterations-heading">Rebuilding the lap</h2><p>We are rewriting the lap around one rule: keep the right side to the wall and steer around obstacles with the range sensors. Each navigation milestone adds a dated entry here, newest first. These films record development runs. They are not scored results.</p></div>
     <ol class="iteration-log" reversed>
+      <li class="iteration" id="iteration-2026-12-04-sidestep">
+        <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Wall-following controller <code>0b8f5e9</code></p><h3>Sidestep each pail, full lap</h3></div><span class="iteration-status is-done">Full lap · no contact</span></header>
+        <div class="iteration-films">
+          <figure>
+            <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-wall-lap-sidestep/red-start.jpg" aria-label="MuJoCo development run of the sidestepping wall lap from the red end">
+              <source src="simulation-results/iterations/2026-12-04-wall-lap-sidestep/red-start.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-wall-lap-sidestep/red-start.mp4">Download the red-end film</a>
+            </video>
+            <figcaption><strong>Red end · 48.0 s</strong> Stepped out around each pail along the south wall, climbed the ramp, crossed the deck and returned to the red start.</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-wall-lap-sidestep/blue-start.jpg" aria-label="MuJoCo development run of the sidestepping wall lap from the blue end">
+              <source src="simulation-results/iterations/2026-12-04-wall-lap-sidestep/blue-start.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-wall-lap-sidestep/blue-start.mp4">Download the blue-end film</a>
+            </video>
+            <figcaption><strong>Blue end · 47.1 s</strong> Crossed the deck first, then stepped out around the three pails on the way back to the blue start.</figcaption>
+          </figure>
+        </div>
+        <div class="iteration-notes">
+          <div>
+            <p>This revision keeps the nose pointed along the wall. When something blocks the way ahead, the car steps sideways, drives past and steps back to the wall. With the pails pushed against the south wall, as on the course, both runs finished the lap with no recorded contact.</p>
+            <p>Each sidestep still carries the car well out toward the middle of the field. With the pails 0.22 m off the wall, as in the earlier entry, the same revision also finished from both ends, in 48.0 s from red and 47.5 s from blue.</p>
+            <div class="result-links"><a href="simulation-results/iterations/2026-12-04-wall-lap-sidestep/red-start.mp4" download>Red-end film ↓</a><a href="simulation-results/iterations/2026-12-04-wall-lap-sidestep/blue-start.mp4" download>Blue-end film ↓</a><a href="https://github.com/zilangchen/MEAM5100-final/commit/0b8f5e922867f769317330181eecd0f3d2b1b138">Controller revision ↗</a></div>
+          </div>
+          <details class="method-note iteration-key"><summary>Reading the panels</summary>
+            <p>Top left, the whole field with the six range beams drawn from the car. Top right, a camera that keeps a fixed world heading, so turns in place stay visible. Below it, the controller’s phase, drive command, range readings and phase history.</p>
+            <p>The map at bottom left draws the car’s outline, wheels and gripper, with each beam’s reading in millimeters. Dashed beams had no echo. Both films run at 25 frames per second in simulated time.</p>
+          </details>
+        </div>
+      </li>
       <li class="iteration" id="iteration-2026-12-04">
         <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Wall-following controller <code>51919fb</code></p><h3>Right-hand wall, three pails</h3></div><span class="iteration-status">Lap not completed</span></header>
         <div class="iteration-films">
@@ -125,7 +155,7 @@
         <div class="iteration-notes">
           <div>
             <p>Both runs reached the green pail near the south-west corner. With only its range sensors to go on, the car turned north instead of passing the pail along the south wall, and each run ended without completing the lap. The overlay counted 7 contacts from the red end and 8 from the blue end.</p>
-            <p>In this scene the pail centers sit 0.22 m from the south wall, at 0.8, 1.8 and 2.8 m along the field. The next milestone moves the pails against the wall, as on the course, and tests Vive position as guidance around a pail without making it a requirement to drive.</p>
+            <p>In this scene the pail centers sit 0.22 m from the south wall, at 0.8, 1.8 and 2.8 m along the field. The pails on the course stand against the wall. The next entry uses that placement.</p>
             <div class="result-links"><a href="simulation-results/iterations/2026-12-04-wall-lap/red-start.mp4" download>Red-end film ↓</a><a href="simulation-results/iterations/2026-12-04-wall-lap/blue-start.mp4" download>Blue-end film ↓</a><a href="https://github.com/zilangchen/MEAM5100-final/commit/51919fb43105cb12c220a1c3f340aef0aedea2fa">Controller revision ↗</a></div>
           </div>
           <details class="method-note iteration-key"><summary>Reading the on-screen labels</summary>
