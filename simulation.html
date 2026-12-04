@@ -104,6 +104,39 @@
   <section id="lap-iterations" class="results-section" aria-labelledby="iterations-heading">
     <div class="result-heading"><h2 id="iterations-heading">Rebuilding the lap</h2><p>We are rewriting the lap around one rule: keep the right side to the wall and steer around obstacles with the range sensors. Each navigation milestone adds a dated entry here, newest first. These films record development runs. They are not scored results.</p></div>
     <ol class="iteration-log" reversed>
+      <li class="iteration" id="iteration-2026-12-04-diagonal">
+        <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Wall-following controller <code>4025e7c</code></p><h3>Slip past each pail on a diagonal</h3></div><span class="iteration-status is-done">Full lap · no contact</span></header>
+        <div class="iteration-films">
+          <figure>
+            <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-wall-lap-diagonal/red-ramp.jpg" aria-label="MuJoCo development run of the diagonal wall lap, red end, ramp route">
+              <source src="simulation-results/iterations/2026-12-04-wall-lap-diagonal/red-ramp.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-wall-lap-diagonal/red-ramp.mp4">Download the red end, ramp route film</a>
+            </video>
+            <figcaption><strong>Red end, ramp route · 41.3 s</strong> Passed the three pails on diagonals, lined up against the outer wall at the foot of the ramp, then crossed the deck home.</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-wall-lap-diagonal/blue-ramp.jpg" aria-label="MuJoCo development run of the diagonal wall lap, blue end, ramp route">
+              <source src="simulation-results/iterations/2026-12-04-wall-lap-diagonal/blue-ramp.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-wall-lap-diagonal/blue-ramp.mp4">Download the blue end, ramp route film</a>
+            </video>
+            <figcaption><strong>Blue end, ramp route · 43.6 s</strong> Crossed the deck first, then passed the three pails on the way back to the blue start.</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-04-wall-lap-diagonal/red-flat.jpg" aria-label="MuJoCo development run of the diagonal wall lap, red end, level route">
+              <source src="simulation-results/iterations/2026-12-04-wall-lap-diagonal/red-flat.mp4" type="video/mp4">
+              <a href="simulation-results/iterations/2026-12-04-wall-lap-diagonal/red-flat.mp4">Download the red end, level route film</a>
+            </video>
+            <figcaption><strong>Red end, level route · 39.2 s</strong> Stayed on the floor for the whole lap and stepped around one more obstacle on the way home.</figcaption>
+          </figure>
+        </div>
+        <div class="iteration-notes">
+          <div>
+            <p>Instead of sliding straight sideways, the car now angles out around a pail and cuts back toward the wall as soon as its right-side sensors lose the pail. It turns corners while still moving, and at the foot of the ramp it lines up against the outer wall before climbing. All three runs finished with no contact with a pail, rail or wall. On the ramp route they were 3.5 to 6.7 s faster than the previous entry.</p>
+            <p>Between pails the car still runs farther from the wall than we want, and after a pail it only drifts part of the way back. The next revision aims to hold close to the wall wherever nothing is in the way.</p>
+            <div class="result-links"><a href="https://github.com/zilangchen/MEAM5100-final/commit/4025e7c45a2476df1f419efa705646beda2e3a69">Controller revision ↗</a></div>
+          </div>
+        </div>
+      </li>
       <li class="iteration" id="iteration-2026-12-04-sidestep">
         <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Wall-following controller <code>0b8f5e9</code></p><h3>Sidestep each pail, full lap</h3></div><span class="iteration-status is-done">Full lap · no contact</span></header>
         <div class="iteration-films">
