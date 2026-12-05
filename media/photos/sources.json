@@ -85,5 +85,35 @@
     "sourceSha256": "179d4950068fff5503c5dbc6317d3ed159f678d0a526111b6efdfca5e7fb7d48",
     "sha256": "b1e540ae4ff2f20d48e38045b92d2e8955c5756b3367cf4b8c0803e50f7dd19f",
     "caption": "The finished car from the front: jaws, camera board, decks and mecanum wheels. Cropped."
+  },
+  "gallery/gripper-raised.jpg": {
+    "source": "IMG_1250.HEIC",
+    "sourceSha256": "f285f90ceb7d744afac17ca47a888e11bb0ee6d8e6754846a3c8bdd1e463e595",
+    "sha256": "d1c19375fb35c43d60c0a9c32297101e76584eac912ddc74a9ae50127a4ea5ae",
+    "caption": "The finished gripper raised at the front of the car, camera board between the jaws. Cropped."
+  },
+  "gallery/gripper-open-front.jpg": {
+    "source": "IMG_1677.HEIC",
+    "sourceSha256": "21ab94bf3e3517ca62bdb30d05c1644e0328a87763fca27a1ef28e0bee3e030f",
+    "sha256": "fff21edc6db24c23b4da831dda2f33d9a9d2664da1dbe105ac41ff7c5c90d088",
+    "caption": "The car from the front on the field with the jaws open. Cropped."
+  },
+  "gallery/gripper-side.jpg": {
+    "source": "IMG_1251.HEIC",
+    "sourceSha256": "ddbf5a4526b76c7669c62065ff67747ce6c7334da856e6297058eea02c5ae461",
+    "sha256": "bcd0de2e6f8af767eb4001da1ff305a921597a7fcd43ec9dec06808ef9dfbad6",
+    "caption": "Side view of the finished car: jaws, decks and mecanum wheels. Cropped."
+  },
+  "gallery/decks-three-quarter.jpg": {
+    "source": "IMG_1676.HEIC",
+    "sourceSha256": "b2aab75043ea9ee430e91d94c25b3c38c4d8c4b27fc1b690aa3304db1fb5aa82",
+    "sha256": "1752be84163c2183a09407b8d492d2837def7f3844c133ab4b96765470db7bbc",
+    "caption": "The car on the field from above at an angle, showing the three acrylic decks. Cropped."
+  },
+  "gallery/front-tof.jpg": {
+    "source": "IMG_1599.HEIC",
+    "sourceSha256": "8c2886134162ec8b175b85e335ce735b79065d9220c7afec093b6f6a1c52db56",
+    "sha256": "966f987b3387312f9d5b9f45af9368cff3f705536d943bc34a5ce4854af7a298",
+    "caption": "The camera board and the two forward range sensors below it. Cropped."
   }
 }

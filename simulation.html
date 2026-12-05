@@ -6,9 +6,9 @@
   <title>Simulation results · Affordarium</title><link rel="alternate" data-lang="en" hreflang="en" href="simulation.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="simulation.zh.html">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="simulation-results.css?v=6fe81789128d">
+  <link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="simulation-results.css?v=5ef0d7ec2b8a">
   <script defer src="pilot-player.js?v=28c5bd17f553"></script><link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><script defer src="page-rail.js?v=0266c5fe1bcc"></script><script defer src="simulation-results.js?v=d3af688a5e31"></script>
-  <link rel="stylesheet" href="site.css?v=844e5bc17a1f">
+  <link rel="stylesheet" href="site.css?v=d713a20231e8">
 </head><body class="results-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
   <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
@@ -121,7 +121,7 @@
   <section id="match" class="results-section task-section" aria-labelledby="match-heading">
     <div class="result-heading"><div><h2 id="match-heading">A full match</h2></div><p>All of the tasks in one three-minute match: the car fetches cubes, reads the beacon and scores wherever it can.</p></div>
     <article class="iteration-feature" id="match-2026-12-05-showcase">
-      <header class="iteration-head"><div><p><time datetime="2026-12-05">5 December 2026</time> · On-car build <code>7e4e12b2</code> · three pails against random walls · blue start</p><h3>A full three-minute match</h3></div><span class="iteration-status is-done">3 scored · 180 s</span></header>
+      <header class="iteration-head"><div><p><time datetime="2026-12-05">5 December 2026</time> · On-car build <code>7e4e12b2</code> · three pails against random walls · blue start</p><h3>One low basket and two high baskets</h3></div><span class="iteration-status is-done">3 scored · 180 s</span></header>
       <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s1.jpg" aria-label="MuJoCo run of the on-car build playing a full three-minute match, shown at double speed"><source src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s1.mp4" type="video/mp4"><a href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s1.mp4">Download the film</a></video>
       <div class="iteration-notes"><div><p>Over the full three minutes the car scored once in the low basket and twice in the high basket. It touched only the basket notch and, while pushing, the rail. All 6 runs scored. The film plays at double speed.</p><div class="result-links"><a href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s1.mp4" download>Film ↓</a></div></div></div>
     </article>
@@ -140,6 +140,8 @@
           <tr><th scope="row">Low basket</th><td>1</td><td>0</td><td>stopped by hand at 101.8 s</td></tr>
           <tr><th scope="row">Three cubes</th><td>1</td><td>0</td><td>control stalled at 51.5 s</td></tr>
         </tbody></table>
+      </div>
+      <div>
         <p>“Finished” means the controller ended the task normally. The logs do not record whether a cube landed in a basket. “Link lost” means the car stopped itself after it stopped hearing from the page. Logs for nine more lap runs did not download and are not counted.</p>
       </div>
     </div>

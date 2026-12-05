@@ -12,12 +12,12 @@
 <link href="data:," rel="icon"/>
 <link href="styles.css?v=72d7d4833965" rel="stylesheet"/>
 <link href="home.css?v=1be6276a9726" rel="stylesheet"/>
-<link href="field.css?v=a986007f9e1f" rel="stylesheet"/>
+<link href="field.css?v=9f4107591ac9" rel="stylesheet"/>
 <script defer="" src="data/field-atlas.js?v=f3c891bab72d"></script>
 <script defer="" src="field.js?v=2f86b1f48d23"></script>
 <script defer="" src="field-ramp.js?v=8fe5b252f855"></script>
 <link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=844e5bc17a1f" rel="stylesheet"/>
+<link href="site.css?v=d713a20231e8" rel="stylesheet"/>
 </head>
 <body class="atlas rail-fixed has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -34,51 +34,31 @@
 </div></header>
 <script defer="" src="navigation.js?v=8d66beecbbd9"></script>
 <nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a aria-current="page" href="field.zh.html">场地与定位</a></div></nav>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#ramp-crossings">过坡道</a><a href="#survey">场地和 Vive 位姿</a><a href="#tof">测距记录</a><a href="#drawn-route">手绘路线</a><a href="#history">开发历史</a></nav></aside>
-<div class="rail-mobile"><details><summary>过坡道</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#now">最终版</a><a href="#survey">Vive 标定</a><a href="#ramp-crossings">过坡道</a><a href="#tof">测距记录</a><a href="#history">开发历史</a></nav></aside>
+<div class="rail-mobile"><details><summary>最终版</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
 <header class="container page-head" id="top">
 <p class="page-kicker">机器人系统</p>
 <h1>场地与定位</h1>
-<p class="page-lead">机器人怎么知道自己在哪：Vive 接收器、六个测距传感器和轮子计数，再和真场地上的卷尺测量对照。</p>
+<p class="page-lead">小车怎么知道自己在场地上的哪里，以及我们在真实场地上做的核对测量。</p>
 <div class="page-actions"><a class="dark-button" href="field-replay/">回放一次真实的横移和转弯 <span aria-hidden="true">→</span></a></div>
 </header>
 <p class="container" hidden="" id="atlas-error" role="alert"></p>
 <noscript><p class="container">交互测量需要 JavaScript。原始场地文件和记录链接在下面。</p></noscript>
-<section aria-labelledby="crossing-title" class="container atlas-section" id="ramp-crossings">
-<div class="section-head"><div><h2 id="crossing-title">过坡道</h2><p class="measurement-date">11 月 30 日 · 手动驾驶，两个方向</p></div>
-<p>我们从两头各开车过一次坡道。选一次运行，看它的轮速和它在哪些地方知道自己的位置。坡面上画出的路径只是近似。</p></div>
-<div class="crossing-wrap">
-<div aria-label="坡道记录" class="crossing-switch" role="group"><button aria-pressed="true" data-crossing="blue-to-red" type="button">蓝到红 · 33.17 秒</button><button aria-pressed="false" data-crossing="red-to-blue" type="button">红到蓝 · 23.99 秒</button></div>
-<svg aria-label="Overhead course with a reconstructed manual driving path. Gaps in the line are missing optical observations." id="crossing-map" role="img" viewbox="0 0 400 174"></svg>
-<div class="crossing-time"><button disabled="" id="crossing-play" type="button">播放</button><label for="crossing-seek">运行时间</label><input disabled="" id="crossing-seek" max="1" min="0" step="1" type="range" value="0"/><output for="crossing-seek" id="crossing-clock">0.00 秒</output></div>
-<p id="crossing-state" role="status">正在加载坡道记录…</p>
-<details class="crossing-instruments" hidden="" id="crossing-instruments">
-<summary>轮子目标、六路测距和 Vive 位置</summary>
-<div class="crossing-wheel-pose">
-<section aria-labelledby="crossing-wheel-title">
-<h3 id="crossing-wheel-title">每个轮子在做什么？</h3>
-<table id="crossing-wheels"><caption>轮速，单位为每秒转数</caption><thead><tr><th scope="col">轮子</th><th scope="col">目标</th><th scope="col">编码器</th></tr></thead><tbody></tbody></table>
-<p class="crossing-help" id="crossing-wheel-time"></p>
-</section>
-<section aria-labelledby="crossing-pose-title">
-<h3 id="crossing-pose-title">车在哪里？</h3>
-<div class="crossing-pose"><h4>车载定位</h4><p id="crossing-onboard-pose"></p></div>
-<div class="crossing-pose"><h4>离线地面平面估计</h4><p id="crossing-offline-pose"></p></div>
-<p class="crossing-help">重建用两个 Vive 接收器。每个接收器都需要一组可用的水平和竖直扫描，且不超过 60 毫秒。投影到测量地面上，所以坡面坐标是近似值。</p>
-</section>
-</div>
-<section aria-labelledby="crossing-range-title">
-<h3 id="crossing-range-title">测距传感器看到了什么？</h3>
-<p class="crossing-help">每个通道在它的事件写进日志时更新。时长从传感器的原始读数算起，所以读数可能早于第一个控制周期。</p>
-<div class="crossing-ranges" id="crossing-ranges"></div>
-</section>
+<section aria-labelledby="now-title" class="container atlas-section localize-now" id="now">
+<div class="section-head"><div><h2 id="now-title">最终版的定位</h2><p class="measurement-date">12 月 5 日 · 上车固件</p></div>
+<p>小车自己维护一个位置估计，并让各个传感器互相核对。测距传感器看到的墙最可信，其次是轮子计数，Vive 排最后。Vive 断掉时，小车靠轮子和墙接着走，不会停下。</p></div>
+<ul class="ability-grid">
+<li><a href="#tof"><img alt="小车停在场地一角的木墙旁边。" height="1920" loading="lazy" src="media/photos/field-corner.jpg" width="1440"/><h3>墙</h3><p>两个侧面传感器在行驶 15 cm 的过程中都读到同一面外墙时，小车用这面墙修正位置和朝向。</p></a></li>
+<li><a href="electronics.zh.html#drive"><img alt="四个电机和麦克纳姆轮摆在工作台上。" height="1440" loading="lazy" src="media/photos/drive-bench.jpg" width="1920"/><h3>轮子计数</h3><p>在两次读墙之间，小车靠数轮子转了多少。自由行驶时它和 Vive 相差不到 1%；推东西时轮子打滑就会漂。</p></a></li>
+<li><a href="#survey"><img alt="场地上的小车，左边立着 Vive 基站。" height="900" loading="lazy" src="media/photos/gallery/car-on-field.jpg" width="1200"/><h3>Vive 只作核对</h3><p>实车上 Vive 大约三分之二的时间有位置，行驶中常常断掉，最长约一秒。只有它和轮子、墙一致了一段时间之后，小车才更相信它。</p></a></li>
+</ul>
+<details class="more"><summary>实车上学到的</summary>
+<ul class="plain-list"><li>旁边没东西时，后面两个侧面传感器会在 17–25 cm 读到地板。除非同侧另一个传感器也同意，否则小车不用这种读数。</li><li>前向传感器在约 35 cm 以外就看不到端墙。</li><li>Vive 在 1 m、2 s 内都和小车自己的估计相差 4 cm 以内，才会被更信任；一旦不一致立刻降回去。</li><li>下面的 Vive 标定仍然决定 Vive 读数怎么对到场地上。</li></ul>
 </details>
-</div>
-<div class="record-links"><a download="" href="field-replay/blue-to-red.json" id="crossing-file">下载这次运行</a><a href="field-replay/?t=37">对比平地横移</a><a download="" href="experiments/field-layout.json">实测场地几何</a></div>
 </section>
 <section aria-labelledby="field-title" class="container atlas-section" id="survey">
-<div class="section-head"><div><h2 id="field-title">场地和 Vive 位姿</h2><p class="measurement-date"><time datetime="2026-11-28">2026 年 11 月 28 日</time> · 静止实测标定</p></div>
+<div class="section-head"><div><h2 id="field-title">Vive 标定</h2><p class="measurement-date"><time datetime="2026-11-28">2026 年 11 月 28 日</time> · 静止实测标定</p></div>
 <p>我们把车停在量好的位置：四个角、中心和两个贴胶带的点。用 16 个位置拟合 Vive 定位，另外 6 个用来检验。最大误差不到 5 厘米。</p></div>
 <div class="atlas-controls">
 <label>测量点<select id="station"></select></label>
@@ -111,6 +91,38 @@
 <div class="record-links"><a download="" href="data/vive-stationary.json">下载静止 Vive 测量</a><a href="experiments/field-layout.json">实测场地尺寸</a><a href="https://github.com/zilangchen/MEAM5100-final/tree/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit">原始测量和保存的拟合 <small>（团队源码）</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/web/vive-fit.mjs">标定实现 <small>（团队源码）</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-pilot-tasks.md">车上地图和目标控件 <small>（团队源码）</small></a></div>
 </div>
 </section>
+<section aria-labelledby="crossing-title" class="container atlas-section" id="ramp-crossings">
+<div class="section-head"><div><h2 id="crossing-title">过坡道</h2><p class="measurement-date">11 月 30 日 · 手动驾驶，两个方向</p></div>
+<p>我们从两头各开车过一次坡道。选一次运行，看它的轮速和它在哪些地方知道自己的位置。坡面上画出的路径只是近似。</p></div>
+<div class="crossing-wrap">
+<div aria-label="坡道记录" class="crossing-switch" role="group"><button aria-pressed="true" data-crossing="blue-to-red" type="button">蓝到红 · 33.17 秒</button><button aria-pressed="false" data-crossing="red-to-blue" type="button">红到蓝 · 23.99 秒</button></div>
+<svg aria-label="Overhead course with a reconstructed manual driving path. Gaps in the line are missing optical observations." id="crossing-map" role="img" viewbox="0 0 400 174"></svg>
+<div class="crossing-time"><button disabled="" id="crossing-play" type="button">播放</button><label for="crossing-seek">运行时间</label><input disabled="" id="crossing-seek" max="1" min="0" step="1" type="range" value="0"/><output for="crossing-seek" id="crossing-clock">0.00 秒</output></div>
+<p id="crossing-state" role="status">正在加载坡道记录…</p>
+<details class="crossing-instruments" hidden="" id="crossing-instruments">
+<summary>轮子目标、六路测距和 Vive 位置</summary>
+<div class="crossing-wheel-pose">
+<section aria-labelledby="crossing-wheel-title">
+<h3 id="crossing-wheel-title">每个轮子在做什么？</h3>
+<table id="crossing-wheels"><caption>轮速，单位为每秒转数</caption><thead><tr><th scope="col">轮子</th><th scope="col">目标</th><th scope="col">编码器</th></tr></thead><tbody></tbody></table>
+<p class="crossing-help" id="crossing-wheel-time"></p>
+</section>
+<section aria-labelledby="crossing-pose-title">
+<h3 id="crossing-pose-title">车在哪里？</h3>
+<div class="crossing-pose"><h4>车载定位</h4><p id="crossing-onboard-pose"></p></div>
+<div class="crossing-pose"><h4>离线地面平面估计</h4><p id="crossing-offline-pose"></p></div>
+<p class="crossing-help">重建用两个 Vive 接收器。每个接收器都需要一组可用的水平和竖直扫描，且不超过 60 毫秒。投影到测量地面上，所以坡面坐标是近似值。</p>
+</section>
+</div>
+<section aria-labelledby="crossing-range-title">
+<h3 id="crossing-range-title">测距传感器看到了什么？</h3>
+<p class="crossing-help">每个通道在它的事件写进日志时更新。时长从传感器的原始读数算起，所以读数可能早于第一个控制周期。</p>
+<div class="crossing-ranges" id="crossing-ranges"></div>
+</section>
+</details>
+</div>
+<div class="record-links"><a download="" href="field-replay/blue-to-red.json" id="crossing-file">下载这次运行</a><a href="field-replay/?t=37">对比平地横移</a><a download="" href="experiments/field-layout.json">实测场地几何</a></div>
+</section>
 <section aria-labelledby="range-title" class="range-section" id="tof"><div class="container atlas-section">
 <div class="section-head"><div><h2 id="range-title">六个测距传感器</h2><p class="measurement-date"><time datetime="2026-11-29">2026 年 11 月 29 日</time> · 实测挡板扫过，车静止</p></div>
 <p>车停着不动，我们在每对传感器前移动一块板，记录读数。每条曲线是一个传感器。</p></div>
@@ -128,8 +140,10 @@
 </div>
 </div>
 </div></section>
-<section aria-labelledby="route-title" class="container atlas-section route-experiment" id="drawn-route">
-<div class="section-head"><div><h2 id="route-title">沿手绘路线走</h2><p class="measurement-date">2026 年 11 月 30 日 · C++ 主机仿真</p></div>
+<section aria-labelledby="field-history-title" class="container atlas-section field-history" id="history">
+<div class="section-head"><h2 id="field-history-title">开发历史</h2><p>早期的测试和照片。<a href="robot.zh.html#history">项目开发历程</a></p></div>
+<details class="route-experiment" id="drawn-route"><summary>2026 年 11 月 30 日 · 按画好的路线走（主机仿真）</summary>
+<div class="route-intro">
 <p>在手机上画一条线，小车就沿着走。在这次平地仿真里，它 12.9 秒经过五个点，离线最远 11 毫米。</p></div>
 <figure class="route-figure">
 <svg aria-labelledby="route-plot-title route-plot-desc" role="img" viewbox="0 0 360 145">
@@ -160,9 +174,7 @@
 </div>
 <p class="map-help">回放使用仿真车身每 10 毫秒一步的位置。CSV 里也有控制器估计的位姿。</p>
 <div class="record-links"><a download="" href="experiments/path-gentle-arc.csv">下载全部 1,295 个采样</a><a href="experiments/path-record.json">运行记录和复现命令</a><a href="docs.zh.html#navigation-updates">导航软件说明</a></div>
-</section>
-<section aria-labelledby="field-history-title" class="container atlas-section field-history" id="history">
-<div class="section-head"><h2 id="field-history-title">开发历史</h2><p>团队照片记录了测量时的实验室布置。<a href="robot.zh.html#history">项目开发历史</a></p></div>
+</details>
 <details><summary>2026 年 11 月 29 日 · 车在场地边界</summary><figure><a href="media/photos/field-corner.jpg"><img alt="R6 停在实验室木质场地边界旁的团队照片。" height="440" loading="lazy" src="media/photos/field-corner.jpg" width="680"/></a><figcaption>开发期间停在木质墙角旁的车。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details>
 </section>
 </main>

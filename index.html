@@ -7,7 +7,7 @@
   <title>Affordarium · Simulation and Embedded Vision for Low-Cost Mobile Manipulation</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=293c27577519"><link rel="stylesheet" href="site.css?v=844e5bc17a1f">
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=293c27577519"><link rel="stylesheet" href="site.css?v=d713a20231e8">
   <script src="orbit.js?v=81fbbe34857c" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
 </head>
 <body class="home">
@@ -72,7 +72,7 @@
         <div><dt>Brains</dt><dd>2 ESP32-S3 boards</dd></div>
         <div><dt>Sensing</dt><dd>Gripper camera, 6 range sensors, 2 Vive receivers</dd></div>
       </dl>
-      <div class="film-links"><a id="model-original" href="vehicle-v5/assembly.zip" download>Native SolidWorks assembly ↓</a><a id="model-download" href="vehicle-v5/assembly.glb" download>Browser mesh ↓</a><a id="model-record" href="vehicle-v5/record.json">Model record ↗</a><a href="fabrication.html#latest-gripper">Gripper STEP files ↗</a><a href="robot.html">More about the robot →</a></div>
+      <div class="film-links"><a id="model-original" href="vehicle-v5/assembly.zip" download>Native SolidWorks assembly ↓</a><a id="model-download" href="vehicle-v5/assembly.glb" download>Browser mesh ↓</a><a id="model-record" href="vehicle-v5/record.json">Model record ↗</a><a href="fabrication.html#gripper">Gripper STEP files ↗</a><a href="robot.html">More about the robot →</a></div>
     </section>
     <section id="abilities" class="chapter" aria-labelledby="abilities-title">
       <div class="kicker">Functions</div><div class="section-heading"><h2 id="abilities-title">What it can do</h2></div>
@@ -80,7 +80,7 @@
         <li><a href="electronics.html#drive"><img src="media/photos/drive-bench.jpg" width="1920" height="1440" alt="The four motors and mecanum wheels laid out on a bench." loading="lazy"><h3>Drive in any direction</h3><p>Four mecanum wheels let it slide sideways and spin in place.</p></a></li>
         <li><a href="field.html"><img src="media/photos/gallery/car-on-field.jpg" width="1200" height="900" alt="The car on the course field, with a Vive base station on its stand at the left." loading="lazy"><h3>Know where it is</h3><p>Two Vive receivers, six distance sensors and the wheel counts tell it where it is on the field.</p></a></li>
         <li><a href="vision.html#models"><img src="media/photos/gallery/car-and-cube.jpg" width="1200" height="900" alt="The car with a white foam cube on the floor in front of its jaws." loading="lazy"><h3>See cubes</h3><p>A camera between the jaws finds white cubes. Our detector, Sophie V3, runs on the camera board itself.</p></a></li>
-        <li><a href="fabrication.html#latest-gripper"><span class="photo-missing" role="img" aria-label="Photo to come: the gripper holding a cube">Photo to come</span><h3>Grab and lift</h3><p>Two jaws close on a cube, and a third servo lifts it off the floor.</p></a></li>
+        <li><a href="fabrication.html#gripper"><img src="media/photos/gallery/gripper-raised.jpg" width="2000" height="1500" alt="The gripper raised at the front of the car, with the camera board between the two black jaws." loading="lazy"><h3>Grab and lift</h3><p>Two jaws close on a cube, and a third servo lifts it off the floor.</p></a></li>
         <li><a href="electronics.html#beacon"><img src="hardware-guide/beacon-lab4-board.jpg" width="880" height="720" alt="Our hand-soldered infrared receiver board, an earlier version of the one on the car." loading="lazy"><h3>Read the beacon</h3><p>An infrared receiver reads the beacon to learn which basket counts.</p></a></li>
         <li><a href="simulation.html#task-low"><img src="media/photos/gallery/car-at-baskets.jpg" width="1200" height="900" alt="The car on the field below the red and blue baskets beside the ramp." loading="lazy"><h3>Score in a basket</h3><p>It puts cubes in the low basket, or carries one up the ramp to the high basket.</p></a></li>
       </ul>

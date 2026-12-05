@@ -12,9 +12,9 @@
 <link href="data:," rel="icon"/>
 <link href="styles.css?v=72d7d4833965" rel="stylesheet"/>
 <link href="home.css?v=1be6276a9726" rel="stylesheet"/>
-<link href="fabrication.css?v=c956c375fe90" rel="stylesheet"/>
-<script defer="" src="fabrication-glb.js?v=e5c24ad30deb"></script><script defer="" src="fabrication.js?v=750dd635687e"></script><script defer="" src="orbit.js?v=81fbbe34857c"></script>
-<link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><link href="site.css?v=844e5bc17a1f" rel="stylesheet"/>
+<link href="fabrication.css?v=98e342e9fe04" rel="stylesheet"/>
+<script defer="" src="fabrication-glb.js?v=e5c24ad30deb"></script><script defer="" src="fabrication.js?v=05aa2714fb83"></script><script defer="" src="orbit.js?v=81fbbe34857c"></script>
+<link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><link href="site.css?v=d713a20231e8" rel="stylesheet"/>
 <script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
 </head>
 <body class="fabrication rail-fixed has-subbar">
@@ -32,7 +32,7 @@
 </div></header>
 <script defer="" src="navigation.js?v=8d66beecbbd9"></script>
 <nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a aria-current="page" href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a></div></nav>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#assembly">三维装配</a><a href="#decks">底板和夹爪</a><a href="#catalog">源文件</a><a href="#history">设计历史</a></nav></aside>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#assembly">三维装配</a><a href="#gripper">最终夹爪</a><a href="#decks">底盘层板</a><a href="#catalog">源文件</a><a href="#history">设计历史</a></nav></aside>
 <div class="rail-mobile"><details><summary>三维装配</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
 <section aria-labelledby="final-title" class="fab-hero" id="assembly">
@@ -55,8 +55,8 @@
 <div class="orbit-tools" hidden=""><button aria-label="向左转" id="orbit-left" type="button">↶</button><button aria-label="向右转" id="orbit-right" type="button">↷</button><button aria-pressed="false" id="pan-mode" type="button">平移</button><button aria-label="放大" id="zoom-in" type="button">+</button><button aria-label="缩小" id="zoom-out" type="button">−</button><button id="orbit-reset" type="button">复位视角</button></div>
 <p class="orbit-status" id="orbit-status" role="status"></p>
 </div>
-<div class="explode-bar"><label for="fab-explode">爆炸视图</label><input disabled="" id="fab-explode" max="100" min="0" step="1" type="range" value="0"/><output for="fab-explode" id="fab-explode-value">0%</output></div>
-<p class="explosion-note">拖动旋转。用滑块把零件分开查看，滑到零时每个零件回到保存的 CAD 位置。</p>
+<div class="explode-bar"><label for="fab-explode">爆炸视图</label><input disabled="" id="fab-explode" max="100" min="0" step="1" type="range" value="35"/><output for="fab-explode" id="fab-explode-value">35%</output></div>
+<p class="explosion-note">模型打开时是拆开的，方便看清每一层。拖动可旋转；滑块拉到 0% 所有零件回到原位。</p>
 </div>
 <aside aria-labelledby="inspector-heading" class="part-inspector">
 <div class="inspector-heading"><h2 id="inspector-heading">零件查看</h2><button hidden="" id="fab-whole" type="button">整车</button></div>
@@ -82,13 +82,31 @@
 <p class="workbench-caption" id="fab-caption">267 个可见 CAD 实例 · 103 个显示网格。<a href="#catalog">浏览 71 个源文件</a> · <a href="vehicle-v5/record.json">几何和外观记录</a></p>
 </div>
 </section>
-<section aria-labelledby="vehicle-title" class="container final-facts" id="decks">
-<div class="material-card"><h2 id="vehicle-title">最终底盘层板</h2><p>三层层板都由团队用 <strong>1/8 英寸（3.175 毫米）黑色亚克力</strong>激光切割。</p><figure class="fab-build-photo"><a href="media/photos/camera-front.jpg"><img alt="实车上两根银色层板立柱之间的前方相机板。" height="1440" loading="lazy" src="media/photos/camera-front.jpg" width="1920"/></a><figcaption>实车上的相机板和层板立柱 · 11 月 29 日</figcaption></figure><p>把 v5 ZIP 里的 71 个文件一起解压，在 SolidWorks 里打开 <strong>Mecanum Robot Assembly.SLDASM</strong>。</p><a href="vehicle-v5/record.json">V5 装配和材料记录</a></div>
-<div class="final-gripper" id="latest-gripper"><h2 id="gripper-title">最终夹爪</h2>
-<p id="gripper-installation-status">这些是车上现在用的夹爪零件。<a href="?cad=v5#assembly">在三维模型里找到它们</a>，或下载各个 STEP 文件。</p>
-<div class="gripper-downloads"><article><h3>夹爪本体</h3><p>1 个实体 · 103.00 × 42.05 × 20.80 毫米</p><a data-model="Gripper_body" href="?model=Gripper_body#assembly">三维查看</a> <a download="" href="fabrication/gripper-latest/Gripper_body.step">原始 STEP</a></article>
-<article><h3>夹指</h3><p>2 个实体 · 95.98 × 87.26 × 35.00 毫米</p><a data-model="Jaws" href="?model=Jaws#assembly">三维查看</a> <a download="" href="fabrication/gripper-latest/Jaws.step">原始 STEP</a></article>
-<article><h3>舵机架</h3><p>1 个实体 · 59.00 × 28.00 × 116.00 毫米</p><a data-model="Servo_rack" href="?model=Servo_rack#assembly">三维查看</a> <a download="" href="fabrication/gripper-latest/Servo_rack.step">原始 STEP</a></article></div><p class="bounds-caption">显示网格在 X × Y × Z 上的大致尺寸。<a download="" href="evidence/gripper.json">网格测量</a> · <a href="https://github.com/zilangchen/MEAM5100-final/tree/6b32170b27955b439d02a9a0aaf1d61005ce1c79/hardware/mechanical/Robot%20Model/Gripper">夹爪源文件 · 6b32170</a></p>
+<section aria-labelledby="gripper-title" class="container fab-gripper" id="gripper">
+<header class="section-heading"><h2 id="gripper-title">最终夹爪</h2>
+<p class="section-lead">两片夹爪夹住方块，一个大舵机让整个夹爪上下翻，相机装在两片夹爪中间，夹爪要夹哪里它就看着哪里。</p></header>
+<div class="gripper-photos">
+<figure class="gp-main"><a href="media/photos/gallery/gripper-raised.jpg"><img alt="做好的夹爪抬起在车头，相机板夹在两片黑色夹爪中间。" height="1500" loading="lazy" src="media/photos/gallery/gripper-raised.jpg" width="2000"/></a><figcaption>夹爪抬起，相机板在两片夹爪中间 · 11 月 23 日</figcaption></figure>
+<figure><a href="media/photos/gallery/gripper-open-front.jpg"><img alt="场地上从正前方看小车，夹爪张开在相机两侧。" height="1200" loading="lazy" src="media/photos/gallery/gripper-open-front.jpg" width="1600"/></a><figcaption>夹爪张开，正面 · 12 月 2 日</figcaption></figure>
+<figure><a href="media/photos/gallery/gripper-side.jpg"><img alt="小车侧面，夹爪伸出到前轮外面。" height="1200" loading="lazy" src="media/photos/gallery/gripper-side.jpg" width="1600"/></a><figcaption>从侧面看，夹爪伸出到前轮外面 · 11 月 23 日</figcaption></figure>
+</div>
+<ul class="gripper-facts">
+<li><strong>夹</strong><span>两个小舵机，每片夹爪一个。内侧的齿纹让方块不容易滑出来。</span></li>
+<li><strong>抬</strong><span>一个 MG996R 舵机让夹爪俯仰。行驶时夹爪上翻 90° 收进车身，不往外伸。</span></li>
+<li><strong>看</strong><span>相机跟着夹爪一起俯仰，所以直到夹爪合上那一刻方块都在画面里。</span></li>
+</ul>
+<h3 class="files-heading">夹爪零件</h3>
+<div class="gripper-downloads"><article><h3>夹爪本体</h3><p>103 × 42 × 21 mm</p><a data-model="Gripper_body" href="?model=Gripper_body#assembly">三维查看</a> <a download="" href="fabrication/gripper-latest/Gripper_body.step">STEP</a></article>
+<article><h3>夹指</h3><p>两件 · 96 × 87 × 35 mm</p><a data-model="Jaws" href="?model=Jaws#assembly">三维查看</a> <a download="" href="fabrication/gripper-latest/Jaws.step">STEP</a></article>
+<article><h3>舵机架</h3><p>59 × 28 × 116 mm</p><a data-model="Servo_rack" href="?model=Servo_rack#assembly">三维查看</a> <a download="" href="fabrication/gripper-latest/Servo_rack.step">STEP</a></article></div>
+<details class="more"><summary>尺寸说明和源文件</summary><p>尺寸是每个显示网格沿 X × Y × Z 的外包框。<a download="" href="evidence/gripper.json">网格尺寸</a> · <a href="https://github.com/zilangchen/MEAM5100-final/tree/6b32170b27955b439d02a9a0aaf1d61005ce1c79/hardware/mechanical/Robot%20Model/Gripper">夹爪源文件</a></p></details>
+</section>
+<section aria-labelledby="vehicle-title" class="container fab-decks" id="decks">
+<figure class="decks-photo"><a href="media/photos/gallery/decks-three-quarter.jpg"><img alt="从斜上方看场地上的小车，能看到叠起来的三层黑色亚克力板。" height="1200" loading="lazy" src="media/photos/gallery/decks-three-quarter.jpg" width="1600"/></a><figcaption>做好的小车上的三层板 · 12 月 2 日</figcaption></figure>
+<div class="decks-text"><h2 id="vehicle-title">底盘层板</h2>
+<p>三层板都用 <strong>1/8 英寸（3.175 mm）黑色亚克力</strong>激光切割，用金属铜柱叠起来。</p>
+<ul class="deck-list"><li><strong>底层：</strong>四个电机和麦轮挂在下面。</li><li><strong>中层：</strong>各块电路板和大部分接线。</li><li><strong>顶层：</strong>充电宝和 Top Hat 裁判灯板。</li></ul>
+<p><a download="" href="vehicle-v5/assembly.zip">下载完整的 v5 CAD</a>，在 SolidWorks 里打开 <strong>Mecanum Robot Assembly.SLDASM</strong>。<a href="vehicle-v5/record.json">装配和材料记录</a></p>
 </div>
 </section>
 <section aria-labelledby="catalog-title" class="container source-catalog">

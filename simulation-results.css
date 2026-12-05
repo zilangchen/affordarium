@@ -214,3 +214,10 @@
 .task-overview h2 {font-size:clamp(1.6rem,2.6vw,2.5rem);}
 .task-section .result-heading {align-items:end;}
 .archive-study>section>h2,.archive-study>section>.result-heading h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+/* Round 5: on-car layout */
+.on-car-log {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);}
+.on-car-log .geometry-table {width:100%;}
+#on-car-2026-12-04-low {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:clamp(20px,3vw,44px);align-items:start;}
+#on-car-2026-12-04-low > .iteration-head {grid-column:1 / -1;}
+#on-car-2026-12-04-low > .iteration-notes {display:block;padding-top:0;}
+@media(max-width:860px){#on-car-2026-12-04-low{grid-template-columns:minmax(0,1fr);}#on-car-2026-12-04-low > .iteration-notes{padding-top:14px;}}

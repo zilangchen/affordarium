@@ -11,12 +11,12 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css?v=72d7d4833965">
   <link rel="stylesheet" href="home.css?v=1be6276a9726">
-  <link rel="stylesheet" href="vision.css?v=bb5dcfb36211">
+  <link rel="stylesheet" href="vision.css?v=979728303c0c">
   <script defer src="vision/field-data.js?v=826d04f6020b"></script>
   <script defer src="vision-method/study-data.js?v=f427f2209b0c"></script>
   <script defer src="vision.js?v=1d5773048f42"></script>
 <link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
-  <link rel="stylesheet" href="site.css?v=844e5bc17a1f">
+  <link rel="stylesheet" href="site.css?v=d713a20231e8">
 </head>
 <body class="vision-page rail-fixed has-subbar">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,7 +33,7 @@
 </div></header>
 <script defer src="navigation.js?v=8d66beecbbd9"></script>
 <nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html">R6 at a glance</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html" aria-current="page">Machine vision</a><a href="field.html">Field and localization</a></div></nav>
-<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#models">Detector versions</a><a href="#explorer">Camera view</a><a href="#training">Training</a><a href="#model-check">Shrinking the model</a><a href="#camera-fit">Box to distance</a><a href="#navigation-replay">Camera to wheels</a><a href="#records">Data</a></nav></aside>
+<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#models">Detector versions</a><a href="#explorer">Camera view</a><a href="#records">Photos and data</a><a href="#espdet">Earlier stage</a></nav></aside>
 <div class="rail-mobile"><details><summary>Detector versions</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 
   <main id="main">
@@ -112,6 +112,16 @@
         <noscript><p>JavaScript enables image layers and frame selection. The original sensor image and the downloadable data are available on this page.</p></noscript>
       </div>
     </section>
+    <section id="records" class="container vision-section">
+      <div class="section-heading"><h2 id="records-title">Photos and data</h2><p>You can view and download 113 gripper-camera photos here. More labeled data is in the team repository.</p></div>
+      <details class="compact-fold"><summary>Inspect the 48 coordinate records</summary><div class="record-inspector"><label>Daytime exposure<select id="record-exposure"></select></label><p id="record-summary"></p><pre id="record-boxes" aria-live="polite"></pre></div></details>
+      <div class="record-links"><a href="vision/evidence/field-atlas.json" download>Download image index and predictions</a><a href="vision/evidence/pico-dec01-models.zip" download>Download December model</a><a href="development.html#build-journal">Read the build journal</a></div>
+      <details class="compact-fold"><summary>Pinned team sources</summary><p>Team repository access is required for these engineering records. The field images, rule comparison and orientation records were merged into the <a href="https://github.com/zilangchen/MEAM5100-final/tree/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/evidence/camera">December 1 main snapshot</a>. The model experiment is pinned separately below.</p><ul><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/da81ae0eb8a26b3ac66f4e87c666b3df22d28785/docs/reports/r6-white-cube-field-detector.md">December field images, labels and rule replay</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/0a017094918f073bf18401c31a1072d66a56e065/docs/integration/evidence/r6-pico-evening-20261201/README.md">December Pico training, weights and held-out development replay</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/d7c74f21fe9e717d46027c1731fcb819800be293/docs/integration/evidence/r6-pico-combined-20261130/README.md">November 30 two-model comparison</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/49a755ce95da6709c7948b1df7fded89e140844f/docs/evidence/camera/r6-field-interop/orientation.md">Vehicle-side measurements and camera orientation</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/tools/sim/mujoco3d/cad/fit_camera_cad.py">Lens fit with the v5 CAD mount</a></li></ul></details>
+    </section>
+
+    <div class="earlier-stage" id="espdet">
+      <details class="stage-fold">
+        <summary><span class="container stage-head"><span class="stage-title">Earlier stage: ESPDet-Pico</span><span class="stage-note">26 November – 1 December. How we trained the first detector, what shrinking it changed, the first camera-to-distance fit, and how a box reached the wheels. The car no longer runs this model.</span></span></summary>
     <section class="container vision-section" id="training" aria-labelledby="training-title">
       <div class="section-heading"><h2 id="training-title">How we trained ESPDet-Pico</h2><p>We started from a small detector published by Espressif, retrained it on photos of our foam cubes, and stored its numbers as 8-bit integers so it fits on the camera board.</p></div>
       <div class="training-grid"><div>
@@ -156,12 +166,9 @@
       </details>
       <details class="compact-fold" id="deployment"><summary id="deploy-title">What had run on the hardware by 1 December</summary><p>The photographs and the recorded field rule come from the robot. The frozen December FP32, ONNX and INT8 comparisons ran on a host. The S3 artifact is ready for a stationary bench comparison. Board inference FPS, phone display FPS, live I²C frame age, independent field performance and autonomous hardware pickup remain open measurements.</p><p>The next independent evaluation calls for 20 complete single-cube placements and 20 distractor or unmeasurable placements collected after freezing the model. <a href="electronics.html#boards">Boards and wiring</a> · <a href="docs.html">Capture and deployment guides</a></p></details>
     </div></section>
-    <section id="records" class="container vision-section">
-      <div class="section-heading"><h2 id="records-title">Photos and data</h2><p>You can view and download 113 gripper-camera photos here. More labeled data is in the team repository.</p></div>
-      <details class="compact-fold"><summary>Inspect the 48 coordinate records</summary><div class="record-inspector"><label>Daytime exposure<select id="record-exposure"></select></label><p id="record-summary"></p><pre id="record-boxes" aria-live="polite"></pre></div></details>
-      <div class="record-links"><a href="vision/evidence/field-atlas.json" download>Download image index and predictions</a><a href="vision/evidence/pico-dec01-models.zip" download>Download December model</a><a href="development.html#build-journal">Read the build journal</a></div>
-      <details class="compact-fold"><summary>Pinned team sources</summary><p>Team repository access is required for these engineering records. The field images, rule comparison and orientation records were merged into the <a href="https://github.com/zilangchen/MEAM5100-final/tree/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/evidence/camera">December 1 main snapshot</a>. The model experiment is pinned separately below.</p><ul><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/da81ae0eb8a26b3ac66f4e87c666b3df22d28785/docs/reports/r6-white-cube-field-detector.md">December field images, labels and rule replay</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/0a017094918f073bf18401c31a1072d66a56e065/docs/integration/evidence/r6-pico-evening-20261201/README.md">December Pico training, weights and held-out development replay</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/d7c74f21fe9e717d46027c1731fcb819800be293/docs/integration/evidence/r6-pico-combined-20261130/README.md">November 30 two-model comparison</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/49a755ce95da6709c7948b1df7fded89e140844f/docs/evidence/camera/r6-field-interop/orientation.md">Vehicle-side measurements and camera orientation</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/tools/sim/mujoco3d/cad/fit_camera_cad.py">Lens fit with the v5 CAD mount</a></li></ul></details>
-    </section>
+      </details>
+    </div>
+
   </main>
   <footer><div class="container footer-inner"><p>Zilang Chen, Xi Chen &amp; Hengrun Zhao</p><a href="index.html">Affordarium project home</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a></div></footer>
 </body>

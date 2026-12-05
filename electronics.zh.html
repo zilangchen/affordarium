@@ -12,10 +12,10 @@
 <link href="data:," rel="icon"/>
 <link href="styles.css?v=72d7d4833965" rel="stylesheet"/>
 <link href="home.css?v=1be6276a9726" rel="stylesheet"/>
-<link href="electronics.css?v=262df9d2b241" rel="stylesheet"/>
+<link href="electronics.css?v=d4dc3edd086a" rel="stylesheet"/>
 <script defer="" src="electronics.js?v=9e9c7761a8c3"></script>
 <link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=844e5bc17a1f" rel="stylesheet"/>
+<link href="site.css?v=d713a20231e8" rel="stylesheet"/>
 </head>
 <body class="electronics-page rail-fixed has-subbar">
 <a class="skip-link" href="#content">跳到正文</a>
@@ -32,7 +32,7 @@
 </div></header>
 <script defer="" src="navigation.js?v=8d66beecbbd9"></script>
 <nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a aria-current="page" href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a></div></nav>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#boards">两块板</a><a href="#camera-path">从相机到转向</a><a href="#i2c">接线树</a><a href="#range">测距传感器</a><a href="#drive">电机驱动</a><a href="#tophat">Top Hat</a><a href="#localization">Vive 定位</a><a href="#beacon">红外信标</a><a href="#software">固件</a><a href="#history">开发历史</a></nav></aside>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#boards">两块板</a><a href="#i2c">接线树</a><a href="#range">测距传感器</a><a href="#drive">电机驱动</a><a href="#tophat">Top Hat</a><a href="#localization">Vive 定位</a><a href="#beacon">红外信标</a><a href="#software">固件</a><a href="#history">开发历史</a></nav></aside>
 <div class="rail-mobile"><details><summary>两块板</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="content">
 <header class="wrap page-head split" id="top">
@@ -78,7 +78,6 @@
 </article>
 <article aria-labelledby="camera-title" class="board" id="camera">
 <h3 id="camera-title">夹爪相机</h3>
-<p><a href="#camera-path">跟着一张照片从相机走到轮子</a>。</p>
 <p class="role">ESP32S3-CAM N8R8 · 夹爪摄像头</p>
 <p>随夹爪一起俯仰，运行 <a href="vision.zh.html#models">Sophie V3</a> 识别模型，把找到的每个方块的框发给主控板。</p>
 <figure class="guide-figure board-portrait">
@@ -103,18 +102,6 @@
 </details>
 </article>
 </div>
-</section>
-<section aria-labelledby="camera-path-title" class="wrap exposure-path" id="camera-path">
-<h2 id="camera-path-title">从一张照片到一次转向</h2>
-<div class="exposure-path-grid">
-<a class="exposure-original" href="vision.zh.html?frame=2026-11-30-19176#explorer"><img alt="第 19176 张夹爪相机图像，比赛地面上有一块白色方块。" height="240" loading="lazy" src="vision/frames/2026-11-30-19176.jpg" width="240"/><span>打开场地第 19176 帧 ↗</span></a>
-<ol>
-<li><strong>相机图像</strong><p>相机拍下这张 240 × 240 的小照片时，方块在车前 33 厘米、偏左 3.5 厘米。</p></li>
-<li><strong>有线目标报告</strong><p>车上当时用的颜色规则在这张照片里没找到方块，所以主控板没有目标可去。</p></li>
-<li><strong>导航回放</strong><p>改喂人工画的框以后，主控板把方块算到了右边，而不是左边。我们就是这样发现图像左右反了。</p></li>
-</ol>
-</div>
-<div class="resource-links"><a href="development.zh.html#camera-handedness">阅读调试日志</a><a href="vision.zh.html#camera-fit">查看相机几何</a><a href="vision.zh.html#model-check">对比主机模型</a></div>
 </section>
 <section aria-labelledby="i2c-title" class="connection-band" id="i2c">
 <div class="wrap wire-layout">
@@ -166,21 +153,16 @@
 </details>
 </div>
 </section>
-<div class="car-band">
-<div class="wrap installed-spread">
-<figure class="field-photograph">
-<a href="media/photos/field-corner.jpg"><img alt="组装好的 R6 停在木质场地墙角，能看到亮着的上层板和麦克纳姆轮。" height="1920" loading="lazy" src="media/photos/field-corner.jpg" width="1440"/></a>
-<figcaption><span>R6 在场地墙角 · 团队照片 · <time datetime="2026-11-29">2026 年 11 月 29 日</time></span><a href="media/photos/field-corner.jpg">完整照片</a></figcaption>
-</figure>
-<div class="installed-systems">
-<section aria-labelledby="range-title" class="system" id="range">
+<div class="wrap sys-rows">
+<section aria-labelledby="range-title" class="system sys-row" id="range">
+<div class="sys-text">
 <h2 id="range-title">六个测距传感器</h2>
-<p>看它们在<a href="fabrication.zh.html?cad=v5&amp;part=tof200c-range-sensor-fe419d2&amp;instance=all&amp;view=locate#assembly">三维装配</a>里的位置，或者<a href="field-replay/?t=37">看真实横移时六个读数的变化</a>。</p>
 <p class="system-intro">六个激光测距传感器。两个朝前，两侧各两个测轮子旁边的墙。</p>
-<figure class="guide-figure range-pair">
-<a href="media/photos/camera-front.jpg"><img alt="两个小 TOF200C 模块装在相机下方各自的黑色支架上，朝前。" height="264" loading="lazy" src="hardware-guide/forward-ranging.jpg" width="900"/></a>
-<figcaption>R6 上的前方 ToF 一对 · <time datetime="2026-11-29">11 月 29 日</time>。<a href="field.zh.html#tof">查看全部六路记录</a>。</figcaption>
-</figure>
+<p>看它们在<a href="fabrication.zh.html?cad=v5&amp;part=tof200c-range-sensor-fe419d2&amp;instance=all&amp;view=locate#assembly">三维装配</a>里的位置，或者<a href="field-replay/?t=37">看真实横移时六个读数的变化</a>。</p>
+</div>
+<div class="sys-media">
+<figure class="guide-figure"><a href="media/photos/gallery/front-tof.jpg"><img alt="车头：相机板，下面是装在黑色支架里的两个前向测距传感器。" height="1000" loading="lazy" src="media/photos/gallery/front-tof.jpg" width="1500"/></a><figcaption>两个前向传感器在相机板下面 · <time datetime="2026-11-29">11 月 29 日</time></figcaption></figure>
+</div>
 <details class="fold" id="range-specs">
 <summary>VL53L0X 安装和记录曲线</summary>
 <div class="fold-body">
@@ -189,14 +171,18 @@
 </div>
 </details>
 </section>
-<section aria-labelledby="drive-title" class="system" id="drive">
+<section aria-labelledby="drive-title" class="system sys-row" id="drive">
+<div class="sys-text">
 <h2 id="drive-title">电机驱动</h2>
-<p><a href="field-replay/?t=37">看真实横移时四个轮子的速度</a>。</p>
 <p class="system-intro">四个 MG513 减速电机带动四个麦克纳姆轮。一块 D24A 板给四个电机供电，每个轮子都有自己的磁编码器。</p>
+<p><a href="field-replay/?t=37">看真实横移时四个轮子的速度</a>。</p>
+</div>
+<div class="sys-media">
 <figure class="guide-figure drive-plate">
 <a href="media/photos/drive-bench.jpg"><img alt="四组轮子和减速电机围着 D24A 驱动板摆放，编码器线已接好。" height="1440" loading="lazy" src="media/photos/drive-bench.jpg" width="1920"/></a>
 <figcaption>驱动台架 · 团队照片 · <time datetime="2026-11-03">11 月 3 日</time></figcaption>
 </figure>
+</div>
 <details class="fold" id="drive-specs">
 <summary>驱动板、反馈和轮子引脚</summary>
 <div class="fold-body">
@@ -220,21 +206,15 @@
 </div>
 </details>
 </section>
-</div>
-</div>
-</div>
-<div class="wrap optical-systems pictured-optics">
-<section aria-labelledby="hat-title" class="system" id="tophat">
+<section aria-labelledby="hat-title" class="system sys-row" id="tophat">
+<div class="sys-text">
 <h2 id="hat-title">Top Hat</h2>
 <p class="system-intro">Top Hat 是装在车顶的课程裁判板。它报零时，小车停止行驶。</p>
-<div aria-label="裁判板照片" class="art-spread hat-art">
+</div>
+<div class="sys-media">
 <figure class="guide-figure">
 <a href="media/photos/top-deck.jpg"><img alt="开发版本顶部团队 Top Hat 上亮着的红色光环和紧固件。" height="640" loading="lazy" src="hardware-guide/tophat-bench.jpg" width="800"/></a>
 <figcaption>通电的 Top Hat · 开发版本 · <time datetime="2026-11-17">11 月 17 日</time></figcaption>
-</figure>
-<figure class="guide-figure pinout-plate">
-<a href="media/electronics/tophat.png"><img alt="课程 Top Hat 板照片，标出了 J1 信号接头。" height="1205" loading="lazy" src="media/electronics/tophat.png" width="2046"/></a>
-<figcaption>J1 引脚 · 课程电路板资料</figcaption>
 </figure>
 </div>
 <details class="fold" id="hat-specs">
@@ -256,16 +236,17 @@
 </div>
 </details>
 </section>
-<section aria-labelledby="localization-title" class="system" id="localization">
+<section aria-labelledby="localization-title" class="system sys-row diagram-row" id="localization">
+<div class="sys-text">
 <h2 id="localization-title"><span id="vive">Vive 定位</span></h2>
 <p class="system-intro">车顶两个 Vive 接收器接收场边基站扫过来的光，由此得到小车的位置和朝向。</p>
-<figure class="guide-figure art-spread survey-art">
-<div class="survey-pair">
+</div>
+<div class="sys-media">
+<figure class="guide-figure survey-art"><div class="survey-pair">
 <a aria-label="查看 22 个静止测量位姿" href="field.zh.html#survey"><img alt="四个角用于拟合。在 3.60 × 1.45 米的场地上，中心、H1 和 H2 提供留出位姿。" height="232" loading="lazy" src="hardware-guide/vive-field.svg" width="400"/></a>
 <a aria-label="放大拟合的接收器位置" href="hardware-guide/vive-installation.svg"><img alt="在实测车身轮廓上拟合的 Vive 位置：GPIO17 在右前，GPIO20 在左后，相距 232.7 毫米。" height="232" loading="lazy" src="hardware-guide/vive-installation.svg" width="230"/></a>
+</div><figcaption>左：标定时小车停住的 22 个位置。右：两个接收器在车上的位置 · <time datetime="2026-11-28">11 月 28 日</time></figcaption></figure>
 </div>
-<figcaption><time datetime="2026-11-28">11 月 28 日</time> · R6 在 22 个位姿上各静止采了五个样本，朝向相同的共用一个标记。在<a href="media/photos/camera-front.jpg">团队的层板照片</a>里接线挡住了每个接收器的连接，示意图按<a href="field.zh.html#survey">实测拟合</a>标出它们的位置。</figcaption>
-</figure>
 <details class="fold" id="vive-specs">
 <summary>接收器接线、pilot 模式和场地标定</summary>
 <div class="fold-body">
@@ -299,22 +280,24 @@
 </div>
 </details>
 </section>
-<section aria-labelledby="beacon-title" class="system" id="beacon">
+<section aria-labelledby="beacon-title" class="system sys-row" id="beacon">
+<div class="sys-text">
 <h2 id="beacon-title">红外信标</h2>
-<p class="system-intro">信标以 25 Hz 或 662 Hz 闪红外光，表示哪个篮子算分。车上的接收器分辨这两种频率。下面这块板是我们更早手焊的版本。</p>
-<div aria-label="Lab 4.2 的团队接收器硬件和电路" class="art-spread beacon-art">
+<p class="system-intro">信标用 25 Hz 或 662 Hz 闪红外光，表示哪个篮子算分。车上的接收器分辨这两种频率。照片里是我们早先手焊的那一版。</p>
+</div>
+<div class="sys-media">
 <figure class="guide-figure">
 <a href="hardware-guide/beacon-lab4-board.jpg"><img alt="焊好的 Lab 4.2 接收器装在早期车的木层板上，有黑色光电三极管、双运放和白色跳线。" height="720" loading="lazy" src="hardware-guide/beacon-lab4-board.jpg" width="880"/></a>
 <figcaption>团队自制接收器 · 早期 Lab 4.2 车 · 11 月</figcaption>
-</figure>
-<figure class="guide-figure circuit-plate">
-<a href="hardware-guide/beacon-lab4-circuit.pdf"><img alt="团队电路图：LTR4206E 经过两级 TLV272 到数字输出。" height="508" loading="lazy" src="hardware-guide/beacon-lab4-circuit.png" width="1080"/></a>
-<figcaption><a href="hardware-guide/beacon-lab4-circuit.pdf">打开完整电路（PDF）</a> · 团队报告，<time datetime="2026-11-13">11 月 13 日</time></figcaption>
 </figure>
 </div>
 <details class="fold" id="beacon-specs">
 <summary>接收电路和频率解码</summary>
 <div class="fold-body">
+<figure class="guide-figure circuit-plate fold-figure">
+<a href="hardware-guide/beacon-lab4-circuit.pdf"><img alt="团队电路图：LTR4206E 经过两级 TLV272 到数字输出。" height="508" loading="lazy" src="hardware-guide/beacon-lab4-circuit.png" width="1080"/></a>
+<figcaption><a href="hardware-guide/beacon-lab4-circuit.pdf">打开完整电路（PDF）</a> · 团队报告，<time datetime="2026-11-13">11 月 13 日</time></figcaption>
+</figure>
 <h3>从光到数字脉冲</h3>
 <p>R6 零件清单按团队 Lab 2 接收器指定了 LTR-4206E 光电三极管和 TLV272 调理电路。R6 要求在 GPIO18 上是 3.3 V 数字逻辑，集成指南列出了在这个引脚检查输出电平和极性。</p>
 <div class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/bom.csv">接收器元件 <small class="source-kind">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/design/perception.md">R6 输入和场地检查 <small class="source-kind">团队源码</small></a></div>
@@ -359,6 +342,17 @@
 <details class="fold archive-entry" id="drive-bench"><summary>2026 年 11 月 3 日 · 台架上的四个电机</summary><figure><a class="plate" href="media/photos/drive-bench.jpg"><img alt="四个轮子电机和 D24A 驱动板摆在团队工作台上。" height="1440" loading="lazy" src="media/photos/drive-bench.jpg" width="1920"/></a><figcaption>驱动开发时的团队照片。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details>
 <details class="fold archive-entry" id="controller-bench"><summary>2026 年 11 月 16 日 · 主控接线检查</summary><figure><a class="plate" href="media/photos/wiring.jpg"><img alt="团队台架集成检查时的运动控制器和接线。" height="1920" loading="lazy" src="media/photos/wiring.jpg" width="1440"/></a><figcaption>线束集成时的团队照片。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details>
 <details class="fold archive-entry" id="hat-bench"><summary>2026 年 11 月 17 日 · 上层板上的 Top Hat</summary><figure><a class="plate" href="media/photos/top-deck.jpg"><img alt="开发期间的上层电子板，亮着光环，线束已接好。" height="1920" loading="lazy" src="media/photos/top-deck.jpg" width="1440"/></a><figcaption>通电上层板的团队照片。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details>
+<details class="fold archive-entry camera-trace" id="camera-path"><summary>2026 年 11 月 30 日 · 从一张相机照片追到车轮</summary>
+<div class="exposure-path-grid">
+<a class="exposure-original" href="vision.zh.html?frame=2026-11-30-19176#explorer"><img alt="第 19176 张夹爪相机图像，比赛地面上有一块白色方块。" height="240" loading="lazy" src="vision/frames/2026-11-30-19176.jpg" width="240"/><span>打开场地第 19176 帧 ↗</span></a>
+<ol>
+<li><strong>相机图像</strong><p>相机拍下这张 240 × 240 的小照片时，方块在车前 33 厘米、偏左 3.5 厘米。</p></li>
+<li><strong>有线目标报告</strong><p>车上当时用的颜色规则在这张照片里没找到方块，所以主控板没有目标可去。</p></li>
+<li><strong>导航回放</strong><p>改喂人工画的框以后，主控板把方块算到了右边，而不是左边。我们就是这样发现图像左右反了。</p></li>
+</ol>
+</div>
+<div class="resource-links"><a href="development.zh.html#camera-handedness">阅读调试日志</a><a href="vision.zh.html#camera-fit">查看相机几何</a><a href="vision.zh.html#model-check">对比主机模型</a></div>
+</details>
 <details class="fold archive-entry" id="beacon-lab"><summary>Lab 2 · 红外接收器台架参考</summary>
 <p>团队的 Lab 2 报告记录了一次室内测试：距离超过 1.5 米，发射器设为 662 Hz。在 TLV272 第 1 脚，通道 2 测得 658 Hz、周期 1.520 毫秒，输出约 4.88 V。R6 的输入规格要求在 GPIO18 上有单独验证过的 3.3 V 数字信号。<a href="media/photos/beacon-sources.json">Lab 2 图的来源</a></p>
 <div class="bench-pictures">

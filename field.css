@@ -133,3 +133,11 @@
 .crossing-ranges span {color:#e1efe3;font-size:.85rem;}.crossing-ranges small {color:#c4dcd0;font-size:.76rem;line-height:1.35;margin-top:4px;}
 @media(max-width:650px) {.crossing-wheel-pose {grid-template-columns:minmax(0,1fr);}.crossing-ranges {grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:520px){.crossing-time label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}.crossing-switch button{flex:1;font-size:.85rem;}}
+
+/* Round 5: current localization and folded route test */
+.localize-now .ability-grid { margin-top: 22px; }
+.localize-now details.more { margin-top: 18px; }
+.plain-list { margin: 8px 0 0; padding-left: 1.1em; line-height: 1.55; max-width: 80ch; }
+.plain-list li { margin: 5px 0; }
+.field-history .route-figure { max-width: 760px; }
+.field-history .route-intro p { max-width: 70ch; }

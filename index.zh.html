@@ -8,7 +8,7 @@
 <title>Affordarium · 面向低成本移动操作的仿真与嵌入式视觉</title>
 <link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="data:," rel="icon"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="overview.css?v=293c27577519" rel="stylesheet"/><link href="site.css?v=844e5bc17a1f" rel="stylesheet"/>
+<link href="data:," rel="icon"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="overview.css?v=293c27577519" rel="stylesheet"/><link href="site.css?v=d713a20231e8" rel="stylesheet"/>
 <script defer="" src="orbit.js?v=81fbbe34857c"></script><script defer="" src="overview.js?v=d1062ff23f1c"></script>
 </head>
 <body class="home">
@@ -71,7 +71,7 @@
 <div><dt>主控</dt><dd>2 块 ESP32-S3</dd></div>
 <div><dt>感知</dt><dd>夹爪相机、6 个测距传感器、2 个 Vive 接收器</dd></div>
 </dl>
-<div class="film-links"><a download="" href="vehicle-v5/assembly.zip" id="model-original">SolidWorks 原生装配 ↓</a><a download="" href="vehicle-v5/assembly.glb" id="model-download">浏览器网格 ↓</a><a href="vehicle-v5/record.json" id="model-record">模型记录 ↗</a><a href="fabrication.zh.html#latest-gripper">夹爪 STEP 文件 ↗</a><a href="robot.zh.html">机器人详细介绍 →</a></div>
+<div class="film-links"><a download="" href="vehicle-v5/assembly.zip" id="model-original">SolidWorks 原生装配 ↓</a><a download="" href="vehicle-v5/assembly.glb" id="model-download">浏览器网格 ↓</a><a href="vehicle-v5/record.json" id="model-record">模型记录 ↗</a><a href="fabrication.zh.html#gripper">夹爪 STEP 文件 ↗</a><a href="robot.zh.html">机器人详细介绍 →</a></div>
 </section>
 <section aria-labelledby="abilities-title" class="chapter" id="abilities">
 <div class="kicker">功能</div><div class="section-heading"><h2 id="abilities-title">它能做什么</h2></div>
@@ -79,7 +79,7 @@
 <li><a href="electronics.zh.html#drive"><img alt="四个电机和麦克纳姆轮摆在工作台上。" height="1440" loading="lazy" src="media/photos/drive-bench.jpg" width="1920"/><h3>往任何方向走</h3><p>四个麦克纳姆轮，能横着走，也能原地转。</p></a></li>
 <li><a href="field.zh.html"><img alt="场地上的小车，左边立着 Vive 基站。" height="900" loading="lazy" src="media/photos/gallery/car-on-field.jpg" width="1200"/><h3>知道自己在哪</h3><p>车顶两个 Vive 接收器、六个测距传感器加上轮子计数，告诉它自己在场上哪里。</p></a></li>
 <li><a href="vision.zh.html#models"><img alt="小车和它爪子前面地上的一个白色泡沫方块。" height="900" loading="lazy" src="media/photos/gallery/car-and-cube.jpg" width="1200"/><h3>看见方块</h3><p>爪子中间的摄像头负责找白色方块。我们的识别模型 Sophie V3 直接在相机板上运行。</p></a></li>
-<li><a href="fabrication.zh.html#latest-gripper"><span aria-label="照片待补：夹爪夹着方块" class="photo-missing" role="img">照片待补</span><h3>夹起和抬起</h3><p>两片夹爪合上夹住方块，第三个舵机把它抬离地面。</p></a></li>
+<li><a href="fabrication.zh.html#gripper"><img alt="夹爪抬起在车头，相机板夹在两片黑色夹爪中间。" height="1500" loading="lazy" src="media/photos/gallery/gripper-raised.jpg" width="2000"/><h3>夹起和抬起</h3><p>两片夹爪合上夹住方块，第三个舵机把它抬离地面。</p></a></li>
 <li><a href="electronics.zh.html#beacon"><img alt="我们手焊的红外接收板，是车上那块的早期版本。" height="720" loading="lazy" src="hardware-guide/beacon-lab4-board.jpg" width="880"/><h3>读信标</h3><p>红外接收器读信标，知道哪个篮子算分。</p></a></li>
 <li><a href="simulation.zh.html#task-low"><img alt="坡道旁红、蓝篮子下方场地上的小车。" height="900" loading="lazy" src="media/photos/gallery/car-at-baskets.jpg" width="1200"/><h3>投进篮子</h3><p>把方块放进低篮，或者带上坡道放进高篮。</p></a></li>
 </ul>

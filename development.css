@@ -220,3 +220,8 @@
   .entry-pager button { font-size: .8rem; padding-inline: 7px; }
 }
 .exhibit > img { display: block; max-width: 100%; height: auto; }
+/* Round 5: line the page head up with the journal column */
+@media (min-width: 900px) {
+  #build-journal.page-head { display: grid; grid-template-columns: minmax(140px, .26fr) minmax(0, 1.6fr); column-gap: clamp(22px, 4vw, 78px); max-width: none; }
+  #build-journal.page-head > * { grid-column: 2; }
+}

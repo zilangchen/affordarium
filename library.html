@@ -2,9 +2,9 @@
 <title>Engineering library · Affordarium</title><meta name="description" content="Search the team's source tree, replay a simulated camera sequence and find the records behind the R6 field robot.">
 <link rel="alternate" data-lang="en" hreflang="en" href="library.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="library.zh.html">
-  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="library.css?v=7e39bb85e772">
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="library.css?v=f4c5fd4ecfe3">
 <script src="data/repository.js?v=ec7886514274" defer></script><script src="data/simulation.js?v=c7f1e8ad229a" defer></script><script src="library.js?v=c172ad110f5b" defer></script><link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
-  <link rel="stylesheet" href="site.css?v=844e5bc17a1f">
+  <link rel="stylesheet" href="site.css?v=d713a20231e8">
 </head>
 <body class="library-page rail-fixed"><a class="skip-link" href="#main">Skip to content</a><header class="sitebar project-nav"><div class="wrap bar-inner">
   <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
@@ -18,7 +18,7 @@
   </nav></details></div>
 </div></header>
 <script defer src="navigation.js?v=8d66beecbbd9"></script>
-<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#tasks">Common questions</a><a href="#directories">Directory map</a><a href="#simulation">Centered pickup</a><a href="#source">Search the files</a></nav></aside>
+<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#tasks">Common questions</a><a href="#directories">Directory map</a><a href="#source">Search the files</a><a href="#simulation">Earlier simulation</a></nav></aside>
 <div class="rail-mobile"><details><summary>Common questions</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 
 <main id="main" class="wrap"><header class="page-head" id="top"><p class="page-kicker">Project resources</p><h1>Source library</h1><p class="page-lead">Find an original file, a measurement or a how-to. Start from a question, or search every file.</p></header>
@@ -38,11 +38,13 @@
 <div><dt><a data-scope="docs" href="#source">docs/</a></dt><dd><code>getting-started/</code> and <code>guides/</code> describe operation, <code>reference/</code> describes interfaces, and <code>evidence/</code> and <code>reports/</code> preserve observations and analysis.</dd></div>
 <div><dt><a data-scope="archive" href="#source">archive/</a></dt><dd>Earlier vehicle revisions and Lab 4 course material. <a href="fabrication.html#history">Design history and its original drawings</a></dd></div>
 </dl></section>
-<section class="sim-record" id="simulation"><div><p class="eyebrow">Earlier host simulation</p><h2>Inside the centered pickup</h2><p>The controller sees a fresh gripper-camera exposure every 100 ms. Scrub through this run and compare its view with the simulator’s measured cube height.</p>
+<details class="sim-fold" id="simulation"><summary>Earlier host simulation: inside the centered pickup</summary>
+<section class="sim-record"><div><h2>Inside the centered pickup</h2><p>The controller sees a fresh gripper-camera exposure every 100 ms. Scrub through this run and compare its view with the simulator’s measured cube height.</p>
 <p>The simulated cube rises 25.4 mm. At the end of this run the controller reports an unknown payload. The referee trace and camera log preserve both observations.</p>
 <details class="run-details"><summary>Run this simulation locally</summary><p>From the repository root, run the center station with Python and a C++14 compiler. The output includes the camera exposures and the referee trace.</p><pre><code>python3 -B tests/python/field_r6_camera_pickup.py --case center --frames --output build/r6-pickup</code></pre><a href="docs.html#simulation">Full setup and MP4 export</a> · <a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/tests/python/field_r6_camera_pickup.py">Source runner on GitHub ↗</a></details>
 <p class="download-links"><a href="simulation/referee.csv" download>Referee CSV</a><a href="simulation/exposures.csv" download>Exposure CSV</a><a href="simulation/manifest.json" download>Run manifest (portable paths)</a></p></div>
 <div class="sim-device"><img id="sim-picture" width="240" height="240" src="simulation/frame-000000.png" alt="First simulated gripper-camera frame."><div class="sim-control"><label for="sim-frame">Exposure time</label><output id="sim-readout" for="sim-frame"></output><input id="sim-frame" type="range" min="0" max="62" value="0" step="1"><p id="sim-caption"></p></div></div></section>
+</details>
 <details class="library-history" id="history"><summary>Development history and earlier files</summary><p>Early builds used 1/8 in MDF. The final R6 uses 1/8 in black acrylic.</p><a href="fabrication.html#v4-workbench">Earlier v4 assembly and exploded view</a><a href="evidence/final-mechanical-build.md">November 30 v4 deck and gripper note</a><a href="fabrication.html#history">Gripper concepts, Lab 4 chassis and cut drawings</a><a href="experiments/mujoco-pickup.mp4">Earlier 300-frame scripted mechanism replay</a><a href="robot.html#history">Workshop photos and development footage</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/course/concept-review/README.md">Original course concept review ↗</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/archive/README.md">Earlier vehicle revisions ↗</a></details>
 <section id="source" class="file-search"><p class="eyebrow">CAD downloads &amp; source index</p><h2>Search the files</h2><p>Download the v5 SolidWorks assembly and three installed gripper STEP files directly from this site. The full index covers 1,570 tracked files at engineering revision <code>17367570</code>. Its GitHub links require team access. <a href="vehicle-v5/record.json">V5 source and file checksums</a> · <a href="docs.html#navigation-updates">Navigation release notes</a>.</p>
 <p class="source-shortcuts"><a data-scope="final" href="#source">Four final sources</a><a data-scope="" href="#source">Search the full tree</a><a data-scope="archive" href="#source">Earlier archive</a></p>

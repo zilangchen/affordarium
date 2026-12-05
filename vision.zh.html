@@ -12,12 +12,12 @@
 <link href="data:," rel="icon"/>
 <link href="styles.css?v=72d7d4833965" rel="stylesheet"/>
 <link href="home.css?v=1be6276a9726" rel="stylesheet"/>
-<link href="vision.css?v=bb5dcfb36211" rel="stylesheet"/>
+<link href="vision.css?v=979728303c0c" rel="stylesheet"/>
 <script defer="" src="vision/field-data.js?v=826d04f6020b"></script>
 <script defer="" src="vision-method/study-data.js?v=f427f2209b0c"></script>
 <script defer="" src="vision.js?v=1d5773048f42"></script>
 <link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=844e5bc17a1f" rel="stylesheet"/>
+<link href="site.css?v=d713a20231e8" rel="stylesheet"/>
 </head>
 <body class="vision-page rail-fixed has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -34,7 +34,7 @@
 </div></header>
 <script defer="" src="navigation.js?v=8d66beecbbd9"></script>
 <nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a aria-current="page" href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a></div></nav>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#models">识别模型版本</a><a href="#explorer">相机视角</a><a href="#training">训练</a><a href="#model-check">模型压缩</a><a href="#camera-fit">从框到距离</a><a href="#navigation-replay">从相机到轮子</a><a href="#records">数据</a></nav></aside>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#models">识别模型版本</a><a href="#explorer">相机视角</a><a href="#records">照片和数据</a><a href="#espdet">早期阶段</a></nav></aside>
 <div class="rail-mobile"><details><summary>识别模型版本</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
 <header class="container page-head" id="top">
@@ -111,6 +111,15 @@
 <noscript><p>图层和帧选择需要 JavaScript。本页提供原始传感器图像和可下载的数据。</p></noscript>
 </div>
 </section>
+<section class="container vision-section" id="records">
+<div class="section-heading"><h2 id="records-title">照片和数据</h2><p>这里可以查看和下载 113 张夹爪摄像头照片。更多带标注的数据在团队仓库里。</p></div>
+<details class="compact-fold"><summary>查看 48 条坐标记录</summary><div class="record-inspector"><label>白天图像<select id="record-exposure"></select></label><p id="record-summary"></p><pre aria-live="polite" id="record-boxes"></pre></div></details>
+<div class="record-links"><a download="" href="vision/evidence/field-atlas.json">下载图像索引和预测</a><a download="" href="vision/evidence/pico-dec01-models.zip">下载 12 月模型</a><a href="development.zh.html#build-journal">阅读开发日志</a></div>
+<details class="compact-fold"><summary>固定版本的团队源码</summary><p>这些工程记录需要团队仓库权限。场地图像、规则对比和方向记录已合进 <a href="https://github.com/zilangchen/MEAM5100-final/tree/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/evidence/camera">12 月 1 日主分支快照</a>。模型实验在下面单独固定版本。</p><ul><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/da81ae0eb8a26b3ac66f4e87c666b3df22d28785/docs/reports/r6-white-cube-field-detector.md">12 月场地图像、标签和规则回放</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/0a017094918f073bf18401c31a1072d66a56e065/docs/integration/evidence/r6-pico-evening-20261201/README.md">12 月 Pico 训练、权重和留出开发回放</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/d7c74f21fe9e717d46027c1731fcb819800be293/docs/integration/evidence/r6-pico-combined-20261130/README.md">11 月 30 日两个模型对比</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/49a755ce95da6709c7948b1df7fded89e140844f/docs/evidence/camera/r6-field-interop/orientation.md">车的左右测量和相机方向</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/tools/sim/mujoco3d/cad/fit_camera_cad.py">按 v5 CAD 安装位置拟合镜头</a></li></ul></details>
+</section>
+<div class="earlier-stage" id="espdet">
+<details class="stage-fold">
+<summary><span class="container stage-head"><span class="stage-title">早期阶段：ESPDet-Pico</span><span class="stage-note">11 月 26 日到 12 月 1 日。第一个识别模型怎么训练、压缩模型带来什么变化、最早的相机到距离拟合，以及一个框怎么传到车轮。车上已经不用这个模型。</span></span></summary>
 <section aria-labelledby="training-title" class="container vision-section" id="training">
 <div class="section-heading"><h2 id="training-title">ESPDet-Pico 是怎么训练的</h2><p>我们从乐鑫公开的一个小型检测模型开始，用我们泡沫方块的照片重新训练，再把参数存成 8 位整数，好放进相机板。</p></div>
 <div class="training-grid"><div>
@@ -155,12 +164,8 @@
 </details>
 <details class="compact-fold" id="deployment"><summary id="deploy-title">截至 12 月 1 日在硬件上跑过什么</summary><p>照片和记录下来的场地规则来自机器人。冻结的 12 月 FP32、ONNX 和 INT8 对比在主机上运行。S3 模型文件已经可以做静止台架对比。板上推理帧率、手机显示帧率、实时 I²C 帧时长、独立的场地表现和实车自主夹取都还没有测。</p><p>下一次独立评估需要在模型冻结后采集 20 个完整的单块摆放和 20 个干扰物或无法测量的摆放。<a href="electronics.zh.html#boards">电路板和接线</a> · <a href="docs.zh.html">采集和部署指南</a></p></details>
 </div></section>
-<section class="container vision-section" id="records">
-<div class="section-heading"><h2 id="records-title">照片和数据</h2><p>这里可以查看和下载 113 张夹爪摄像头照片。更多带标注的数据在团队仓库里。</p></div>
-<details class="compact-fold"><summary>查看 48 条坐标记录</summary><div class="record-inspector"><label>白天图像<select id="record-exposure"></select></label><p id="record-summary"></p><pre aria-live="polite" id="record-boxes"></pre></div></details>
-<div class="record-links"><a download="" href="vision/evidence/field-atlas.json">下载图像索引和预测</a><a download="" href="vision/evidence/pico-dec01-models.zip">下载 12 月模型</a><a href="development.zh.html#build-journal">阅读开发日志</a></div>
-<details class="compact-fold"><summary>固定版本的团队源码</summary><p>这些工程记录需要团队仓库权限。场地图像、规则对比和方向记录已合进 <a href="https://github.com/zilangchen/MEAM5100-final/tree/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/evidence/camera">12 月 1 日主分支快照</a>。模型实验在下面单独固定版本。</p><ul><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/da81ae0eb8a26b3ac66f4e87c666b3df22d28785/docs/reports/r6-white-cube-field-detector.md">12 月场地图像、标签和规则回放</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/0a017094918f073bf18401c31a1072d66a56e065/docs/integration/evidence/r6-pico-evening-20261201/README.md">12 月 Pico 训练、权重和留出开发回放</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/d7c74f21fe9e717d46027c1731fcb819800be293/docs/integration/evidence/r6-pico-combined-20261130/README.md">11 月 30 日两个模型对比</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/49a755ce95da6709c7948b1df7fded89e140844f/docs/evidence/camera/r6-field-interop/orientation.md">车的左右测量和相机方向</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/tools/sim/mujoco3d/cad/fit_camera_cad.py">按 v5 CAD 安装位置拟合镜头</a></li></ul></details>
-</section>
+</details>
+</div>
 </main>
 <footer><div class="container footer-inner"><p>Zilang Chen、Xi Chen 和 Hengrun Zhao</p><a href="index.zh.html">Affordarium 项目首页</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer>
 </body>

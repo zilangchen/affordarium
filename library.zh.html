@@ -3,9 +3,9 @@
 <title>工程资料库 · Affordarium</title><meta content="搜索团队的源码目录，回放一段仿真相机序列，找到 R6 场地机器人背后的记录。" name="description"/>
 <link data-lang="en" href="library.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="library.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="data:," rel="icon"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="library.css?v=7e39bb85e772" rel="stylesheet"/>
+<link href="data:," rel="icon"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="library.css?v=f4c5fd4ecfe3" rel="stylesheet"/>
 <script defer="" src="data/repository.js?v=ec7886514274"></script><script defer="" src="data/simulation.js?v=c7f1e8ad229a"></script><script defer="" src="library.js?v=c172ad110f5b"></script><link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=844e5bc17a1f" rel="stylesheet"/>
+<link href="site.css?v=d713a20231e8" rel="stylesheet"/>
 </head>
 <body class="library-page rail-fixed"><a class="skip-link" href="#main">跳到正文</a><header class="sitebar project-nav"><div class="wrap bar-inner">
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><span aria-hidden="true" class="wheel-mark"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
@@ -19,7 +19,7 @@
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=8d66beecbbd9"></script>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#tasks">常见问题</a><a href="#directories">目录地图</a><a href="#simulation">居中夹取</a><a href="#source">搜索文件</a></nav></aside>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#tasks">常见问题</a><a href="#directories">目录地图</a><a href="#source">搜索文件</a><a href="#simulation">早期仿真</a></nav></aside>
 <div class="rail-mobile"><details><summary>常见问题</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main class="wrap" id="main"><header class="page-head" id="top"><p class="page-kicker">项目资料</p><h1>资料库</h1><p class="page-lead">找原始文件、测量数据或操作方法。可以从问题入手，也可以搜索全部文件。</p></header>
 <section aria-label="按任务查找" class="shelves" id="tasks">
@@ -38,11 +38,13 @@
 <div><dt><a data-scope="docs" href="#source">docs/</a></dt><dd><code>getting-started/</code> 和 <code>guides/</code> 说明操作， <code>reference/</code> 说明接口， <code>evidence/</code> 和 <code>reports/</code> 保存观察和分析。</dd></div>
 <div><dt><a data-scope="archive" href="#source">archive/</a></dt><dd>早期车辆版本和 Lab 4 课程资料。<a href="fabrication.zh.html#history">设计历史和原始图纸</a></dd></div>
 </dl></section>
-<section class="sim-record" id="simulation"><div><p class="eyebrow">早期主机仿真</p><h2>居中夹取内部</h2><p>控制器每 100 毫秒收到一张新的夹爪相机图像。拖动查看这次运行，对比它的画面和仿真器测得的方块高度。</p>
+<details class="sim-fold" id="simulation"><summary>早期主机仿真：居中取块的内部</summary>
+<section class="sim-record"><div><h2>居中夹取内部</h2><p>控制器每 100 毫秒收到一张新的夹爪相机图像。拖动查看这次运行，对比它的画面和仿真器测得的方块高度。</p>
 <p>仿真方块抬高了 25.4 毫米。运行结束时控制器报告负载未知。裁判记录和相机日志保存了这两项观察。</p>
 <details class="run-details"><summary>在本地运行这个仿真</summary><p>在仓库根目录用 Python 和 C++14 编译器运行居中站位。输出包含相机图像和裁判记录。</p><pre><code>python3 -B tests/python/field_r6_camera_pickup.py --case center --frames --output build/r6-pickup</code></pre><a href="docs.zh.html#simulation">完整设置和 MP4 导出</a> · <a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/tests/python/field_r6_camera_pickup.py">GitHub 上的运行脚本 ↗</a></details>
 <p class="download-links"><a download="" href="simulation/referee.csv">裁判 CSV</a><a download="" href="simulation/exposures.csv">曝光 CSV</a><a download="" href="simulation/manifest.json">运行清单（可移植路径）</a></p></div>
 <div class="sim-device"><img alt="第一张仿真夹爪相机图像。" height="240" id="sim-picture" src="simulation/frame-000000.png" width="240"/><div class="sim-control"><label for="sim-frame">曝光时间</label><output for="sim-frame" id="sim-readout"></output><input id="sim-frame" max="62" min="0" step="1" type="range" value="0"/><p id="sim-caption"></p></div></div></section>
+</details>
 <details class="library-history" id="history"><summary>开发历史和早期文件</summary><p>早期版本用 1/8 英寸 MDF，最终的 R6 用 1/8 英寸黑色亚克力。</p><a href="fabrication.zh.html#v4-workbench">早期 v4 装配和爆炸图</a><a href="evidence/final-mechanical-build.md">11 月 30 日 v4 层板和夹爪说明</a><a href="fabrication.zh.html#history">夹爪方案、Lab 4 底盘和切割图</a><a href="experiments/mujoco-pickup.mp4">早期 300 帧脚本机构回放</a><a href="robot.zh.html#history">工作间照片和开发视频</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/course/concept-review/README.md">课程最初的方案评审 ↗</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/archive/README.md">早期车辆版本 ↗</a></details>
 <section class="file-search" id="source"><p class="eyebrow">CAD 下载和源码索引</p><h2>搜索文件</h2><p>可以直接从本站下载 v5 SolidWorks 装配体和三个已装夹爪的 STEP 文件。完整索引覆盖工程版本 <code>17367570</code>下的 1,570 个受跟踪文件。其中的 GitHub 链接需要队内权限。 <a href="vehicle-v5/record.json">V5 源文件和校验和</a> · <a href="docs.zh.html#navigation-updates">导航版本说明</a>.</p>
 <p class="source-shortcuts"><a data-scope="final" href="#source">四个最终源文件</a><a data-scope="" href="#source">搜索整个目录</a><a data-scope="archive" href="#source">早期存档</a></p>
