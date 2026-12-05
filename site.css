@@ -101,3 +101,24 @@ details.more > summary::-webkit-details-marker {display:none;}
 details.more > summary::before {content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid #9fb5a6;border-radius:50%;font-size:.8rem;line-height:1;}
 details.more[open] > summary::before {content:"−";}
 details.more > p {margin-top:8px;}
+
+/* Overview: Penn Engineering and GRASP Laboratory logos. */
+.home .intro-meta {flex-wrap:wrap;gap:14px 28px;}
+.home .intro-meta .penn-affiliation {width:clamp(170px,15vw,236px);}
+.home .intro-meta .grasp-affiliation {display:block;padding-left:28px;border-left:1px solid #aebfb4;}
+.home .intro-meta .grasp-affiliation img {display:block;height:clamp(38px,3.6vw,56px);width:auto;}
+@media(max-width:640px){.home .intro-meta .grasp-affiliation{padding-left:0;border-left:0;}.home .intro-meta .penn-affiliation{width:180px;}.home .intro-meta .grasp-affiliation img{height:auto;width:min(100%,320px);}}
+
+/* Overview: what the robot can do. */
+.ability-grid {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;}
+.ability-grid a {display:block;text-decoration:none;color:inherit;}
+.ability-grid img {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:#e5e8e1;}
+.ability-grid h3 {margin-top:11px;font-size:clamp(1.08rem,1.4vw,1.35rem);letter-spacing:-.03em;line-height:1.2;}
+.ability-grid p {margin-top:4px;color:var(--site-quiet);font-size:.92rem;line-height:1.45;}
+.ability-grid a:hover h3,.ability-grid a:focus-visible h3 {text-decoration:underline;text-underline-offset:.14em;}
+@media(max-width:900px){.ability-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px){.ability-grid{gap:20px 14px;}.ability-grid p{font-size:.86rem;}}
+.home #robot .fact-row {margin:18px 0 0;}
+
+/* Library: keep the page centred between the fixed rail and the right edge. */
+@media(min-width:1180px){.rail-fixed>main.wrap{width:min(100% - 368px,1240px);margin-left:auto;margin-right:auto;}}

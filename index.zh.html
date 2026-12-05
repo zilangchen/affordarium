@@ -8,8 +8,8 @@
 <title>Affordarium · 面向低成本移动操作的仿真与嵌入式视觉</title>
 <link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="data:," rel="icon"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="overview.css?v=293c27577519" rel="stylesheet"/><link href="site.css?v=2e1bae8e2d29" rel="stylesheet"/>
-<script defer="" src="overview.js?v=d1062ff23f1c"></script>
+<link href="data:," rel="icon"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="overview.css?v=293c27577519" rel="stylesheet"/><link href="site.css?v=0c697ee3a287" rel="stylesheet"/>
+<script defer="" src="orbit.js?v=81fbbe34857c"></script><script defer="" src="overview.js?v=d1062ff23f1c"></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -30,7 +30,7 @@
 <aside class="reading-nav">
 <div class="reading-label">本页目录</div>
 <nav aria-label="阅读进度" id="chapter-rail">
-<a aria-current="location" href="#overview">概览</a><a href="#built">我们做了什么</a><a href="#tasks">七项任务一览</a><a href="#summary">项目短片</a><a href="#latest">最新进展</a><a href="#qa">常见问题</a>
+<a aria-current="location" href="#overview">概览</a><a href="#robot">机器人</a><a href="#abilities">它能做什么</a><a href="#tasks">七项任务一览</a><a href="#summary">项目短片</a><a href="#latest">最新进展</a><a href="#qa">常见问题</a>
 </nav>
 <p class="rail-docs"><a href="robot.zh.html">认识机器人 →</a><a href="simulation.zh.html">仿真结果 →</a><a href="docs.zh.html">搭建指南 →</a></p>
 </aside>
@@ -39,26 +39,54 @@
 <section aria-labelledby="name" class="intro" id="overview">
 <div class="intro-meta">
 <a class="penn-affiliation" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a>
-<p class="eyebrow">MEAM 5100 <span aria-hidden="true">/</span> 期末项目</p>
+<a class="grasp-affiliation" href="https://www.grasp.upenn.edu/"><img alt="GRASP 实验室：通用机器人、自动化、感知与认知实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a>
 </div>
 <div class="intro-copy"><div class="project-identity"><h1 id="name">Affordarium</h1>
 <p class="project-subtitle">面向低成本移动操作的仿真与嵌入式视觉</p>
 <p class="byline">Zilang Chen <span>·</span> Xi Chen <span>·</span> Hengrun Zhao</p></div>
 <div class="intro-text"><p>我们做了 R6：一台能在比赛场地上自己跑的小车，用夹爪里的相机找到白色泡沫方块，再把它们投进篮子。</p>
 <p>每次改动先在仿真器里跑，仿真器用的就是车上那份代码。跑通了再上真场地。</p>
-<div class="intro-actions"><a class="dark-button" href="#summary" id="watch-film">看 1 分钟影片 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#tasks">看七项任务 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="robot.zh.html">认识机器人 <span aria-hidden="true">→</span></a></div></div>
+<div class="intro-actions"><a class="dark-button" href="#summary" id="watch-film">看 1 分钟影片 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#tasks">看七项任务 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#robot">看三维模型 <span aria-hidden="true">↓</span></a></div></div>
 </div>
 </section>
-<section aria-labelledby="built-title" class="chapter" id="built">
-<div class="kicker">我们做了什么</div><div class="section-heading"><h2 id="built-title">一台机器人、一个仿真器、一个相机。</h2><p>这三样是一起做、一起测的。</p></div>
-<div class="atlas-grid three">
-<a class="tile" href="robot.zh.html"><div class="tile-image"><img alt="v5 机器人：黑色亚克力底盘，前面装着夹爪和相机。" height="1080" loading="lazy" src="vehicle-v5/assembly.jpg" width="1920"/></div><div class="tile-heading"><h3>机器人</h3><span>→</span></div><p>25 厘米长的麦轮小车，能横着走，带夹爪相机、六个测距传感器和两个 Vive 接收器。</p></a>
-<a class="tile" href="simulation.zh.html"><div class="tile-image"><img alt="在比赛场地上仿真的一整场比赛。" height="900" loading="lazy" src="simulation-results/iterations/2026-12-05-corner-pail/match.jpg" width="1600"/></div><div class="tile-heading"><h3>仿真器</h3><span>→</span></div><p>MuJoCo 里的场地复制品，直接跑车上的代码，一个改动可以先试几百次，再碰真车。</p></a>
-<a class="tile" href="vision.zh.html"><div class="tile-image"><img alt="机器人夹爪相机拍的六张画面。" height="502" loading="lazy" src="vision/field-selection.jpg" width="754"/></div><div class="tile-heading"><h3>相机</h3><span>→</span></div><p>在夹爪相机自己的板子上跑的小检测模型，告诉小车最近的方块在哪。</p></a>
+<section aria-labelledby="cad-title" class="chapter" id="robot">
+<div class="kicker">机器人</div><div class="section-heading"><h2 id="cad-title">R6 三维模型</h2><p>按实车做的 CAD 模型。拖动可以旋转，也可以选一个夹爪零件单独看。</p></div>
+<div aria-label="选择三维模型" class="model-strip" id="gripper" role="group"><button aria-pressed="true" data-model="vehicle">整车装配</button><button aria-pressed="false" data-model="Jaws">夹指</button><button aria-pressed="false" data-model="Gripper_body">夹爪本体</button><button aria-pressed="false" data-model="Servo_rack">舵机架</button></div>
+<div class="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb" id="orbit-shell">
+<img alt="v5 机器人：装好的夹指、相机、黑色亚克力层板和双色麦克纳姆轮。" class="orbit-poster" height="1080" loading="lazy" src="vehicle-v5/assembly.jpg" width="1920"/>
+<canvas aria-label="三维模型。拖动旋转，Shift 拖动或双指平移，捏合或加减号缩放。方向键旋转，Shift 加方向键平移，Home 复位。" hidden="" id="orbit" tabindex="0"></canvas>
+<button class="orbit-start" hidden="" id="orbit-retry" type="button">重新加载三维</button>
+<div class="orbit-tools" hidden=""><button aria-label="向左转" id="orbit-left">↶</button><button aria-label="向右转" id="orbit-right">↷</button><button aria-pressed="false" id="pan-mode">平移</button><button aria-label="放大" id="zoom-in">+</button><button aria-label="缩小" id="zoom-out">−</button><button id="orbit-reset">复位</button></div>
+<p class="orbit-status" id="orbit-status" role="status"></p>
 </div>
+<div class="model-note"><p id="model-description">V5 装配 · 已装夹爪和相机</p><p>拖动旋转，Shift 拖动或选“平移”移动，捏合缩放。</p></div>
+<details class="finish-photos" id="finish-photos"><summary>和真车照片对比 <span>两张场地照片 · 11 月 29 日</span></summary>
+<div class="finish-comparison">
+<figure><a href="media/photos/field-corner.jpg"><img alt="场边视角：黑色层板、深色滚子、银色轮板和浅色 Top Hat。" loading="lazy" src="media/photos/field-corner.jpg"/></a><figcaption>场边视角 · 轮板、滚子和 Top Hat</figcaption></figure>
+<figure><a href="media/photos/camera-front.jpg"><img alt="实车底盘正面，深色传感器支架和银色层板立柱。" loading="lazy" src="media/photos/camera-front.jpg"/></a><figcaption>正面视角 · 传感器支架和层板立柱</figcaption></figure>
+</div><p class="finish-source">v5 装配体包含 267 个可见 CAD 实例，包括六个测距传感器和轮子下方的灰色地面参考。每层底盘都用 1/8 英寸（3.175 毫米）黑色亚克力切割。外观颜色参照实拍照片。<a href="vehicle-v5/record.json">V5 CAD 和外观记录 ↗</a></p>
+</details>
+<dl class="fact-row">
+<div><dt>尺寸</dt><dd>25 × 21 厘米，高 27 厘米</dd></div>
+<div><dt>驱动</dt><dd>4 个麦轮</dd></div>
+<div><dt>主控</dt><dd>2 块 ESP32-S3</dd></div>
+<div><dt>感知</dt><dd>夹爪相机、6 个测距传感器、2 个 Vive 接收器</dd></div>
+</dl>
+<div class="film-links"><a download="" href="vehicle-v5/assembly.zip" id="model-original">SolidWorks 原生装配 ↓</a><a download="" href="vehicle-v5/assembly.glb" id="model-download">浏览器网格 ↓</a><a href="vehicle-v5/record.json" id="model-record">模型记录 ↗</a><a href="fabrication.zh.html#latest-gripper">夹爪 STEP 文件 ↗</a><a href="robot.zh.html">机器人详细介绍 →</a></div>
+</section>
+<section aria-labelledby="abilities-title" class="chapter" id="abilities">
+<div class="kicker">功能</div><div class="section-heading"><h2 id="abilities-title">它能做什么</h2><p>下面每项比赛任务都要用到这些功能。</p></div>
+<ul class="ability-grid">
+<li><a href="field-replay/"><img alt="小车在真场地上向右横移时的轮速。" height="720" loading="lazy" src="field-replay/preview.png" width="1280"/><h3>往任何方向走</h3><p>麦轮让它能横着走，也能原地转。</p></a></li>
+<li><a href="field.zh.html"><img alt="机器人停在场地上一个量过的角落旁。" height="1920" loading="lazy" src="media/photos/field-corner.jpg" width="1440"/><h3>知道自己在哪</h3><p>两个 Vive 接收器、六个测距传感器，加上轮子计数。</p></a></li>
+<li><a href="vision.zh.html"><img alt="夹爪相机看到的一个白色方块。" height="240" loading="lazy" src="vision/frames/2026-11-30-19176.jpg" style="object-position:50% 22%" width="240"/><h3>看见方块</h3><p>夹爪里的相机在自己的板子上跑一个小检测模型。</p></a></li>
+<li><a href="fabrication.zh.html#latest-gripper"><img alt="机器人正面，可以看到夹爪和相机板。" height="660" loading="lazy" src="hardware-guide/gripper-camera.jpg" width="880"/><h3>夹起和抬起</h3><p>两个舵机控制的夹爪合拢夹住方块，第三个舵机把夹爪抬起来。</p></a></li>
+<li><a href="electronics.zh.html#beacon"><img alt="红外信标接收板。" height="720" loading="lazy" src="hardware-guide/beacon-lab4-board.jpg" width="880"/><h3>读信标</h3><p>红外接收器读出信标指向哪个篮子。</p></a></li>
+<li><a href="simulation.zh.html#task-low"><img alt="仿真里小车把方块送进低篮。" height="240" loading="lazy" src="simulation-results/iterations/thumbs/low.jpg" width="560"/><h3>投进篮子</h3><p>把方块推进低篮，或者沿坡道推进高篮。</p></a></li>
+</ul>
 </section>
 <section aria-labelledby="tasks-title" class="chapter" id="tasks">
-<div class="kicker">比赛任务</div><div class="section-heading"><h2 id="tasks-title">七项任务，仿真里全部做成。</h2><p>课程要求机器人自己完成七件事。七项在仿真器里都能做成；12 月 4 日真车第一次试了其中五项。</p></div>
+<div class="kicker">比赛任务</div><div class="section-heading"><h2 id="tasks-title">七项比赛任务</h2><p>课程要求机器人自己完成七件事。每一项我们都先在仿真器里测，仿真器跑的就是车上的代码，七项在仿真里都能做成。12 月 4 日真车第一次试了其中五项。</p></div>
 <table class="task-table">
 <thead><tr><th scope="col">任务</th><th scope="col">分值</th><th scope="col">仿真</th><th scope="col">真车，12 月 4 日</th></tr></thead>
 <tbody>
@@ -87,7 +115,7 @@
 <a data-film-time="52" href="media/r6-story.mp4?v=e661eddb5f96#t=52"><span class="timecode">0:52</span>下一次场地记录</a></div>
 </section>
 <section aria-labelledby="latest-title" class="chapter" id="latest">
-<div class="kicker">最新进展</div><div class="section-heading"><h2 id="latest-title">这一周的变化。</h2><p>完整经过在制作日志里。</p></div>
+<div class="kicker">开发日志</div><div class="section-heading"><h2 id="latest-title">最新进展</h2><p>完整经过在制作日志里。</p></div>
 <div class="journey-list">
 <a href="development.zh.html#first-field-autonomy"><span class="journey-name">第一次在真场地上自己跑</span><span>12 月 4–5 日。小车第一次自己跑完任务，我们也把车上的代码冻结了。</span><i aria-hidden="true">→</i></a>
 <a href="development.zh.html#nav-rewrite"><span class="journey-name">一项一项任务来</span><span>我们重写了导航：每项任务有自己的走法，不再共用一套规则。</span><i aria-hidden="true">→</i></a>
@@ -96,7 +124,7 @@
 <a class="section-action" href="development.zh.html">打开制作日志 <span aria-hidden="true">→</span></a>
 </section>
 <section aria-labelledby="qa-title" class="chapter" id="qa">
-<div class="kicker">常见问题</div><div class="section-heading"><h2 id="qa-title">常见问题。</h2><p>每个回答都链到影片里对应的时刻和背后的数据。</p></div>
+<div class="kicker">问答</div><div class="section-heading"><h2 id="qa-title">常见问题</h2><p>每个回答都链到影片里对应的时刻和背后的数据。</p></div>
 <div class="qa-list"><details><summary>它怎么横着走？</summary><div class="qa-answer"><p>每个麦轮上都有 45° 斜放的小滚子。两组对角轮反向转，小车就横着滑。场地日志里四个轮子正是这样转的。</p><div class="film-links"><a data-film-time="12" href="media/r6-story.mp4?v=e661eddb5f96#t=12">从 0:12 看 ↗</a><a href="field-replay/?t=37">看四个轮子的编码器 ↗</a></div></div></details>
 <details><summary>它定位能有多准？</summary><div class="qa-answer"><p>静止时大约 5 厘米以内：我们拿 Vive 和场地上量好的点对比，留作检验的点里最差的差 4.9 厘米。行驶中定位偶尔会掉，所以小车同时数轮子转数、看测距传感器。</p><div class="film-links"><a data-film-time="21" href="media/r6-story.mp4?v=e661eddb5f96#t=21">从 0:21 看 ↗</a><a href="field.zh.html#survey">查看场地测量 ↗</a></div></div></details>
 <details><summary>相机看到了什么？</summary><div class="qa-answer"><p>相机板上的小检测模型会给每个方块画一个框。以前白色信标会骗过它，第 30752 张画面就是这样一例，旁边是人工标注。</p><div class="film-links"><a data-film-time="28" href="media/r6-story.mp4?v=e661eddb5f96#t=28">从 0:28 看 ↗</a><a href="vision.zh.html?frame=2026-12-01-30752#explorer">查看第 30752 张图像 ↗</a></div></div></details>
