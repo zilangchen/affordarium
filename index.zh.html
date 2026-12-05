@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f7f7f1" name="theme-color"/>
+<meta content="Affordarium 是宾夕法尼亚大学的低成本移动操作项目。在这里了解 R6 麦克纳姆轮小车、场地仿真器、嵌入式视觉和开发日志。" name="description"/>
+<title>Affordarium · 面向低成本移动操作的仿真与嵌入式视觉</title>
+<link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
+<link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
+<link href="data:," rel="icon"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="overview.css?v=293c27577519" rel="stylesheet"/>
+<link href="pickup-replay.css?v=766f69e8b40b" rel="stylesheet"/><script defer="" src="pickup-replay.js?v=1b8102b57270"></script>
+<link href="simulation-results.css?v=6fe81789128d" rel="stylesheet"/><script defer="" src="pilot-player.js?v=28c5bd17f553"></script>
+<script defer="" src="orbit.js?v=81fbbe34857c"></script><script defer="" src="history.js?v=991576216a0b"></script><script defer="" src="overview.js?v=d1062ff23f1c"></script>
+</head>
+<body class="home">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="sitebar project-nav"><div class="wrap bar-inner">
+<a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><span aria-hidden="true" class="wheel-mark"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
+<nav aria-label="项目导航" class="main-links">
+<a aria-current="page" href="index.zh.html">概览</a>
+<details class="robot-nav"><summary>机器人系统</summary><div>
+<a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a>
+<a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a>
+</div></details>
+<a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
+</nav>
+<a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
+<div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="index.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="index.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
+<div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
+<a aria-current="page" href="index.zh.html">概览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+</nav></details></div>
+</div></header>
+<script defer="" src="navigation.js?v=f30ca94ab97d"></script>
+<div class="page-layout wrap">
+<aside class="reading-nav">
+<div class="reading-label">本页目录</div>
+<nav aria-label="阅读进度" id="chapter-rail">
+<a aria-current="location" href="#overview">概览</a><a href="#summary">项目短片</a><a href="#systems">了解机器人</a><a href="#assembly">三维装配</a><a href="#simulation">仿真</a><a href="#development">开发</a><a href="#qa">问答与拍摄</a><a href="#history">设计历史</a>
+</nav>
+<p class="rail-docs"><a href="development.zh.html#build-journal">开发日志 ↗</a><a href="docs.zh.html">搭建指南 ↗</a><a href="library.zh.html#source">找文件 ↗</a></p>
+</aside>
+<div class="mobile-progress"><details id="mobile-toc"><summary id="mobile-chapter">概览</summary><nav aria-label="手机端本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
+<main class="chapters" id="main">
+<section aria-labelledby="name" class="intro" id="overview">
+<div class="intro-meta">
+<a class="penn-affiliation" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a>
+<p class="eyebrow">MEAM 5100 <span aria-hidden="true">/</span> 期末项目</p>
+</div>
+<div class="intro-copy"><div class="project-identity"><h1 id="name">Affordarium</h1>
+<p class="project-subtitle">面向低成本移动操作的仿真与嵌入式视觉</p>
+<p class="byline">Zilang Chen <span>·</span> Xi Chen <span>·</span> Hengrun Zhao</p></div>
+<div class="intro-text"><p>机器人从看见物体到确认自己把它夹起来，中间要经过什么？</p>
+<p>通过场地仿真器、夹爪相机图像和我们在真实场地上的测量，了解我们的四轮麦克纳姆小车 R6。</p>
+<div class="intro-actions"><a class="dark-button" href="#summary" id="watch-film">看短片 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#assembly">三维旋转 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="simulation.zh.html">仿真结果 ↗</a></div></div>
+</div>
+</section>
+<section aria-labelledby="film-title" class="film-chapter" id="summary">
+<div class="chapter-line"><h2 id="film-title">项目短片</h2><span>十二月版 · 实车场地日志和 MuJoCo</span></div>
+<figure class="project-movie"><div class="movie-frame"><video aria-label="带问答的项目短片" controls="" height="720" id="summary-video" playsinline="" poster="media/r6-story.jpg" preload="metadata" tabindex="0" width="1280"><source src="media/r6-story.mp4?v=e661eddb5f96" type="video/mp4"/><track kind="captions" label="English" src="media/r6-story.vtt?v=277b461da40e" srclang="en"/><track kind="chapters" label="Chapters" src="media/r6-story.chapters.vtt" srclang="en"/><a href="media/r6-story.mp4?v=e661eddb5f96">下载 MP4</a></video><button aria-label="播放项目短片" class="film-play" hidden="" type="button"><span aria-hidden="true"></span></button></div><figcaption><span>1:00 · 旁白 · 场地实拍、实测轮速和 MuJoCo</span><span><a download="" href="media/r6-story.mp4?v=e661eddb5f96">下载短片</a> · <a href="evidence/story.json">短片素材来源</a></span></figcaption><p class="film-status" id="summary-status" role="status"></p></figure>
+<div aria-label="跳到短片章节" class="film-chapters"><a data-film-time="0" href="media/r6-story.mp4?v=e661eddb5f96#t=0"><span class="timecode">0:00</span>从工作间到场地</a>
+<a data-film-time="6" href="media/r6-story.mp4?v=e661eddb5f96#t=6"><span class="timecode">0:06</span>v5 底盘内部</a>
+<a data-film-time="12" href="media/r6-story.mp4?v=e661eddb5f96#t=12"><span class="timecode">0:12</span>它怎么横着走？</a>
+<a data-film-time="21" href="media/r6-story.mp4?v=e661eddb5f96#t=21"><span class="timecode">0:21</span>它定位能有多准？</a>
+<a data-film-time="28" href="media/r6-story.mp4?v=e661eddb5f96#t=28"><span class="timecode">0:28</span>相机看到了什么？</a>
+<a data-film-time="36" href="media/r6-story.mp4?v=e661eddb5f96#t=36"><span class="timecode">0:36</span>方块夹起来了吗？</a>
+<a data-film-time="52" href="media/r6-story.mp4?v=e661eddb5f96#t=52"><span class="timecode">0:52</span>下一次场地记录</a></div>
+</section>
+<section aria-labelledby="systems-title" class="chapter" id="systems">
+<div class="kicker">硬件与数据集</div><div class="section-heading"><h2 id="systems-title">了解机器人。</h2><p>选一个子系统，看相机看到了什么、车在场上的位置，或者零件怎么装在一起。</p></div>
+<div class="atlas-grid">
+<a class="tile" href="field.zh.html"><div class="tile-image field-pair"><img alt="车停在比赛场地上一个测量过的墙角旁。" height="1920" loading="lazy" src="media/photos/field-corner.jpg" width="1440"/><img alt="隔着场地看到的车，旁边是坡道和一块散落的方块。" height="1920" loading="lazy" src="media/photos/field-layout.jpg" width="1440"/></div><div class="tile-heading"><h3>场地与定位</h3><span>↗</span></div><p>场地几何、坡道高度、22 个 Vive 位姿和六路测距。</p></a>
+<a class="tile" href="vision.zh.html"><div class="tile-image"><img alt="夹爪相机拍下的六张完整图像。" height="502" loading="lazy" src="vision/field-selection.jpg" width="754"/></div><div class="tile-heading"><h3>机器视觉</h3><span>↗</span></div><p>看一张真实图像的细节，对比检测框，了解 INT8 模型怎么学会认白色方块。</p></a>
+<a class="tile" href="electronics.zh.html"><div class="tile-image"><img alt="车头的真实相机板和接线。" height="1440" loading="lazy" src="media/photos/camera-front.jpg" width="1920"/></div><div class="tile-heading"><h3>电子与控制</h3><span>↗</span></div><p>电机驱动板、主控和相机的通信、Top Hat 和信标接收器。</p></a>
+<a class="tile" href="fabrication.zh.html"><div class="tile-image"><img alt="v5 装配体：黑色亚克力底盘上装着前方夹爪和相机。" height="1080" loading="lazy" src="vehicle-v5/assembly.jpg" width="1920"/></div><div class="tile-heading"><h3>设计与制作</h3><span>↗</span></div><p>旋转 v5 装配体、拆开查看，下载装在车上的零件。</p></a>
+</div>
+<a class="field-run-feature" href="field-replay/" id="manual-drive"><img alt="11 月 30 日场地记录里的实测轮子响应和离线 Vive 重建。" height="720" loading="lazy" src="field-replay/preview.png" width="1280"/><div><h3>一次真实的麦克纳姆横移</h3><p>拖动查看 53 秒的手动驾驶：四个轮子怎样换向，以及转弯时车自己的定位在什么时候丢失。</p><span class="go">回放场地日志 ↗</span></div></a>
+</section>
+<section aria-labelledby="cad-title" class="chapter" id="assembly">
+<div class="kicker">机械设计 · v5</div><div class="section-heading"><h2 id="cad-title">底盘内部。</h2><p>把车转过来，看夹爪、相机和两个微型舵机怎样夹在黑色亚克力层板之间。下面的按钮可以单独打开每个已装夹爪零件。</p></div>
+<div aria-label="选择三维模型" class="model-strip" id="gripper" role="group"><button aria-pressed="true" data-model="vehicle">整车装配</button><button aria-pressed="false" data-model="Jaws">夹指</button><button aria-pressed="false" data-model="Gripper_body">夹爪本体</button><button aria-pressed="false" data-model="Servo_rack">舵机架</button></div>
+<div class="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb" id="orbit-shell">
+<img alt="v5 机器人：装好的夹指、相机、黑色亚克力层板和双色麦克纳姆轮。" class="orbit-poster" height="1080" loading="lazy" src="vehicle-v5/assembly.jpg" width="1920"/>
+<canvas aria-label="三维模型。拖动旋转，Shift 拖动或双指平移，捏合或加减号缩放。方向键旋转，Shift 加方向键平移，Home 复位。" hidden="" id="orbit" tabindex="0"></canvas>
+<button class="orbit-start" hidden="" id="orbit-retry" type="button">重新加载三维</button>
+<div class="orbit-tools" hidden=""><button aria-label="向左转" id="orbit-left">↶</button><button aria-label="向右转" id="orbit-right">↷</button><button aria-pressed="false" id="pan-mode">平移</button><button aria-label="放大" id="zoom-in">+</button><button aria-label="缩小" id="zoom-out">−</button><button id="orbit-reset">复位</button></div>
+<p class="orbit-status" id="orbit-status" role="status"></p>
+</div>
+<div class="model-note"><p id="model-description">V5 装配 · 已装夹爪和相机</p><p>拖动旋转，Shift 拖动或选“平移”移动，捏合缩放。</p></div>
+<details class="finish-photos" id="finish-photos"><summary>和实车对比 <span>两张场地照片 · 11 月 29 日</span></summary>
+<div class="finish-comparison">
+<figure><a href="media/photos/field-corner.jpg"><img alt="场边视角：黑色层板、深色滚子、银色轮板和浅色 Top Hat。" loading="lazy" src="media/photos/field-corner.jpg"/></a><figcaption>场边视角 · 轮板、滚子和 Top Hat</figcaption></figure>
+<figure><a href="media/photos/camera-front.jpg"><img alt="实车底盘正面，深色传感器支架和银色层板立柱。" loading="lazy" src="media/photos/camera-front.jpg"/></a><figcaption>正面视角 · 传感器支架和层板立柱</figcaption></figure>
+</div><p class="finish-source">v5 装配体包含 267 个可见 CAD 实例，包括六个测距传感器和轮子下方的灰色地面参考。每层底盘都用 1/8 英寸（3.175 毫米）黑色亚克力切割。外观颜色参照实拍照片。<a href="vehicle-v5/record.json">V5 CAD 和外观记录 ↗</a></p>
+</details>
+<div class="film-links"><a download="" href="vehicle-v5/assembly.zip" id="model-original">SolidWorks 原生装配 ↓</a><a download="" href="vehicle-v5/assembly.glb" id="model-download">浏览器网格 ↓</a><a href="vehicle-v5/record.json" id="model-record">模型记录 ↗</a><a href="fabrication.zh.html#latest-gripper">夹爪 STEP 文件 ↗</a></div>
+</section>
+<section aria-labelledby="sim-title" class="chapter" id="simulation">
+<div class="kicker">自主导航 · MuJoCo</div>
+<div class="section-heading"><h2 id="sim-title">从像素到夹取。</h2><p>夹爪相机看到一块白色方块。跟着一次自主接近，从第一次检测到裁判最终判定，旁边同步显示夹爪角度和方块离地高度。</p></div>
+<figure class="pilot-player" data-view="both" id="pilot-player">
+<div class="pilot-head"><span>MuJoCo <b>夹取 · L1 · 种子 1</b></span>
+<div aria-label="视频视角" class="pilot-views" hidden="" role="group">
+<button aria-pressed="true" data-view="both" type="button">两个都看</button><button aria-pressed="false" data-view="camera" type="button">相机</button><button aria-pressed="false" data-view="field" type="button">场地</button>
+</div>
+</div>
+<div class="pilot-screen">
+<div aria-hidden="true" class="pilot-view-labels"><span>夹爪相机</span><span>场地视角</span></div>
+<video aria-label="MuJoCo 里的自主夹取，左边是检测用图像，右边是场地相机" controls="" height="720" id="pilot-video" muted="" playsinline="" poster="experiments/pickup-pilot/poster.jpg" preload="metadata" width="1440">
+<source src="experiments/pickup-pilot/pickup.mp4" type="video/mp4"/>
+<a href="experiments/pickup-pilot/pickup.mp4">下载夹取视频</a>
+</video>
+</div>
+<div class="pilot-transport" hidden="">
+<button aria-controls="pilot-video" data-play="" type="button">播放</button>
+<input aria-label="夹取视频画面" data-seek="" max="1" min="0" step="1" type="range" value="0"/>
+<output aria-label="视频时间" data-clock=""></output>
+</div>
+<div class="pilot-board" hidden="">
+<div class="pilot-moment"><p>Pilot 指令</p><strong data-phase=""></strong><div aria-label="跳到记录的事件" class="pilot-events" role="group"></div></div>
+<div class="pilot-instruments">
+<dl><div><dt>车身速度</dt><dd data-speed=""></dd></div><div><dt>夹指角度 · 左</dt><dd data-jaw=""></dd></div><div><dt>夹爪俯仰</dt><dd data-pitch=""></dd></div><div><dt>方块离地高度</dt><dd data-clearance=""></dd></div></dl>
+<p class="pilot-front"><span>前方 ToF · 左 / 右</span> <strong data-range=""></strong></p>
+<p class="pilot-verdict" data-verdict=""></p>
+<div class="pilot-plot"><p>全程方块离地高度 <span data-scale=""></span></p><svg aria-label="Cube underside height above the floor, with the selected frame marked" preserveaspectratio="none" role="img" viewbox="0 0 320 46"><path data-line=""></path><line data-cursor="" y1="0" y2="46"></line></svg></div>
+<details class="pilot-tofs"><summary>全部六个测距传感器</summary><dl data-ranges=""></dl><p>距离很近时，仿真的传感器噪声可能让读数低于零，pilot 会跳过这些读数。“无回波”表示光线没有返回。</p></details>
+</div>
+</div>
+<figcaption>左边是 4 Hz 相机图像和 Pico 检测框，右边是从场地看同一局。控制器停下后，物理裁判检查方块。</figcaption>
+<details class="pilot-source"><summary>曝光时间和下载</summary><p data-exposure="">逐帧数据里包含曝光和送达时间戳。</p><p>这一局送来的 16 个检测框全都贴着图像边缘。合爪指令发出时，最新一包数据里没有检测框。最终计分依据方块是否在夹爪之间并离开地面。</p>
+<div class="result-links"><a download="" href="experiments/pickup-pilot/pickup.mp4">视频 ↓</a><a download="" href="experiments/pickup-pilot/telemetry.json">逐帧和曝光数据 ↓</a><a href="experiments/pickup-pilot/source.json">运行记录 ↗</a></div>
+</details>
+<p data-player-error="" hidden="" role="status"></p>
+</figure>
+<div class="simulation-link"><a class="dark-button" href="simulation.zh.html#tasks">看全部七项课程任务 <span aria-hidden="true">↗</span></a></div>
+<div class="field-film-pair">
+<a href="simulation.zh.html#match"><img alt="一场完整比赛的仿真画面，场地墙角放着一个长篮子。" loading="lazy" src="simulation-results/iterations/2026-12-05-corner-pail/match.jpg"/><span>一场完整的三分钟比赛</span><small>投进 3 块 · 正在上车的版本</small></a>
+<a href="simulation.zh.html#task-cubes"><img alt="仿真小车用夹爪相机寻找散落方块的画面。" loading="lazy" src="simulation-results/iterations/2026-12-05-corner-pail/three-cubes.jpg"/><span>自主找块投放三次</span><small>73 秒内 3 块全中 · 只用夹爪相机</small></a>
+</div>
+<details class="mechanism-archive" id="mechanism-replay"><summary>早期实验 · 脚本控制的夹爪机构</summary>
+<figure class="pickup-console" data-view="both" id="sim-player">
+<div class="pickup-top"><div class="pickup-view-names"><span class="camera-name">夹爪相机</span><span class="field-name">场地视角</span></div>
+<div aria-label="仿真视角" class="pickup-switch" hidden="" role="group"><button aria-pressed="true" data-pickup-view="both" type="button">两个都看</button><button aria-pressed="false" data-pickup-view="camera" type="button">相机</button><button aria-pressed="false" data-pickup-view="field" type="button">场地</button></div>
+</div>
+<div class="pickup-viewport"><video aria-label="MuJoCo 夹取过程，左边是夹爪相机，右边是场地视角" controls="" height="720" id="pickup-video" muted="" playsinline="" poster="experiments/mujoco-pickup.jpg" preload="metadata" width="1440"><source src="experiments/mujoco-pickup.mp4" type="video/mp4"/><a href="experiments/mujoco-pickup.mp4">下载夹取仿真</a></video></div>
+<div class="pickup-transport" hidden="">
+<button aria-controls="pickup-video" id="pickup-play" type="button">播放</button>
+<input aria-label="仿真画面" id="pickup-seek" max="0" min="0" step="1" type="range" value="0"/>
+<span class="pickup-clock" id="pickup-clock"></span>
+</div>
+<div aria-live="off" class="pickup-instruments" hidden="">
+<div class="pickup-action"><span class="pickup-legend">脚本动作</span><strong id="pickup-phase"></strong><div aria-label="跳到某个动作" id="pickup-phases" role="group"></div>
+<div class="pickup-history"><div><span>车身速度随时间变化</span><span id="pickup-speed-scale"></span></div>
+<svg aria-label="Planar body speed through the run, with the selected video frame marked" preserveaspectratio="none" role="img" viewbox="0 0 300 54"><path class="speed-guide" d="M1 52H299"></path><path id="pickup-speed-line"></path><line id="pickup-speed-cursor" y1="1" y2="52"></line><circle id="pickup-speed-dot" r="3"></circle></svg>
+</div>
+</div>
+<div class="pickup-readings"><h3 class="pickup-legend">车辆遥测</h3>
+<dl class="pickup-metrics"><div><dt>车身速度</dt><dd><span id="pickup-speed"></span> <small>m/s</small></dd></div><div><dt>夹爪俯仰</dt><dd id="pickup-pitch"></dd></div><div><dt>夹指 · 左 / 右</dt><dd id="pickup-jaws"></dd></div></dl>
+<div class="pickup-range-title"><span>测距传感器</span><span>毫米 · 满量程 1,200</span></div>
+<dl class="pickup-ranges" id="pickup-ranges"></dl>
+<details class="pickup-wheels"><summary>轮速 · 目标和实际</summary><table><caption>每秒转数</caption><thead><tr><th>轮子</th><th>目标</th><th>实际</th></tr></thead><tbody id="pickup-wheels"></tbody></table></details>
+</div>
+</div>
+<figcaption>脚本从已知的方块位置开始。仿真把三款最终夹爪设计装在 rev3 底盘上。</figcaption>
+</figure>
+<p class="pickup-error" hidden="" id="pickup-error" role="status"></p>
+<div class="film-links"><a download="" href="experiments/mujoco-pickup.mp4">下载回放 ↓</a><a download="" href="experiments/mujoco-pickup.json">逐帧遥测 ↓</a><a href="experiments/mujoco-pickup-source.json">仿真设置 ↗</a><a href="field.zh.html#drawn-route">回放导航测试 ↗</a><a href="vision.zh.html#camera-fit">对比真实相机图像 ↗</a></div>
+</details>
+<details class="pickup-replay" id="pickup-replay"><summary>看早期的夹取测试 <span>15 秒 · 相机、抬升高度和控制器状态</span></summary>
+<p>这次主机仿真里裁判测到方块抬高了 25.4 毫米，但控制器仍然报告负载未知并停下。短片把仿真相机、高度曲线和控制器判断对齐在一起。</p>
+<figure class="project-movie"><div class="movie-frame"><video aria-label="仿真夹取和控制器诊断" controls="" height="1080" id="diagnostic-video" playsinline="" poster="media/r6-host-pickup.jpg" preload="metadata" tabindex="0" width="1920"><source src="media/r6-host-pickup.mp4" type="video/mp4"/><track kind="captions" label="English" src="media/r6-host-pickup.vtt" srclang="en"/><track kind="chapters" label="Chapters" src="media/r6-host-pickup.chapters.vtt" srclang="en"/><a href="media/r6-host-pickup.mp4">下载 MP4</a></video></div><figcaption><span>0:15 · 主机仿真 · 相机、裁判和控制器同步</span><span><a download="" href="media/r6-host-pickup.mp4">下载短片</a> · <a href="evidence/story.json">短片素材来源</a></span></figcaption></figure>
+<div class="film-links"><a href="library.zh.html#simulation">查看全部 63 张图像 ↗</a><a download="" href="simulation/referee.csv">下载裁判记录 ↓</a><a href="docs.zh.html#simulation">复现这一局 ↗</a></div>
+</details>
+</section>
+<section aria-labelledby="journey-title" class="chapter" id="development">
+<div class="kicker">工程笔记</div>
+<div class="section-heading"><h2 id="journey-title">从工作台<br/>到场地。</h2><p>轮子在工作台上转得没问题，车在场上仍可能看错一面墙。这本笔记按七个集成阶段展开，每个结论都配上能解释它的测量数据。</p></div>
+<div class="journey-list">
+<a href="development.zh.html#drive"><span class="journey-name">驱动和电路板调通</span><span>四个电机、两块 ESP32-S3 板，以及第一次检查它们的接线。</span><i aria-hidden="true">↗</i></a>
+<a href="development.zh.html#vive"><span class="journey-name">测一个已知位姿</span><span>用场地实测位置拟合 Vive，并查看六个留出的位姿。</span><i aria-hidden="true">↗</i></a>
+<a href="development.zh.html#tof"><span class="journey-name">排查墙面回波</span><span>队员拿目标扫过静止的车，对比六路测距。</span><i aria-hidden="true">↗</i></a>
+<a href="development.zh.html#system"><span class="journey-name">系统集成</span><span>追踪传感器读数怎样进入导航、哪些已经验证、哪些还需要上场测试。</span><i aria-hidden="true">↗</i></a>
+</div>
+<a class="section-action" href="development.zh.html">查看全部七个阶段 <span aria-hidden="true">→</span></a>
+<a class="journal-feature" href="development.zh.html#build-journal">
+<img alt="组装好的车停在场地边，轮子和传感器都已装好。" height="144" loading="lazy" src="media/photos/field-corner.jpg" width="216"/>
+<div><span class="kicker">开发日志</span><h3>传感器卡住轮子的那一晚</h3>
+<p>把左后测距传感器挪开后，它的视线不再被挡，但新位置也伸进了轮子的转动范围。我们花了一晚上，才把一次控制器重启追查到这次调整上。</p></div>
+<span aria-hidden="true" class="journal-arrow">↗</span>
+</a>
+</section>
+<section aria-labelledby="qa-title" class="chapter" id="qa">
+<div class="kicker">问答</div><div class="section-heading"><h2 id="qa-title">我们验证了什么？</h2><p>先在项目短片里听答案，再打开同一份驾驶日志、相机画面或仿真夹取。</p></div>
+<div class="qa-list"><details><summary>它怎么横着走？</summary><div class="qa-answer"><p>这次手动横移时，两对对角轮朝相反方向转。手机导出保存了全部四个目标轮速和四个编码器转速。</p><div class="film-links"><a data-film-time="12" href="media/r6-story.mp4?v=e661eddb5f96#t=12">从 0:12 看 ↗</a><a href="field-replay/?t=37">看四个轮子的编码器 ↗</a></div></div></details>
+<details><summary>它定位能有多准？</summary><div class="qa-answer"><p>在静止测量里，六个留出位姿在车身中心和两个接收器上的最大误差是 4.92 厘米。</p><div class="film-links"><a data-film-time="21" href="media/r6-story.mp4?v=e661eddb5f96#t=21">从 0:21 看 ↗</a><a href="field.zh.html#survey">查看场地测量 ↗</a></div></div></details>
+<details><summary>相机看到了什么？</summary><div class="qa-answer"><p>在六张带白色信标的开发图像里，原来的规则都没认出方块。在第 30752 张图上，它记录的主检测框框住的是干扰物，人工标注标出的才是方块。</p><div class="film-links"><a data-film-time="28" href="media/r6-story.mp4?v=e661eddb5f96#t=28">从 0:28 看 ↗</a><a href="vision.zh.html?frame=2026-12-01-30752#explorer">查看第 30752 张图像 ↗</a></div></div></details>
+<details><summary>方块夹起来了吗？</summary><div class="qa-answer"><p>在这局 MuJoCo 仿真里，夹爪在 10.26 秒开始合拢。15.36 秒检查时，指定方块仍然夹在爪里，底面离地 23.17 毫米。</p><div class="film-links"><a data-film-time="36" href="media/r6-story.mp4?v=e661eddb5f96#t=36">从 0:36 看 ↗</a><a href="simulation.zh.html#pickup">拖动查看自主夹取 ↗</a></div></div></details></div>
+<div class="recording"><div><h3>下一次场地记录</h3><p>下面两份拍摄清单在这里公开，对应的 GitHub 跟踪 issue 需要队内权限。</p></div>
+<ul><li><a href="https://github.com/zilangchen/MEAM5100-final/issues/106">Vive 定位 <span>↗</span></a><p>拍两个测量标记点和一次转向，画面里同时显示实时位置和朝向。</p></li>
+<li><a href="https://github.com/zilangchen/MEAM5100-final/issues/107">自主沿墙 <span>↗</span></a><p>拍一次从起步到停下的完整运行，并保存六路测距和驱动日志。</p></li></ul>
+</div>
+</section>
+<section aria-labelledby="history-title" class="chapter archive" id="history">
+<div class="kicker">早期版本</div><div class="section-heading"><h2 id="history-title">设计历史。</h2><p>早期底盘用 1/8 英寸 MDF。这些记录在原始背景下展示了之前的实物版本、切割排版和夹爪方案。</p></div>
+<div class="history-tree">
+<details id="archived-v4"><summary><span>机械设计 · v4</span><strong>早期整车装配</strong></summary><div class="history-body"><p>这个保存的配置隐藏了夹爪。上面的 V5 包含已安装的零件。</p><a href="fabrication.zh.html#package-v4">查看 v4 原生文件包 ↗</a><details class="cad-film"><summary>看中性外观的几何转台视频</summary><video aria-label="R6 v4 SolidWorks 转台视频" controls="" playsinline="" poster="media/r6-v4.jpg" preload="none"><source src="media/r6-v4.mp4" type="video/mp4"/></video></details></div></details>
+<details><summary><span>Lab 4 和早期 R6</span><strong>MDF 底盘和夹爪方案</strong></summary><div class="history-body"><p>原始的 MDF 切割图和夹指方案记录了机构是怎么演变过来的。</p><a href="fabrication.zh.html#history">历史图纸和切割文件 ↗</a></div></details>
+<details><summary><span>11 月 3–23 日 · 工作间</span><strong>驱动、接线和夹爪照片</strong></summary><div class="history-body"><div class="photo-strip">
+<figure><a href="media/photos/drive-bench.jpg"><img alt="工作台上的四个电机和麦克纳姆轮。" loading="lazy" src="media/photos/drive-bench.jpg"/></a><figcaption>11 月 3 日 · 电机台架</figcaption></figure>
+<figure><a href="media/photos/top-deck.jpg"><img alt="早期层板上点亮的 Top Hat。" loading="lazy" src="media/photos/top-deck.jpg"/></a><figcaption>11 月 17 日 · Top Hat</figcaption></figure>
+<figure><a href="media/photos/gripper.jpg"><img alt="夹爪开发中张开的夹指。" loading="lazy" src="media/photos/gripper.jpg"/></a><figcaption>11 月 23 日 · 夹爪集成</figcaption></figure>
+</div><a href="media/photos/sources.json">原始照片记录 ↗</a></div></details>
+<details id="field-film"><summary><span>十一月 · 工作间和场地</span><strong>看场地视频</strong></summary><div class="history-body"><p>工作间和手机遥控的记录展示了拍摄当天的车。</p><figure><video aria-label="台架和场地开发视频" class="field-player" controls="" height="1080" playsinline="" poster="media/field-film.jpg" preload="none" width="1920"><source src="media/field-film.mp4" type="video/mp4"/></video><figcaption class="film-meta">队伍拍摄 · 实时 · 无声 <a download="" href="media/field-film.mp4">下载视频</a><a href="evidence/field-film.json">拍摄记录</a></figcaption></figure></div></details>
+</div>
+</section>
+</main>
+</div>
+<footer class="home-footer"><div class="wrap"><b>Affordarium · 宾夕法尼亚大学工程学院</b><span>Zilang Chen、Xi Chen 和 Hengrun Zhao</span><a href="docs.zh.html">文档 ↗</a></div></footer>
+</body></html>

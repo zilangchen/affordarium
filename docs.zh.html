@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>R6 部署和场地指南 · Affordarium</title>
+<meta content="复现 R6 仿真，编译两块 ESP32-S3 板，按步骤完成整车调试和数据流程。" name="description"/>
+<link data-lang="en" href="docs.html" hreflang="en" rel="alternate"/>
+<link data-lang="zh" href="docs.zh.html" hreflang="zh-CN" rel="alternate"/>
+<link href="data:," rel="icon"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="docs.css?v=e7cb419d6114" rel="stylesheet"/>
+<script defer="" src="docs.js?v=0e9dc09172f2"></script>
+</head>
+<body class="docs-page">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="sitebar project-nav"><div class="wrap bar-inner">
+<a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><span aria-hidden="true" class="wheel-mark"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
+<nav aria-label="项目导航" class="main-links">
+<a href="index.zh.html">概览</a>
+<details class="robot-nav"><summary>机器人系统</summary><div>
+<a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a>
+<a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a>
+</div></details>
+<a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a aria-current="page" href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
+</nav>
+<a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
+<div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="docs.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="docs.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
+<div class="mobile-links"><a aria-current="page" href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
+<a href="index.zh.html">概览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a aria-current="page" href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+</nav></details></div>
+</div></header>
+<script defer="" src="navigation.js?v=f30ca94ab97d"></script>
+<main class="wrap docs-shell" id="main">
+<aside aria-label="指南目录" class="docs-rail">
+<details id="docs-menu" open=""><summary>本指南</summary>
+<nav aria-label="文档章节">
+<a href="#december-build">跑七项任务</a><a href="#field-workflows">场地、仿真和视觉</a><a href="#source">获取源码</a><a href="#simulation">运行第一个回放</a>
+<a href="#assembly">组装并检查接线</a><a href="#firmware">编译两块板</a>
+<a href="#bringup">上电调试</a><a href="#calibration">标定安装</a>
+<a href="#capture">采集和回放数据</a><a href="#troubleshooting">故障排查</a>
+<a href="#versions">版本和原始文件</a>
+</nav>
+</details>
+</aside>
+<div class="docs-content">
+<div class="docs-intro"><p class="doc-kicker">R6 · 操作和开发指南</p><h1>文档</h1>
+<p>从一台笔记本开始，编译两块板的固件，再检查整车并取回一份场地记录。除非某一步另有说明，命令都在仓库根目录运行。</p>
+<div class="doc-shortcuts"><a href="#december-build">运行冻结版</a><a href="#manual-log">回放场地日志</a><a href="#score-a-run">给一局 MuJoCo 计分</a><a href="#camera-batch">检查一张相机样本</a><a href="#firmware">编译电路板</a></div>
+</div>
+<section class="chapter" id="december-build"><h2>在冻结版上跑七项任务</h2>
+<p>12 月 5 日，团队把上车的主控固件冻结在 <code>7e4e12b2</code>。相机板保留之前的固件。冻结之后只合入回退修复和实车故障修复，所以每次上场前都要记下确切的版本。</p>
+<p><strong class="doc-label">启动任务</strong> 打开 <strong>自主任务</strong> 标签页。每张卡片都有自己的 <strong>开始任务</strong> 按钮。让页面保持在前台：最后一次心跳后 1.6 秒车会停下，离开这个标签页会发送 STOP。如果启动 1.3 秒后 Vive 还没有定位，车就用输入的 <strong>起步位置</strong> (<code>x,y,degrees</code>)，按轮速和测距以半速行驶。</p>
+<div class="doc-table"><table><thead><tr><th>课程任务</th><th>卡片 · 指令</th><th>自己结束的条件</th></tr></thead><tbody>
+<tr><th>1 · 三个 Vive 点</th><td>三个 Vive 目标点 · <code>points</code></td><td>三个点都到达，或每个点用满 30 秒</td></tr>
+<tr><th>2 · 沿墙一圈</th><td>沿墙一圈 · <code>lap</code></td><td>回到本方墙。没有计时，按 STOP 结束。</td></tr>
+<tr><th>3 · 低篮</th><td>预装方块 → 低球门 · <code>low_goal</code></td><td>方块在端墙缺口里松开，车身贴着墙</td></tr>
+<tr><th>4 · 高篮</th><td>预装方块 → 坡顶高球门 · <code>high_goal</code></td><td>方块被推到护栏下，车回到坡道车道</td></tr>
+<tr><th>5 · 找到并读出信标</th><td>寻找并识别信标 · <code>beacon</code></td><td>正对信标并读出频率，或三个站位都没读到</td></tr>
+<tr><th>6 · 按信标投有效篮</th><td>识别信标 → 生效球门 · <code>beacon_goal</code></td><td>25 Hz 投低篮，662 Hz 投高篮</td></tr>
+<tr><th>7 · 找三块并投放</th><td>连续找块并投放三次 · <code>cubes</code></td><td>三块都在远端低篮松开，或三轮都没找到</td></tr>
+</tbody></table></div>
+<p><strong class="doc-label">夹爪姿态</strong> 车不找方块时，抬升上翻 90°，合拢的夹指收进底盘缺口。找方块和接近方块时夹指张开，相机朝前下方看。预装方块的投篮任务开始时夹指夹着方块。重装过的车在第一次通电收起之前，先用手慢慢把夹爪走一遍收起动作：CAD 里一侧的间隙不到一毫米。</p>
+<p><strong class="doc-label">记录运行</strong> 每趟都用<strong>导出本趟</strong>导出。逐拍日志包含轮速、六路测距和 Vive。自主任务还会记录车自己的位置估计、夹爪相机的每次回答和规划的路线。下面的<a href="#capture">采集和回放步骤</a>读的是同一份导出。</p>
+<p><strong class="doc-label">已知限制</strong> 在真实地面上，两个侧后测距可能在 170–250 毫米处读到地板。12 月 4 日的低篮那趟里，Vive 在东端墙边丢了 12 秒。任务“完成”只表示控制器正常结束，要确认落块请拍下篮子。</p>
+<p class="doc-links"><a href="simulation.zh.html#tasks">每项任务的仿真</a><a href="simulation.zh.html#on-car">实车结果</a><a href="development.zh.html#first-field-autonomy">12 月 4 日发生了什么</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7e4e12b2c2d090a162da2e45b6cb9069ce986734/docs/guides/r6-pilot-tasks.md">7e4e12b2 的完整任务规则 · 需要团队权限</a></p>
+</section>
+<section class="chapter" id="field-workflows"><h2>从一个实验开始</h2>
+<article id="manual-log"><h3>回放场地日志</h3><p>打开<a href="field-replay/?t=37">手动驾驶的第 37 秒</a>，对比四个目标轮速和编码器读数。退回到第 26 秒，可以看到车载定位丢失。也可以在同一张实测地图上<a href="field.zh.html#ramp-crossings">播放两次过坡道</a>。</p>
+<details class="doc-extra"><summary>在机器人上记录同样的信号</summary><ol>
+<li>11 月 30 日的记录流程固定在 <code>f93eca8c</code>。在配对的手机上打开 <strong lang="zh">自主任务</strong> ，用下面的按钮准备记录下一次手动驾驶： <strong lang="zh">记录下一次手动驾驶</strong>.</li>
+<li>打开<strong lang="zh">驾驶</strong>。启用手动控制，按住方向按钮行驶，松开方向就是零速。结束手动控制或按 <strong>STOP</strong>，记录器会再保留两秒。</li>
+<li>回到记录面板，等这趟完成后用<strong lang="zh">导出本趟</strong>导出。把启动和运行编号对上导出文件，再检查每个分块的 CRC、序号和样本数。每个名义 10 毫秒的控制周期对应四个目标轮速和四个编码器速度。</li>
+</ol><p class="doc-links"><a download="" href="field-replay/telemetry.json">公开遥测</a><a href="field-replay/source.json">记录的通道和校验和</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/f93eca8ccf5507ef3e8c16577676685d3b19e6a1/results/2026-11-30_r6_manual_drive/README.md">原始导出和指令指南 · 需要团队权限</a></p></details>
+</article>
+<article id="score-a-run"><h3>给一次 MuJoCo 夹取计分</h3><p>播放 <a href="simulation.zh.html#pickup">L1，种子 1</a>。控制器在 14.36 秒停下，裁判等一秒仿真时间后检查哪块方块还在爪里。<a download="" href="experiments/pickup-pilot/telemetry.json">公开的帧和图像</a>覆盖这两个事件。</p>
+<details class="doc-extra"><summary>复现控制器和裁判的检查</summary><p>下载<a download="" href="experiments/pickup-pilot/record_pickup.py">回放脚本</a>。在带有固定版本仿真器、固件、模型和计分存档的开发克隆里运行下面的命令。脚本会先校验输入的哈希，再把结果和存档的种子对比。渲染还需要 FFmpeg 和可用的 MuJoCo 图形后端。</p>
+<pre><code>python record_pickup.py --repository . --build build/pickup-inputs --check-only
+python record_pickup.py --repository . --build build/pickup-inputs --output build/pickup-film</code></pre>
+<p class="doc-links"><a href="experiments/pickup-pilot/source.json">确切版本和模型</a><a href="simulation.zh.html#scores">全部 35 种任务和难度组合</a><a download="" href="simulation-results/matrix.json">下载计分矩阵</a></p></details>
+</article>
+<article id="camera-batch"><h3>检查一张夹爪相机样本</h3><p>打开<a href="vision.zh.html#explorer">场地图库</a>，在同一张图像上对比人工标注的方块和记录的主检测框。模型对比展示了 INT8 量化后结果怎样变化。</p>
+<details class="doc-extra"><summary>记录一份可对比的场地样本</summary><p>车停着不动，相机保持找块姿势。从车的参考点量前向距离，从中线量向左的距离。先拍一张空场，再分别把方块放在左、中、右。比较方向之前，先对上原始像素、数据包序号和控制器接收时间。分配到拟合或验证时，同一次摆放放在一起。</p><p class="doc-links"><a href="vision.zh.html#model-check">对比模型输出</a><a href="development.zh.html#camera-handedness">为什么方向很重要</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/139">场地采集和接口指南 · 需要团队权限</a></p></details>
+</article>
+<details class="doc-extra"><summary>离线打开整个网站</summary><p>下载公开的网站仓库并解压。在有 <code>index.html</code>的目录里运行 <code>python3 serve_preview.py . --port 8000</code>。用支持 WebGL 2 的浏览器打开 <code>http://127.0.0.1:8000/</code> 。自带的服务器支持在视频里拖动进度。</p></details>
+</section>
+<section class="chapter" id="source"><h2>获取源码</h2>
+<p>任何人都可以<a href="simulation.zh.html#pickup">观看自主夹取视频</a>、<a href="library.zh.html#source">下载 v5 整车和最终夹爪文件</a>，或者<a href="https://github.com/zilangchen/affordarium">在本地运行这个公开网站</a>。</p>
+<p><strong class="doc-label">团队源码检出</strong> 下面存档的固件编译和居中主机回放用的是团队仓库 11 月 29 日的这个版本。较新的手动驾驶流程和自主 MuJoCo 实验在上面有各自固定的版本。下面的机械说明用的是之后的 v5 CAD 下载。</p>
+<pre><code>git clone https://github.com/zilangchen/MEAM5100-final.git
+cd MEAM5100-final
+git checkout --detach 7c49d29035361f1779d95f764d9d93dff86b72c8
+git rev-parse HEAD</code></pre>
+<p><strong class="doc-label">检查</strong> 最后一行必须打印出上面的完整哈希。已有的检出可以用单独的 worktree，保留本地修改。</p>
+<pre><code>git worktree add --detach ../r6-guide 7c49d29035361f1779d95f764d9d93dff86b72c8
+cd ../r6-guide</code></pre>
+<details class="doc-extra"><summary>配置一台新的开发电脑</summary>
+<p>用操作系统常用的方式安装 Git、Python 和 C++ 编译器。基础的主机仿真只用 Python 标准库。固件编译和可选的 MP4 渲染，可以在联网后用带 Python 3.11 的 POSIX shell 建立这个独立环境。</p>
+<pre><code>python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install "platformio==6.2.0" Pillow
+pio --version</code></pre>
+<p>在 Windows 上用 PowerShell 运行 <code>.venv\Scripts\Activate.ps1</code> 激活环境，并使用其中的 <code>python</code>。FFmpeg 是导出 MP4 用的独立系统程序。第一次联网编译 PlatformIO 时会下载平台和板子工具；离线编译要求包缓存已经存在。</p>
+</details>
+<p><strong class="doc-label">如果找不到这个提交</strong> 先在仓库里运行 <code>git fetch origin main</code> 。只用浏览器的读者可以直接打开自带的回放和源码索引。</p>
+<p class="doc-links"><a href="library.zh.html#simulation">打开自带的回放</a><a href="library.zh.html#directories">找一个源码目录</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/README.md">快照 README</a></p>
+</section>
+<section class="chapter" id="simulation"><h2>早期的居中主机回放</h2>
+<p><strong class="doc-label">需要准备</strong> Python 3.9 或更新版本和 C++14 编译器。运行器默认找 <code>clang++</code> 。需要时可以把 <code>CXX</code> 设为其他兼容的编译器。整个流程都在电脑上运行。</p>
+<pre><code>python3 -B tests/python/field_r6_camera_pickup.py --case center --frames --output build/r6-pickup</code></pre>
+<p><strong class="doc-label">检查</strong> 核对过的运行打印出 <code>center 0 PayloadUnconfirmed 25.4 mm</code> 以及 <code>build/r6-pickup/manifest.json</code>的路径。在 <code>center/</code>里，63 张 RGB565 图像覆盖 0–6200 毫秒。仿真方块离地抬高了 25.4 毫米。控制器以 <code>Stopped</code> 结束，负载为 <code>unknown</code>.</p>
+<p>可以在资料库里拖动查看同一个居中案例，或者把你自己的运行渲染成新的 MP4。渲染 MP4 需要装有 Pillow 的 Python 环境、PATH 上的 <code>ffmpeg</code> 程序和一个可读的 TrueType 字体。渲染器默认使用 macOS 的字体路径，其他系统请追加 <code>--font /path/to/font.ttf</code> 指定已安装的字体。</p>
+<pre><code>python3 -B tools/sim/field_sim/render_r6_pickup.py build/r6-pickup/center build/r6-pickup/center.mp4</code></pre>
+<p>用本地视频播放器打开 <code>center.mp4</code> 。核对过的导出有 63 帧，1080 × 640，时长 6.3 秒。</p>
+<p><strong class="doc-label">如果运行中途停下</strong> 输出目录已存在时，需要换一个新的 <code>--output</code> 路径。渲染时缺图，说明原始运行需要 <code>--frames</code>。CSV 和资料库播放器不需要 Pillow 或 FFmpeg。</p>
+<p class="doc-links"><a href="library.zh.html#simulation">交互式居中主机回放</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tests/python/field_r6_camera_pickup.py">夹取运行器</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tools/sim/field_sim/render_r6_pickup.py">MP4 渲染器</a></p>
+</section>
+<section class="chapter" id="assembly"><h2>组装并检查接线</h2>
+<p><strong class="doc-label">需要准备</strong> v5 SolidWorks 压缩包、接线表、物料清单和两块确认过的 ESP32-S3 板。最终的底盘底板和层板用激光切割的 1/8 英寸（3.175 毫米）黑色亚克力。</p>
+<p class="doc-links"><a download="Finalproject model version5.0.zip" href="vehicle-v5/assembly.zip">下载 v5 装配 ZIP</a><a download="" href="fabrication/gripper-latest/Jaws.step">Jaws.step</a><a download="" href="fabrication/gripper-latest/Gripper_body.step">Gripper_body.step</a><a download="" href="fabrication/gripper-latest/Servo_rack.step">Servo_rack.step</a></p>
+<ol>
+<li>把 71 个文件一起解压，然后打开 <code>Mecanum Robot Assembly.SLDASM</code>。它保存的 v5 配置把夹指、夹爪本体、舵机架和相机装在车上。三个单独的 STEP 下载和压缩包里已装的夹爪文件逐字节一致。</li>
+<li>在电机 VM 和舵机电源都断开的情况下，检查电源极性、共地、逻辑电平和外部 STBY 下拉。面向车的前方辨认电机和编码器：左前 C、右前 B、左后 D、右后 A。</li>
+<li>把传感器总线从控制器 SDA/SCL（GPIO8/9）一路查到六个 ToF、MCP23017 和 Camera2。相机板用 GPIO47/48 做 SDA/SCL。Top Hat 在控制器 GPIO5/6 上有自己的 40 kHz 总线。在夹指和俯仰的全行程内检查夹爪根部相机的线束。</li>
+</ol>
+<p><strong class="doc-label">接电机电源前检查</strong> 把每个轮子、XSHUT 线和 USB 口上的标签和电气指南对照。装在车上的控制器访问的 MCP 地址是 <code>0x27</code>。板子跳线不同，编译时用的地址也不同。</p>
+<p><strong class="doc-label">如果图纸不一致</strong> 和 <a href="index.zh.html#assembly">v5 里的安装位置</a>对比。早期的 1/8 英寸 MDF 底盘和较早的夹爪设计在<a href="fabrication.zh.html#history">设计历史</a>里按日期记录。</p>
+<p class="doc-links"><a href="vehicle-v5/record.json">V5 装配和外观记录</a><a href="electronics.zh.html">接线和电路板概览</a><a download="" href="evidence/bom.csv">零件清单</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/electrical/competition-mcp-rev6.md">R6 接头和引脚表</a></p>
+</section>
+<section class="chapter" id="firmware"><h2>编译两块板</h2>
+<p><strong class="doc-label">需要准备</strong> PlatformIO Core，PATH 上要有它的 <code>pio</code> 命令，以及项目指定的 Espressif32 6.5.0 工具链。离线的机器需要事先缓存好 SDK 和工具包。团队的直接编译环境使用每块板自带的安装配置。</p>
+<pre><code>pio --version
+python3 -B tools/build/prepare_competition_platformio.py check-cache --revision 6
+pio run -d firmware/controller -e r6_car
+pio run -d firmware/camera -e r6_car_camera</code></pre>
+<div class="doc-table"><table><thead><tr><th>电路板</th><th>PlatformIO 目标</th><th>预期的应用</th></tr></thead><tbody>
+<tr><th>主控 · ESP32-S3 N16R8</th><td><code>r6_car</code></td><td><code>firmware/controller/.pio/build/r6_car/firmware.bin</code></td></tr>
+<tr><th>Camera2 · ESP32-S3 N8R8</th><td><code>r6_car_camera</code></td><td><code>firmware/camera/.pio/build/r6_car_camera/firmware.bin</code></td></tr>
+</tbody></table></div>
+<p><strong class="doc-label">检查</strong> 两个目标都用 PlatformIO Core 6.2.0 和缓存的 6.5.0 平台从这个快照编译成功。每个目标都应看到 <code>SUCCESS</code> ，两个二进制文件在各自的项目目录里。这些只是编译检查，下一章讲接上板子后的观察。</p>
+<p><strong class="doc-label">如果缺依赖</strong> 读出 <code>check-cache</code> 指出的包，在操作者认可的 PlatformIO 环境里准备指定的 SDK。导出的公开源码包使用模板目标 <code>final_s3_competition_r6_operational</code> 和 <code>camera_s3_preview</code>。给另一台车生成带清单的包时，按文档里的打包流程做。</p>
+<p class="doc-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tools/build/competition_platformio/rev6.md">直接编译和可移植编译</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/platformio.ini">主控环境</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/camera/platformio.ini">相机环境</a></p>
+</section>
+<section class="chapter" id="bringup"><h2>上电调试</h2>
+<p><strong class="doc-label">需要准备</strong> 验证过的固件、能接触到实物、USB 数据线、确认过的板子端口、停住的车，以及第一次检查时断开电机和舵机电源。用主控的 CH343 USB 转串口和相机板自己的下载口，每次拔下一块板来分辨它们。</p>
+<pre><code>pio device list</code></pre>
+<p>把 <code>R6_CONTROLLER_PORT</code> 和 <code>R6_CAMERA_PORT</code> 在 shell 里设为确认过的两个端口路径。只有计划好要实际部署时才运行下面的命令，每次上传都会写入对应的板子。</p>
+<pre><code>pio run -d firmware/controller -e r6_car -t upload --upload-port "$R6_CONTROLLER_PORT"
+pio run -d firmware/camera -e r6_car_camera -t upload --upload-port "$R6_CAMERA_PORT"
+pio device monitor --port "$R6_CONTROLLER_PORT" --baud 115200</code></pre>
+<ol><li>主控启动后，从串口监视器读出 <code>FINAL PAGE http://&lt;address&gt;/</code> 。把手机连到同一个车载局域网，打开这个当前地址。</li>
+<li>在 <strong>标定</strong>里，确认 <code>competition_mcp</code> 和接线版本 <code>6</code>。检查 <code>cameraLink.responding</code>, <code>configMatch</code>, <code>paired</code>、当前的 <code>boot</code> ，以及已填入的相机 <code>ip</code>。停车时连上预览，确认收到一张新解码的图像。</li>
+<li>依次遮住六个 ToF，确认对应的角色和更新。分别辨认两路 Vive 输入，用手转每个轮子检查它自己的编码器。读数缺失时，查看下面返回的状态： <code>/api/state</code> 。</li></ol>
+<p><strong class="doc-label">如果页面或相机找不到</strong> 每次启动后重新读地址。先对比有线身份和配置，再查看手机的 HTTP 预览和最后解码的一帧。主控和相机的直接编译目标是一对。</p>
+<p class="doc-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/getting-started/bringup.md">整车上电调试顺序</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/reference/vehicle-http.md">状态和相机链路字段</a></p>
+</section>
+<section class="chapter" id="calibration"><h2>标定安装</h2>
+<p><strong class="doc-label">需要准备</strong> 一台停住并架起的底盘、机构行程内无遮挡、卷尺、对得上的板子身份和已知的场地布局。实时控件在手机的维护页上。</p>
+<ol><li>把四个轮子架空。打开<strong>标定 → R6 前部装盘与现场参数 → 进入本页维护</strong>。启用舵盘对齐前，确认间隙、接线和限流。装舵盘前，用水平俯仰和安装中心位置，停止输出并断开舵机电源。</li>
+<li>在 <code>commissioning</code>里，记录 <code>driveSource</code> 和 <code>paddleSource</code>. <code>minimum_reference</code> 表示继承的设置， <code>sealed_nvs</code> 表示已封存的车辆记录。在把草稿当成生效之前，按单通道、保存、封存、重启的顺序做完。</li>
+<li>打开<strong>标定 → Vive 采点与标定</strong>，确认 0 号接收器在 GPIO17、1 号在 GPIO20。测量在每个位姿取五个新读数。每个墙角采四个朝向用于拟合，再在中心采四个朝向、另外两个单独测量的位置用于独立检查。导出证据时带上接线和接收器身份。</li></ol>
+<p><strong class="doc-label">在笔记本上复现已有的检查</strong> 这条命令检查团队存档的 22 位姿证据，请用一个新的输出文件名。记录的结果是 <code>Independent check PASS</code>。不同的安装需要自己的测量。</p>
+<pre><code>python3 -B tools/capture/final_vive_calibration.py results/2026-11-28_r6_vive_field_fit/final-vive-evidence-1795917255450.json --output checked-fit.json</code></pre>
+<p><strong class="doc-label">如果某个接收器或范围不通过</strong> 检查接收器顺序、高度、过期的轴，以及独立的中心和留出测量。重新采受影响的实际位姿。保存标定之前，保留导出的证据并查看报告的残差。</p>
+<p class="doc-links"><a href="field.zh.html#survey">查看实测位姿</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/competition-vive-field.md">Vive 测量和验收</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-gripper-camera.md">舵机、相机和测量步骤</a></p>
+</section>
+<section class="chapter" id="capture"><h2>采集和回放数据</h2>
+<h3>停车时的相机图像</h3>
+<p><strong class="doc-label">需要准备</strong> 配对好的两块板、手机、真实方块和卷尺。打开<strong>标定 → 相机抓取标定 → 进入本页维护</strong>并连上预览。先拍空场和居中的方块，再把方块挪开并记录实际位置。做夹取试验时，保留合爪前、抬起后和松开后的图像、一个侧面视角和实际观察到的结果。</p>
+<p>导出手机的完整样本 ZIP。离线学习时先导入提供的场地样例；新的采集把 ZIP 参数换成你的导出文件。</p>
+<pre><code>python3 -B tools/sim/cube_field/start_shift.py build/camera-review docs/evidence/camera/r6-camera-field-20261126/field-pilot-body-frame.zip</code></pre>
+<p><strong class="doc-label">检查</strong> 全新导入提供的 ZIP 会报告 <code>inserted: 16</code>, <code>duplicates: 0</code> 和 <code>baseline: verified snapshot</code>。用支持 WebGL 2 的浏览器打开 <code>build/camera-review/review.html</code> 进行离线审核。用源文件、会话和实测摆放来识别样本。</p>
+<h3>冻结的导航运行</h3>
+<p><strong class="doc-label">需要准备</strong> 一份完整的手机运行导出，或者一台保存着冻结运行的停车主控，加一台在同一局域网的电脑。在车上，由有人看着的手机在下面的页面里启动、监看和停止场地采集： <strong>自主任务</strong>。从文档里那段短的平地运行开始，记下 <code>boot/run</code> 身份、布局和停止原因，并让手机保持在前台。停止和中止的运行也要记录。</p>
+<pre><code>python3 tools/analysis/nav_field.py collect --file phone-download.json --out runs</code></pre>
+<p>实时下载时，把 <code>R6_CAR_HOST</code> 设为启动时显示的主控地址。受保护的部署会从操作者的环境里读取 <code>R6_VEHICLE_TOKEN</code> 。收集器只用只读的 GET 请求。同一趟运行用导入或实时收集二选一。</p>
+<pre><code>python3 tools/analysis/nav_field.py collect --host "$R6_CAR_HOST" --latest --out runs</code></pre>
+<p>把 <code>RUN_A</code> 设为收集器打印出的原始目录 <code>runs/boot-…-run-…</code> 。在新的输出路径重建它的报告，并打开生成的 <code>index.html</code>.</p>
+<pre><code>python3 tools/analysis/nav_field.py report --run "$RUN_A" --out reports/run-a</code></pre>
+<p><strong class="doc-label">检查</strong> 收集器会校验分块顺序和 CRC。报告提供时间线、 <code>tick.csv</code>, <code>wheels.csv</code>, <code>tof.csv</code> 和 <code>summary.json</code>。仓库里的导入和报告测试夹具也覆盖了中止的运行。</p>
+<p><strong class="doc-label">如果收集中断</strong> 重新连接，对同一趟冻结运行重复同样的读取。确认本地运行身份和完整性之后，才释放车上的存储。</p>
+<p class="doc-links"><a href="vision.zh.html">原始场地相机图像</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-field-run-capture.md">场地采集、恢复和回放</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tests/python/test_nav_field.py">离线导入测试夹具</a></p>
+</section>
+<section class="chapter" id="troubleshooting"><h2>故障排查</h2>
+<p>从确切失败的那一步开始，并把串口日志、源码版本或运行清单一起保留。</p>
+<div class="doc-table"><table><thead><tr><th>现象</th><th>下一步检查</th></tr></thead><tbody>
+<tr><th>仿真器起不来</th><td>检查 <code>python3 --version</code>, <code>clang++ --version</code>、仓库根目录和一个新的输出路径。编译器报错发生在产生任何相机图像之前。 <a href="#simulation">仿真</a></td></tr>
+<tr><th>电路板编译失败</th><td>检查 PlatformIO 环境、6.5.0 SDK 缓存和板子容量，保留第一个编译器或工具包错误。<a href="#firmware">固件编译</a></td></tr>
+<tr><th>上传找不到板子或同步不上</th><td>拔下另一块板，确认重新出现的端口，用数据线并检查供电。主控用 CH343。重试前确认板子是 16 MB / 8 MB。<a href="#bringup">上电调试</a></td></tr>
+<tr><th>相机配对了但手机没有画面</th><td>停车时读当前相机地址、 <code>lastDecoded</code> 和诊断信息。反复出现 <code>503 preview_unavailable</code> 会触发单张 JPEG 的兜底。保留状态和启动身份。 <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-gripper-camera.md">相机诊断</a></td></tr>
+<tr><th>驾驶控件一直不可用</th><td>查看 <code>driveAllowed</code>, <code>reason</code>、SP、电流反馈和保存的标定来源。操作者必须满足车的许可和 ARM 条件。 <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-pilot-tasks.md">Pilot 任务控件</a></td></tr>
+<tr><th>出现旧的运行或 CRC</th><td>把 <code>boot/run</code> 和手机对照，确认已冻结，再用同一个收集器重试。不完整和中止的记录连同报告状态一起保留。 <a href="#capture">数据恢复</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="chapter" id="versions"><h2>版本和原始文件</h2>
+<p>场地流程下面的历史固件编译和居中主机回放使用快照 <code>7c49d290</code>。v5 整车压缩包来自 <code>0fa52214</code>，其中的夹爪文件和 <code>6b32170</code>的三个单独原始文件一致。导出已装几何时请用 <a href="vehicle-v5/record.json">v5 源文件和校验和</a> 。来自 <a href="fabrication.zh.html#v4-workbench">早期 v4 装配</a> 的 <code>c27d9c6</code> 把夹爪保存为压缩状态。</p>
+<p><strong>仿真结果。</strong>七项课程任务和一场完整比赛在<a href="simulation.zh.html#tasks">仿真页</a>上都有最新视频。12 月 1 日的夹取回放和 840 局结果表保存在<a href="simulation.zh.html#earlier">早期研究</a>里。</p>
+<h3 id="navigation-updates">导航和仿真版本</h3>
+<p>11 月 30 日驾驶页改用方向键，手动记录器每 10 毫秒导出四轮指令和反馈。场地流程下面存档的电子和固件教程用的是更早的 <code>7c49d290</code> 手机布局。新界面请按 <a href="#manual-log">手动日志流程</a> 操作。</p>
+<details class="doc-extra"><summary>把实验功能对上各自的版本</summary><p>Vive 拟合恢复、记录器闪存恢复和停车相机采集是分别开发的。使用某个流程前，记下板子实际的版本并回读它的配置。场地相机图库区分了车上采集和离线推理。</p><p class="doc-links"><a href="https://github.com/zilangchen/MEAM5100-final/pull/128">Vive 配置恢复</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/131">记录器存储和断电重启</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/136">停车相机采集</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/137">检测预览</a></p></details>
+<p><strong>沿手画路线走。</strong>驾驶者可以在场地地图上画一条路线，手机把笔画简化成最多八个路点。pilot 平缓地开过小弯，在急弯处转向下一段。场地图集里的五路点例子是在仿真地面上运行控制器。<a href="field.zh.html#drawn-route">查看记录的路线</a>。</p>
+<p><strong>重启后恢复。</strong>开局 30 秒内，控制器复位可以在 RTC 内存里保留任务和已用时间。重新规划前，控制器会检查新的 Vive 位姿、剩余时间和驾驶许可。完全断电会清掉这块内存。这次修改带有自动测试，实车上的重启和恢复仍需要场地记录。<a href="https://github.com/zilangchen/MEAM5100-final/blob/e8bc6876ae98df71b3ed37977626076066d6a7d4/docs/guides/r6-pilot-tasks.md#the-match-tab">团队操作指南</a>。</p>
+<p><strong>早期脚本机构回放。</strong>这段十秒的 MuJoCo 运行在 rev3 底盘上试了三款最终夹爪设计。脚本从已知的方块位置开始，300 帧里每一帧都把仿真夹爪图像和一个场地相机配对，并采样同一时刻的关节、轮子和测距状态。<a href="index.zh.html#mechanism-replay">播放或拖动脚本运行</a> · <a href="experiments/mujoco-pickup-source.json">场景和相机设置</a> · <a download="" href="experiments/record_mujoco_pickup.py">记录脚本</a> · <a href="https://github.com/zilangchen/MEAM5100-final/tree/0783d3ac1b899f58a1da6a418d54415fd2a20c55/tools/sim/mujoco3d">记录时版本的团队仿真器</a>。</p>
+<h3 id="match-tab">Pilot 比赛面板 · 4114d42f</h3>
+<p>主分支版本 <code>4114d42f</code> 在下面这个标签页顶部加入了 pilot 面板： <strong>比赛</strong>。它的 30 秒锁定和三分钟停止由手机页面计时。原始指南记录了车上每次请求的 SP 开销还需要测量。本教程的编译和回放检查适用于 <code>7c49d290</code>.</p>
+<p class="doc-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/4114d42f4b0ab4a3b81432260bda540f2e848817/docs/guides/r6-pilot-tasks.md#the-match-tab">原始的比赛标签页操作指南</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/105">比赛标签页修改</a></p>
+<p>最终的制作材料和已装零件经过团队确认。项目分别记录仿真结果、实际场地观察和离线检测器回放，每条记录都链接到它的原始输入和验证范围。</p>
+<p class="doc-links"><a href="library.zh.html#source">机械文件下载和固定版本的文件索引</a><a href="fabrication.zh.html#history">早期机械设计</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/results/README.md">场地结果索引</a></p>
+</section>
+</div>
+</main>
+<footer class="home-footer"><div class="wrap"><a href="index.zh.html">← 项目概览</a><a href="library.zh.html">工程资料库 →</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer>
+</body></html>

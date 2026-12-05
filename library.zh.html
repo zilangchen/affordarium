@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>工程资料库 · Affordarium</title><meta content="搜索团队的源码目录，回放一段仿真相机序列，找到 R6 场地机器人背后的记录。" name="description"/>
+<link data-lang="en" href="library.html" hreflang="en" rel="alternate"/>
+<link data-lang="zh" href="library.zh.html" hreflang="zh-CN" rel="alternate"/>
+<link href="data:," rel="icon"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="library.css?v=7e39bb85e772" rel="stylesheet"/>
+<script defer="" src="data/repository.js?v=ec7886514274"></script><script defer="" src="data/simulation.js?v=c7f1e8ad229a"></script><script defer="" src="library.js?v=c172ad110f5b"></script><link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
+</head>
+<body class="library-page rail-fixed"><a class="skip-link" href="#main">跳到正文</a><header class="sitebar project-nav"><div class="wrap bar-inner">
+<a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><span aria-hidden="true" class="wheel-mark"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
+<nav aria-label="项目导航" class="main-links">
+<a href="index.zh.html">概览</a>
+<details class="robot-nav"><summary>机器人系统</summary><div>
+<a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a>
+<a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a>
+</div></details>
+<a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a aria-current="page" href="library.zh.html">资料库</a>
+</nav>
+<a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
+<div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="library.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="library.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
+<div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
+<a href="index.zh.html">概览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a aria-current="page" href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+</nav></details></div>
+</div></header>
+<script defer="" src="navigation.js?v=f30ca94ab97d"></script>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#tasks">常见问题</a><a href="#directories">目录地图</a><a href="#simulation">居中夹取</a><a href="#source">搜索文件</a></nav></aside>
+<div class="rail-mobile"><details><summary>常见问题</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
+<main class="wrap" id="main"><div class="library-intro"><p class="eyebrow">项目资料</p><h1>工程资料库</h1><p>找到手头工作需要的原始文件、实测记录或操作步骤。</p><p class="library-jumps"><a href="#tasks">按任务查找</a><a href="#directories">目录地图</a><a href="#source">搜索文件</a></p></div>
+<section aria-label="按任务查找" class="shelves" id="tasks">
+<article><h2>哪些零件装上了车？</h2><a data-scope="final" href="#source">下载 v5 装配体和已装夹爪</a><a href="fabrication.zh.html#assembly">旋转、拆开或单独查看已装零件</a><a href="vehicle-v5/record.json">V5 几何、照片和外观</a><a download="" href="evidence/bom.csv">元件和采购记录</a></article>
+<article><h2>怎么让它跑起来？</h2><a href="docs.zh.html#source">准备一份干净的检出</a><a href="docs.zh.html#firmware">编译主控和相机固件</a><a href="docs.zh.html#bringup">识别端口，启动两块板</a><a href="electronics.zh.html">电气和软件接口</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/guides/r6-pilot-tasks.md#the-match-tab">Pilot 比赛控制和开局恢复 ↗</a></article>
+<article><h2>场地测量在哪里？</h2><a href="field-replay/?t=37">手动横移和轮速反馈</a><a href="field.zh.html#ramp-crossings">两次记录的过坡道</a><a href="field.zh.html#survey">Vive 位姿和独立检验</a><a href="field.zh.html#tof">ToF 挡板扫过和回波质量</a><a href="vision.zh.html#explorer">浏览场地相机图像</a><a href="vision.zh.html#model-check">对比检测器输出</a><a href="docs.zh.html#capture">采集和取回一份场地记录</a></article>
+<article><h2>能在笔记本上复现结果吗？</h2><a href="simulation.zh.html#pickup">看一次自主视觉夹取</a><a href="simulation.zh.html#scores">查看 840 局结果表</a><a href="simulation.zh.html#field-tasks">看一次沿墙和一次按信标投篮</a><a href="field.zh.html#drawn-route">查看五路点导航运行</a><a href="#simulation">拖动查看早期的居中主机回放</a><a href="docs.zh.html#simulation">运行并渲染居中回放</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/reports/r6-navigation-verification.md">导航验证记录 ↗</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/guides/host-ci.md">主机测试套件 ↗</a></article>
+</section>
+<section class="directory-map" id="directories"><h2>目录地图</h2><p>选一个目录，浏览记录下来的仓库快照。四个当前的机械文件可以在下面单独下载。</p>
+<dl>
+<div><dt><a data-scope="firmware" href="#source">firmware/</a></dt><dd><code>controller/</code> 放主控板和手机界面， <code>camera/</code> 放第二块板， <code>shared/</code> 放它们共用的代码。 <a href="docs.zh.html#firmware">编译目标</a></dd></div>
+<div><dt><a data-scope="hardware" href="#source">hardware/</a></dt><dd>在这个快照里， <code>mechanical/Robot Model/</code> 放 v5 整车压缩包、早期 CAD 版本和三个已装夹爪的 STEP 文件。 <code>electrical/</code> 放各版本的接线。 <a data-scope="final" href="#source">下载 v5 装配体和已装夹爪</a></dd></div>
+<div><dt><a data-scope="tools" href="#source">tools/</a></dt><dd><code>build/</code> 打包固件， <code>sim/</code> 运行主机仿真， <code>capture/</code> 处理标定， <code>analysis/</code> 把固定下来的场地记录做成报告。</dd></div>
+<div><dt><a data-scope="tests" href="#source">tests/</a></dt><dd><code>cpp/</code> 编译主机测试夹具， <code>python/</code> 运行场景和工具， <code>web/</code> 检查浏览器界面。 <a href="docs.zh.html#simulation">第一个可复现场景</a></dd></div>
+<div><dt><a data-scope="results" href="#source">results/</a></dt><dd>按日期存放的实测数据，包括 22 个位姿的 Vive 场地拟合和六路 ToF 回波测量。<a href="field.zh.html">场地图集</a></dd></div>
+<div><dt><a data-scope="docs" href="#source">docs/</a></dt><dd><code>getting-started/</code> 和 <code>guides/</code> 说明操作， <code>reference/</code> 说明接口， <code>evidence/</code> 和 <code>reports/</code> 保存观察和分析。</dd></div>
+<div><dt><a data-scope="archive" href="#source">archive/</a></dt><dd>早期车辆版本和 Lab 4 课程资料。<a href="fabrication.zh.html#history">设计历史和原始图纸</a></dd></div>
+</dl></section>
+<section class="sim-record" id="simulation"><div><p class="eyebrow">早期主机仿真</p><h2>居中夹取内部</h2><p>控制器每 100 毫秒收到一张新的夹爪相机图像。拖动查看这次运行，对比它的画面和仿真器测得的方块高度。</p>
+<p>仿真方块抬高了 25.4 毫米。运行结束时控制器报告负载未知。裁判记录和相机日志保存了这两项观察。</p>
+<details class="run-details"><summary>在本地运行这个仿真</summary><p>在仓库根目录用 Python 和 C++14 编译器运行居中站位。输出包含相机图像和裁判记录。</p><pre><code>python3 -B tests/python/field_r6_camera_pickup.py --case center --frames --output build/r6-pickup</code></pre><a href="docs.zh.html#simulation">完整设置和 MP4 导出</a> · <a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/tests/python/field_r6_camera_pickup.py">GitHub 上的运行脚本 ↗</a></details>
+<p class="download-links"><a download="" href="simulation/referee.csv">裁判 CSV</a><a download="" href="simulation/exposures.csv">曝光 CSV</a><a download="" href="simulation/manifest.json">运行清单（可移植路径）</a></p></div>
+<div class="sim-device"><img alt="第一张仿真夹爪相机图像。" height="240" id="sim-picture" src="simulation/frame-000000.png" width="240"/><div class="sim-control"><label for="sim-frame">曝光时间</label><output for="sim-frame" id="sim-readout"></output><input id="sim-frame" max="62" min="0" step="1" type="range" value="0"/><p id="sim-caption"></p></div></div></section>
+<details class="library-history" id="history"><summary>开发历史和早期文件</summary><p>早期版本用 1/8 英寸 MDF，最终的 R6 用 1/8 英寸黑色亚克力。</p><a href="fabrication.zh.html#v4-workbench">早期 v4 装配和爆炸图</a><a href="evidence/final-mechanical-build.md">11 月 30 日 v4 层板和夹爪说明</a><a href="fabrication.zh.html#history">夹爪方案、Lab 4 底盘和切割图</a><a href="index.zh.html#mechanism-replay">早期 300 帧脚本机构回放</a><a href="index.zh.html#history">工作间照片和开发视频</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/course/concept-review/README.md">课程最初的方案评审 ↗</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/archive/README.md">早期车辆版本 ↗</a></details>
+<section class="file-search" id="source"><p class="eyebrow">CAD 下载和源码索引</p><h2>搜索文件</h2><p>可以直接从本站下载 v5 SolidWorks 装配体和三个已装夹爪的 STEP 文件。完整索引覆盖工程版本 <code>17367570</code>下的 1,570 个受跟踪文件。其中的 GitHub 链接需要队内权限。 <a href="vehicle-v5/record.json">V5 源文件和校验和</a> · <a href="docs.zh.html#navigation-updates">导航版本说明</a>.</p>
+<p class="source-shortcuts"><a data-scope="final" href="#source">四个最终源文件</a><a data-scope="" href="#source">搜索整个目录</a><a data-scope="archive" href="#source">早期存档</a></p>
+<div class="query"><label>文件名或路径<input autocomplete="off" id="query" placeholder="试试 gripper、field、vive 或 .step" type="search"/></label><label>浏览<select id="scope"><option selected="" value="final">最终机械源文件</option><option value="">完整快照 · 包括历史</option><option>hardware</option><option>firmware</option><option>results</option><option>docs</option><option>tools</option><option>tests</option><option>archive</option></select></label></div><p id="file-count" role="status"></p>
+<p hidden="" id="search-hint">换个词，或者<a data-keep-query="" data-scope="" href="#source">在完整快照里搜这个词</a>。</p>
+<ul id="file-list">
+<li data-path="hardware/mechanical/Robot Model/Finalproject model version5.0.zip"><a download="Finalproject model version5.0.zip" href="vehicle-v5/assembly.zip">Finalproject model version5.0.zip</a><span class="file-size">82.0 MiB</span></li>
+<li data-path="hardware/mechanical/Robot Model/Gripper/Jaws.step"><a download="" href="fabrication/gripper-latest/Jaws.step">Jaws.step</a><span class="file-size">112.7 KiB</span></li>
+<li data-path="hardware/mechanical/Robot Model/Gripper/Gripper_body.step"><a download="" href="fabrication/gripper-latest/Gripper_body.step">Gripper_body.step</a><span class="file-size">71.7 KiB</span></li>
+<li data-path="hardware/mechanical/Robot Model/Gripper/Servo_rack.step"><a download="" href="fabrication/gripper-latest/Servo_rack.step">Servo_rack.step</a><span class="file-size">82.2 KiB</span></li>
+</ul><button hidden="" id="more" type="button">显示更多文件</button><noscript><a href="https://github.com/zilangchen/MEAM5100-final/tree/17367570f9bbf8c13e4087664d6e4c57f5897ded">在 GitHub 上浏览固定的仓库快照</a></noscript></section>
+</main><footer class="home-footer"><div class="wrap"><a href="index.zh.html">← 项目概览</a><span>Affordarium · 宾夕法尼亚大学</span><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer></body></html>

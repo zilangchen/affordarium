@@ -91,3 +91,13 @@
 .project-nav .robot-nav div a {display:block;padding:9px 0;}
 .project-nav a[aria-current="page"] {text-decoration:underline;text-underline-offset:.24em;}
 .project-nav .mobile-links nav {max-height:75vh;overflow:auto;}
+
+/* Language switch (EN / 中文), top right of every page. */
+.project-nav .main-links {margin-left:auto;margin-right:auto;}
+.lang-switch {display:flex;flex:none;align-items:stretch;border:1px solid #b8c9b8;border-radius:999px;overflow:hidden;font-size:.78rem;line-height:1;background:#fbfbf7;}
+.lang-switch a {display:flex;align-items:center;min-height:30px;padding:0 11px;text-decoration:none;color:#3c5a4b;font-weight:600;}
+.lang-switch a+a {border-left:1px solid #b8c9b8;}
+.project-nav .lang-switch a[aria-current="true"] {background:#183d31;color:#f7f7f1;text-decoration:none;}
+.lang-switch a:not([aria-current="true"]):hover {background:#e6ede4;color:#183d31;}
+.lang-switch a:focus-visible {outline:2px solid #638b74;outline-offset:-2px;}
+@media(max-width:900px){.lang-switch{margin-left:auto;}.lang-switch a{min-height:32px;padding:0 10px;}}

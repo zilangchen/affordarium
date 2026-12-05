@@ -219,3 +219,4 @@
   .two-views { gap: 7px; }
   .entry-pager button { font-size: .8rem; padding-inline: 7px; }
 }
+.exhibit > img { display: block; max-width: 100%; height: auto; }

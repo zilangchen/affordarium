@@ -4,7 +4,9 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>R6 deployment and field guide · Affordarium</title>
   <meta name="description" content="Reproduce the R6 simulation, build both ESP32-S3 boards and follow the vehicle commissioning and data workflows.">
-  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=dc0c61e9a148"><link rel="stylesheet" href="docs.css?v=e7cb419d6114">
+  <link rel="alternate" data-lang="en" hreflang="en" href="docs.html">
+  <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="docs.zh.html">
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="docs.css?v=e7cb419d6114">
   <script src="docs.js?v=0e9dc09172f2" defer></script>
 </head>
 <body class="docs-page">
@@ -20,17 +22,18 @@
     <a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html" aria-current="page">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
+  <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="docs.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="docs.zh.html">中文</a></div>
   <div class="mobile-links"><a href="docs.html" aria-current="page">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
     <a href="index.html">Overview</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html" aria-current="page">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
-<script defer src="navigation.js?v=f9c3db999e9b"></script>
+<script defer src="navigation.js?v=f30ca94ab97d"></script>
 
   <main id="main" class="wrap docs-shell">
     <aside class="docs-rail" aria-label="Guide contents">
       <details id="docs-menu" open><summary>In this guide</summary>
         <nav aria-label="Documentation chapters">
-          <a href="#field-workflows">Field, simulation and vision</a><a href="#source">Get the source</a><a href="#simulation">Run the first replay</a>
+          <a href="#december-build">Run the seven tasks</a><a href="#field-workflows">Field, simulation and vision</a><a href="#source">Get the source</a><a href="#simulation">Run the first replay</a>
           <a href="#assembly">Assemble and check wiring</a><a href="#firmware">Build both boards</a>
           <a href="#bringup">Bring up the robot</a><a href="#calibration">Calibrate the installation</a>
           <a href="#capture">Capture and replay data</a><a href="#troubleshooting">Troubleshoot</a>
@@ -41,8 +44,26 @@
     <div class="docs-content">
       <div class="docs-intro"><p class="doc-kicker">R6 · Operator and developer guide</p><h1>Documentation</h1>
         <p>Start at a laptop, build the two board images, then check the vehicle and recover a field recording. Commands run from the repository root unless a step specifies a different directory.</p>
-        <div class="doc-shortcuts"><a href="#manual-log">Replay a field log</a><a href="#score-a-run">Score a MuJoCo run</a><a href="#camera-batch">Check a camera sample</a><a href="#firmware">Build the boards</a></div>
+        <div class="doc-shortcuts"><a href="#december-build">Run the frozen build</a><a href="#manual-log">Replay a field log</a><a href="#score-a-run">Score a MuJoCo run</a><a href="#camera-batch">Check a camera sample</a><a href="#firmware">Build the boards</a></div>
       </div>
+
+      <section class="chapter" id="december-build"><h2>Run the seven tasks on the frozen build</h2>
+        <p>On 5 December the team froze the on-car controller firmware at <code>7e4e12b2</code>. The camera board keeps its earlier image. After the freeze, only fixes for regressions or for faults found on the car go in, so record the exact build before every field session.</p>
+        <p><strong class="doc-label">Start a task</strong> Open the <strong>自主任务</strong> tab. Each card has its own <strong>开始任务</strong> button. Keep the page in the foreground: the car stops 1.6 s after the last heartbeat, and leaving the tab sends STOP. If Vive has no fix 1.3 s after the start, the car uses the typed <strong>起步位置</strong> (<code>x,y,degrees</code>) and drives on wheel speeds and ranges at half speed.</p>
+        <div class="doc-table"><table><thead><tr><th>Course task</th><th>Card · command</th><th>Ends by itself when</th></tr></thead><tbody>
+          <tr><th>1 · Three Vive points</th><td>三个 Vive 目标点 · <code>points</code></td><td>All three reached, or 30 s spent on each</td></tr>
+          <tr><th>2 · Wall lap</th><td>沿墙一圈 · <code>lap</code></td><td>Back at the home wall. There is no clock; STOP ends it.</td></tr>
+          <tr><th>3 · Low basket</th><td>预装方块 → 低球门 · <code>low_goal</code></td><td>Cube let go in the end-wall notch with the hull on the wall</td></tr>
+          <tr><th>4 · High basket</th><td>预装方块 → 坡顶高球门 · <code>high_goal</code></td><td>Cube pushed under the rail, car back on the ramp lane</td></tr>
+          <tr><th>5 · Find and read the beacon</th><td>寻找并识别信标 · <code>beacon</code></td><td>Facing the beacon with its tone read, or three stands without it</td></tr>
+          <tr><th>6 · Beacon to the valid basket</th><td>识别信标 → 生效球门 · <code>beacon_goal</code></td><td>25 Hz goes to the low basket, 662 Hz to the high basket</td></tr>
+          <tr><th>7 · Find and score three cubes</th><td>连续找块并投放三次 · <code>cubes</code></td><td>Three cubes let go in the far low basket, or nothing found in three rounds</td></tr>
+        </tbody></table></div>
+        <p><strong class="doc-label">Gripper poses</strong> While the car is not looking for a cube, the lift turns up 90° and the closed jaws fold into the chassis notch. During a cube search and approach the jaws open and the camera looks ahead and down. Preloaded basket tasks start with the jaws closed on the cube. Before the first powered fold on a rebuilt car, move the gripper through the fold slowly by hand: the CAD clearance on one side is a fraction of a millimetre.</p>
+        <p><strong class="doc-label">Record the run</strong> Export every run with <strong>导出本趟</strong>. The per-tick log holds wheel speeds, the six ranges and Vive. Autonomous tasks also log the car’s own position estimate, every gripper-camera answer and the planned route. The <a href="#capture">capture and replay steps</a> below read the same export.</p>
+        <p><strong class="doc-label">Known limits</strong> On the real floor the two rear side sensors can read the floor at 170–250 mm. Vive dropped out for 12 s at the east end wall in the 4 December low-basket run. A finished task means the controller ended normally; film the basket to confirm a drop.</p>
+        <p class="doc-links"><a href="simulation.html#tasks">Each task in simulation</a><a href="simulation.html#on-car">Real-car results</a><a href="development.html#first-field-autonomy">What happened on 4 December</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7e4e12b2c2d090a162da2e45b6cb9069ce986734/docs/guides/r6-pilot-tasks.md">Full task rules at 7e4e12b2 · team access</a></p>
+      </section>
 
       <section class="chapter" id="field-workflows"><h2>Start with an experiment</h2>
         <article id="manual-log"><h3>Replay a field log</h3><p>Open the <a href="field-replay/?t=37">37-second mark in the manual drive</a>. Compare the four requested wheel speeds with the encoders. Move back to 26 s to see the onboard position drop out. You can also <a href="field.html#ramp-crossings">play both ramp crossings</a> on the same measured map.</p>
@@ -180,7 +201,7 @@ pio device monitor --port "$R6_CONTROLLER_PORT" --baud 115200</code></pre>
       </section>
       <section class="chapter" id="versions"><h2>Versions and originals</h2>
         <p>The historical firmware build and centered host replay below the field workflows use snapshot <code>7c49d290</code>. The v5 vehicle archive comes from <code>0fa52214</code>. Its gripper files match the three separate originals from <code>6b32170</code>. Use the <a href="vehicle-v5/record.json">v5 source and checksums</a> when exporting the installed geometry. The <a href="fabrication.html#v4-workbench">earlier v4 assembly</a> from <code>c27d9c6</code> saves its gripper suppressed.</p>
-        <p><strong>Autonomous visual pickup.</strong> Follow one pilot run from the gripper camera’s first detection to the simulator referee’s final check. <a href="simulation.html#pickup">Watch the autonomous replay</a> · <a href="simulation.html#scores">Explore all 840 trials</a>.</p>
+        <p><strong>Simulation results.</strong> Each of the seven course tasks and a full match has its latest film on the <a href="simulation.html#tasks">simulation page</a>. The 1 December pickup replay and the 840-trial table are kept under <a href="simulation.html#earlier">Earlier studies</a>.</p>
         <h3 id="navigation-updates">Navigation and simulation revisions</h3>
         <p>On November 30 the driver page adopted a directional pad, and the manual recorder exported four-wheel commands and feedback every 10 ms. The archived electronics and firmware tutorial below the workflows uses the earlier <code>7c49d290</code> phone layout. Follow the <a href="#manual-log">manual log workflow</a> for the newer interface.</p>
         <details class="doc-extra"><summary>Match experimental features to their builds</summary><p>The Vive fit restore, recorder flash recovery and parked camera capture were developed independently. Record the actual board build and read back its configuration before using a procedure. The field camera gallery distinguishes on-car captures from offline inference.</p><p class="doc-links"><a href="https://github.com/zilangchen/MEAM5100-final/pull/128">Vive configuration restore</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/131">Recorder storage and power cycle</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/136">Parked camera capture</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/137">Detection preview</a></p></details>

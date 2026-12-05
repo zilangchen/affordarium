@@ -5,7 +5,9 @@
   <meta name="theme-color" content="#f7f7f1">
   <meta name="description" content="Affordarium is a low-cost mobile manipulation project at Penn. Explore its R6 mecanum robot, field simulator, embedded vision, and build journal.">
   <title>Affordarium · Simulation and Embedded Vision for Low-Cost Mobile Manipulation</title>
-  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=dc0c61e9a148"><link rel="stylesheet" href="overview.css?v=293c27577519">
+  <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
+  <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=293c27577519">
   <link rel="stylesheet" href="pickup-replay.css?v=766f69e8b40b"><script defer src="pickup-replay.js?v=1b8102b57270"></script>
   <link rel="stylesheet" href="simulation-results.css?v=6fe81789128d"><script defer src="pilot-player.js?v=28c5bd17f553"></script>
   <script src="orbit.js?v=81fbbe34857c" defer></script><script src="history.js?v=991576216a0b" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
@@ -23,11 +25,12 @@
     <a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
+  <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="index.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="index.zh.html">中文</a></div>
   <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
     <a href="index.html" aria-current="page">Overview</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
-<script defer src="navigation.js?v=f9c3db999e9b"></script>
+<script defer src="navigation.js?v=f30ca94ab97d"></script>
 
 <div class="page-layout wrap">
   <aside class="reading-nav">
@@ -130,10 +133,10 @@
   <p data-player-error role="status" hidden></p>
 </figure>
 
-      <div class="simulation-link"><a class="dark-button" href="simulation.html">Explore all 840 simulation runs <span aria-hidden="true">↗</span></a></div>
+      <div class="simulation-link"><a class="dark-button" href="simulation.html#tasks">See all seven course tasks <span aria-hidden="true">↗</span></a></div>
       <div class="field-film-pair">
-        <a href="simulation.html#lap-film"><img src="simulation-results/films/lap.jpg" loading="lazy" alt="Two camera views of the simulated robot on the incline."><span>Over the ramp and around the course</span><small>One continuous simulated lap · L1, seed 1</small></a>
-        <a href="simulation.html#beacon-film"><img src="simulation-results/films/beacon-goal.jpg" loading="lazy" alt="The simulated robot and the target basket during a beacon-directed delivery."><span>A beacon selects the basket</span><small>662 Hz · the cube starts in the jaws</small></a>
+        <a href="simulation.html#match"><img src="simulation-results/iterations/2026-12-05-corner-pail/match.jpg" loading="lazy" alt="Film panels of a simulated full match with a long pail in the field corner."><span>A full three-minute match</span><small>3 cubes scored · the build going onto the car</small></a>
+        <a href="simulation.html#task-cubes"><img src="simulation-results/iterations/2026-12-05-corner-pail/three-cubes.jpg" loading="lazy" alt="Film panels of the simulated robot finding loose cubes with its gripper camera."><span>Find and score three cubes</span><small>3 of 3 in 73 s · gripper camera only</small></a>
       </div>
       <details class="mechanism-archive" id="mechanism-replay"><summary>Earlier experiment · the scripted gripper mechanism</summary>
       <figure class="pickup-console" id="sim-player" data-view="both">

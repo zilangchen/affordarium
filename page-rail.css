@@ -16,7 +16,7 @@
 #chapter-rail .rail-sub {padding-left:10px;font-size:.8rem;min-height:28px;}
 .rail-mobile {display:none;}
 @media(max-width:860px){
-  .rail-layout {display:block;width:auto;}
+  .rail-layout {display:block;width:min(100% - 32px,1120px);}
   .rail-nav {display:none;}
   .rail-mobile {z-index:4;position:sticky;top:0;display:flex;align-items:center;gap:14px;background:var(--rail-page);border-bottom:1px solid var(--rule,#ccd4c9);min-height:34px;padding:4px clamp(16px,4vw,32px);font-size:.78rem;}
   .rail-mobile details {position:relative;margin:0;}
