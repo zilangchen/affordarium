@@ -2273,6 +2273,7 @@
 "f3cb815365": "把传感器总线从控制器 SDA/SCL（GPIO8/9）一路查到六个 ToF、MCP23017 和 Camera2。相机板用 GPIO47/48 做 SDA/SCL。Top Hat 在控制器 GPIO5/6 上有自己的 40 kHz 总线。在夹指和俯仰的全行程内检查夹爪根部相机的线束。",
 "f3d26712e9": "用场地实测位置拟合 Vive，并查看六个留出的位姿。",
 "f3dbf63f2a": "读取轮子、测距传感器和光学输入，驱动电机，并提供手机控制界面。",
+"f3e4c247c9": "许可证：代码用 <a href=\"https://github.com/zilangchen/affordarium/blob/main/LICENSE\">MIT</a>；照片、视频、文字和 CAD 用 <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>，使用时请署名 Zilang Chen、Xi Chen 和 Hengrun Zhao。标志、识别模型文件（来自 ESPDet，AGPL-3.0）和第三方材料不在此列，详见 <a href=\"https://github.com/zilangchen/affordarium#license\">README</a>。",
 "f3fb276e2b": "合上夹爪",
 "f420ff5e07": "只进了两块。",
 "f43b39ffce": "小车把方块带到低篮，15.4 秒松爪。车头只碰到篮口缺口，这是允许的。8 次全部投进。",
