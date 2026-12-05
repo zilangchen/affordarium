@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f1">
+  <meta name="description" content="Meet R6, the Affordarium robot, and the four systems behind it: design, electronics, vision and localization.">
+  <title>Robot · Affordarium</title>
+  <link rel="alternate" data-lang="en" hreflang="en" href="robot.html">
+  <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="robot.zh.html">
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=293c27577519"><link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><link rel="stylesheet" href="site.css?v=d713a20231e8">
+  <script src="history.js?v=991576216a0b" defer></script><script src="page-rail.js?v=0266c5fe1bcc" defer></script>
+</head>
+<body class="home robot-page has-subbar">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="sitebar project-nav"><div class="wrap bar-inner">
+  <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
+  <nav class="main-links" aria-label="Project navigation">
+    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+  </nav>
+  <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
+  <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="robot.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="robot.zh.html">中文</a></div>
+  <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
+    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+  </nav></details></div>
+</div></header>
+<script defer src="navigation.js?v=8d66beecbbd9"></script>
+
+<nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html" aria-current="page">R6 at a glance</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a></div></nav>
+
+<div class="rail-layout">
+  <aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#robot">R6 at a glance</a><a href="#systems">Four systems</a><a href="#parts">Parts list</a><a href="#history">Design history</a></nav></aside>
+  <div class="rail-mobile"><details><summary>R6 at a glance</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
+  <main id="main" class="rail-main">
+    <header class="page-head split" id="robot">
+      <div>
+      <p class="page-kicker">The robot</p>
+      <h1>Meet R6</h1>
+      <p class="page-lead">R6 is a small four-wheel robot. Its mecanum wheels let it drive in any direction, a camera in its gripper finds white cubes, and Vive receivers and range sensors tell it where it is on the field. <a href="index.html#robot">See it in 3D on the overview</a>.</p>
+      <dl class="fact-row">
+        <div><dt>Size</dt><dd>25 × 21 cm, 27 cm tall</dd></div>
+        <div><dt>Drive</dt><dd>4 mecanum wheels</dd></div>
+        <div><dt>Brains</dt><dd>2 ESP32-S3 boards</dd></div>
+        <div><dt>Sensing</dt><dd>Gripper camera, 6 range sensors, 2 Vive receivers</dd></div>
+      </dl>
+      </div>
+      <figure class="cover-figure robot-cover"><a href="media/photos/gallery/decks-three-quarter.jpg"><img src="media/photos/gallery/decks-three-quarter.jpg" width="1600" height="1200" alt="R6 on the competition field: black acrylic decks, battery pack on top, jaws at the front and mecanum wheels." fetchpriority="high"></a><figcaption>R6 on the competition field · 2 December</figcaption></figure>
+    </header>
+    <section id="systems" class="chapter" aria-labelledby="systems-title">
+      <div class="kicker">Systems</div><div class="section-heading"><h2 id="systems-title">Four systems</h2></div>
+      <div class="atlas-grid">
+        <a href="fabrication.html" class="tile"><div class="tile-image"><img src="media/photos/gallery/car-front.jpg" width="1200" height="800" alt="The finished car from the front: jaws, camera board, black acrylic decks and mecanum wheels." loading="lazy"></div><div class="tile-heading"><h3>Design and fabrication</h3><span>→</span></div><p>Three acrylic decks, a front gripper and the CAD files that went on the car.</p></a>
+        <a href="electronics.html" class="tile"><div class="tile-image"><img src="media/photos/camera-front.jpg" width="1920" height="1440" alt="The real camera board and wiring on the front of the chassis." loading="lazy"></div><div class="tile-heading"><h3>Electronics and control</h3><span>→</span></div><p>Two boards, four motors, the sensors, and how they talk to each other.</p></a>
+        <a href="vision.html" class="tile"><div class="tile-image"><img src="vision/field-selection.jpg" width="754" height="502" alt="Six full exposures from the robot's gripper camera." loading="lazy"></div><div class="tile-heading"><h3>Machine vision</h3><span>→</span></div><p>How the gripper camera finds cubes, from a simple color rule to Sophie V3.</p></a>
+        <a href="field.html" class="tile"><div class="tile-image field-pair"><img src="media/photos/field-corner.jpg" width="1440" height="1920" alt="The robot beside a surveyed corner on the competition field." loading="lazy"><img src="media/photos/field-layout.jpg" width="1440" height="1920" alt="The car seen across the field with the ramp and a loose cube." loading="lazy"></div><div class="tile-heading"><h3>Field and localization</h3><span>→</span></div><p>How the robot knows where it is, and how well that held up on the real field.</p></a>
+      </div>
+    </section>
+    <section id="parts" class="chapter" aria-labelledby="parts-title">
+      <div class="kicker">Parts</div><div class="section-heading"><h2 id="parts-title">Parts list</h2></div>
+      <table class="parts-table"><thead><tr><th scope="col">Part</th><th scope="col">Qty</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">ESP32-S3 N16R8 main board</th><td class="qty">1</td><td>Runs the car: reads the sensors, drives the motors, decides where to go</td></tr><tr><th scope="row">ESP32S3-CAM camera board</th><td class="qty">1</td><td>The gripper camera; runs the Sophie V3 cube detector</td></tr><tr><th scope="row">MG513 geared motor with encoder (30:1)</th><td class="qty">4</td><td>Turn the wheels and count how far they turned</td></tr><tr><th scope="row">75 mm mecanum wheel</th><td class="qty">4</td><td>Let the car slide sideways and spin in place</td></tr><tr><th scope="row">D24A motor driver (2 × TB6612FNG), battery and charger</th><td class="qty">1 kit</td><td>Power the four motors</td></tr><tr><th scope="row">ToF200C (VL53L0X) laser distance sensor</th><td class="qty">6</td><td>Measure walls and obstacles: two forward, four to the sides</td></tr><tr><th scope="row">Vive receiver</th><td class="qty">2</td><td>Find the car’s position on the field</td></tr><tr><th scope="row">LTR-4206E light sensor with TLV272 amplifier</th><td class="qty">1</td><td>Read the infrared beacon</td></tr><tr><th scope="row">MCP23017 input/output expander</th><td class="qty">1</td><td>Extra pins for motor directions and sensor switches</td></tr><tr><th scope="row">SG90 servo</th><td class="qty">2</td><td>Close the jaws</td></tr><tr><th scope="row">MG996R servo</th><td class="qty">2</td><td>Lift the gripper, and swing the side paddle</td></tr><tr><th scope="row">Top Hat referee board</th><td class="qty">1</td><td>The course’s link to the referee</td></tr><tr><th scope="row">1/8 in (3.175 mm) black acrylic</th><td class="qty">3 decks</td><td>Laser-cut chassis</td></tr></tbody></table>
+      <p class="parts-note">Costs were only partly recorded, so we do not give a total. <a href="evidence/bom.csv" download>Download the full list with sources (CSV)</a> · <a href="electronics.html#i2c">How it is wired</a></p>
+    </section>
+<section id="history" class="chapter archive" aria-labelledby="history-title">
+      <div class="kicker">Earlier builds</div><div class="section-heading"><h2 id="history-title">Design history</h2></div>
+      <div class="history-tree">
+        <details id="archived-v4"><summary><span>Mechanical design · v4</span><strong>Earlier whole-vehicle assembly</strong></summary><div class="history-body"><p>This saved configuration hides the gripper. The v5 model on the overview includes them.</p><a href="fabrication.html#package-v4">Inspect the v4 native package ↗</a><details class="cad-film"><summary>Watch the neutral-finish geometry turntable</summary><video controls playsinline preload="none" poster="media/r6-v4.jpg" aria-label="R6 v4 SolidWorks turntable"><source src="media/r6-v4.mp4" type="video/mp4"></video></details></div></details>
+        <details><summary><span>Lab 4 and early R6</span><strong>MDF chassis &amp; gripper concepts</strong></summary><div class="history-body"><p>The original MDF cutting sheets and jaw concepts document how the mechanism evolved.</p><a href="fabrication.html#history">Historical drawings and cut files ↗</a></div></details>
+        <details><summary><span>Nov 3–23 · workshop</span><strong>Drive, wiring &amp; gripper photographs</strong></summary><div class="history-body"><div class="photo-strip">
+          <figure><a href="media/photos/drive-bench.jpg"><img src="media/photos/drive-bench.jpg" alt="Four motors and mecanum wheels on the bench." loading="lazy"></a><figcaption>Nov 3 · motor bench</figcaption></figure>
+          <figure><a href="media/photos/top-deck.jpg"><img src="media/photos/top-deck.jpg" alt="A lit Top Hat on an early deck." loading="lazy"></a><figcaption>Nov 17 · Top Hat</figcaption></figure>
+          <figure><a href="media/photos/gripper.jpg"><img src="media/photos/gripper.jpg" alt="Open jaws during gripper development." loading="lazy"></a><figcaption>Nov 23 · gripper integration</figcaption></figure>
+        </div><a href="media/photos/sources.json">Original photography record ↗</a></div></details>
+        <details id="field-film"><summary><span>November · workshop and field</span><strong>Watch field footage</strong></summary><div class="history-body"><p>The workshop and phone-control records show the vehicle on the dates filmed.</p><figure><video class="field-player" controls playsinline preload="none" width="1920" height="1080" poster="media/field-film.jpg" aria-label="Bench and field development film"><source src="media/field-film.mp4" type="video/mp4"></video><figcaption class="film-meta">Team footage · real time · silent <a href="media/field-film.mp4" download>Download film</a><a href="evidence/field-film.json">Shot record</a></figcaption></figure></div></details>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="home-footer"><div class="wrap"><b>Affordarium · Penn Engineering</b><span>Zilang Chen, Xi Chen &amp; Hengrun Zhao</span><a href="mailto:zilang@engineering.upenn.edu">zilang@engineering.upenn.edu</a><a href="docs.html">Documentation ↗</a></div></footer>
+</body></html>

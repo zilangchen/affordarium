@@ -1,0 +1,197 @@
+/* Shared design language for every page: page colours, the page head, the robot tabs,
+   section headings and the task table. Loaded last so it settles page-to-page differences. */
+:root {--site-page:#f7f7f1;--site-text:#172e30;--site-quiet:#445b58;--site-rule:#ccd4c9;--site-leaf:#2b584a;--site-mono:"SFMono-Regular",Consolas,monospace;--paper:#f7f7f1;}
+body {background:var(--site-page);color:var(--site-text);}
+
+/* Second bar under the site header on the robot pages. */
+.robot-tabs {background:var(--site-page);border-bottom:1px solid var(--site-rule);}
+.robot-tabs .wrap {display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:7px;}
+.robot-tabs .wrap::-webkit-scrollbar {display:none;}
+.robot-tabs a {flex:none;display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border:1px solid transparent;border-radius:999px;font-size:.84rem;color:var(--site-quiet);text-decoration:none;white-space:nowrap;}
+.robot-tabs a:hover {border-color:#b8c9b8;color:var(--site-text);}
+.robot-tabs a[aria-current="page"] {background:#183d31;color:#f7f7f1;font-weight:700;}
+@media(min-width:1180px){body.has-subbar.rail-fixed>.rail-nav{top:132px;}}
+
+/* Page head: kicker, title, one or two lines of lead. Same on every page. */
+.page-head {padding:clamp(34px,4.5vw,68px) 0 clamp(26px,3.4vw,48px);max-width:1120px;}
+.page-kicker {font:600 .69rem/1.4 var(--site-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--site-leaf);margin:0 0 14px;}
+.page-kicker a {color:inherit;}
+.page-head h1 {font-size:clamp(2.7rem,5.4vw,5.2rem);line-height:.95;letter-spacing:-.065em;font-weight:700;color:var(--site-text);margin:0;}
+.page-lead {margin-top:18px;max-width:58ch;font-size:clamp(1.04rem,1.35vw,1.3rem);line-height:1.42;letter-spacing:-.015em;color:var(--site-quiet);}
+.page-actions {display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:20px;}
+.page-actions a {font-weight:700;font-size:.9rem;}
+.page-actions a.dark-button,.page-head a.dark-button {display:inline-flex;align-items:center;gap:14px;border-radius:4px;background:#234b40;padding:10px 15px;color:#fff;text-decoration:none;}
+.fact-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:28px 0 0;border-block:1px solid var(--site-rule);}
+.fact-row div {padding:13px 16px 13px 0;}
+.fact-row div+div {padding-left:16px;border-left:1px solid var(--site-rule);}
+.fact-row dt {font:600 .64rem/1.4 var(--site-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--site-leaf);}
+.fact-row dd {margin:4px 0 0;font-size:.95rem;line-height:1.35;font-weight:600;}
+@media(max-width:760px){.fact-row{grid-template-columns:repeat(2,minmax(0,1fr));}.fact-row div:nth-child(3){padding-left:0;border-left:0;}.fact-row div:nth-child(n+3){border-top:1px solid var(--site-rule);}}
+.page-head + section, .page-head + .chapter {border-top:1px solid var(--site-rule);}
+
+/* Pages that used to open with their own hero now share the page head inside a .wrap. */
+.wrap.page-head, .container.page-head {max-width:none;}
+
+/* Section headings: one size everywhere. */
+.home h2, .results-page .result-heading h2, .docs-page .chapter > h2, .vision-page .vision-section h2,
+.atlas .section-head h2, .electronics-page main section > .wrap h2, .electronics-page .section-title h2,
+.fabrication main section h2:not(#inspector-heading), .development .lead-story h2, .library-page section > h2,
+.library-page .sim-record h2 {
+  font-size:clamp(1.9rem,3.2vw,3.1rem);line-height:1.02;letter-spacing:-.05em;color:var(--site-text);
+}
+
+/* Three tiles in a row (overview: what we built). */
+.home .atlas-grid.three {grid-template-columns:repeat(3,minmax(0,1fr));}
+@media(max-width:900px){.home .atlas-grid.three{grid-template-columns:minmax(0,1fr);}}
+
+/* Seven-task status table on the overview. */
+.task-table {width:100%;border-collapse:collapse;font-size:.95rem;}
+.task-table caption {text-align:left;color:var(--site-quiet);font-size:.82rem;padding-bottom:10px;caption-side:bottom;padding-top:10px;}
+.task-table th, .task-table td {text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--site-rule);vertical-align:baseline;}
+.task-table thead th {font:600 .66rem/1.4 var(--site-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--site-leaf);border-bottom:2px solid var(--site-text);}
+.task-table tbody th {font-weight:700;}
+.task-table tbody th a {text-decoration:none;}
+.task-table tbody th a:hover {text-decoration:underline;}
+.task-table .pts {font:500 .75rem/1 var(--site-mono);color:var(--site-quiet);white-space:nowrap;}
+.task-table .ok {color:#1f5a3d;font-weight:700;}
+.task-table .part {color:#7a5410;font-weight:700;}
+.task-table .none {color:#7b8d86;}
+.task-table tr.match-row th, .task-table tr.match-row td {border-top:2px solid var(--site-text);}
+@media(max-width:640px){
+  .task-table thead {display:none;}
+  .task-table tr {display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 0;border-bottom:1px solid var(--site-rule);}
+  .task-table th, .task-table td {border:0;padding:0;}
+  .task-table td[data-label]::before {content:attr(data-label) " · ";color:var(--site-quiet);font-weight:400;}
+  .task-table td.pts {grid-column:2;grid-row:1;}
+  .task-table td:not(.pts) {grid-column:1/-1;}
+  .task-table tr.match-row {border-top:2px solid var(--site-text);}
+}
+.latest-list {border-top:1px solid var(--site-rule);}
+
+/* Page head with a picture beside the title (robot system pages). */
+.page-head.split {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:end;}
+.page-head.split figure {margin:0;}
+.page-head .cover-figure > figcaption {color:var(--site-quiet);}
+.page-head .cover-figure > figcaption a {color:var(--site-leaf);}
+@media(max-width:860px){.page-head.split{grid-template-columns:minmax(0,1fr);}}
+.fabrication .fab-hero {background:transparent;padding-top:0;}
+.fabrication .fab-intro.page-head {display:block;max-width:none;padding-bottom:clamp(18px,2.4vw,30px);}
+.fabrication .fab-intro.page-head h1 {font-size:clamp(2.7rem,5.4vw,5.2rem);}
+.fabrication .fab-intro.page-head p.page-lead {margin-top:18px;color:var(--site-quiet);font-size:clamp(1.04rem,1.35vw,1.3rem);line-height:1.42;max-width:58ch;}
+.fabrication .fab-intro.page-head p.page-kicker {margin:0 0 14px;color:var(--site-leaf);font-size:.69rem;}
+.atlas main > .page-head, .vision-page main > .page-head {padding-left:0;padding-right:0;}
+
+/* Build journal: its own left list now looks like the chapter rail on every other page. */
+.development {--leaf:#2b584a;--mono:"SFMono-Regular",Consolas,monospace;--rail-page:#f7f7f1;}
+.development .journal-side {border-top:0;position:sticky;top:20px;align-self:start;padding-top:6px;}
+.development .journal-side nav#chapter-rail {position:relative;display:grid;gap:0;padding:0 0 0 15px;}
+.development .journal-side #chapter-rail a {border-left:0;padding:0;min-height:32px;font-size:.83rem;}
+@media(max-width:700px){
+  .development .journal-side {position:static;}
+  .development .journal-side nav#chapter-rail {display:flex;flex-wrap:wrap;gap:2px 13px;padding:4px 0 8px;}
+  .development .journal-side #chapter-rail::before,.development .journal-side #chapter-rail::after,.development .journal-side #chapter-rail a::before {display:none;}
+  .development .journal-side #chapter-rail a {border-bottom:2px solid transparent;}
+  .development .journal-side #chapter-rail a[aria-current] {border-bottom-color:#40745e;}
+}
+
+/* Folded detail inside a section: the conclusion stays visible, the method folds away. */
+details.more {margin:8px 0 10px;}
+details.more > summary {display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;font-weight:700;color:var(--site-leaf);list-style:none;}
+details.more > summary::-webkit-details-marker {display:none;}
+details.more > summary::before {content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid #9fb5a6;border-radius:50%;font-size:.8rem;line-height:1;}
+details.more[open] > summary::before {content:"−";}
+details.more > p {margin-top:8px;}
+
+/* Overview: Penn Engineering and GRASP Laboratory logos. */
+.home .intro-meta {flex-wrap:wrap;gap:14px 28px;}
+.home .intro-meta .penn-affiliation {width:clamp(170px,15vw,236px);}
+.home .intro-meta .grasp-affiliation {display:block;padding-left:28px;border-left:1px solid #aebfb4;}
+.home .intro-meta .grasp-affiliation img {display:block;height:clamp(38px,3.6vw,56px);width:auto;}
+@media(max-width:640px){.home .intro-meta .grasp-affiliation{padding-left:0;border-left:0;}.home .intro-meta .penn-affiliation{width:180px;}.home .intro-meta .grasp-affiliation img{height:auto;width:min(100%,320px);}}
+
+/* Overview: what the robot can do. */
+.ability-grid {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;}
+.ability-grid a {display:block;text-decoration:none;color:inherit;}
+.ability-grid img,.ability-grid .photo-missing {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#e5e8e1;}
+.photo-missing {display:grid !important;place-items:center;border:1px dashed #a9b8ac;color:#6c7f78;font:600 .7rem/1.4 var(--site-mono);letter-spacing:.09em;text-transform:uppercase;background:repeating-linear-gradient(135deg,#eef0ea 0 10px,#e7eae3 10px 20px) !important;}
+.ability-grid h3 {margin-top:11px;font-size:clamp(1.08rem,1.4vw,1.35rem);letter-spacing:-.03em;line-height:1.2;}
+.ability-grid p {margin-top:4px;color:var(--site-quiet);font-size:.92rem;line-height:1.45;}
+.ability-grid a:hover h3,.ability-grid a:focus-visible h3 {text-decoration:underline;text-underline-offset:.14em;}
+@media(max-width:900px){.ability-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px){.ability-grid{gap:20px 14px;}.ability-grid p{font-size:.86rem;}}
+.home #robot .fact-row {margin:18px 0 0;}
+
+/* Library: keep the page centred between the fixed rail and the right edge. */
+@media(min-width:1180px){.rail-fixed>main.wrap{width:min(100% - 368px,1240px);margin-left:auto;margin-right:auto;}}
+
+/* Section headings: the heading on its own line, any short note under it (not beside it). */
+.section-heading, .results-intro, .result-heading, .atlas .section-head, .vision-page .section-heading {display:block !important;}
+.section-heading > p, .results-intro > p, .result-heading > p, .atlas .section-head > p {margin-top:10px;max-width:62ch;}
+.section-heading > :not(h2):not(h1) {margin-top:10px;}
+
+/* Site search in the top bar. */
+.site-search {position:relative;flex:none;margin-left:auto;}
+.project-nav .main-links + .repo-link {margin-left:0;}
+.search-open {display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 9px 0 11px;border:1px solid #b8c9b8;border-radius:999px;background:#fbfbf7;color:#3c5a4b;font:600 .78rem/1 inherit;font-family:inherit;cursor:pointer;min-width:150px;}
+.search-open:hover,.site-search.is-open .search-open {border-color:#638b74;color:#183d31;}
+.search-open svg {width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;}
+.search-open .search-label {flex:1;text-align:left;font-weight:500;color:#5d7268;}
+.search-open kbd {font:600 .66rem/1 var(--site-mono);padding:3px 6px;border:1px solid #c9d3c8;border-radius:4px;color:#6c7f78;background:#f2f4ee;}
+.search-panel {position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(460px,calc(100vw - 32px));padding:12px;background:#fbfbf7;border:1px solid #b8c9b8;border-radius:8px;box-shadow:0 14px 34px #152d2526;}
+.search-panel input {width:100%;box-sizing:border-box;min-height:40px;padding:0 12px;border:1px solid #9fb5a6;border-radius:6px;background:#fff;font:inherit;font-size:1rem;color:var(--site-text);}
+.search-panel input:focus {outline:2px solid #638b74;outline-offset:1px;}
+.search-panel ul {list-style:none;margin:8px 0 0;padding:0;max-height:min(60vh,520px);overflow:auto;}
+.search-panel li a {display:grid;gap:2px;padding:9px 10px;border-radius:6px;text-decoration:none;color:var(--site-text);}
+.search-panel li a:hover,.search-panel li[aria-selected="true"] a {background:#e8eee5;}
+.search-panel .search-page {font:600 .62rem/1.4 var(--site-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--site-leaf);}
+.search-panel strong {font-size:.95rem;line-height:1.3;}
+.search-panel .search-text {font-size:.82rem;line-height:1.4;color:var(--site-quiet);}
+.search-panel mark {background:#f3e2a6;color:inherit;border-radius:2px;padding:0 1px;}
+.search-hint {margin:10px 2px 2px;font-size:.82rem;color:var(--site-quiet);}
+@media(max-width:1180px){.search-open{min-width:0;}.search-open kbd{display:none;}}
+@media(max-width:900px){
+  .site-search {margin-left:auto;}
+  .site-search + .lang-switch {margin-left:0;}
+  .search-open {min-height:32px;padding:0 10px;}
+  .search-open .search-label {display:none;}
+  .search-panel {position:fixed;left:16px;right:16px;top:62px;width:auto;}
+}
+@media(max-width:520px){.project-nav .mobile-links>a{display:none;}.project-nav .bar-inner{gap:6px;}}
+
+/* Robot: parts list. */
+.parts-table {width:100%;max-width:980px;border-collapse:collapse;font-size:.94rem;}
+.parts-table th,.parts-table td {text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--site-rule);vertical-align:baseline;}
+.parts-table thead th {font:600 .64rem/1.4 var(--site-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--site-leaf);border-bottom:2px solid var(--site-text);}
+.parts-table tbody th {font-weight:600;}
+.parts-table .qty {white-space:nowrap;font-variant-numeric:tabular-nums;}
+.parts-table td:last-child {color:var(--site-quiet);}
+.parts-note {margin-top:12px;font-size:.9rem;color:var(--site-quiet);}
+@media(max-width:640px){.parts-table thead{display:none;}.parts-table tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--site-rule);}.parts-table th,.parts-table td{border:0;padding:0;}.parts-table td:last-child{grid-column:1/-1;}}
+
+/* Overview: team and contact. */
+.team-list {list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 34px;font-size:clamp(1.1rem,1.5vw,1.35rem);letter-spacing:-.02em;}
+.team-note {margin-top:14px;max-width:62ch;color:var(--site-quiet);line-height:1.5;}
+.team-note a {color:var(--site-leaf);font-weight:600;}
+.home-footer .wrap {flex-wrap:wrap;}
+
+/* Pages with the fixed chapter rail: one centred content column, so the page head,
+   every heading and every panel share the same left and right edges. */
+@media(min-width:1180px){
+  body.rail-fixed > main {width:min(calc(100% - 368px),1140px);margin-left:auto !important;margin-right:auto !important;}
+  body.rail-fixed > main .wrap, body.rail-fixed > main .container {width:auto !important;max-width:none !important;margin-left:0 !important;margin-right:0 !important;padding-left:0;padding-right:0;}
+  body.rail-fixed > footer, body.rail-fixed > .home-footer {margin-left:auto !important;margin-right:auto !important;width:min(calc(100% - 368px),1140px);}
+  body.rail-fixed > footer .container, body.rail-fixed > footer .wrap, body.rail-fixed > .home-footer .wrap {width:auto;max-width:none;margin:0;padding-left:0;padding-right:0;}
+  .atlas main > .page-head, .vision-page main > .page-head, .electronics-page main > .page-head {padding-left:0;padding-right:0;}
+}
+/* Coloured panels sit inside that column with rounded corners and their own padding. */
+.vision-bench, .model-band, .pipeline-band, .atlas .range-section, .connection-band, .car-band, .soft-band, .library-page .sim-record {border-radius:14px;}
+@media(min-width:1180px){
+  .vision-bench > .container, .model-band > .container, .pipeline-band > .container, .atlas .range-section > .wrap, .atlas .range-section > .container,
+  .connection-band > .wrap, .connection-band > .container, .car-band > .wrap, .car-band > .container, .soft-band > .wrap, .soft-band > .container {padding-left:clamp(24px,3vw,44px) !important;padding-right:clamp(24px,3vw,44px) !important;}
+}
+/* Headings on dark panels stay light. */
+.connection-band h2, .vision-bench h2, .library-page .sim-record h2 {color:#f4f7f2 !important;}
+.robot-cover img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;}
+.robot-cover figcaption{font-size:.82rem;margin-top:6px;}
+.page-head.split#robot{align-items:center;}
+.page-head.split .fact-row{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}

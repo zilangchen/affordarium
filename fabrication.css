@@ -164,3 +164,36 @@
   .fabrication .orbit-poster,.fabrication #orbit {height:clamp(245px,65vw,336px);}
   .fab-spots button {min-height:34px;}
 }
+
+/* Round 5: final gripper and decks */
+.fab-gripper{padding-block:clamp(28px,4vw,56px) 8px;}
+.fab-gripper .section-lead{max-width:62ch;margin:8px 0 0;color:#3d4f49;font-size:1.05rem;line-height:1.5;}
+.gripper-photos{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto auto;gap:12px;margin-top:20px;}
+.gripper-photos figure{margin:0;min-width:0;display:flex;flex-direction:column;}
+.gripper-photos .gp-main{grid-row:1 / span 2;}
+.gripper-photos a{display:block;flex:1;min-height:0;}
+.gripper-photos img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;background:#e8ece6;}
+.gripper-photos .gp-main img{aspect-ratio:4/3;}
+.gripper-photos figure:not(.gp-main) img{aspect-ratio:4/3;}
+.gripper-photos figcaption{color:#52625a;font-size:.82rem;line-height:1.35;margin-top:6px;}
+.gripper-facts{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.gripper-facts li{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#f6f8f3;}
+.gripper-facts strong{display:block;font-size:1.02rem;margin-bottom:4px;}
+.gripper-facts span{color:#3d4f49;font-size:.92rem;line-height:1.45;}
+.fab-gripper .files-heading{margin:26px 0 0;font-size:1.05rem;}
+.fab-gripper .gripper-downloads h3{font-size:.99rem;}
+.fab-gripper details.more{margin-top:10px;}
+.fab-decks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,56px);}
+.decks-photo{margin:0;}
+.decks-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;}
+.decks-photo figcaption{color:#52625a;font-size:.82rem;margin-top:6px;}
+.decks-text h2{font-size:clamp(1.35rem,2.15vw,2.2rem);line-height:1.08;letter-spacing:-.035em;}
+.decks-text p{margin:10px 0;}
+.deck-list{margin:12px 0;padding-left:1.1em;line-height:1.55;}
+.deck-list li{margin:4px 0;}
+@media(max-width:760px){
+  .gripper-photos{grid-template-columns:1fr 1fr;}
+  .gripper-photos .gp-main{grid-column:1 / -1;grid-row:auto;}
+  .gripper-facts{grid-template-columns:1fr;}
+  .fab-decks{grid-template-columns:1fr;}
+}
