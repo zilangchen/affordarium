@@ -6,7 +6,8 @@ Run before every commit (it is installed as the pre-commit hook with
 fails if
   * any English text has no Chinese translation yet (see i18n/missing.tsv), or
   * a rebuilt Chinese page differs from the staged one (English was edited but
-    the Chinese page was not rebuilt and staged with it).
+    the Chinese page was not rebuilt and staged with it), or
+  * the rebuilt site search index (search/index.*.json) differs from the staged one.
 Text that should stay as it is (file names, register addresses) is entered in
 zh.json with the English text as its translation.
 """
@@ -32,10 +33,11 @@ count = sum(1 for _ in open(missing, encoding="utf8")) if os.path.exists(missing
 problems = []
 if count:
     problems.append(f"{count} English segments have no Chinese yet: translate them (i18n/missing.tsv), --merge, rebuild")
-stale = subprocess.run(["git", "diff", "--name-only", "--", "*.zh.html"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+subprocess.run([sys.executable, os.path.join(ROOT, "search", "build_index.py")], cwd=ROOT, capture_output=True, text=True, check=True)
+stale = subprocess.run(["git", "diff", "--name-only", "--", "*.zh.html", "search/index.*.json"], cwd=ROOT, capture_output=True, text=True).stdout.split()
 if stale:
-    problems.append("Chinese pages changed on rebuild and are not staged: " + " ".join(stale))
-untracked = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--", "*.zh.html"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    problems.append("Chinese pages or the search index changed on rebuild and are not staged: " + " ".join(stale))
+untracked = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--", "*.zh.html", "search/index.*.json"], cwd=ROOT, capture_output=True, text=True).stdout.split()
 if untracked:
     problems.append("new Chinese pages are not added: " + " ".join(untracked))
 if problems:

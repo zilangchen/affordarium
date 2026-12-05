@@ -7,7 +7,7 @@
   <title>Affordarium · Simulation and Embedded Vision for Low-Cost Mobile Manipulation</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=293c27577519"><link rel="stylesheet" href="site.css?v=0c697ee3a287">
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=293c27577519"><link rel="stylesheet" href="site.css?v=c68d63bb13dc">
   <script src="orbit.js?v=81fbbe34857c" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
 </head>
 <body class="home">
@@ -23,9 +23,8 @@
     <a href="index.html" aria-current="page">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
-<script defer src="navigation.js?v=f30ca94ab97d"></script>
+<script defer src="navigation.js?v=8d66beecbbd9"></script>
 
-<script defer src="navigation.js?v=f30ca94ab97d"></script>
 
 <div class="page-layout wrap">
   <aside class="reading-nav">
@@ -51,7 +50,7 @@
       </div>
     </section>
     <section id="robot" class="chapter" aria-labelledby="cad-title">
-      <div class="kicker">The robot</div><div class="section-heading"><h2 id="cad-title">R6 in 3D</h2><p>The CAD model of the car as built. Drag to rotate it, or pick a gripper part to see it on its own.</p></div>
+      <div class="kicker">The robot</div><div class="section-heading"><h2 id="cad-title">R6 in 3D</h2></div>
       <div id="gripper" class="model-strip" role="group" aria-label="Choose a 3D model"><button data-model="vehicle" aria-pressed="true">Vehicle assembly</button><button data-model="Jaws" aria-pressed="false">Jaws</button><button data-model="Gripper_body" aria-pressed="false">Gripper body</button><button data-model="Servo_rack" aria-pressed="false">Servo rack</button></div>
       <div class="orbit-shell" id="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb">
         <img class="orbit-poster" src="vehicle-v5/assembly.jpg" alt="The v5 robot with its installed jaws, camera, black acrylic decks and two-tone mecanum wheels." width="1920" height="1080" loading="lazy">
@@ -60,7 +59,7 @@
         <div class="orbit-tools" hidden><button id="orbit-left" aria-label="Rotate left">↶</button><button id="orbit-right" aria-label="Rotate right">↷</button><button id="pan-mode" aria-pressed="false">Pan</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="orbit-reset">Reset</button></div>
         <p id="orbit-status" class="orbit-status" role="status"></p>
       </div>
-      <div class="model-note"><p id="model-description">V5 assembly · installed gripper and camera</p><p>Drag to rotate. Shift-drag or select Pan to move. Pinch to zoom.</p></div>
+      <div class="model-note"><p id="model-description">V5 assembly · installed gripper and camera</p></div>
       <details class="finish-photos" id="finish-photos"><summary>Compare with photos of the real robot <span>Two field photographs · Nov 29</span></summary>
         <div class="finish-comparison">
           <figure><a href="media/photos/field-corner.jpg"><img src="media/photos/field-corner.jpg" alt="Field-side view of the black decks, dark rollers, silver wheel plates and pale Top Hat." loading="lazy"></a><figcaption>Field-side view · wheel plates, rollers and Top Hat</figcaption></figure>
@@ -76,14 +75,14 @@
       <div class="film-links"><a id="model-original" href="vehicle-v5/assembly.zip" download>Native SolidWorks assembly ↓</a><a id="model-download" href="vehicle-v5/assembly.glb" download>Browser mesh ↓</a><a id="model-record" href="vehicle-v5/record.json">Model record ↗</a><a href="fabrication.html#latest-gripper">Gripper STEP files ↗</a><a href="robot.html">More about the robot →</a></div>
     </section>
     <section id="abilities" class="chapter" aria-labelledby="abilities-title">
-      <div class="kicker">Functions</div><div class="section-heading"><h2 id="abilities-title">What it can do</h2><p>Each of these is needed for the course tasks below.</p></div>
+      <div class="kicker">Functions</div><div class="section-heading"><h2 id="abilities-title">What it can do</h2></div>
       <ul class="ability-grid">
-        <li><a href="field-replay/"><img src="field-replay/preview.png" width="1280" height="720" alt="Wheel speeds while the car strafes right on the real field." loading="lazy"><h3>Drive in any direction</h3><p>Mecanum wheels let it go sideways and turn in place.</p></a></li>
-        <li><a href="field.html"><img src="media/photos/field-corner.jpg" width="1440" height="1920" alt="The robot beside a measured corner of the field." loading="lazy"><h3>Know where it is</h3><p>Two Vive receivers, six range sensors and the wheel counts.</p></a></li>
-        <li><a href="vision.html"><img src="vision/frames/2026-11-30-19176.jpg" style="object-position:50% 22%" width="240" height="240" alt="A white cube seen by the gripper camera." loading="lazy"><h3>See cubes</h3><p>A camera in the gripper runs a small detector on its own board.</p></a></li>
-        <li><a href="fabrication.html#latest-gripper"><img src="hardware-guide/gripper-camera.jpg" width="880" height="660" alt="The front of the robot with the gripper and its camera board." loading="lazy"><h3>Grab and lift</h3><p>Two servo jaws close on a cube, and a third servo tilts the gripper up.</p></a></li>
-        <li><a href="electronics.html#beacon"><img src="hardware-guide/beacon-lab4-board.jpg" width="880" height="720" alt="The infrared beacon receiver board." loading="lazy"><h3>Read the beacon</h3><p>An infrared receiver tells which basket the beacon is pointing to.</p></a></li>
-        <li><a href="simulation.html#task-low"><img src="simulation-results/iterations/thumbs/low.jpg" width="560" height="240" alt="The simulated car delivering a cube to the low basket." loading="lazy"><h3>Score in a basket</h3><p>Pushes a cube into the low basket, or up the ramp into the high one.</p></a></li>
+        <li><a href="electronics.html#drive"><img src="media/photos/drive-bench.jpg" width="1920" height="1440" alt="The four motors and mecanum wheels laid out on a bench." loading="lazy"><h3>Drive in any direction</h3><p>Four mecanum wheels let it slide sideways and spin in place.</p></a></li>
+        <li><a href="field.html"><img src="media/photos/gallery/car-on-field.jpg" width="1200" height="900" alt="The car on the course field, with a Vive base station on its stand at the left." loading="lazy"><h3>Know where it is</h3><p>Two Vive receivers, six distance sensors and the wheel counts tell it where it is on the field.</p></a></li>
+        <li><a href="vision.html#models"><img src="media/photos/gallery/car-and-cube.jpg" width="1200" height="900" alt="The car with a white foam cube on the floor in front of its jaws." loading="lazy"><h3>See cubes</h3><p>A camera between the jaws finds white cubes. Our detector, Sophie V3, runs on the camera board itself.</p></a></li>
+        <li><a href="fabrication.html#latest-gripper"><span class="photo-missing" role="img" aria-label="Photo to come: the gripper holding a cube">Photo to come</span><h3>Grab and lift</h3><p>Two jaws close on a cube, and a third servo lifts it off the floor.</p></a></li>
+        <li><a href="electronics.html#beacon"><img src="hardware-guide/beacon-lab4-board.jpg" width="880" height="720" alt="Our hand-soldered infrared receiver board, an earlier version of the one on the car." loading="lazy"><h3>Read the beacon</h3><p>An infrared receiver reads the beacon to learn which basket counts.</p></a></li>
+        <li><a href="simulation.html#task-low"><img src="media/photos/gallery/car-at-baskets.jpg" width="1200" height="900" alt="The car on the field below the red and blue baskets beside the ramp." loading="lazy"><h3>Score in a basket</h3><p>It puts cubes in the low basket, or carries one up the ramp to the high basket.</p></a></li>
       </ul>
     </section>
     <section id="tasks" class="chapter" aria-labelledby="tasks-title">
@@ -91,16 +90,16 @@
       <table class="task-table">
         <thead><tr><th scope="col">Task</th><th scope="col">Points</th><th scope="col">Simulation</th><th scope="col">Real car, 4 December</th></tr></thead>
         <tbody>
-<tr><th scope="row"><a href="simulation.html#task-points">Visit three Vive points</a></th><td class="pts">9 pts</td><td data-label="Simulation" class="ok">3 of 3 points · 60.6 s</td><td data-label="Real car" class="none">Not tried yet</td></tr>
-<tr><th scope="row"><a href="simulation.html#task-lap">Drive a lap along the wall</a></th><td class="pts">10 pts</td><td data-label="Simulation" class="ok">Full lap · 41.3 s</td><td data-label="Real car" class="part">1 of 4 runs finished</td></tr>
-<tr><th scope="row"><a href="simulation.html#task-low">Score a cube in the low basket</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Scored · 13.6 s</td><td data-label="Real car" class="part">Reached the basket, did not drop (1 run)</td></tr>
-<tr><th scope="row"><a href="simulation.html#task-high">Score a cube in the high basket</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Scored · 19.5 s</td><td data-label="Real car" class="part">2 of 3 runs finished</td></tr>
-<tr><th scope="row"><a href="simulation.html#task-beacon-read">Find and read the beacon</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Read · 8.9 s</td><td data-label="Real car" class="part">3 of 4 runs finished</td></tr>
-<tr><th scope="row"><a href="simulation.html#task-beacon-goal">Score in the basket the beacon names</a></th><td class="pts">4 pts</td><td data-label="Simulation" class="ok">Scored · 35.8 s</td><td data-label="Real car" class="none">Not tried yet</td></tr>
-<tr><th scope="row"><a href="simulation.html#task-cubes">Find and score three loose cubes</a></th><td class="pts">12 pts</td><td data-label="Simulation" class="ok">3 of 3 · 73 s</td><td data-label="Real car" class="part">Stalled at 51 s (1 run)</td></tr>
-<tr class="match-row"><th scope="row"><a href="simulation.html#match">All of it in a three-minute match</a></th><td class="pts"></td><td data-label="Simulation" class="ok">3 cubes scored</td><td data-label="Real car" class="none">Not tried yet</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-points">Visit three Vive points</a></th><td class="pts">9 pts</td><td data-label="Simulation" class="ok">3 of 3 points · 18.2 s · 8 of 8 runs</td><td data-label="Real car" class="none">Not tried yet</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-lap">Drive a lap along the wall</a></th><td class="pts">10 pts</td><td data-label="Simulation" class="ok">Full lap · 53.2 s · 8 of 8 runs</td><td data-label="Real car" class="part">1 of 4 runs finished</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-low">Score a cube in the low basket</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Scored · 15.4 s · 8 of 8 runs</td><td data-label="Real car" class="part">Reached the basket, did not drop (1 run)</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-high">Score a cube in the high basket</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Scored · 21.1 s · 8 of 8 runs</td><td data-label="Real car" class="part">2 of 3 runs finished</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-beacon-read">Find and read the beacon</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Read · 8.8 s · 8 of 8 runs</td><td data-label="Real car" class="part">3 of 4 runs finished</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-beacon-goal">Score in the basket the beacon names</a></th><td class="pts">4 pts</td><td data-label="Simulation" class="ok">Scored · 39.3 s · 12 of 12 runs</td><td data-label="Real car" class="none">Not tried yet</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-cubes">Find and score three loose cubes</a></th><td class="pts">12 pts</td><td data-label="Simulation" class="ok">3 of 3 · 90 s · all three in 2 of 8 runs</td><td data-label="Real car" class="part">Stalled at 51 s (1 run)</td></tr>
+<tr class="match-row"><th scope="row"><a href="simulation.html#match">All of it in a three-minute match</a></th><td class="pts"></td><td data-label="Simulation" class="ok">3 cubes scored · all 6 runs scored</td><td data-label="Real car" class="none">Not tried yet</td></tr>
         </tbody>
-        <caption>“Finished” means the car ended the task on its own. Click a task to watch its film.</caption>
+        <caption>Simulation: the build on the car now, tested on 5 December with pails against the walls. “Finished” means the car ended the task on its own. Click a task to watch its film.</caption>
       </table>
       <a class="section-action" href="simulation.html">Watch every task <span aria-hidden="true">→</span></a>
     </section>
@@ -116,7 +115,7 @@
 <a href="media/r6-story.mp4?v=e661eddb5f96#t=52" data-film-time="52"><span class="timecode">0:52</span>The next field recording</a></div>
     </section>
     <section id="latest" class="chapter" aria-labelledby="latest-title">
-      <div class="kicker">Build journal</div><div class="section-heading"><h2 id="latest-title">Latest progress</h2><p>The full story is in the build journal.</p></div>
+      <div class="kicker">Build journal</div><div class="section-heading"><h2 id="latest-title">Latest progress</h2></div>
       <div class="journey-list">
         <a href="development.html#first-field-autonomy"><span class="journey-name">First runs on the real field</span><span>4–5 December. The car drove itself for the first time, and we froze the code it runs.</span><i aria-hidden="true">→</i></a>
         <a href="development.html#nav-rewrite"><span class="journey-name">One task at a time</span><span>We rewrote navigation so each task has its own plan instead of one shared set of rules.</span><i aria-hidden="true">→</i></a>
@@ -125,7 +124,7 @@
       <a class="section-action" href="development.html">Open the build journal <span aria-hidden="true">→</span></a>
     </section>
 <section id="qa" class="chapter" aria-labelledby="qa-title">
-      <div class="kicker">Q&amp;A</div><div class="section-heading"><h2 id="qa-title">Common questions</h2><p>Each answer links to the moment in the film and to the data behind it.</p></div>
+      <div class="kicker">Q&amp;A</div><div class="section-heading"><h2 id="qa-title">Common questions</h2></div>
       <div class="qa-list"><details><summary>How does it move sideways?</summary><div class="qa-answer"><p>Each mecanum wheel has rollers set at 45°. When the two diagonal pairs spin in opposite directions, the car slides sideways. The field log shows all four wheels doing exactly that.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=12" data-film-time="12">Watch at 0:12 ↗</a><a href="field-replay/?t=37">Read the four wheel encoders ↗</a></div></div></details>
 <details><summary>How accurately can it locate itself?</summary><div class="qa-answer"><p>To about 5 cm when it stands still: we checked Vive against measured spots on the field, and the worst held-back spot was 4.9 cm off. While driving the fix sometimes drops out, so the car also counts wheel turns and reads its range sensors.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=21" data-film-time="21">Watch at 0:21 ↗</a><a href="field.html#survey">Explore the field survey ↗</a></div></div></details>
 <details><summary>What does the camera see?</summary><div class="qa-answer"><p>A small detector on the camera board puts a box around each cube. A white beacon used to fool it. Exposure 30752 shows one of those cases next to the hand label.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=28" data-film-time="28">Watch at 0:28 ↗</a><a href="vision.html?frame=2026-12-01-30752#explorer">Inspect exposure 30752 ↗</a></div></div></details>

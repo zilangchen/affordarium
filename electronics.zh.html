@@ -15,7 +15,7 @@
 <link href="electronics.css?v=262df9d2b241" rel="stylesheet"/>
 <script defer="" src="electronics.js?v=9e9c7761a8c3"></script>
 <link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=0c697ee3a287" rel="stylesheet"/>
+<link href="site.css?v=c68d63bb13dc" rel="stylesheet"/>
 </head>
 <body class="electronics-page rail-fixed has-subbar">
 <a class="skip-link" href="#content">跳到正文</a>
@@ -30,7 +30,7 @@
 <a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
-<script defer="" src="navigation.js?v=f30ca94ab97d"></script>
+<script defer="" src="navigation.js?v=8d66beecbbd9"></script>
 <nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a aria-current="page" href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a></div></nav>
 <aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#boards">两块板</a><a href="#camera-path">从相机到转向</a><a href="#i2c">接线树</a><a href="#range">测距传感器</a><a href="#drive">电机驱动</a><a href="#tophat">Top Hat</a><a href="#localization">Vive 定位</a><a href="#beacon">红外信标</a><a href="#software">固件</a><a href="#history">开发历史</a></nav></aside>
 <div class="rail-mobile"><details><summary>两块板</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
@@ -51,11 +51,11 @@
 </header>
 <section aria-labelledby="boards-title" class="wrap board-section" id="boards">
 <h2 id="boards-title">两块 <span class="chip-model">ESP32-S3</span> 板</h2>
-<p class="section-intro">相机测量视野里有什么，控制器把这些观测和轮速、测距反馈一起用。两块板通过<a href="#i2c">传感器 I²C 总线</a>通信。</p>
+<p class="section-intro">相机板负责找方块。主控板读其他传感器、驱动轮子、决定去哪。两块板通过一条共用的<a href="#i2c">数据线（I²C）</a>通信。</p>
 <div class="board-pair">
 <article aria-labelledby="controller-title" class="board" id="controller">
 <h3 id="controller-title">运动控制器</h3>
-<p class="role">YD-ESP32-S3 N16R8 <span lang="zh-Hans">主控板</span></p>
+<p class="role">YD-ESP32-S3 N16R8 · 主控板</p>
 <p>读取轮子、测距传感器和光学输入，驱动电机，并提供手机控制界面。</p>
 <figure class="guide-figure board-portrait">
 <a href="hardware-guide/controller-bench.jpg"><img alt="团队的单独 ESP32-S3 板，能看到 N16R8 金属屏蔽罩、复位和启动按钮以及两个 USB-C 口。" height="660" loading="lazy" src="hardware-guide/controller-bench.jpg" width="880"/></a>
@@ -78,9 +78,9 @@
 </article>
 <article aria-labelledby="camera-title" class="board" id="camera">
 <h3 id="camera-title">夹爪相机</h3>
-<p>跟着一张场地图像走过相机和有线目标报告，再看导航怎么理解一个检测框。<a href="#camera-path">跟着第 19176 帧</a>。</p>
-<p class="role">ESP32S3-CAM N8R8 <span lang="zh-Hans">夹爪根部相机</span></p>
-<p>随夹爪一起俯仰，从同一张图像里发出目标框和白色像素数。</p>
+<p><a href="#camera-path">跟着一张照片从相机走到轮子</a>。</p>
+<p class="role">ESP32S3-CAM N8R8 · 夹爪摄像头</p>
+<p>随夹爪一起俯仰，运行 <a href="vision.zh.html#models">Sophie V3</a> 识别模型，把找到的每个方块的框发给主控板。</p>
 <figure class="guide-figure board-portrait">
 <a href="media/photos/camera-front.jpg"><img alt="R6 前部装配上的相机镜头、ESP32S3-CAM 标记和有线接头。" height="660" loading="lazy" src="hardware-guide/gripper-camera.jpg" width="880"/></a>
 <figcaption>团队照片 · <time datetime="2026-11-29">11 月 29 日</time> · 装在 R6 上</figcaption>
@@ -105,13 +105,13 @@
 </div>
 </section>
 <section aria-labelledby="camera-path-title" class="wrap exposure-path" id="camera-path">
-<h2 id="camera-path-title">从像素到转向决定</h2>
+<h2 id="camera-path-title">从一张照片到一次转向</h2>
 <div class="exposure-path-grid">
 <a class="exposure-original" href="vision.zh.html?frame=2026-11-30-19176#explorer"><img alt="第 19176 张夹爪相机图像，比赛地面上有一块白色方块。" height="240" loading="lazy" src="vision/frames/2026-11-30-19176.jpg" width="240"/><span>打开场地第 19176 帧 ↗</span></a>
 <ol>
-<li><strong>相机图像</strong><p>方块实测在前方 330 毫米、车左侧 35 毫米，夹爪相机拍下了这张 240 × 240 的图像。</p></li>
-<li><strong>有线目标报告</strong><p>车上的规则记录了零个候选，这张图像控制器没有收到方块检测框。</p></li>
-<li><strong>导航回放</strong><p>我们离线送入人工标注的框，控制器换算出方块在前方 406 毫米、右侧 31 毫米。这个横向误差的符号说明了为什么这种情况需要实物核对左右。</p></li>
+<li><strong>相机图像</strong><p>相机拍下这张 240 × 240 的小照片时，方块在车前 33 厘米、偏左 3.5 厘米。</p></li>
+<li><strong>有线目标报告</strong><p>车上当时用的颜色规则在这张照片里没找到方块，所以主控板没有目标可去。</p></li>
+<li><strong>导航回放</strong><p>改喂人工画的框以后，主控板把方块算到了右边，而不是左边。我们就是这样发现图像左右反了。</p></li>
 </ol>
 </div>
 <div class="resource-links"><a href="development.zh.html#camera-handedness">阅读调试日志</a><a href="vision.zh.html#camera-fit">查看相机几何</a><a href="vision.zh.html#model-check">对比主机模型</a></div>
@@ -119,7 +119,7 @@
 <section aria-labelledby="i2c-title" class="connection-band" id="i2c">
 <div class="wrap wire-layout">
 <h2 id="i2c-title">接线树</h2>
-<p class="section-intro">控制器引出两条 I²C 总线。光学接收器、轮速反馈和舵机输出直接接在它的引脚上。</p>
+<p class="section-intro">大部分传感器共用一条数据线，裁判用的 Top Hat 板单独一条。光传感器、轮子编码器和舵机直接接在主控板上。</p>
 <div aria-label="运动控制器的有线连接" class="connection-tree">
 <div class="tree-root">运动控制器 <span>YD-ESP32-S3</span></div>
 <ul class="tree-branches">
@@ -175,8 +175,8 @@
 <div class="installed-systems">
 <section aria-labelledby="range-title" class="system" id="range">
 <h2 id="range-title">六个测距传感器</h2>
-<p>两束朝前，另外四束从两侧车身的前后朝侧面看。它们在 <a href="fabrication.zh.html?cad=v5&amp;part=tof200c-range-sensor-fe419d2&amp;instance=all&amp;view=locate#assembly">v5 装配体</a>上的位置说明了每一束旁边是哪个轮子和支架。<a href="field-replay/?t=37">在一次真实横移里查看全部六路</a>。</p>
-<p class="system-intro">两个飞行时间测距传感器朝前，两侧各两个测量轮子旁边的墙。</p>
+<p>看它们在<a href="fabrication.zh.html?cad=v5&amp;part=tof200c-range-sensor-fe419d2&amp;instance=all&amp;view=locate#assembly">三维装配</a>里的位置，或者<a href="field-replay/?t=37">看真实横移时六个读数的变化</a>。</p>
+<p class="system-intro">六个激光测距传感器。两个朝前，两侧各两个测轮子旁边的墙。</p>
 <figure class="guide-figure range-pair">
 <a href="media/photos/camera-front.jpg"><img alt="两个小 TOF200C 模块装在相机下方各自的黑色支架上，朝前。" height="264" loading="lazy" src="hardware-guide/forward-ranging.jpg" width="900"/></a>
 <figcaption>R6 上的前方 ToF 一对 · <time datetime="2026-11-29">11 月 29 日</time>。<a href="field.zh.html#tof">查看全部六路记录</a>。</figcaption>
@@ -191,7 +191,7 @@
 </section>
 <section aria-labelledby="drive-title" class="system" id="drive">
 <h2 id="drive-title">电机驱动</h2>
-<p>场地日志第 37 秒，四个目标轮速按左前、右前、左后、右后依次是 +1.25、−1.25、−1.25 和 +1.25 转每秒。<a href="field-replay/?t=37">查看对应的编码器反馈</a>。</p>
+<p><a href="field-replay/?t=37">看真实横移时四个轮子的速度</a>。</p>
 <p class="system-intro">四个 MG513 减速电机带动四个麦克纳姆轮。一块 D24A 板给四个电机供电，每个轮子都有自己的磁编码器。</p>
 <figure class="guide-figure drive-plate">
 <a href="media/photos/drive-bench.jpg"><img alt="四组轮子和减速电机围着 D24A 驱动板摆放，编码器线已接好。" height="1440" loading="lazy" src="media/photos/drive-bench.jpg" width="1920"/></a>
@@ -226,7 +226,7 @@
 <div class="wrap optical-systems pictured-optics">
 <section aria-labelledby="hat-title" class="system" id="tophat">
 <h2 id="hat-title">Top Hat</h2>
-<p class="system-intro">课程的裁判板（<span lang="zh-Hans">裁判板</span>）返回比赛 SP 值。启用比赛停车规则时，读到零就停止驱动。</p>
+<p class="system-intro">Top Hat 是装在车顶的课程裁判板。它报零时，小车停止行驶。</p>
 <div aria-label="裁判板照片" class="art-spread hat-art">
 <figure class="guide-figure">
 <a href="media/photos/top-deck.jpg"><img alt="开发版本顶部团队 Top Hat 上亮着的红色光环和紧固件。" height="640" loading="lazy" src="hardware-guide/tophat-bench.jpg" width="800"/></a>
@@ -258,7 +258,7 @@
 </section>
 <section aria-labelledby="localization-title" class="system" id="localization">
 <h2 id="localization-title"><span id="vive">Vive 定位</span></h2>
-<p class="system-intro">两个灯塔接收器（<span lang="zh-Hans">双 Vive</span>）在场地上给 R6 定位并算出朝向，夹爪相机负责跟踪方块。</p>
+<p class="system-intro">车顶两个 Vive 接收器接收场边基站扫过来的光，由此得到小车的位置和朝向。</p>
 <figure class="guide-figure art-spread survey-art">
 <div class="survey-pair">
 <a aria-label="查看 22 个静止测量位姿" href="field.zh.html#survey"><img alt="四个角用于拟合。在 3.60 × 1.45 米的场地上，中心、H1 和 H2 提供留出位姿。" height="232" loading="lazy" src="hardware-guide/vive-field.svg" width="400"/></a>
@@ -301,7 +301,7 @@
 </section>
 <section aria-labelledby="beacon-title" class="system" id="beacon">
 <h2 id="beacon-title">红外信标</h2>
-<p class="system-intro">一个单独的接收器用来读场地的 25 Hz 和 662 Hz 红外信号。团队早先焊的接收器展示了调制光怎样变成数字脉冲。</p>
+<p class="system-intro">信标以 25 Hz 或 662 Hz 闪红外光，表示哪个篮子算分。车上的接收器分辨这两种频率。下面这块板是我们更早手焊的版本。</p>
 <div aria-label="Lab 4.2 的团队接收器硬件和电路" class="art-spread beacon-art">
 <figure class="guide-figure">
 <a href="hardware-guide/beacon-lab4-board.jpg"><img alt="焊好的 Lab 4.2 接收器装在早期车的木层板上，有黑色光电三极管、双运放和白色跳线。" height="720" loading="lazy" src="hardware-guide/beacon-lab4-board.jpg" width="880"/></a>

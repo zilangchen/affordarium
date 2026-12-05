@@ -17,7 +17,7 @@
 <script defer="" src="field.js?v=2f86b1f48d23"></script>
 <script defer="" src="field-ramp.js?v=8fe5b252f855"></script>
 <link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=0c697ee3a287" rel="stylesheet"/>
+<link href="site.css?v=c68d63bb13dc" rel="stylesheet"/>
 </head>
 <body class="atlas rail-fixed has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -32,7 +32,7 @@
 <a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
-<script defer="" src="navigation.js?v=f30ca94ab97d"></script>
+<script defer="" src="navigation.js?v=8d66beecbbd9"></script>
 <nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a aria-current="page" href="field.zh.html">场地与定位</a></div></nav>
 <aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#ramp-crossings">过坡道</a><a href="#survey">场地和 Vive 位姿</a><a href="#tof">测距记录</a><a href="#drawn-route">手绘路线</a><a href="#history">开发历史</a></nav></aside>
 <div class="rail-mobile"><details><summary>过坡道</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
@@ -47,7 +47,7 @@
 <noscript><p class="container">交互测量需要 JavaScript。原始场地文件和记录链接在下面。</p></noscript>
 <section aria-labelledby="crossing-title" class="container atlas-section" id="ramp-crossings">
 <div class="section-head"><div><h2 id="crossing-title">过坡道</h2><p class="measurement-date">11 月 30 日 · 手动驾驶，两个方向</p></div>
-<p>我们从场地两端各开过一次高台。选一次运行，查看它的轮速反馈，以及控制器在哪些时候有位置。路线用 Vive 信号在地面平面上重建，坡面上的坐标是近似值。</p></div>
+<p>我们从两头各开车过一次坡道。选一次运行，看它的轮速和它在哪些地方知道自己的位置。坡面上画出的路径只是近似。</p></div>
 <div class="crossing-wrap">
 <div aria-label="坡道记录" class="crossing-switch" role="group"><button aria-pressed="true" data-crossing="blue-to-red" type="button">蓝到红 · 33.17 秒</button><button aria-pressed="false" data-crossing="red-to-blue" type="button">红到蓝 · 23.99 秒</button></div>
 <svg aria-label="Overhead course with a reconstructed manual driving path. Gaps in the line are missing optical observations." id="crossing-map" role="img" viewbox="0 0 400 174"></svg>
@@ -79,7 +79,7 @@
 </section>
 <section aria-labelledby="field-title" class="container atlas-section" id="survey">
 <div class="section-head"><div><h2 id="field-title">场地和 Vive 位姿</h2><p class="measurement-date"><time datetime="2026-11-28">2026 年 11 月 28 日</time> · 静止实测标定</p></div>
-<p>队员在四个角、中心和两个卷尺量出的点测量了静止的车。16 个位姿用于拟合，另外 6 个位姿独立检验。</p></div>
+<p>我们把车停在量好的位置：四个角、中心和两个贴胶带的点。用 16 个位置拟合 Vive 定位，另外 6 个用来检验。最大误差不到 5 厘米。</p></div>
 <div class="atlas-controls">
 <label>测量点<select id="station"></select></label>
 <label>参考朝向<select id="heading"></select></label>
@@ -113,7 +113,7 @@
 </section>
 <section aria-labelledby="range-title" class="range-section" id="tof"><div class="container atlas-section">
 <div class="section-head"><div><h2 id="range-title">六个测距传感器</h2><p class="measurement-date"><time datetime="2026-11-29">2026 年 11 月 29 日</time> · 实测挡板扫过，车静止</p></div>
-<p>车停着不动，一块挡板从它的视野里移过。前、左、右三对传感器分开记录。每条曲线是一个传感器在它自己那次记录里的读数。</p></div>
+<p>车停着不动，我们在每对传感器前移动一块板，记录读数。每条曲线是一个传感器。</p></div>
 <div class="atlas-controls">
 <label>传感器<select id="range-role"></select></label>
 <label>显示的信号<select id="range-metric"><option value="distance">距离</option><option value="light">光学速率</option></select></label>
@@ -130,7 +130,7 @@
 </div></section>
 <section aria-labelledby="route-title" class="container atlas-section route-experiment" id="drawn-route">
 <div class="section-head"><div><h2 id="route-title">沿手绘路线走</h2><p class="measurement-date">2026 年 11 月 30 日 · C++ 主机仿真</p></div>
-<p>手机把驾驶者画的线变成交给 pilot 的路点。在这次平地测试里，仿真车用 12.94 秒经过五个路点，车身中心离指令路线始终不超过 11 毫米。</p></div>
+<p>在手机上画一条线，小车就沿着走。在这次平地仿真里，它 12.9 秒经过五个点，离线最远 11 毫米。</p></div>
 <figure class="route-figure">
 <svg aria-labelledby="route-plot-title route-plot-desc" role="img" viewbox="0 0 360 145">
 <title id="route-plot-title">Five-waypoint path on the competition field</title>

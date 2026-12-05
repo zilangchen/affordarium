@@ -8,7 +8,7 @@
 <title>机器人 · Affordarium</title>
 <link data-lang="en" href="robot.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="robot.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="data:," rel="icon"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="overview.css?v=293c27577519" rel="stylesheet"/><link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><link href="site.css?v=0c697ee3a287" rel="stylesheet"/>
+<link href="data:," rel="icon"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="overview.css?v=293c27577519" rel="stylesheet"/><link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><link href="site.css?v=c68d63bb13dc" rel="stylesheet"/>
 <script defer="" src="history.js?v=991576216a0b"></script><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
 </head>
 <body class="home robot-page has-subbar">
@@ -24,11 +24,10 @@
 <a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
-<script defer="" src="navigation.js?v=f30ca94ab97d"></script>
-<script defer="" src="navigation.js?v=f30ca94ab97d"></script>
+<script defer="" src="navigation.js?v=8d66beecbbd9"></script>
 <nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a aria-current="page" href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a></div></nav>
 <div class="rail-layout">
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#robot">R6 一览</a><a href="#systems">四个系统</a><a href="#history">设计历史</a></nav></aside>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#robot">R6 一览</a><a href="#systems">四个系统</a><a href="#parts">零件清单</a><a href="#history">设计历史</a></nav></aside>
 <div class="rail-mobile"><details><summary>R6 一览</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main class="rail-main" id="main">
 <header class="page-head" id="robot">
@@ -43,16 +42,21 @@
 </dl>
 </header>
 <section aria-labelledby="systems-title" class="chapter" id="systems">
-<div class="kicker">系统</div><div class="section-heading"><h2 id="systems-title">四个系统</h2><p>每个页面讲机器人的一部分，以及背后的测量。</p></div>
+<div class="kicker">系统</div><div class="section-heading"><h2 id="systems-title">四个系统</h2></div>
 <div class="atlas-grid">
-<a class="tile" href="fabrication.zh.html"><div class="tile-image"><img alt="v5 装配：黑色亚克力底盘，前面装着夹爪和相机。" height="1080" loading="lazy" src="vehicle-v5/assembly.jpg" width="1920"/></div><div class="tile-heading"><h3>设计与制作</h3><span>→</span></div><p>三层亚克力板、前置夹爪，以及上车用的 CAD 文件。</p></a>
+<a class="tile" href="fabrication.zh.html"><div class="tile-image"><img alt="小车正面：夹爪、相机板、黑色亚克力层板和麦克纳姆轮。" height="800" loading="lazy" src="media/photos/gallery/car-front.jpg" width="1200"/></div><div class="tile-heading"><h3>设计与制作</h3><span>→</span></div><p>三层亚克力板、前置夹爪，以及上车用的 CAD 文件。</p></a>
 <a class="tile" href="electronics.zh.html"><div class="tile-image"><img alt="车头的真实相机板和接线。" height="1440" loading="lazy" src="media/photos/camera-front.jpg" width="1920"/></div><div class="tile-heading"><h3>电子与控制</h3><span>→</span></div><p>两块板子、四个电机、各种传感器，以及它们之间怎么通信。</p></a>
-<a class="tile" href="vision.zh.html"><div class="tile-image"><img alt="夹爪相机拍下的六张完整图像。" height="502" loading="lazy" src="vision/field-selection.jpg" width="754"/></div><div class="tile-heading"><h3>机器视觉</h3><span>→</span></div><p>夹爪相机怎么把方块和场上其他东西分开。</p></a>
+<a class="tile" href="vision.zh.html"><div class="tile-image"><img alt="夹爪相机拍下的六张完整图像。" height="502" loading="lazy" src="vision/field-selection.jpg" width="754"/></div><div class="tile-heading"><h3>机器视觉</h3><span>→</span></div><p>夹爪摄像头怎么找方块：从简单的颜色规则到 Sophie V3。</p></a>
 <a class="tile" href="field.zh.html"><div class="tile-image field-pair"><img alt="车停在比赛场地上一个测量过的墙角旁。" height="1920" loading="lazy" src="media/photos/field-corner.jpg" width="1440"/><img alt="隔着场地看到的车，旁边是坡道和一块散落的方块。" height="1920" loading="lazy" src="media/photos/field-layout.jpg" width="1440"/></div><div class="tile-heading"><h3>场地与定位</h3><span>→</span></div><p>机器人怎么知道自己在哪，以及在真场地上准不准。</p></a>
 </div>
 </section>
+<section aria-labelledby="parts-title" class="chapter" id="parts">
+<div class="kicker">零件</div><div class="section-heading"><h2 id="parts-title">零件清单</h2></div>
+<table class="parts-table"><thead><tr><th scope="col">零件</th><th scope="col">数量</th><th scope="col">用途</th></tr></thead><tbody><tr><th scope="row">ESP32-S3 N16R8 主控板</th><td class="qty">1</td><td>整车的大脑：读传感器、驱动电机、决定去哪</td></tr><tr><th scope="row">ESP32S3-CAM 相机板</th><td class="qty">1</td><td>夹爪摄像头，运行 Sophie V3 方块识别模型</td></tr><tr><th scope="row">MG513 带编码器减速电机（30:1）</th><td class="qty">4</td><td>带动轮子，并记录转了多少</td></tr><tr><th scope="row">75 mm 麦克纳姆轮</th><td class="qty">4</td><td>让车能横着走、原地转</td></tr><tr><th scope="row">D24A 电机驱动（2 × TB6612FNG）、电池和充电器</th><td class="qty">1 套</td><td>给四个电机供电</td></tr><tr><th scope="row">ToF200C（VL53L0X）激光测距传感器</th><td class="qty">6</td><td>测墙和障碍：两个朝前，四个朝两侧</td></tr><tr><th scope="row">Vive 接收器</th><td class="qty">2</td><td>确定小车在场上的位置</td></tr><tr><th scope="row">LTR-4206E 光敏管加 TLV272 放大电路</th><td class="qty">1</td><td>读红外信标</td></tr><tr><th scope="row">MCP23017 IO 扩展模块</th><td class="qty">1</td><td>多出的引脚，用于电机方向和传感器开关</td></tr><tr><th scope="row">SG90 舵机</th><td class="qty">2</td><td>合上夹爪</td></tr><tr><th scope="row">MG996R 舵机</th><td class="qty">2</td><td>抬起夹爪，以及摆动侧面拨杆</td></tr><tr><th scope="row">Top Hat 裁判板</th><td class="qty">1</td><td>课程裁判系统的接口</td></tr><tr><th scope="row">1/8 英寸（3.175 mm）黑色亚克力</th><td class="qty">3 层</td><td>激光切割的底盘</td></tr></tbody></table>
+<p class="parts-note">成本只记录了一部分，所以不给总价。<a download="" href="evidence/bom.csv">下载带来源的完整清单（CSV）</a> · <a href="electronics.zh.html#i2c">接线方式</a></p>
+</section>
 <section aria-labelledby="history-title" class="chapter archive" id="history">
-<div class="kicker">早期版本</div><div class="section-heading"><h2 id="history-title">设计历史</h2><p>早期底盘、夹爪构想和车间照片。</p></div>
+<div class="kicker">早期版本</div><div class="section-heading"><h2 id="history-title">设计历史</h2></div>
 <div class="history-tree">
 <details id="archived-v4"><summary><span>机械设计 · v4</span><strong>早期整车装配</strong></summary><div class="history-body"><p>这个保存的配置隐藏了夹爪；概览页上的 v5 模型里有。</p><a href="fabrication.zh.html#package-v4">查看 v4 原生文件包 ↗</a><details class="cad-film"><summary>看中性外观的几何转台视频</summary><video aria-label="R6 v4 SolidWorks 转台视频" controls="" playsinline="" poster="media/r6-v4.jpg" preload="none"><source src="media/r6-v4.mp4" type="video/mp4"/></video></details></div></details>
 <details><summary><span>Lab 4 和早期 R6</span><strong>MDF 底盘和夹爪方案</strong></summary><div class="history-body"><p>原始的 MDF 切割图和夹指方案记录了机构是怎么演变过来的。</p><a href="fabrication.zh.html#history">历史图纸和切割文件 ↗</a></div></details>

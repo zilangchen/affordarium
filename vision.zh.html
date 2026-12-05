@@ -12,12 +12,12 @@
 <link href="data:," rel="icon"/>
 <link href="styles.css?v=72d7d4833965" rel="stylesheet"/>
 <link href="home.css?v=1be6276a9726" rel="stylesheet"/>
-<link href="vision.css?v=1e5d4a06a1ba" rel="stylesheet"/>
+<link href="vision.css?v=bb5dcfb36211" rel="stylesheet"/>
 <script defer="" src="vision/field-data.js?v=826d04f6020b"></script>
 <script defer="" src="vision-method/study-data.js?v=f427f2209b0c"></script>
 <script defer="" src="vision.js?v=1d5773048f42"></script>
 <link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=0c697ee3a287" rel="stylesheet"/>
+<link href="site.css?v=c68d63bb13dc" rel="stylesheet"/>
 </head>
 <body class="vision-page rail-fixed has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -32,16 +32,47 @@
 <a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
-<script defer="" src="navigation.js?v=f30ca94ab97d"></script>
+<script defer="" src="navigation.js?v=8d66beecbbd9"></script>
 <nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a aria-current="page" href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a></div></nav>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#explorer">场地图像</a><a href="#training">模型训练</a><a href="#model-check">FP32 和 INT8</a><a href="#camera-fit">相机几何</a><a href="#navigation-replay">导航回放</a><a href="#records">数据和开发</a></nav></aside>
-<div class="rail-mobile"><details><summary>场地图像</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#models">识别模型版本</a><a href="#explorer">相机视角</a><a href="#training">训练</a><a href="#model-check">模型压缩</a><a href="#camera-fit">从框到距离</a><a href="#navigation-replay">从相机到轮子</a><a href="#records">数据</a></nav></aside>
+<div class="rail-mobile"><details><summary>识别模型版本</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
 <header class="container page-head" id="top">
 <p class="page-kicker">机器人系统</p>
 <h1>机器视觉</h1>
-<p class="page-lead">从夹爪看过去，白色方块和白色信标很像。透过机器人的相机看看它的检测模型怎么分辨两者。</p>
+<p class="page-lead">夹爪中间的小摄像头负责找白色泡沫方块，识别模型直接在相机板上运行。它最早是一条简单的颜色规则，现在是训练出来的神经网络 Sophie V3。</p>
 </header>
+<section aria-labelledby="models-title" class="container vision-section models-section" id="models">
+<div class="page-kicker">识别模型版本</div>
+<div class="section-heading"><h2 id="models-title">方块识别是怎么一步步变好的</h2><p>两周里换了四个版本，每一版都修掉上一版的毛病。现在车上用的是 Sophie V3。</p></div>
+<ol class="model-steps">
+<li><p class="model-when">11 月下旬</p><h3>颜色规则</h3><p>数图里亮白色的像素。</p><p class="model-result">测试照片对了 <strong>11/15</strong>。会把白色信标当成方块。</p></li>
+<li><p class="model-when">11 月 28 日 – 12 月 1 日</p><h3>ESPDet-Pico</h3><p>乐鑫（Espressif）的小型神经网络，用我们方块的照片重新训练，再压缩到能放进相机板。</p><p class="model-result">测试照片对了 <strong>15/15</strong>，没有误框。</p></li>
+<li><p class="model-when">12 月 2 日</p><h3>SeanV2</h3><p>用 160 张实拍重新训练，这次加入了倾斜和被挡住一部分的方块。</p><p class="model-result">新照片对了 <strong>33/33</strong>（上一版 29 张）。倾斜方块 12/12。</p></li>
+<li class="model-now"><p class="model-when">12 月 4 日 · 现在车上</p><h3>Sophie V3</h3><p>一个网络干两件事：在地上找方块，以及抬起后确认方块真的在爪子里。它会被告知夹爪当前的姿势，所以知道自己看的是哪种画面。</p><p class="model-result">抬起后在 <strong>10/10</strong> 张照片里看到爪中的方块，SeanV2 只看到 1 张。</p></li>
+</ol>
+<div class="model-compare">
+<h3>SeanV2 和 Sophie V3 在同样 52 张实拍上的对比</h3>
+<table><thead><tr><th scope="col">测试</th><th scope="col">SeanV2</th><th scope="col">Sophie V3</th></tr></thead><tbody>
+<tr><th scope="row">找到地上的方块</th><td>34 / 34</td><td>34 / 34</td></tr>
+<tr><th scope="row">抬起后看到爪中的方块</th><td>1 / 10</td><td><strong>10 / 10</strong></td></tr>
+<tr><th scope="row">空爪被误判为夹着</th><td>0 / 8</td><td>0 / 8</td></tr>
+<tr><th scope="row">距离和尺量相差 5 厘米以内</th><td>5 / 6</td><td><strong>6 / 6</strong></td></tr>
+</tbody></table>
+<p class="table-note">带来的变化：小车现在每次抬起都会用摄像头确认，再开去篮子，不会再拿着空爪子跑过整个场地。</p>
+</div>
+<details class="more"><summary>更多细节</summary>
+<p>这 52 张是夹爪摄像头以前的实拍，在电脑上用和板子相同的整数模型和通信代码重放。板上运行速度和实地夹取成功率在车上另外测。</p>
+<table class="model-full"><caption>12 月 4 日测试的全部四个候选</caption><thead><tr><th scope="col">模型</th><th scope="col">找到地上方块 /34</th><th scope="col">看到爪中方块 /10</th><th scope="col">爪中方块框得准 /10</th><th scope="col">空爪误判为夹着 /8</th><th scope="col">尺量 5 厘米以内 /6</th></tr></thead><tbody>
+<tr><th scope="row">SeanV2</th><td>34</td><td>1</td><td>0</td><td>0</td><td>5（平均 3.20 厘米）</td></tr>
+<tr><th scope="row">双类姿势模型</th><td>23</td><td>8</td><td>6</td><td>0</td><td>2</td></tr>
+<tr><th scope="row">固定姿势对照</th><td>34</td><td>10</td><td>10</td><td>1</td><td>4</td></tr>
+<tr><th scope="row">Sophie V3</th><td>34</td><td>10</td><td>9</td><td>0</td><td>6（平均 2.07 厘米）</td></tr>
+</tbody></table>
+<p>Sophie V3 是相机板（ESP32-S3）上一个 502 kB 的 INT8 文件。主控板每次请求都附上夹爪姿势：地面找块或抬起确认。框和人工框重叠至少 70% 才算框得准。尺量照片上的相对距离误差，Sophie V3 是 3.9%，SeanV2 是 6.0%。SeanV2 也叫 Pico B2。双类姿势模型是两者之间的过渡版本。</p>
+<p>更早的几步：形状模板把颜色规则提高到测试照片 13/15。11 月 28 日第一版 ESPDet-Pico 是 14/15，11 月 30 日那版是 15/15。下面几节详细讲 ESPDet-Pico 这一阶段。</p>
+</details>
+</section>
 <section aria-labelledby="explorer-title" class="vision-bench" id="explorer">
 <div class="container bench-grid">
 <figure class="camera-view">
@@ -81,7 +112,7 @@
 </div>
 </section>
 <section aria-labelledby="training-title" class="container vision-section" id="training">
-<div class="section-heading"><h2 id="training-title">训练方块检测器</h2><p>ESPDet-Pico 起步于乐鑫的单类别检测器。团队用真实泡沫方块微调，再量化到 ESP32-S3 相机板上。</p></div>
+<div class="section-heading"><h2 id="training-title">ESPDet-Pico 是怎么训练的</h2><p>我们从乐鑫公开的一个小型检测模型开始，用我们泡沫方块的照片重新训练，再把参数存成 8 位整数，好放进相机板。</p></div>
 <div class="training-grid"><div>
 <h3>同一次摆放放在一起</h3><details class="more"><summary>更多细节</summary><p>一次摆放可能拍出几张几乎一样的图。12 月的数据集有 <strong>72 个摆放组、187 张不重复图像</strong>。</p></details>
 <div aria-label="拟合和量化用 54 组 146 张，冻结模型开发检查用 7 组 15 张，封存的历史图像 11 组 26 张" class="split-chart" role="img"><i></i><i></i><i></i></div>
@@ -94,7 +125,7 @@
 <table><caption>12 月 1 日开发回放</caption><thead><tr><th>检测器</th><th>正确帧数</th><th>摆放数¹</th></tr></thead><tbody><tr><th>原来的相机规则</th><td>11 / 15</td><td>5 / 7</td></tr><tr><th>形状模板</th><td>13 / 15</td><td>6 / 7</td></tr><tr><th>11 月 30 日 Pico · 主机 INT8</th><td>15 / 15</td><td>7 / 7</td></tr><tr><th>12 月 1 日 Pico · 主机 INT8</th><td>15 / 15</td><td>7 / 7</td></tr></tbody></table><p class="table-note">¹ 每个摆放取最早的一张。两个 INT8 模型都在 15 张图像里匹配了 16 块白色方块，没有多余的框。<a download="" href="vision/evidence/summary.json">全部九种方法</a></p></div>
 </section>
 <section aria-labelledby="backend-title" class="model-band" id="model-check"><div class="container vision-section">
-<div class="section-heading"><h2 id="backend-title">降到 8 位有什么变化？</h2><p>11 月 30 日这一帧里两个版本都找到了两块方块。量化让新检测器的右侧框偏了一点，刚好没过计分阈值。</p></div>
+<div class="section-heading"><h2 id="backend-title">压缩模型带来了什么变化</h2><p>把网络存成 8 位整数会让框稍微挪一点。在这张照片里，刚好挪到没过我们严格的重叠标准。</p></div>
 <div class="backend-bar"><label>11 月 30 日图像<select id="paired-exposure"></select></label><fieldset class="backend-options"><legend>在主机上运行</legend><div><label><input name="backend" type="radio" value="pytorch"/>PyTorch FP32</label><label><input name="backend" type="radio" value="onnx"/>ONNX FP32</label><label><input checked="" name="backend" type="radio" value="int8-sim"/>INT8</label></div></fieldset></div>
 <div class="paired-photos"><figure><div class="method-photo"><img alt="第 25156 张夹爪相机图像里的两块方块。" height="240" id="old-photo" loading="lazy" src="vision/frames/2026-11-30-25156.jpg" width="240"/><svg aria-hidden="true" id="old-drawing" viewbox="0 0 240 240"></svg></div><figcaption><strong>11 月 28 日模型</strong><span id="old-metric"></span></figcaption></figure>
 <figure><div class="method-photo"><img alt="11 月 30 日检测器看到的同样两块方块。" height="240" id="new-photo" loading="lazy" src="vision/frames/2026-11-30-25156.jpg" width="240"/><svg aria-hidden="true" id="new-drawing" viewbox="0 0 240 240"></svg></div><figcaption><strong>11 月 30 日模型</strong><span id="new-metric"></span></figcaption></figure></div>
@@ -102,30 +133,30 @@
 <details class="compact-fold"><summary>11 月 30 日开发得分和重叠度</summary><p>交并比（IoU）是两个框的重叠面积除以它们合起来的面积。在用于选检查点的 10 张开发图像上，11 月 28 日到 11 月 30 日的 FP32 从 8/10 升到 10/10，主机 INT8 从 10/10 变成 9/10。这些历史用途早于 12 月的数据划分，上面 15 张的 12 月开发检查用的是新的一批图像。</p><a href="#explorer" id="paired-gallery-link">在场地查看器里打开这张照片</a></details>
 </div></section>
 <section aria-labelledby="fit-title" class="container vision-section" id="camera-fit">
-<div class="section-heading"><h2 id="fit-title">从检测框到位置</h2><p>我们从车头量到地面上一块 50.8 毫米泡沫方块的中心。在 400 毫米处，它在图像里的宽度大约是 200 毫米处的一半。</p></div>
+<div class="section-heading"><h2 id="fit-title">从框到距离</h2><p>40 厘米外的方块看起来只有 20 厘米处的一半宽。我们用尺子量过，小车据此把图里的框换算成地上的位置。</p></div>
 <div class="fit-frames"><figure><div class="method-photo"><img alt="11 月 26 日标定照片，方块居中放在 200 毫米处。" height="240" loading="lazy" src="vision/frames/2026-11-26-29777.jpg" width="240"/><svg aria-hidden="true" viewbox="0 0 240 240"><rect class="review-box" height="109" width="106" x="70" y="104"></rect></svg></div><figcaption><strong>距车头 200 毫米</strong><span>106 × 109 像素</span></figcaption></figure>
 <figure><div class="method-photo"><img alt="同一相机和方块，在 400 毫米处。" height="240" loading="lazy" src="vision/frames/2026-11-26-25375.jpg" width="240"/><svg aria-hidden="true" viewbox="0 0 240 240"><rect class="review-box" height="53" width="52" x="104" y="82"></rect></svg></div><figcaption><strong>距车头 400 毫米</strong><span>52 × 53 像素</span></figcaption></figure></div>
 <details class="compact-fold fit-inspector"><summary>对比自由拟合相机和 v5 安装位置</summary><div class="fit-detail"><figure><div class="method-photo"><img alt="11 月 26 日实测方块。" height="240" id="fit-photo" src="vision/frames/2026-11-26-29777.jpg" width="240"/><svg aria-hidden="true" id="fit-drawing" viewbox="0 0 240 240"></svg></div><figcaption><span class="photo-legend"><i class="truth-key"></i>人工框</span><span class="photo-legend"><i class="detector-key"></i>投影角点</span></figcaption></figure>
 <div><label>公开的标定图像<select id="fit-exposure"></select></label><fieldset class="backend-options"><legend>相机模型</legend><div><label><input checked="" name="geometry" type="radio" value="cad"/>v5 安装位置</label><label><input name="geometry" type="radio" value="free"/>自由拟合</label></div></fieldset>
 <p aria-live="polite" id="fit-reading"></p><p>历史拟合用了五个摆放的 14 张图像。镜头位姿自由时，按夹爪水平假设得到焦距 392 像素、边缘均方根误差 1.95 像素。把镜头固定在 v5 CAD 安装位置，得到焦距 424 像素、夹爪向下倾 7.5°、边缘均方根误差 3.6 像素。叠加层使用模型公布的取整 CAD 参数。</p><p>这些残差衡量的是在拟合图像上的吻合程度。要在车上测地面距离，还需要可重复的夹爪角度、场地参考点和新的卷尺摆放。</p><div class="downloads"><a download="" href="vision-method/checkerboard.pdf">可打印的 20 毫米标靶</a><a href="fabrication.zh.html#assembly">查看安装位置</a></div></div></div></details>
-<div class="direction-block" id="orientation"><div><h3>哪边是左？</h3><p>下面两块方块实际上都在车的左边。11 月 26 日拍的图里，四张核对过左右的图都是反的。11 月 30 日的 14 张都在预期的一边。原始像素保持拍摄时的方向。</p></div><div class="direction-photos"><figure><img alt="在车左边的方块出现在旧图像的右边。" height="240" loading="lazy" src="vision/frames/2026-11-26-35646.jpg" width="240"/><figcaption>11 月 26 日 · 前方 285 毫米，左侧 50 毫米</figcaption></figure><figure><img alt="在车左边的方块出现在 11 月 30 日图像的左边。" height="240" loading="lazy" src="vision/frames/2026-11-30-7689.jpg" width="240"/><figcaption>11 月 30 日 · 前方 400 毫米，左侧 50 毫米</figcaption></figure></div></div>
+<div class="direction-block" id="orientation"><div><h3>哪边是左？</h3><p>下面两个方块都在车的左边。11 月 26 日的照片是镜像的，方块显示在右边。从 11 月 30 日起，检查过的照片方向都对了。</p></div><div class="direction-photos"><figure><img alt="在车左边的方块出现在旧图像的右边。" height="240" loading="lazy" src="vision/frames/2026-11-26-35646.jpg" width="240"/><figcaption>11 月 26 日 · 前方 285 毫米，左侧 50 毫米</figcaption></figure><figure><img alt="在车左边的方块出现在 11 月 30 日图像的左边。" height="240" loading="lazy" src="vision/frames/2026-11-30-7689.jpg" width="240"/><figcaption>11 月 30 日 · 前方 400 毫米，左侧 50 毫米</figcaption></figure></div></div>
 <details class="compact-fold"><summary>有争议的标签和 53 毫米的距离差</summary><p>11 月 28 日，320 到 450 毫米处 15 张可靠的偏心图像都和车的左右一致。四张 285 毫米的标签和图像以及背景证据冲突。它们的图像标注仍可用，但带符号的左右测量还没定论。</p><p>11 月 30 日第 19176 帧，卷尺读数是前方 330 毫米、左侧 35 毫米。把它的人工框送进两种离线计算，分别得到前方 353 毫米、左侧 40 毫米，和前方 406 毫米、右侧 31 毫米。相机在这张图上记录了零个目标。大约 53 毫米的前向差在 40 次框计算里一直存在。镜头和车身的基准、方块正面和中心，都需要统一的实物参考。</p><p>在 12 月的检查里，对十块用卷尺量过的单块方块套用一个冻结的历史比例，新的主机 INT8 检测器的平均绝对误差是前向 11.1 毫米、横向 3.4 毫米。拍摄位姿还需要在实车上对上。<a download="" href="vision/evidence/ruler-summary.json">下载卷尺对比</a></p></details>
 </section>
 <section class="pipeline-band"><div class="container vision-section">
-<div class="section-heading"><h2 id="perception-title">什么会进入导航？</h2><p>像素、目标数据包和距离估计是不同的阶段。手机可能显示了一个候选，而控制器并没有可以用来驾驶的新目标。</p></div>
-<ol class="sensor-path"><li><h3>曝光</h3><p>Camera2 采集 RGB565 像素。图像编号对应图像、审核过的标注和检测器输出。</p></li><li><h3>发送检测框</h3><p>一个有效、不贴边的框以中心和尺寸的形式通过 I²C 发送。在主机计时测试里，通用接收端接受了总时长 250 毫秒的数据包，拒绝了 251 毫秒的。场地 pilot 要求时长低于 250 毫秒。</p></li><li><h3>驱动小车</h3><p>导航把合格的观测变成相对车身的目标。看 MuJoCo 里的 pilot 用它自己同步的相机接近、合爪、抬起。</p><a href="simulation.zh.html#pickup">看仿真夹取</a></li></ol>
+<div class="section-heading"><h2 id="perception-title">从相机到轮子</h2><p>相机板找到方块，把框发给主控板，主控板把它换算成目标并开过去。</p></div>
+<ol class="sensor-path"><li><h3>拍照</h3><p>相机拍一张 240 × 240 的小图，并在上面运行识别模型。</p></li><li><h3>发送检测框</h3><p>它通过一根短线把方块的位置和大小发给主控板。超过四分之一秒的框会被丢掉。</p></li><li><h3>驱动小车</h3><p>主控板把框换算成地上的位置，把爪子开过去。</p><a href="simulation.zh.html#pickup">看仿真夹取</a></li></ol>
 <div class="results-line" id="navigation-replay">
-<div><h3>导航把方块放在正确的一边了吗？</h3><p>两个 INT8 模型都认出了全部 15 张留出的开发图像。我们在笔记本上把它们的框送进相机发送端和控制器接收端。用固件默认标定时，两个模型在全部八张偏心图像上算出的方向都是反的。照片标定在八张上都给出了正确的一边。</p></div>
+<div><h3>小车瞄的方向对吗？</h3><p>用最初的默认设置时，偏到一侧的方块全都算到了另一侧。改用按尺量照片拟合的设置后，八个全对。</p></div>
 <table><caption>预测左右和卷尺一致 · 主机数据包回放</caption><thead><tr><th scope="col">标定</th><th scope="col">11 月 30 日 Pico</th><th scope="col">12 月 1 日 Pico</th></tr></thead><tbody><tr><th scope="row">固件默认</th><td>0 / 8</td><td>0 / 8</td></tr><tr><th scope="row">照片标定</th><td>8 / 8</td><td>8 / 8</td></tr></tbody></table>
 </div>
 <details class="compact-fold"><summary>跟着同一张图像走过 12 字节的目标数据包</summary><p>在第 28895 张图像里，卷尺量得方块在前方 250 毫米、左侧 25 毫米。控制器解码整数框后，照片标定用 11 月模型估计为前方 245 毫米、左侧 22 毫米，用 12 月模型估计为前方 271 毫米、左侧 25 毫米。新模型的框更矮，所以估计距离更远。</p>
 <p>在同样十张实测单块图像上，照片标定的平均绝对前向误差 11 月模型是 5.35 毫米，12 月模型是 11.82 毫米。这些目标用的是模拟的 100 毫秒数据时长。250 和 500 毫米的实测摆放在旧标定 330 到 438 毫米的验证范围之外。把标定对上车上实际装的相机，以及在行驶中测数据包时长，仍需要上场检查。</p>
 <div class="downloads"><a href="vision.zh.html?frame=2026-12-01-28895#explorer">查看第 28895 张图像</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/bf54737e7fc37039ab52d89cdbfd4365662b746b/results/sim-loop/2026-12-01-pico-navigation/evening.md">配对实验 · 团队源码</a></div>
 </details>
-<details class="compact-fold" id="deployment"><summary id="deploy-title">哪些已经在硬件上跑过？</summary><p>照片和记录下来的场地规则来自机器人。冻结的 12 月 FP32、ONNX 和 INT8 对比在主机上运行。S3 模型文件已经可以做静止台架对比。板上推理帧率、手机显示帧率、实时 I²C 帧时长、独立的场地表现和实车自主夹取都还没有测。</p><p>下一次独立评估需要在模型冻结后采集 20 个完整的单块摆放和 20 个干扰物或无法测量的摆放。<a href="electronics.zh.html#boards">电路板和接线</a> · <a href="docs.zh.html">采集和部署指南</a></p></details>
+<details class="compact-fold" id="deployment"><summary id="deploy-title">截至 12 月 1 日在硬件上跑过什么</summary><p>照片和记录下来的场地规则来自机器人。冻结的 12 月 FP32、ONNX 和 INT8 对比在主机上运行。S3 模型文件已经可以做静止台架对比。板上推理帧率、手机显示帧率、实时 I²C 帧时长、独立的场地表现和实车自主夹取都还没有测。</p><p>下一次独立评估需要在模型冻结后采集 20 个完整的单块摆放和 20 个干扰物或无法测量的摆放。<a href="electronics.zh.html#boards">电路板和接线</a> · <a href="docs.zh.html">采集和部署指南</a></p></details>
 </div></section>
 <section class="container vision-section" id="records">
-<div class="section-heading"><h2 id="records-title">数据和开发</h2><p>这里可以查看和下载 113 张照片。12 月 1 日白天另有 48 张图像，在团队发布里有审核过的标签和检测坐标。这两批的原始像素不在本页展示范围内。</p></div>
+<div class="section-heading"><h2 id="records-title">照片和数据</h2><p>这里可以查看和下载 113 张夹爪摄像头照片。更多带标注的数据在团队仓库里。</p></div>
 <details class="compact-fold"><summary>查看 48 条坐标记录</summary><div class="record-inspector"><label>白天图像<select id="record-exposure"></select></label><p id="record-summary"></p><pre aria-live="polite" id="record-boxes"></pre></div></details>
 <div class="record-links"><a download="" href="vision/evidence/field-atlas.json">下载图像索引和预测</a><a download="" href="vision/evidence/pico-dec01-models.zip">下载 12 月模型</a><a href="development.zh.html#build-journal">阅读开发日志</a></div>
 <details class="compact-fold"><summary>固定版本的团队源码</summary><p>这些工程记录需要团队仓库权限。场地图像、规则对比和方向记录已合进 <a href="https://github.com/zilangchen/MEAM5100-final/tree/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/evidence/camera">12 月 1 日主分支快照</a>。模型实验在下面单独固定版本。</p><ul><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/da81ae0eb8a26b3ac66f4e87c666b3df22d28785/docs/reports/r6-white-cube-field-detector.md">12 月场地图像、标签和规则回放</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/0a017094918f073bf18401c31a1072d66a56e065/docs/integration/evidence/r6-pico-evening-20261201/README.md">12 月 Pico 训练、权重和留出开发回放</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/d7c74f21fe9e717d46027c1731fcb819800be293/docs/integration/evidence/r6-pico-combined-20261130/README.md">11 月 30 日两个模型对比</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/49a755ce95da6709c7948b1df7fded89e140844f/docs/evidence/camera/r6-field-interop/orientation.md">车的左右测量和相机方向</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/tools/sim/mujoco3d/cad/fit_camera_cad.py">按 v5 CAD 安装位置拟合镜头</a></li></ul></details>

@@ -61,5 +61,29 @@
     "sourceSha256": "333f68ff855e369b3e9b753a8fb51cd57a776a1c5976e4d4d16b646bf0e5edcb",
     "sha256": "b088835b8f8f13df4f5a7aa9ce6a9f4efcf9c5dd33f1e07f4a844062826ace92",
     "caption": "The vehicle and a loose cube inside the marked field."
+  },
+  "gallery/car-and-cube.jpg": {
+    "source": "IMG_1674.HEIC",
+    "sourceSha256": "1223a3ee23152cf01ee32ccd968fb18efa3900355e43ee1c2382467eaa033222",
+    "sha256": "0d132488b8c02e2293e840b3a50b4a965f72bc6f2ab818943f10ad1282685aaa",
+    "caption": "The car in a start corner with a white cube in front of its jaws. Cropped."
+  },
+  "gallery/car-at-baskets.jpg": {
+    "source": "IMG_1329.HEIC",
+    "sourceSha256": "7b0153d225777cf6c2183b4306ba447c4faf04eaa2e2d0a3212859ff34f5809e",
+    "sha256": "6c674175c29e55262f409ed550427abe18ea7fc622f1a2617723b025b37a44bf",
+    "caption": "The car on the field below the red and blue baskets beside the ramp. Cropped."
+  },
+  "gallery/car-on-field.jpg": {
+    "source": "IMG_1331.HEIC",
+    "sourceSha256": "01e1c06d2e5b5e3c1c11ed3d1bf8fd72cbd1c885bea6c79d87feef098b3b41f6",
+    "sha256": "ef50bb482bede62cad8e43df1544d1ca12eb6c748665bf3ff4eb72b5c28d1498",
+    "caption": "The car on the course field, with a Vive base-station stand on the left. Cropped."
+  },
+  "gallery/car-front.jpg": {
+    "source": "IMG_1646.jpg",
+    "sourceSha256": "179d4950068fff5503c5dbc6317d3ed159f678d0a526111b6efdfca5e7fb7d48",
+    "sha256": "b1e540ae4ff2f20d48e38045b92d2e8955c5756b3367cf4b8c0803e50f7dd19f",
+    "caption": "The finished car from the front: jaws, camera board, decks and mecanum wheels. Cropped."
   }
 }

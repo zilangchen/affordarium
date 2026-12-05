@@ -21,3 +21,7 @@ python3 i18n/check_sync.py --install
 ```
 
 Text that should stay as it is in Chinese (file names, register addresses, pin names) goes into `zh.json` with the English text as its translation, so it no longer counts as missing.
+
+## Site search
+
+`search/build_index.py` builds `search/index.en.json` and `search/index.zh.json` from the pages (one entry per heading). `check_sync.py` rebuilds them, so stage the two files with any page change. The search box itself is in `navigation.js`.

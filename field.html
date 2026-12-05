@@ -16,7 +16,7 @@
   <script defer src="field.js?v=2f86b1f48d23"></script>
   <script defer src="field-ramp.js?v=8fe5b252f855"></script>
 <link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
-  <link rel="stylesheet" href="site.css?v=0c697ee3a287">
+  <link rel="stylesheet" href="site.css?v=c68d63bb13dc">
 </head>
 <body class="atlas rail-fixed has-subbar">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,7 +31,7 @@
     <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
-<script defer src="navigation.js?v=f30ca94ab97d"></script>
+<script defer src="navigation.js?v=8d66beecbbd9"></script>
 <nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html">R6 at a glance</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html" aria-current="page">Field and localization</a></div></nav>
 <aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#ramp-crossings">Across the ramp</a><a href="#survey">Field and Vive poses</a><a href="#tof">Range recordings</a><a href="#drawn-route">Drawn route</a><a href="#history">Development history</a></nav></aside>
 <div class="rail-mobile"><details><summary>Across the ramp</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
@@ -48,7 +48,7 @@
 
     <section id="ramp-crossings" class="container atlas-section" aria-labelledby="crossing-title">
       <div class="section-head"><div><h2 id="crossing-title">Across the ramp</h2><p class="measurement-date">30 November · Manual driving, two directions</p></div>
-        <p>We drove across the raised deck from each end of the course. Choose a run to follow its wheel feedback and see where the controller had a position fix. The path uses a floor-plane reconstruction of the Vive signals. Its coordinates on the slope are approximate.</p></div>
+        <p>We drove the car across the ramp from each end. Pick a run to follow its wheel speeds and see where it knew its position. On the slope the drawn path is only approximate.</p></div>
       <div class="crossing-wrap">
         <div class="crossing-switch" role="group" aria-label="Ramp recording"><button type="button" data-crossing="blue-to-red" aria-pressed="true">Blue to red · 33.17 s</button><button type="button" data-crossing="red-to-blue" aria-pressed="false">Red to blue · 23.99 s</button></div>
         <svg id="crossing-map" viewBox="0 0 400 174" role="img" aria-label="Overhead course with a reconstructed manual driving path. Gaps in the line are missing optical observations."></svg>
@@ -81,7 +81,7 @@
 
     <section id="survey" class="container atlas-section" aria-labelledby="field-title">
       <div class="section-head"><div><h2 id="field-title">Field and Vive poses</h2><p class="measurement-date"><time datetime="2026-11-28">28 November 2026</time> · Measured stationary calibration</p></div>
-        <p>The team surveyed the stationary robot at four corners, the center and two tape-measured points. Sixteen poses supplied the fit. Six poses tested it independently.</p></div>
+        <p>We parked the robot at measured spots: the four corners, the center and two taped points. Sixteen spots set up the Vive position fit and six more checked it. The worst error was under 5 cm.</p></div>
       <div class="atlas-controls">
         <label>Survey station<select id="station"></select></label>
         <label>Reference heading<select id="heading"></select></label>
@@ -116,7 +116,7 @@
 
     <section class="range-section" id="tof" aria-labelledby="range-title"><div class="container atlas-section">
       <div class="section-head"><div><h2 id="range-title">Six range sensors</h2><p class="measurement-date"><time datetime="2026-11-29">29 November 2026</time> · Measured board sweep, robot parked</p></div>
-        <p>The robot remained parked while a board moved through its field of view. The front, left and right pairs were recorded in separate runs. Each curve follows one sensor through its own run.</p></div>
+        <p>With the robot parked, we moved a board in front of each pair of sensors and recorded what they read. Each curve is one sensor.</p></div>
       <div class="atlas-controls">
         <label>Sensor<select id="range-role"></select></label>
         <label>Plotted signal<select id="range-metric"><option value="distance">Distance</option><option value="light">Optical rates</option></select></label>
@@ -133,7 +133,7 @@
     </div></section>
     <section id="drawn-route" class="container atlas-section route-experiment" aria-labelledby="route-title">
       <div class="section-head"><div><h2 id="route-title">Follow a drawn route</h2><p class="measurement-date">30 November 2026 · C++ host simulation</p></div>
-        <p>The phone turns the driver's stroke into waypoints for the pilot. In this level-floor test the simulated car passed five waypoints in 12.94 seconds. Its center stayed within 11 mm of the commanded line.</p></div>
+        <p>Draw a line on the phone and the car follows it. In this simulated test on a flat floor it passed five points in 12.9 s and stayed within 11 mm of the line.</p></div>
       <figure class="route-figure">
         <svg viewBox="0 0 360 145" role="img" aria-labelledby="route-plot-title route-plot-desc">
           <title id="route-plot-title">Five-waypoint path on the competition field</title>
