@@ -4,7 +4,7 @@
   <meta name="theme-color" content="#f7f7f1">
   <meta name="description" content="Watch a camera-guided pickup, a full ramp lap and a beacon-guided basket delivery in MuJoCo. Explore the trajectories, tests and scoring data behind each run.">
   <title>Simulation results · Affordarium</title><link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=dc0c61e9a148"><link rel="stylesheet" href="simulation-results.css?v=b15ac1ff1d37">
+  <link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=dc0c61e9a148"><link rel="stylesheet" href="simulation-results.css?v=e9a1994284ed">
   <script defer src="pilot-player.js?v=28c5bd17f553"></script><script defer src="simulation-results.js?v=d3af688a5e31"></script>
 </head><body class="results-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
@@ -29,7 +29,7 @@
     <div><a class="results-back" href="index.html#simulation">Affordarium / R6</a><h1>Simulation results</h1></div>
     <p>Follow a cube from the gripper camera into the jaws. Then take a lap around the field and watch a preloaded cube fall into the high basket. Each film follows a separate scored MuJoCo run.</p>
   </header>
-  <nav class="results-sections" aria-label="Simulation chapters"><a href="#pickup">Visual pickup</a><a href="#field-tasks">Field films</a><a href="#lap-iterations">Lap iterations</a><a href="#cube-iterations">Cube iterations</a><a href="#task-iterations">Beacon and points</a><a href="#match-iterations">Full match</a><a href="#corner-iterations">Corner pail</a><a href="#scores">All 840 runs</a><a href="#ramp-study">Ramp experiments</a><a href="#grip-check">Grip experiments</a></nav>
+  <nav class="results-sections" aria-label="Simulation chapters"><a href="#pickup">Visual pickup</a><a href="#field-tasks">Field films</a><a href="#lap-iterations">Lap iterations</a><a href="#cube-iterations">Cube iterations</a><a href="#task-iterations">Beacon and points</a><a href="#match-iterations">Full match</a><a href="#corner-iterations">Corner pail</a><a href="#on-car">On the car</a><a href="#scores">All 840 runs</a><a href="#ramp-study">Ramp experiments</a><a href="#grip-check">Grip experiments</a></nav>
   <section id="pickup" aria-labelledby="pickup-heading">
     <h2 id="pickup-heading" class="result-subhead">One autonomous pickup</h2>
     <figure class="pilot-player" id="pilot-player" data-view="both">
@@ -354,6 +354,32 @@
         </li>
       </ol>
     </details>
+  </section>
+  <section id="on-car" class="results-section" aria-labelledby="on-car-heading">
+    <div class="result-heading"><h2 id="on-car-heading">First runs on the real car</h2><p>On the evening of 4 December the car ran the autonomous tasks on the real field from the match page. Everything here comes from the logs the car keeps for itself, so it can be set against the simulation above.</p></div>
+    <div class="iteration-notes on-car-log">
+      <div>
+        <table class="geometry-table"><caption>Autonomous attempts with a log, 4 December, 7:27 to 8:27 pm Eastern</caption><thead><tr><th scope="col">Task</th><th scope="col">Attempts</th><th scope="col">Car reported finished</th><th scope="col">Other endings</th></tr></thead><tbody>
+          <tr><th scope="row">Lap</th><td>4</td><td>1 (62.7 s)</td><td>2 stopped by hand, 1 link lost at 29 s</td></tr>
+          <tr><th scope="row">Read the beacon</th><td>4</td><td>3 (9.8 to 49.8 s)</td><td>1 link lost at 1 s</td></tr>
+          <tr><th scope="row">High basket</th><td>3</td><td>2 (20.2 s, 32.4 s)</td><td>1 link lost at 1 s</td></tr>
+          <tr><th scope="row">Low basket</th><td>1</td><td>0</td><td>stopped by hand at 101.8 s</td></tr>
+          <tr><th scope="row">Three cubes</th><td>1</td><td>0</td><td>control stalled at 51.5 s</td></tr>
+        </tbody></table>
+        <p>“Finished” means the controller ended the task normally. The logs do not record whether a cube landed in a basket. “Link lost” means the car stopped itself after it stopped hearing from the page. Logs for nine more lap runs did not download and are not counted.</p>
+      </div>
+    </div>
+    <article class="iteration-feature" id="on-car-2026-12-04-low">
+      <header class="iteration-head"><div><p><time datetime="2026-12-04">4 December 2026</time> · Real car · on-board pose estimate</p><h3>Low basket: the path the car thought it drove</h3></div><span class="iteration-status">Stopped by hand</span></header>
+      <figure class="on-car-path"><img src="simulation-results/on-car/2026-12-04/low-goal-path.svg" width="964" height="405" alt="Top-down field with the car's path from the west end to the east end wall, then a tangle of short moves at the wall. Solid where the car had a pose, dashed where it had none."></figure>
+      <div class="iteration-notes">
+        <div>
+          <p>Carrying its preloaded cube, the car reached the east end wall in about 11 s, close to the 13.6 s the simulation takes. It then kept adjusting at the wall without finishing the drop, until it was stopped at 101.8 s. Only the first 46 s of the log downloaded.</p>
+          <p>The car had a pose for 66% of those 46 s. Its Vive fix dropped out for 12 s at the wall, which the simulation does not reproduce. Dashed lines join the points on either side of each gap.</p>
+          <div class="result-links"><a href="simulation-results/on-car/2026-12-04/low-goal-track.json" download>20 Hz track ↓</a></div>
+        </div>
+      </div>
+    </article>
   </section>
   <section id="scores" class="results-section" aria-labelledby="scores-heading">
     <div class="result-heading"><h2 id="scores-heading">How often did it work?</h2><p>The December 1 pilot completed <strong>625 of 840</strong> simulated trials. The main-branch baseline completed <strong>186</strong> on the same task and seed grid. Select a cell to inspect its 24 runs.</p></div>
