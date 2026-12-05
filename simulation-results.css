@@ -188,3 +188,29 @@
   .pilot-views button {padding:4px 8px;}.pilot-transport output {font-size:.69rem;}
   #matrix-table table {border-spacing:2px;}#matrix-table th {font-size:.75rem;}#matrix-table button {font-size:.87rem;}
 }
+.task-kicker {font:600 .72rem/1.3 "SFMono-Regular",Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#2b584a;margin:0 0 8px;}
+.task-overview {border-top:0;margin-top:clamp(8px,2vw,24px);padding-top:0;}
+.task-grid {list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px;}
+.task-card a {display:flex;flex-direction:column;height:100%;border:1px solid var(--rule);border-radius:9px;overflow:hidden;background:#fbfbf7;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s;}
+.task-card a:hover,.task-card a:focus-visible {border-color:#2b584a;box-shadow:0 6px 16px #193c3018;transform:translateY(-2px);}
+.task-card img {display:block;width:100%;height:auto;aspect-ratio:7/3;object-fit:cover;background:#cfd8cf;}
+.task-card-body {display:grid;gap:6px;padding:11px 13px 14px;align-content:start;}
+.task-num {font:600 .66rem/1.2 "SFMono-Regular",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#2b584a;}
+.task-title {font-size:1.02rem;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:#172e30;}
+.task-card .iteration-status {justify-self:start;}
+.task-card-car .task-card-art {display:block;aspect-ratio:7/3;background:#f1efe6 url("simulation-results/on-car/2026-12-04/low-goal-path.svg") center/94% no-repeat;border-bottom:1px solid var(--rule);}
+.archive>.result-heading {margin-bottom:14px;}
+.archive-study {border-top:1px solid var(--rule);}
+.archive-study:last-child {border-bottom:1px solid var(--rule);}
+.archive-study>summary {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:16px 4px;cursor:pointer;list-style:none;}
+.archive-study>summary::-webkit-details-marker {display:none;}
+.archive-study>summary::before {content:"+";font:700 1.1rem/1 "SFMono-Regular",Consolas,monospace;color:#2b584a;width:1ch;}
+.archive-study[open]>summary::before {content:"−";}
+.archive-title {font-size:1.15rem;font-weight:700;color:#172e30;}
+.archive-sub {font-size:.86rem;color:var(--quiet);}
+.archive-study>section {margin-top:0;padding-top:4px;border-top:0;padding-bottom:28px;}
+.archive-study h2 {font-size:clamp(1.6rem,2.6vw,2.4rem);}
+.task-overview .result-heading {align-items:end;}
+.task-overview h2 {font-size:clamp(1.6rem,2.6vw,2.5rem);}
+.task-section .result-heading {align-items:end;}
+.archive-study>section>h2,.archive-study>section>.result-heading h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
