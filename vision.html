@@ -16,33 +16,31 @@
   <script defer src="vision-method/study-data.js?v=f427f2209b0c"></script>
   <script defer src="vision.js?v=1d5773048f42"></script>
 <link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
+  <link rel="stylesheet" href="site.css?v=2e1bae8e2d29">
 </head>
-<body class="vision-page rail-fixed">
+<body class="vision-page rail-fixed has-subbar">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="sitebar project-nav"><div class="wrap bar-inner">
   <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
   <nav class="main-links" aria-label="Project navigation">
-    <a href="index.html">Overview</a>
-    <details class="robot-nav"><summary>Robot systems</summary><div>
-      <a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a>
-      <a href="vision.html" aria-current="page">Machine vision</a><a href="field.html">Field and localization</a>
-    </div></details>
-    <a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
   <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="vision.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="vision.zh.html">中文</a></div>
   <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html">Overview</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html" aria-current="page">Machine vision</a><a href="field.html">Field and localization</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
 <script defer src="navigation.js?v=f30ca94ab97d"></script>
+<nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html">R6 at a glance</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html" aria-current="page">Machine vision</a><a href="field.html">Field and localization</a></div></nav>
 <aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#explorer">Field images</a><a href="#training">Model training</a><a href="#model-check">FP32 and INT8</a><a href="#camera-fit">Camera geometry</a><a href="#navigation-replay">Navigation replay</a><a href="#records">Data and development</a></nav></aside>
 <div class="rail-mobile"><details><summary>Field images</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 
   <main id="main">
-    <header class="container vision-intro">
-      <div><h1>Machine vision</h1><nav class="vision-nav" aria-label="On this page"><a href="#explorer">Field images</a><a href="#training">Model training</a><a href="#model-check">FP32 &amp; INT8</a><a href="#camera-fit">Camera geometry</a><a href="#navigation-replay">Navigation replay</a><a href="#records">Data</a></nav></div>
-      <p>A white cube and a white beacon can look alike from the gripper. Look through the robot’s camera, switch detectors, and follow a measurement from the image to the wheels.</p>
+    <header class="container page-head" id="top">
+      <p class="page-kicker">Robot system</p>
+      <h1>Machine vision</h1>
+      <p class="page-lead">From the gripper, a white cube and a white beacon look much alike. Look through the robot’s camera and see how its detector tells them apart.</p>
     </header>
     <section id="explorer" class="vision-bench" aria-labelledby="explorer-title">
       <div class="container bench-grid">
@@ -85,14 +83,14 @@
     <section class="container vision-section" id="training" aria-labelledby="training-title">
       <div class="section-heading"><h2 id="training-title">Training the cube detector</h2><p>ESPDet-Pico started with Espressif’s single-class detector. The team fine-tuned it on real foam cubes, then quantized it for the ESP32-S3 camera board.</p></div>
       <div class="training-grid"><div>
-        <h3>Keep each placement together</h3><p>One placement can produce several near-identical shutters. The December collection contains <strong>187 unique exposures across 72 placement groups</strong>.</p>
+        <h3>Keep each placement together</h3><details class="more"><summary>More detail</summary><p>One placement can produce several near-identical shutters. The December collection contains <strong>187 unique exposures across 72 placement groups</strong>.</p></details>
         <div class="split-chart" role="img" aria-label="146 fit and quantization exposures from 54 groups, 15 frozen-model development exposures from seven groups, 26 sealed historical exposures from eleven groups"><i></i><i></i><i></i></div>
         <dl class="split-list"><div><dt><i></i>Fit and quantization</dt><dd>146 images · 54 groups</dd></div><div><dt><i></i>Development check</dt><dd>15 images · 7 groups</dd></div><div><dt><i></i>Historical sealed set</dt><dd>26 images · 11 groups</dd></div></dl>
       </div><div>
-        <h3>What changed in training?</h3><p>Each 240 × 240 exposure becomes a 224 × 224 RGB input. Three grouped folds compared geometry and lighting, measured camera noise, and extra blur. Geometry, light and noise won the prespecified comparison.</p>
+        <h3>What changed in training?</h3><details class="more"><summary>More detail</summary><p>Each 240 × 240 exposure becomes a 224 × 224 RGB input. Three grouped folds compared geometry and lighting, measured camera noise, and extra blur. Geometry, light and noise won the prespecified comparison.</p></details>
         <details class="compact-fold"><summary>Training, quantization and exported weights</summary><p>Each fold calibrated INT8 only on its unaugmented fitting images. The selected fold checkpoints were at epochs 28, 35 and 14. The final network trained for their median of 28 epochs on all 146 fitting images. The ESP32-S3 INT8 model occupies 501,520 bytes.</p><p>The model was initialized from Espressif’s single-class cat detector. The 15 development exposures were opened after the policy, weights and thresholds were frozen. The 26 historical test exposures remained sealed for this experiment.</p><p class="downloads"><a href="vision/evidence/pico-dec01-models.zip" download>Download weights, ONNX and S3 model</a><a href="vision/evidence/freeze.json" download>Freeze record</a><a href="https://github.com/espressif/esp-detection/tree/28de5902a357d99dd9a5db0f52905255641c5a78">Upstream ESPDet-Pico</a></p></details>
       </div></div>
-      <div class="results-line" id="results-title"><div><h3>What did the frozen models see?</h3><p>Each trial uses the same hand-labeled exposure. A correct frame requires every cube to match once at overlap ≥ 0.70, with zero extra boxes. The negative example in this set is a green object at one placement. In a separate fitting group with a white cube beside the beacon, the recorded rule matched 0/6 frames and the shape template matched 6/6.</p></div>
+      <div class="results-line" id="results-title"><div><h3>What did the frozen models see?</h3><details class="more"><summary>More detail</summary><p>Each trial uses the same hand-labeled exposure. A correct frame requires every cube to match once at overlap ≥ 0.70, with zero extra boxes. The negative example in this set is a green object at one placement. In a separate fitting group with a white cube beside the beacon, the recorded rule matched 0/6 frames and the shape template matched 6/6.</p></details></div>
         <table><caption>December 1 development replay</caption><thead><tr><th>Detector</th><th>Correct frames</th><th>Placements¹</th></tr></thead><tbody><tr><th>Recorded camera rule</th><td>11 / 15</td><td>5 / 7</td></tr><tr><th>Shape template</th><td>13 / 15</td><td>6 / 7</td></tr><tr><th>Nov 30 Pico · host INT8</th><td>15 / 15</td><td>7 / 7</td></tr><tr><th>Dec 1 Pico · host INT8</th><td>15 / 15</td><td>7 / 7</td></tr></tbody></table><p class="table-note">¹ Earliest exposure per placement. Each INT8 model matched 16 white cubes across the 15 images and produced zero extra boxes. <a href="vision/evidence/summary.json" download>All nine methods</a></p></div>
     </section>
     <section id="model-check" class="model-band" aria-labelledby="backend-title"><div class="container vision-section">

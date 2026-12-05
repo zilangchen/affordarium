@@ -5,27 +5,23 @@
 <link data-lang="zh" href="library.zh.html" hreflang="zh-CN" rel="alternate"/>
 <link href="data:," rel="icon"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="library.css?v=7e39bb85e772" rel="stylesheet"/>
 <script defer="" src="data/repository.js?v=ec7886514274"></script><script defer="" src="data/simulation.js?v=c7f1e8ad229a"></script><script defer="" src="library.js?v=c172ad110f5b"></script><link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
+<link href="site.css?v=2e1bae8e2d29" rel="stylesheet"/>
 </head>
 <body class="library-page rail-fixed"><a class="skip-link" href="#main">跳到正文</a><header class="sitebar project-nav"><div class="wrap bar-inner">
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><span aria-hidden="true" class="wheel-mark"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
 <nav aria-label="项目导航" class="main-links">
-<a href="index.zh.html">概览</a>
-<details class="robot-nav"><summary>机器人系统</summary><div>
-<a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a>
-<a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a>
-</div></details>
-<a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a aria-current="page" href="library.zh.html">资料库</a>
+<a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a aria-current="page" href="library.zh.html">资料库</a>
 </nav>
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="library.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="library.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
 <div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a href="index.zh.html">概览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a aria-current="page" href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a aria-current="page" href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=f30ca94ab97d"></script>
 <aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#tasks">常见问题</a><a href="#directories">目录地图</a><a href="#simulation">居中夹取</a><a href="#source">搜索文件</a></nav></aside>
 <div class="rail-mobile"><details><summary>常见问题</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
-<main class="wrap" id="main"><div class="library-intro"><p class="eyebrow">项目资料</p><h1>工程资料库</h1><p>找到手头工作需要的原始文件、实测记录或操作步骤。</p><p class="library-jumps"><a href="#tasks">按任务查找</a><a href="#directories">目录地图</a><a href="#source">搜索文件</a></p></div>
+<main class="wrap" id="main"><header class="page-head" id="top"><p class="page-kicker">项目资料</p><h1>资料库</h1><p class="page-lead">找原始文件、测量数据或操作方法。可以从问题入手，也可以搜索全部文件。</p></header>
 <section aria-label="按任务查找" class="shelves" id="tasks">
 <article><h2>哪些零件装上了车？</h2><a data-scope="final" href="#source">下载 v5 装配体和已装夹爪</a><a href="fabrication.zh.html#assembly">旋转、拆开或单独查看已装零件</a><a href="vehicle-v5/record.json">V5 几何、照片和外观</a><a download="" href="evidence/bom.csv">元件和采购记录</a></article>
 <article><h2>怎么让它跑起来？</h2><a href="docs.zh.html#source">准备一份干净的检出</a><a href="docs.zh.html#firmware">编译主控和相机固件</a><a href="docs.zh.html#bringup">识别端口，启动两块板</a><a href="electronics.zh.html">电气和软件接口</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/guides/r6-pilot-tasks.md#the-match-tab">Pilot 比赛控制和开局恢复 ↗</a></article>
@@ -47,7 +43,7 @@
 <details class="run-details"><summary>在本地运行这个仿真</summary><p>在仓库根目录用 Python 和 C++14 编译器运行居中站位。输出包含相机图像和裁判记录。</p><pre><code>python3 -B tests/python/field_r6_camera_pickup.py --case center --frames --output build/r6-pickup</code></pre><a href="docs.zh.html#simulation">完整设置和 MP4 导出</a> · <a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/tests/python/field_r6_camera_pickup.py">GitHub 上的运行脚本 ↗</a></details>
 <p class="download-links"><a download="" href="simulation/referee.csv">裁判 CSV</a><a download="" href="simulation/exposures.csv">曝光 CSV</a><a download="" href="simulation/manifest.json">运行清单（可移植路径）</a></p></div>
 <div class="sim-device"><img alt="第一张仿真夹爪相机图像。" height="240" id="sim-picture" src="simulation/frame-000000.png" width="240"/><div class="sim-control"><label for="sim-frame">曝光时间</label><output for="sim-frame" id="sim-readout"></output><input id="sim-frame" max="62" min="0" step="1" type="range" value="0"/><p id="sim-caption"></p></div></div></section>
-<details class="library-history" id="history"><summary>开发历史和早期文件</summary><p>早期版本用 1/8 英寸 MDF，最终的 R6 用 1/8 英寸黑色亚克力。</p><a href="fabrication.zh.html#v4-workbench">早期 v4 装配和爆炸图</a><a href="evidence/final-mechanical-build.md">11 月 30 日 v4 层板和夹爪说明</a><a href="fabrication.zh.html#history">夹爪方案、Lab 4 底盘和切割图</a><a href="index.zh.html#mechanism-replay">早期 300 帧脚本机构回放</a><a href="index.zh.html#history">工作间照片和开发视频</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/course/concept-review/README.md">课程最初的方案评审 ↗</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/archive/README.md">早期车辆版本 ↗</a></details>
+<details class="library-history" id="history"><summary>开发历史和早期文件</summary><p>早期版本用 1/8 英寸 MDF，最终的 R6 用 1/8 英寸黑色亚克力。</p><a href="fabrication.zh.html#v4-workbench">早期 v4 装配和爆炸图</a><a href="evidence/final-mechanical-build.md">11 月 30 日 v4 层板和夹爪说明</a><a href="fabrication.zh.html#history">夹爪方案、Lab 4 底盘和切割图</a><a href="experiments/mujoco-pickup.mp4">早期 300 帧脚本机构回放</a><a href="robot.zh.html#history">工作间照片和开发视频</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/course/concept-review/README.md">课程最初的方案评审 ↗</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/archive/README.md">早期车辆版本 ↗</a></details>
 <section class="file-search" id="source"><p class="eyebrow">CAD 下载和源码索引</p><h2>搜索文件</h2><p>可以直接从本站下载 v5 SolidWorks 装配体和三个已装夹爪的 STEP 文件。完整索引覆盖工程版本 <code>17367570</code>下的 1,570 个受跟踪文件。其中的 GitHub 链接需要队内权限。 <a href="vehicle-v5/record.json">V5 源文件和校验和</a> · <a href="docs.zh.html#navigation-updates">导航版本说明</a>.</p>
 <p class="source-shortcuts"><a data-scope="final" href="#source">四个最终源文件</a><a data-scope="" href="#source">搜索整个目录</a><a data-scope="archive" href="#source">早期存档</a></p>
 <div class="query"><label>文件名或路径<input autocomplete="off" id="query" placeholder="试试 gripper、field、vive 或 .step" type="search"/></label><label>浏览<select id="scope"><option selected="" value="final">最终机械源文件</option><option value="">完整快照 · 包括历史</option><option>hardware</option><option>firmware</option><option>results</option><option>docs</option><option>tools</option><option>tests</option><option>archive</option></select></label></div><p id="file-count" role="status"></p>

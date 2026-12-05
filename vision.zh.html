@@ -17,32 +17,30 @@
 <script defer="" src="vision-method/study-data.js?v=f427f2209b0c"></script>
 <script defer="" src="vision.js?v=1d5773048f42"></script>
 <link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
+<link href="site.css?v=2e1bae8e2d29" rel="stylesheet"/>
 </head>
-<body class="vision-page rail-fixed">
+<body class="vision-page rail-fixed has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><span aria-hidden="true" class="wheel-mark"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
 <nav aria-label="项目导航" class="main-links">
-<a href="index.zh.html">概览</a>
-<details class="robot-nav"><summary>机器人系统</summary><div>
-<a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a>
-<a aria-current="page" href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a>
-</div></details>
-<a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
 </nav>
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="vision.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="vision.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
 <div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a href="index.zh.html">概览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a aria-current="page" href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=f30ca94ab97d"></script>
+<nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a aria-current="page" href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a></div></nav>
 <aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#explorer">场地图像</a><a href="#training">模型训练</a><a href="#model-check">FP32 和 INT8</a><a href="#camera-fit">相机几何</a><a href="#navigation-replay">导航回放</a><a href="#records">数据和开发</a></nav></aside>
 <div class="rail-mobile"><details><summary>场地图像</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
-<header class="container vision-intro">
-<div><h1>机器视觉</h1><nav aria-label="本页目录" class="vision-nav"><a href="#explorer">场地图像</a><a href="#training">模型训练</a><a href="#model-check">FP32 和 INT8</a><a href="#camera-fit">相机几何</a><a href="#navigation-replay">导航回放</a><a href="#records">数据</a></nav></div>
-<p>从夹爪看过去，白色方块和白色信标可能很像。透过机器人的相机看，切换检测器，跟着一个测量从图像走到轮子。</p>
+<header class="container page-head" id="top">
+<p class="page-kicker">机器人系统</p>
+<h1>机器视觉</h1>
+<p class="page-lead">从夹爪看过去，白色方块和白色信标很像。透过机器人的相机看看它的检测模型怎么分辨两者。</p>
 </header>
 <section aria-labelledby="explorer-title" class="vision-bench" id="explorer">
 <div class="container bench-grid">
@@ -85,14 +83,14 @@
 <section aria-labelledby="training-title" class="container vision-section" id="training">
 <div class="section-heading"><h2 id="training-title">训练方块检测器</h2><p>ESPDet-Pico 起步于乐鑫的单类别检测器。团队用真实泡沫方块微调，再量化到 ESP32-S3 相机板上。</p></div>
 <div class="training-grid"><div>
-<h3>同一次摆放放在一起</h3><p>一次摆放可能拍出几张几乎一样的图。12 月的数据集有 <strong>72 个摆放组、187 张不重复图像</strong>。</p>
+<h3>同一次摆放放在一起</h3><details class="more"><summary>更多细节</summary><p>一次摆放可能拍出几张几乎一样的图。12 月的数据集有 <strong>72 个摆放组、187 张不重复图像</strong>。</p></details>
 <div aria-label="拟合和量化用 54 组 146 张，冻结模型开发检查用 7 组 15 张，封存的历史图像 11 组 26 张" class="split-chart" role="img"><i></i><i></i><i></i></div>
 <dl class="split-list"><div><dt><i></i>拟合和量化</dt><dd>146 张 · 54 组</dd></div><div><dt><i></i>开发检查</dt><dd>15 张 · 7 组</dd></div><div><dt><i></i>封存历史集</dt><dd>26 张 · 11 组</dd></div></dl>
 </div><div>
-<h3>训练里改了什么？</h3><p>每张 240 × 240 图像变成 224 × 224 的 RGB 输入。三个分组折对比了几何和光照、实测相机噪声以及额外模糊。几何、光照和噪声这一组在事先约定的比较中胜出。</p>
+<h3>训练里改了什么？</h3><details class="more"><summary>更多细节</summary><p>每张 240 × 240 图像变成 224 × 224 的 RGB 输入。三个分组折对比了几何和光照、实测相机噪声以及额外模糊。几何、光照和噪声这一组在事先约定的比较中胜出。</p></details>
 <details class="compact-fold"><summary>训练、量化和导出权重</summary><p>每一折只用它未增强的拟合图像标定 INT8。选中的各折检查点在第 28、35 和 14 轮。最终网络用全部 146 张拟合图像训练了它们的中位数 28 轮。ESP32-S3 上的 INT8 模型占 501,520 字节。</p><p>模型从乐鑫的单类别猫检测器初始化。15 张开发图像在策略、权重和阈值冻结之后才打开。26 张历史测试图像在这个实验里一直封存。</p><p class="downloads"><a download="" href="vision/evidence/pico-dec01-models.zip">下载权重、ONNX 和 S3 模型</a><a download="" href="vision/evidence/freeze.json">冻结记录</a><a href="https://github.com/espressif/esp-detection/tree/28de5902a357d99dd9a5db0f52905255641c5a78">上游 ESPDet-Pico</a></p></details>
 </div></div>
-<div class="results-line" id="results-title"><div><h3>冻结的模型看到了什么？</h3><p>每次试验用同一张人工标注图像。一帧算正确，需要每块方块恰好匹配一次且重叠度 ≥ 0.70，并且没有多余的框。这一组里的反例是某个摆放下的绿色物体。在另一组拟合数据里，白色方块挨着信标，原来的规则 0/6 帧匹配，形状模板 6/6 匹配。</p></div>
+<div class="results-line" id="results-title"><div><h3>冻结的模型看到了什么？</h3><details class="more"><summary>更多细节</summary><p>每次试验用同一张人工标注图像。一帧算正确，需要每块方块恰好匹配一次且重叠度 ≥ 0.70，并且没有多余的框。这一组里的反例是某个摆放下的绿色物体。在另一组拟合数据里，白色方块挨着信标，原来的规则 0/6 帧匹配，形状模板 6/6 匹配。</p></details></div>
 <table><caption>12 月 1 日开发回放</caption><thead><tr><th>检测器</th><th>正确帧数</th><th>摆放数¹</th></tr></thead><tbody><tr><th>原来的相机规则</th><td>11 / 15</td><td>5 / 7</td></tr><tr><th>形状模板</th><td>13 / 15</td><td>6 / 7</td></tr><tr><th>11 月 30 日 Pico · 主机 INT8</th><td>15 / 15</td><td>7 / 7</td></tr><tr><th>12 月 1 日 Pico · 主机 INT8</th><td>15 / 15</td><td>7 / 7</td></tr></tbody></table><p class="table-note">¹ 每个摆放取最早的一张。两个 INT8 模型都在 15 张图像里匹配了 16 块白色方块，没有多余的框。<a download="" href="vision/evidence/summary.json">全部九种方法</a></p></div>
 </section>
 <section aria-labelledby="backend-title" class="model-band" id="model-check"><div class="container vision-section">

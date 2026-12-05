@@ -17,7 +17,7 @@ import hashlib, json, os, re, sys
 from bs4 import BeautifulSoup, NavigableString, Comment, Doctype
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["index", "simulation", "development", "docs", "fabrication", "electronics", "vision", "field", "library"]
+PAGES = ["index", "robot", "simulation", "development", "docs", "fabrication", "electronics", "vision", "field", "library"]
 SKIP = {"script", "style", "svg", "code", "pre", "kbd", "samp", "math", "template", "textarea"}
 INLINE = {"a", "span", "strong", "em", "b", "i", "code", "time", "abbr", "small", "sup", "sub", "br", "kbd", "mark",
           "q", "s", "u", "img", "wbr", "var", "cite", "dfn", "bdi", "data", "label", "output", "samp"}

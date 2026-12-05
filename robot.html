@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f1">
+  <meta name="description" content="Meet R6, the Affordarium robot: a 3D model of the car as built, and the four systems behind it.">
+  <title>Robot · Affordarium</title>
+  <link rel="alternate" data-lang="en" hreflang="en" href="robot.html">
+  <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="robot.zh.html">
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=293c27577519"><link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><link rel="stylesheet" href="site.css?v=2e1bae8e2d29">
+  <script src="orbit.js?v=81fbbe34857c" defer></script><script src="history.js?v=991576216a0b" defer></script><script src="page-rail.js?v=0266c5fe1bcc" defer></script>
+</head>
+<body class="home robot-page has-subbar">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="sitebar project-nav"><div class="wrap bar-inner">
+  <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
+  <nav class="main-links" aria-label="Project navigation">
+    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+  </nav>
+  <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
+  <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="robot.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="robot.zh.html">中文</a></div>
+  <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
+    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+  </nav></details></div>
+</div></header>
+<script defer src="navigation.js?v=f30ca94ab97d"></script>
+
+<script defer src="navigation.js?v=f30ca94ab97d"></script>
+<nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html" aria-current="page">R6 at a glance</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a></div></nav>
+
+<div class="rail-layout">
+  <aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#robot">R6 at a glance</a><a href="#systems">Four systems</a><a href="#model">3D model</a><a href="#history">Design history</a></nav></aside>
+  <div class="rail-mobile"><details><summary>R6 at a glance</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
+  <main id="main" class="rail-main">
+    <header class="page-head" id="robot">
+      <p class="page-kicker">The robot</p>
+      <h1>Meet R6</h1>
+      <p class="page-lead">R6 is a small four-wheel robot. Its mecanum wheels let it drive in any direction, a camera in its gripper finds white cubes, and Vive receivers and range sensors tell it where it is on the field.</p>
+      <dl class="fact-row">
+        <div><dt>Size</dt><dd>25 × 21 cm, 27 cm tall</dd></div>
+        <div><dt>Drive</dt><dd>4 mecanum wheels</dd></div>
+        <div><dt>Brains</dt><dd>2 ESP32-S3 boards</dd></div>
+        <div><dt>Sensing</dt><dd>Gripper camera, 6 range sensors, 2 Vive receivers</dd></div>
+      </dl>
+    </header>
+    <section id="systems" class="chapter" aria-labelledby="systems-title">
+      <div class="kicker">Four systems</div><div class="section-heading"><h2 id="systems-title">Look inside.</h2><p>Each page covers one part of the robot and the measurements behind it.</p></div>
+      <div class="atlas-grid">
+        <a href="fabrication.html" class="tile"><div class="tile-image"><img src="vehicle-v5/assembly.jpg" width="1920" height="1080" alt="The v5 assembly with its front gripper and camera on the black acrylic chassis." loading="lazy"></div><div class="tile-heading"><h3>Design and fabrication</h3><span>→</span></div><p>Three acrylic decks, a front gripper and the CAD files that went on the car.</p></a>
+        <a href="electronics.html" class="tile"><div class="tile-image"><img src="media/photos/camera-front.jpg" width="1920" height="1440" alt="The real camera board and wiring on the front of the chassis." loading="lazy"></div><div class="tile-heading"><h3>Electronics and control</h3><span>→</span></div><p>Two boards, four motors, the sensors, and how they talk to each other.</p></a>
+        <a href="vision.html" class="tile"><div class="tile-image"><img src="vision/field-selection.jpg" width="754" height="502" alt="Six full exposures from the robot's gripper camera." loading="lazy"></div><div class="tile-heading"><h3>Machine vision</h3><span>→</span></div><p>How the gripper camera tells a cube from everything else on the field.</p></a>
+        <a href="field.html" class="tile"><div class="tile-image field-pair"><img src="media/photos/field-corner.jpg" width="1440" height="1920" alt="The robot beside a surveyed corner on the competition field." loading="lazy"><img src="media/photos/field-layout.jpg" width="1440" height="1920" alt="The car seen across the field with the ramp and a loose cube." loading="lazy"></div><div class="tile-heading"><h3>Field and localization</h3><span>→</span></div><p>How the robot knows where it is, and how well that held up on the real field.</p></a>
+      </div>
+    </section>
+<section id="model" class="chapter" aria-labelledby="cad-title">
+      <div class="kicker">3D model · v5</div><div class="section-heading"><h2 id="cad-title">Turn it around.</h2><p>This is the CAD of the car as built. Drag to rotate it. The buttons show the gripper parts on their own.</p></div>
+      <div id="gripper" class="model-strip" role="group" aria-label="Choose a 3D model"><button data-model="vehicle" aria-pressed="true">Vehicle assembly</button><button data-model="Jaws" aria-pressed="false">Jaws</button><button data-model="Gripper_body" aria-pressed="false">Gripper body</button><button data-model="Servo_rack" aria-pressed="false">Servo rack</button></div>
+      <div class="orbit-shell" id="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb">
+        <img class="orbit-poster" src="vehicle-v5/assembly.jpg" alt="The v5 robot with its installed jaws, camera, black acrylic decks and two-tone mecanum wheels." width="1920" height="1080" loading="lazy">
+        <canvas id="orbit" hidden tabindex="0" aria-label="3D model. Drag to rotate. Shift-drag or use two fingers to pan. Pinch or use plus and minus to zoom. Arrow keys rotate, Shift and arrow keys pan, Home resets."></canvas>
+        <button type="button" id="orbit-retry" class="orbit-start" hidden>Retry 3D</button>
+        <div class="orbit-tools" hidden><button id="orbit-left" aria-label="Rotate left">↶</button><button id="orbit-right" aria-label="Rotate right">↷</button><button id="pan-mode" aria-pressed="false">Pan</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="orbit-reset">Reset</button></div>
+        <p id="orbit-status" class="orbit-status" role="status"></p>
+      </div>
+      <div class="model-note"><p id="model-description">V5 assembly · installed gripper and camera</p><p>Drag to rotate. Shift-drag or select Pan to move. Pinch to zoom.</p></div>
+      <details class="finish-photos" id="finish-photos"><summary>Compare with photos of the real robot <span>Two field photographs · Nov 29</span></summary>
+        <div class="finish-comparison">
+          <figure><a href="media/photos/field-corner.jpg"><img src="media/photos/field-corner.jpg" alt="Field-side view of the black decks, dark rollers, silver wheel plates and pale Top Hat." loading="lazy"></a><figcaption>Field-side view · wheel plates, rollers and Top Hat</figcaption></figure>
+          <figure><a href="media/photos/camera-front.jpg"><img src="media/photos/camera-front.jpg" alt="Front of the real chassis with a dark sensor bracket and silver deck posts." loading="lazy"></a><figcaption>Front view · sensor supports and deck posts</figcaption></figure>
+        </div><p class="finish-source">The v5 assembly contains 267 visible CAD instances, including six range sensors and the gray ground reference beneath the wheels. Each chassis deck is cut from 1/8 in (3.175 mm) black acrylic. The photographs guide the visible finishes. <a href="vehicle-v5/record.json">V5 CAD and finish record ↗</a></p>
+      </details>
+      <div class="film-links"><a id="model-original" href="vehicle-v5/assembly.zip" download>Native SolidWorks assembly ↓</a><a id="model-download" href="vehicle-v5/assembly.glb" download>Browser mesh ↓</a><a id="model-record" href="vehicle-v5/record.json">Model record ↗</a><a href="fabrication.html#latest-gripper">Gripper STEP files ↗</a></div>
+    </section>
+    <section id="history" class="chapter archive" aria-labelledby="history-title">
+      <div class="kicker">Earlier builds</div><div class="section-heading"><h2 id="history-title">How it got here.</h2><p>Earlier chassis, gripper ideas and workshop photos, oldest at the bottom.</p></div>
+      <div class="history-tree">
+        <details id="archived-v4"><summary><span>Mechanical design · v4</span><strong>Earlier whole-vehicle assembly</strong></summary><div class="history-body"><p>This saved configuration hides the gripper. The v5 model above includes them.</p><a href="fabrication.html#package-v4">Inspect the v4 native package ↗</a><details class="cad-film"><summary>Watch the neutral-finish geometry turntable</summary><video controls playsinline preload="none" poster="media/r6-v4.jpg" aria-label="R6 v4 SolidWorks turntable"><source src="media/r6-v4.mp4" type="video/mp4"></video></details></div></details>
+        <details><summary><span>Lab 4 and early R6</span><strong>MDF chassis &amp; gripper concepts</strong></summary><div class="history-body"><p>The original MDF cutting sheets and jaw concepts document how the mechanism evolved.</p><a href="fabrication.html#history">Historical drawings and cut files ↗</a></div></details>
+        <details><summary><span>Nov 3–23 · workshop</span><strong>Drive, wiring &amp; gripper photographs</strong></summary><div class="history-body"><div class="photo-strip">
+          <figure><a href="media/photos/drive-bench.jpg"><img src="media/photos/drive-bench.jpg" alt="Four motors and mecanum wheels on the bench." loading="lazy"></a><figcaption>Nov 3 · motor bench</figcaption></figure>
+          <figure><a href="media/photos/top-deck.jpg"><img src="media/photos/top-deck.jpg" alt="A lit Top Hat on an early deck." loading="lazy"></a><figcaption>Nov 17 · Top Hat</figcaption></figure>
+          <figure><a href="media/photos/gripper.jpg"><img src="media/photos/gripper.jpg" alt="Open jaws during gripper development." loading="lazy"></a><figcaption>Nov 23 · gripper integration</figcaption></figure>
+        </div><a href="media/photos/sources.json">Original photography record ↗</a></div></details>
+        <details id="field-film"><summary><span>November · workshop and field</span><strong>Watch field footage</strong></summary><div class="history-body"><p>The workshop and phone-control records show the vehicle on the dates filmed.</p><figure><video class="field-player" controls playsinline preload="none" width="1920" height="1080" poster="media/field-film.jpg" aria-label="Bench and field development film"><source src="media/field-film.mp4" type="video/mp4"></video><figcaption class="film-meta">Team footage · real time · silent <a href="media/field-film.mp4" download>Download film</a><a href="evidence/field-film.json">Shot record</a></figcaption></figure></div></details>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="home-footer"><div class="wrap"><b>Affordarium · Penn Engineering</b><span>Zilang Chen, Xi Chen &amp; Hengrun Zhao</span><a href="docs.html">Documentation ↗</a></div></footer>
+</body></html>

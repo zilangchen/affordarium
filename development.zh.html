@@ -12,37 +12,33 @@
 <link href="data:," rel="icon"/>
 <link href="styles.css?v=72d7d4833965" rel="stylesheet"/>
 <link href="home.css?v=1be6276a9726" rel="stylesheet"/>
-<link href="development.css?v=2874a05242cc" rel="stylesheet"/>
+<link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><link href="development.css?v=2874a05242cc" rel="stylesheet"/>
 <script defer="" src="data/field-atlas.js?v=f3c891bab72d"></script>
 <script defer="" src="vision/gallery-data.js?v=f3aa4bb1ae05"></script>
 <script defer="" src="development.js?v=02a54720a6ee"></script>
+<link href="site.css?v=2e1bae8e2d29" rel="stylesheet"/>
 </head>
 <body class="development">
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><span aria-hidden="true" class="wheel-mark"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
 <nav aria-label="项目导航" class="main-links">
-<a href="index.zh.html">概览</a>
-<details class="robot-nav"><summary>机器人系统</summary><div>
-<a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a>
-<a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a>
-</div></details>
-<a href="simulation.zh.html">仿真</a><a aria-current="page" href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
+<a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a aria-current="page" href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
 </nav>
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="development.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="development.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
 <div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a href="index.zh.html">概览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a><a href="simulation.zh.html">仿真结果</a><a aria-current="page" href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a aria-current="page" href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=f30ca94ab97d"></script>
 <main id="main">
-<header class="wrap notebook-intro" id="build-journal">
-<div><p class="date-line">Affordarium · 2026 年 11 月到 12 月</p><h1>开发日志</h1></div>
-<p>12 月 4 日，车第一次在真实场地上自主完成任务。第二天我们冻结了装上车的固件。更早的时候，我们为一个轮子和它旁边的传感器支架熬了一整晚，也花了不少功夫让两块 ESP32 板不管谁先上电都能互相找到。</p>
+<header class="wrap page-head" id="build-journal">
+<p class="page-kicker">2026 年 11–12 月</p><h1>开发日志</h1>
+<p class="page-lead">12 月 4 日，小车第一次在真场地上自己完成任务。这里记的是一路上遇到的问题，最新的在前。</p>
 </header>
 <div class="wrap journal-layout">
-<aside class="journal-side"><nav aria-label="开发日志章节">
+<aside class="journal-side"><div class="rail-label">日志目录</div><nav aria-label="开发日志章节" id="chapter-rail">
 <a aria-current="location" href="#first-field-autonomy">首次场地自主运行</a>
 <a href="#nav-rewrite">一项一项任务来</a><a href="#corner-pail">墙角的长桶</a><a href="#logs-vs-sim">实车日志对照仿真</a><a href="#gripper-stow">把夹爪收起来</a>
 <a href="#wheel-clearance">轮子间隙</a>
@@ -57,7 +53,7 @@
 <h2 id="field-story-title">车自己开起来了，然后我们冻结了它跑的版本。</h2>
 <div class="lead-copy">
 <p>12 月 4 日晚上，车第一次在真实场地上自主运行任务，从手机的比赛页启动。一小时里，它报告完成了一次沿墙一圈、三次读信标和两次高篮。低篮和找三块没有完成。</p>
-<p>在那之前，换了新主控板之后，每次在地上跑主控都会在几秒内重启，而把轮子架空跑同样的任务却没事。我们换了电池，用单独的充电宝给主控供电，也查了舵机。最后发现是右后轮蹭到一个测距传感器支架，和 11 月那次是同一类接触。</p>
+<details class="more"><summary>更多细节</summary><p>在那之前，换了新主控板之后，每次在地上跑主控都会在几秒内重启，而把轮子架空跑同样的任务却没事。我们换了电池，用单独的充电宝给主控供电，也查了舵机。最后发现是右后轮蹭到一个测距传感器支架，和 11 月那次是同一类接触。</p></details>
 <p>12 月 5 日美东时间下午 4 点，团队把上车固件冻结在 <code>7e4e12b2</code>。在此之前团队做完的东西都合了进去；之后只合入回退修复和实车上发现的故障修复。交付前的一小批仿真里，整场比赛有 Vive 的 20 局和没 Vive 的 20 局全部得分，沿墙一圈 40 局全部完成。</p>
 <p class="journal-lesson"><strong>我们学到的</strong> 11 月的教训又一次应验：轮子附近改了任何东西，都要在断开驱动的情况下把每个轮子转满一圈。架空测轮子没问题，不代表落地也没问题。</p>
 </div>
@@ -304,7 +300,7 @@
 <h3>给裁判一个独立视角</h3><p>在居中仿真里，裁判在 5.110 秒记录到夹住，最高抬起 25.4 毫米。6.2 秒时控制器以 <code>PayloadUnconfirmed</code>停下。另一次回放对比了一块夹住的方块和一块在最后一张图像前 100 微秒滑落的方块，直到做出判断，两者的相机和测距输入都一样。</p>
 <p>比赛面板启动 pilot 时关闭手机心跳。开局锁定和三分钟 STOP 由手机计时。后来的控制器版本可以在复位后恢复开局任务，前提是保存的指令和新的 Vive 位姿通过检查。面板对无线的开销还需要在车上测量。<a href="docs.zh.html#navigation-updates">阅读 11 月 30 日的导航修改</a>。</p>
 <p class="check"><strong>下一次场地记录</strong> 从侧面拍一次完整的接近、合爪、抬起和松开，方块和夹爪都要在画面里。把这次运行和它的手机日志、相机图像配在一起，夹住和松开就能分别核对。</p>
-<div class="entry-links"><a href="library.zh.html#simulation">拖动查看仿真夹取</a><a download="" href="simulation/referee.csv">裁判记录</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/reports/r6_pickup_load_evidence.md">夹住和滑落对比 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/pull/105">比赛面板 · PR 105 <small class="team-source">团队源码</small></a><a href="index.zh.html#history">团队场地记录</a></div>
+<div class="entry-links"><a href="library.zh.html#simulation">拖动查看仿真夹取</a><a download="" href="simulation/referee.csv">裁判记录</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/reports/r6_pickup_load_evidence.md">夹住和滑落对比 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/pull/105">比赛面板 · PR 105 <small class="team-source">团队源码</small></a><a href="robot.zh.html#history">团队场地记录</a></div>
 </div>
 <figure class="exhibit evidence-pair">
 <div class="two-views">

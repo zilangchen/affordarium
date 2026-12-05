@@ -15,35 +15,30 @@
 <link href="electronics.css?v=262df9d2b241" rel="stylesheet"/>
 <script defer="" src="electronics.js?v=9e9c7761a8c3"></script>
 <link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
+<link href="site.css?v=2e1bae8e2d29" rel="stylesheet"/>
 </head>
-<body class="electronics-page rail-fixed">
+<body class="electronics-page rail-fixed has-subbar">
 <a class="skip-link" href="#content">跳到正文</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><span aria-hidden="true" class="wheel-mark"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
 <nav aria-label="项目导航" class="main-links">
-<a href="index.zh.html">概览</a>
-<details class="robot-nav"><summary>机器人系统</summary><div>
-<a href="fabrication.zh.html">设计与制作</a><a aria-current="page" href="electronics.zh.html">电子与控制</a>
-<a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a>
-</div></details>
-<a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
 </nav>
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="electronics.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="electronics.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
 <div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a href="index.zh.html">概览</a><a href="fabrication.zh.html">设计与制作</a><a aria-current="page" href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=f30ca94ab97d"></script>
+<nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a aria-current="page" href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a></div></nav>
 <aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#boards">两块板</a><a href="#camera-path">从相机到转向</a><a href="#i2c">接线树</a><a href="#range">测距传感器</a><a href="#drive">电机驱动</a><a href="#tophat">Top Hat</a><a href="#localization">Vive 定位</a><a href="#beacon">红外信标</a><a href="#software">固件</a><a href="#history">开发历史</a></nav></aside>
 <div class="rail-mobile"><details><summary>两块板</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="content">
-<section aria-labelledby="cover-title" class="electro-cover">
-<div class="wrap cover-grid">
-<div class="cover-copy">
-<h1 id="cover-title">电子<br/>与控制</h1>
-<p>一块 ESP32-S3 驱动整车，另一块从夹爪往外看，告诉控制器它在哪里看到方块。</p>
-</div>
+<header class="wrap page-head split" id="top">
+<div><p class="page-kicker">机器人系统</p>
+<h1>电子与控制</h1>
+<p class="page-lead">一块 ESP32-S3 负责驱动整车；另一块装在夹爪上，找方块并告诉第一块方块在哪。</p></div>
 <figure class="cover-figure">
 <div class="annotated-photo">
 <img alt="R6 正面：黑色相机板装在接好线的电子层板下方，两边是麦克纳姆轮。" fetchpriority="high" height="1440" src="media/photos/camera-front.jpg" width="1920"/>
@@ -53,11 +48,7 @@
 </div>
 <figcaption><span>前部装配 · 团队照片 · <time datetime="2026-11-29">2026 年 11 月 29 日</time></span><a href="media/photos/camera-front.jpg">完整照片</a></figcaption>
 </figure>
-</div>
-</section>
-<nav aria-label="本页目录" class="wrap chapter-nav">
-<a href="#boards">两块板</a><a href="#i2c">接线树</a><a href="#range">测距传感器</a><a href="#drive">电机驱动</a><a href="#tophat">Top Hat</a><a href="#localization">Vive</a><a href="#beacon">红外信标</a><a href="#software">固件</a><a href="#history">历史</a>
-</nav>
+</header>
 <section aria-labelledby="boards-title" class="wrap board-section" id="boards">
 <h2 id="boards-title">两块 <span class="chip-model">ESP32-S3</span> 板</h2>
 <p class="section-intro">相机测量视野里有什么，控制器把这些观测和轮速、测距反馈一起用。两块板通过<a href="#i2c">传感器 I²C 总线</a>通信。</p>
@@ -364,7 +355,7 @@
 </section>
 <section aria-labelledby="electronics-history-title" class="wrap history" id="history">
 <h2 id="electronics-history-title">开发历史</h2>
-<p class="section-intro">早期台架配置和接收器测试。<a href="index.zh.html#history">浏览项目历史</a>，或<a href="hardware-guide/sources.json">查看照片裁剪和示意图来源</a>。</p>
+<p class="section-intro">早期台架配置和接收器测试。<a href="robot.zh.html#history">浏览项目历史</a>，或<a href="hardware-guide/sources.json">查看照片裁剪和示意图来源</a>。</p>
 <details class="fold archive-entry" id="drive-bench"><summary>2026 年 11 月 3 日 · 台架上的四个电机</summary><figure><a class="plate" href="media/photos/drive-bench.jpg"><img alt="四个轮子电机和 D24A 驱动板摆在团队工作台上。" height="1440" loading="lazy" src="media/photos/drive-bench.jpg" width="1920"/></a><figcaption>驱动开发时的团队照片。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details>
 <details class="fold archive-entry" id="controller-bench"><summary>2026 年 11 月 16 日 · 主控接线检查</summary><figure><a class="plate" href="media/photos/wiring.jpg"><img alt="团队台架集成检查时的运动控制器和接线。" height="1920" loading="lazy" src="media/photos/wiring.jpg" width="1440"/></a><figcaption>线束集成时的团队照片。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details>
 <details class="fold archive-entry" id="hat-bench"><summary>2026 年 11 月 17 日 · 上层板上的 Top Hat</summary><figure><a class="plate" href="media/photos/top-deck.jpg"><img alt="开发期间的上层电子板，亮着光环，线束已接好。" height="1920" loading="lazy" src="media/photos/top-deck.jpg" width="1440"/></a><figcaption>通电上层板的团队照片。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details>

@@ -14,37 +14,32 @@
   <link rel="stylesheet" href="electronics.css?v=262df9d2b241">
   <script src="electronics.js?v=9e9c7761a8c3" defer></script>
 <link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
+  <link rel="stylesheet" href="site.css?v=2e1bae8e2d29">
 </head>
-<body class="electronics-page rail-fixed">
+<body class="electronics-page rail-fixed has-subbar">
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="sitebar project-nav"><div class="wrap bar-inner">
   <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
   <nav class="main-links" aria-label="Project navigation">
-    <a href="index.html">Overview</a>
-    <details class="robot-nav"><summary>Robot systems</summary><div>
-      <a href="fabrication.html">Design and fabrication</a><a href="electronics.html" aria-current="page">Electronics and control</a>
-      <a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a>
-    </div></details>
-    <a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
   <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="electronics.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="electronics.zh.html">中文</a></div>
   <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html">Overview</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html" aria-current="page">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
 <script defer src="navigation.js?v=f30ca94ab97d"></script>
+<nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html">R6 at a glance</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html" aria-current="page">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a></div></nav>
 <aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#boards">Two boards</a><a href="#camera-path">Camera to steering</a><a href="#i2c">Wiring tree</a><a href="#range">Range sensors</a><a href="#drive">Motor drive</a><a href="#tophat">Top Hat</a><a href="#localization">Vive localization</a><a href="#beacon">IR beacon</a><a href="#software">Firmware</a><a href="#history">Development history</a></nav></aside>
 <div class="rail-mobile"><details><summary>Two boards</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 
   <main id="content">
-    <section class="electro-cover" aria-labelledby="cover-title">
-      <div class="wrap cover-grid">
-        <div class="cover-copy">
-          <h1 id="cover-title">Electronics <br>and control</h1>
-          <p>One ESP32-S3 drives the robot. A second looks out from the gripper and tells the controller where it sees a cube.</p>
-        </div>
-        <figure class="cover-figure">
+    <header class="wrap page-head split" id="top">
+      <div><p class="page-kicker">Robot system</p>
+        <h1>Electronics and control</h1>
+        <p class="page-lead">One ESP32-S3 board drives the robot. A second one sits in the gripper, looks for cubes and tells the first where they are.</p></div>
+      <figure class="cover-figure">
           <div class="annotated-photo">
             <img src="media/photos/camera-front.jpg" alt="Front view of R6 with the black camera board mounted below the wired electronics decks and mecanum wheels on either side." fetchpriority="high" width="1920" height="1440">
             <a class="photo-key hat-key" href="#tophat"><span>Top Hat</span></a>
@@ -53,12 +48,7 @@
           </div>
           <figcaption><span>Front assembly · Team photograph · <time datetime="2026-11-29">29 November 2026</time></span><a href="media/photos/camera-front.jpg">Full photograph</a></figcaption>
         </figure>
-      </div>
-    </section>
-
-    <nav class="wrap chapter-nav" aria-label="On this page">
-      <a href="#boards">Two boards</a><a href="#i2c">Wiring tree</a><a href="#range">Range sensors</a><a href="#drive">Motor drive</a><a href="#tophat">Top Hat</a><a href="#localization">Vive</a><a href="#beacon">IR beacon</a><a href="#software">Firmware</a><a href="#history">History</a>
-    </nav>
+    </header>
 
     <section id="boards" class="wrap board-section" aria-labelledby="boards-title">
       <h2 id="boards-title">Two <span class="chip-model">ESP32-S3</span> boards</h2>
@@ -371,7 +361,7 @@
     </section>
     <section class="wrap history" id="history" aria-labelledby="electronics-history-title">
       <h2 id="electronics-history-title">Development history</h2>
-      <p class="section-intro">Earlier bench configurations and receiver tests. <a href="index.html#history">Browse the project history</a> or <a href="hardware-guide/sources.json">inspect the photograph crops and diagram sources</a>.</p>
+      <p class="section-intro">Earlier bench configurations and receiver tests. <a href="robot.html#history">Browse the project history</a> or <a href="hardware-guide/sources.json">inspect the photograph crops and diagram sources</a>.</p>
       <details class="fold archive-entry" id="drive-bench"><summary>3 November 2026 · Four motors on the bench</summary><figure><a class="plate" href="media/photos/drive-bench.jpg"><img src="media/photos/drive-bench.jpg" alt="Four wheel motors and the D24A drive board laid out on the team bench." loading="lazy" width="1920" height="1440"></a><figcaption>Team photograph from drivetrain development. <a href="media/photos/sources.json">Photograph record</a></figcaption></figure></details>
       <details class="fold archive-entry" id="controller-bench"><summary>16 November 2026 · Controller wiring checks</summary><figure><a class="plate" href="media/photos/wiring.jpg"><img src="media/photos/wiring.jpg" alt="Motion controller and wiring during the team's bench integration checks." loading="lazy" width="1440" height="1920"></a><figcaption>Team photograph during harness integration. <a href="media/photos/sources.json">Photograph record</a></figcaption></figure></details>
       <details class="fold archive-entry" id="hat-bench"><summary>17 November 2026 · Top Hat on the upper deck</summary><figure><a class="plate" href="media/photos/top-deck.jpg"><img src="media/photos/top-deck.jpg" alt="Upper electronics deck with its illuminated ring and connected harness during development." loading="lazy" width="1440" height="1920"></a><figcaption>Team photograph of the powered upper deck. <a href="media/photos/sources.json">Photograph record</a></figcaption></figure></details>

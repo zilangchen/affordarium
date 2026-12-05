@@ -11,39 +11,35 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css?v=72d7d4833965">
   <link rel="stylesheet" href="home.css?v=1be6276a9726">
-  <link rel="stylesheet" href="development.css?v=2874a05242cc">
+  <link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><link rel="stylesheet" href="development.css?v=2874a05242cc">
   <script defer src="data/field-atlas.js?v=f3c891bab72d"></script>
   <script defer src="vision/gallery-data.js?v=f3aa4bb1ae05"></script>
   <script defer src="development.js?v=02a54720a6ee"></script>
+  <link rel="stylesheet" href="site.css?v=2e1bae8e2d29">
 </head>
 <body class="development">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="sitebar project-nav"><div class="wrap bar-inner">
   <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
   <nav class="main-links" aria-label="Project navigation">
-    <a href="index.html">Overview</a>
-    <details class="robot-nav"><summary>Robot systems</summary><div>
-      <a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a>
-      <a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a>
-    </div></details>
-    <a href="simulation.html">Simulation</a><a href="development.html" aria-current="page">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+    <a href="index.html">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation</a><a href="development.html" aria-current="page">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
   <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="development.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="development.zh.html">中文</a></div>
   <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html">Overview</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a><a href="simulation.html">Simulation results</a><a href="development.html" aria-current="page">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+    <a href="index.html">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation results</a><a href="development.html" aria-current="page">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
 <script defer src="navigation.js?v=f30ca94ab97d"></script>
 
 
   <main id="main">
-    <header id="build-journal" class="wrap notebook-intro">
-      <div><p class="date-line">Affordarium · November–December 2026</p><h1>Build Journal</h1></div>
-      <p>The car ran its first autonomous tasks on the real field on 4 December. The next day we froze the firmware that goes onto it. Earlier on, we lost a night to one wheel and its sensor mount, and needed two ESP32 boards to find each other whichever one powered up first.</p>
+    <header id="build-journal" class="wrap page-head">
+      <p class="page-kicker">November–December 2026</p><h1>Build journal</h1>
+      <p class="page-lead">On 4 December the car ran its first tasks on its own on the real field. These are the problems we hit on the way, newest first.</p>
     </header>
     <div class="wrap journal-layout">
-      <aside class="journal-side"><nav aria-label="Build journal sections">
+      <aside class="journal-side"><div class="rail-label">In the journal</div><nav aria-label="Build journal sections" id="chapter-rail">
         <a href="#first-field-autonomy" aria-current="location">First field autonomy</a>
         <a href="#nav-rewrite">One task at a time</a><a href="#corner-pail">The pail in the corner</a><a href="#logs-vs-sim">Logs against the simulator</a><a href="#gripper-stow">Folding the gripper away</a>
         <a href="#wheel-clearance">Wheel clearance</a>
@@ -58,7 +54,7 @@
           <h2 id="field-story-title">The car drove itself. Then we froze what it runs.</h2>
           <div class="lead-copy">
             <p>On the evening of 4 December the car ran autonomous tasks on the real field for the first time, started from the phone’s match page. In one hour it reported finishing the wall lap once, reading the beacon three times and the high basket twice. The low basket and the three-cube task did not finish.</p>
-            <p>Before that, on a new controller board, every run on the floor restarted the controller within seconds, while the same run with the wheels in the air was fine. We swapped the battery, powered the controller from a separate power bank and looked at the servos. The cause was the right-rear wheel catching a range-sensor mount, the same kind of contact we had found in November.</p>
+            <details class="more"><summary>More detail</summary><p>Before that, on a new controller board, every run on the floor restarted the controller within seconds, while the same run with the wheels in the air was fine. We swapped the battery, powered the controller from a separate power bank and looked at the servos. The cause was the right-rear wheel catching a range-sensor mount, the same kind of contact we had found in November.</p></details>
             <p>On 5 December, at 4 pm Eastern, the team froze the on-car firmware at <code>7e4e12b2</code>. Everything the team had finished by then went in. After that, only fixes for regressions or for faults found on the car can go in. In a small simulated batch before handover, the full match scored in all 20 runs with Vive and in all 20 without it, and the wall lap finished all 40.</p>
             <p class="journal-lesson"><strong>What we learned</strong> The November lesson applied again: after any change near a wheel, turn every wheel through a full revolution with the drive off. A wheel test in the air does not prove the floor run.</p>
           </div>
@@ -313,7 +309,7 @@
             <h3>Give the referee its own view</h3><p>In the center simulation the referee recorded a grasp at 5.110 s and a peak lift of 25.4 mm. At 6.2 s the controller stopped with <code>PayloadUnconfirmed</code>. A separate replay compared a held cube with one that slipped 100 µs before the final exposure. Their camera and range inputs matched through the decision.</p>
             <p>The match panel starts the pilot with the phone heartbeat off. Its opening lock and three-minute STOP run on the phone. A later controller revision can resume an opening task after a reset if the retained command and a fresh Vive pose pass its checks. The panel’s radio cost still needs a vehicle measurement. <a href="docs.html#navigation-updates">Read the November 30 navigation changes</a>.</p>
             <p class="check"><strong>Next field record</strong> Film one uninterrupted approach, close, lift and release with the cube and gripper visible from the side. Pair that run with its phone log and camera frames so grip and release can be checked independently.</p>
-            <div class="entry-links"><a href="library.html#simulation">Scrub the simulated pickup</a><a href="simulation/referee.csv" download>Referee trace</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/reports/r6_pickup_load_evidence.md">Held and slipped comparison <small class="team-source">Team source</small></a><a href="https://github.com/zilangchen/MEAM5100-final/pull/105">Match panel · PR 105 <small class="team-source">Team source</small></a><a href="index.html#history">Team field records</a></div>
+            <div class="entry-links"><a href="library.html#simulation">Scrub the simulated pickup</a><a href="simulation/referee.csv" download>Referee trace</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/reports/r6_pickup_load_evidence.md">Held and slipped comparison <small class="team-source">Team source</small></a><a href="https://github.com/zilangchen/MEAM5100-final/pull/105">Match panel · PR 105 <small class="team-source">Team source</small></a><a href="robot.html#history">Team field records</a></div>
           </div>
           <figure class="exhibit evidence-pair">
             <div class="two-views">

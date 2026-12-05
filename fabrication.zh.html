@@ -14,32 +14,33 @@
 <link href="home.css?v=1be6276a9726" rel="stylesheet"/>
 <link href="fabrication.css?v=c956c375fe90" rel="stylesheet"/>
 <script defer="" src="fabrication-glb.js?v=e5c24ad30deb"></script><script defer="" src="fabrication.js?v=750dd635687e"></script><script defer="" src="orbit.js?v=81fbbe34857c"></script>
+<link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><link href="site.css?v=2e1bae8e2d29" rel="stylesheet"/>
+<script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
 </head>
-<body class="fabrication">
+<body class="fabrication rail-fixed has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><span aria-hidden="true" class="wheel-mark"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
 <nav aria-label="项目导航" class="main-links">
-<a href="index.zh.html">概览</a>
-<details class="robot-nav"><summary>机器人系统</summary><div>
-<a aria-current="page" href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a>
-<a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a>
-</div></details>
-<a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
 </nav>
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="fabrication.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="fabrication.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
 <div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a href="index.zh.html">概览</a><a aria-current="page" href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=f30ca94ab97d"></script>
+<nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a aria-current="page" href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a></div></nav>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#assembly">三维装配</a><a href="#decks">底板和夹爪</a><a href="#catalog">源文件</a><a href="#history">设计历史</a></nav></aside>
+<div class="rail-mobile"><details><summary>三维装配</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
 <section aria-labelledby="final-title" class="fab-hero" id="assembly">
 <div class="container">
-<header class="fab-intro">
-<div><h1 id="final-title">设计与制作</h1><p id="fab-intro-copy">三层黑色亚克力层板上装着前方夹爪、它的相机和六个测距传感器。旋转装配体、把零件拆开，或者选一个零件看它装在哪里。</p></div>
-<a class="action primary" download="" href="vehicle-v5/assembly.zip" id="fab-package">下载 v5 CAD <span aria-hidden="true">↓</span></a>
+<header class="fab-intro page-head">
+<p class="page-kicker">机器人系统</p>
+<h1 id="final-title">设计与制作</h1><p class="page-lead" id="fab-intro-copy">三层黑色亚克力板上装着夹爪、它的相机和六个测距传感器。可以转动模型、把它拆开，或选一个零件看它装在哪。</p>
+<div class="page-actions"><a class="action primary" download="" href="vehicle-v5/assembly.zip" id="fab-package">下载 v5 CAD <span aria-hidden="true">↓</span></a></div>
 </header>
 <nav aria-label="整车装配版本" class="cad-versions">
 <a aria-current="page" href="?cad=v5#assembly" id="v5-workbench">已装车 · v5</a>
@@ -81,7 +82,7 @@
 <p class="workbench-caption" id="fab-caption">267 个可见 CAD 实例 · 103 个显示网格。<a href="#catalog">浏览 71 个源文件</a> · <a href="vehicle-v5/record.json">几何和外观记录</a></p>
 </div>
 </section>
-<section aria-labelledby="vehicle-title" class="container final-facts">
+<section aria-labelledby="vehicle-title" class="container final-facts" id="decks">
 <div class="material-card"><h2 id="vehicle-title">最终底盘层板</h2><p>三层层板都由团队用 <strong>1/8 英寸（3.175 毫米）黑色亚克力</strong>激光切割。</p><figure class="fab-build-photo"><a href="media/photos/camera-front.jpg"><img alt="实车上两根银色层板立柱之间的前方相机板。" height="1440" loading="lazy" src="media/photos/camera-front.jpg" width="1920"/></a><figcaption>实车上的相机板和层板立柱 · 11 月 29 日</figcaption></figure><p>把 v5 ZIP 里的 71 个文件一起解压，在 SolidWorks 里打开 <strong>Mecanum Robot Assembly.SLDASM</strong>。</p><a href="vehicle-v5/record.json">V5 装配和材料记录</a></div>
 <div class="final-gripper" id="latest-gripper"><h2 id="gripper-title">最终夹爪</h2>
 <p id="gripper-installation-status">下面已装的夹爪本体、夹指和舵机架和 v5 压缩包里的文件逐字节一致。<a href="?cad=v5#assembly">在整车里找到它们</a>，或打开各自的原始 STEP。</p>
@@ -93,7 +94,7 @@
 <section aria-labelledby="catalog-title" class="container source-catalog">
 <details id="catalog"><summary><span id="catalog-title">源文件索引</span><small id="catalog-count">71 个 v5 原始文件</small></summary>
 <p id="catalog-description">可以下载 v5 包里 44 个原生零件、9 个装配体和 18 个 STEP 交换文件中的任意一个。每一行标明它保存时的状态。灰色地面参考是单独的 CAD 文件。</p>
-<div class="formats" id="catalog-links"><a download="" href="vehicle-v5/assembly-index.json">File checksums and installed occurrences</a></div>
+<div class="formats" id="catalog-links"><a download="" href="vehicle-v5/assembly-index.json">文件校验和与安装实例</a></div>
 <details class="suppression-note"><summary>八个隐藏或压缩的顶层实例</summary><p>有些源文件也在装配体的其他可见位置出现。</p><ul id="fab-exclusions"><li><code>Standoff(25+25+25)-1</code></li><li><code>Standoff(25+25+25)-2</code></li><li><code>power bank-1</code></li><li><code>Gripper-1</code></li><li><code>MG996R Servo Motor - 3D Model-1</code></li><li><code>Gripper_System-2</code></li><li><code>Standoff(25+25+25)-3</code></li><li><code>Standoff(25+25+25)-4</code></li></ul></details>
 <label class="file-search" for="fab-file-search">筛选源文件<input id="fab-file-search" placeholder="文件名或保存状态" type="search"/></label>
 <p class="bounds-caption" id="fab-file-count" role="status"></p>

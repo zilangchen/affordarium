@@ -13,33 +13,34 @@
   <link rel="stylesheet" href="home.css?v=1be6276a9726">
   <link rel="stylesheet" href="fabrication.css?v=c956c375fe90">
   <script defer src="fabrication-glb.js?v=e5c24ad30deb"></script><script defer src="fabrication.js?v=750dd635687e"></script><script defer src="orbit.js?v=81fbbe34857c"></script>
+  <link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><link rel="stylesheet" href="site.css?v=2e1bae8e2d29">
+<script src="page-rail.js?v=0266c5fe1bcc" defer></script>
 </head>
-<body class="fabrication">
+<body class="fabrication rail-fixed has-subbar">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="sitebar project-nav"><div class="wrap bar-inner">
   <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
   <nav class="main-links" aria-label="Project navigation">
-    <a href="index.html">Overview</a>
-    <details class="robot-nav"><summary>Robot systems</summary><div>
-      <a href="fabrication.html" aria-current="page">Design and fabrication</a><a href="electronics.html">Electronics and control</a>
-      <a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a>
-    </div></details>
-    <a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
   <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="fabrication.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="fabrication.zh.html">中文</a></div>
   <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html">Overview</a><a href="fabrication.html" aria-current="page">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
 <script defer src="navigation.js?v=f30ca94ab97d"></script>
+<nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html">R6 at a glance</a><a href="fabrication.html" aria-current="page">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a></div></nav>
 
+<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#assembly">3D assembly</a><a href="#decks">Decks and gripper</a><a href="#catalog">Source files</a><a href="#history">Design history</a></nav></aside>
+<div class="rail-mobile"><details><summary>3D assembly</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
   <main id="main">
     <section class="fab-hero" id="assembly" aria-labelledby="final-title">
       <div class="container">
-        <header class="fab-intro">
-          <div><h1 id="final-title">Design &amp; fabrication</h1><p id="fab-intro-copy">Three black acrylic decks carry a front gripper, its camera and six range sensors. Rotate the assembly, pull its components apart, or choose a part to see where it sits.</p></div>
-          <a class="action primary" id="fab-package" href="vehicle-v5/assembly.zip" download>Download v5 CAD <span aria-hidden="true">↓</span></a>
+        <header class="fab-intro page-head">
+          <p class="page-kicker">Robot system</p>
+          <h1 id="final-title">Design and fabrication</h1><p id="fab-intro-copy" class="page-lead">Three black acrylic decks carry the gripper, its camera and six range sensors. Turn the model, pull it apart, or pick a part to see where it sits.</p>
+          <div class="page-actions"><a class="action primary" id="fab-package" href="vehicle-v5/assembly.zip" download>Download v5 CAD <span aria-hidden="true">↓</span></a></div>
         </header>
         <nav class="cad-versions" aria-label="Vehicle assembly revision">
           <a href="?cad=v5#assembly" id="v5-workbench" aria-current="page">Installed vehicle · v5</a>
@@ -81,7 +82,7 @@
         <p class="workbench-caption" id="fab-caption">267 visible CAD instances · 103 display meshes. <a href="#catalog">Browse the 71 source files</a> · <a href="vehicle-v5/record.json">Geometry and finish record</a></p>
       </div>
     </section>
-    <section class="container final-facts" aria-labelledby="vehicle-title">
+    <section class="container final-facts" id="decks" aria-labelledby="vehicle-title">
       <div class="material-card"><h2 id="vehicle-title">Final chassis decks</h2><p>The team laser-cut all three decks from <strong>1/8 in (3.175 mm) black acrylic</strong>.</p><figure class="fab-build-photo"><a href="media/photos/camera-front.jpg"><img src="media/photos/camera-front.jpg" loading="lazy" width="1920" height="1440" alt="The front camera board between two silver deck standoffs on the real robot."></a><figcaption>Camera board and deck standoffs on the real vehicle · November 29</figcaption></figure><p>Extract the 71 files from the v5 ZIP together and open <strong>Mecanum Robot Assembly.SLDASM</strong> in SolidWorks.</p><a href="vehicle-v5/record.json">V5 assembly and materials record</a></div>
       <div class="final-gripper" id="latest-gripper"><h2 id="gripper-title">Final gripper</h2>
         <p id="gripper-installation-status">The installed body, jaws and servo rack below match the files inside the v5 archive byte for byte. <a href="?cad=v5#assembly">Find them in the assembled vehicle</a> or open each original STEP.</p>

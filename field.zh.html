@@ -17,34 +17,32 @@
 <script defer="" src="field.js?v=2f86b1f48d23"></script>
 <script defer="" src="field-ramp.js?v=8fe5b252f855"></script>
 <link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
+<link href="site.css?v=2e1bae8e2d29" rel="stylesheet"/>
 </head>
-<body class="atlas rail-fixed">
+<body class="atlas rail-fixed has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><span aria-hidden="true" class="wheel-mark"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
 <nav aria-label="项目导航" class="main-links">
-<a href="index.zh.html">概览</a>
-<details class="robot-nav"><summary>机器人系统</summary><div>
-<a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a>
-<a href="vision.zh.html">机器视觉</a><a aria-current="page" href="field.zh.html">场地与定位</a>
-</div></details>
-<a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
 </nav>
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="field.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="field.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
 <div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a href="index.zh.html">概览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a aria-current="page" href="field.zh.html">场地与定位</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=f30ca94ab97d"></script>
+<nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a aria-current="page" href="field.zh.html">场地与定位</a></div></nav>
 <aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#ramp-crossings">过坡道</a><a href="#survey">场地和 Vive 位姿</a><a href="#tof">测距记录</a><a href="#drawn-route">手绘路线</a><a href="#history">开发历史</a></nav></aside>
 <div class="rail-mobile"><details><summary>过坡道</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
-<div class="atlas-heading"><div class="container">
-<h1>场地图集</h1>
-<p>跟着两次真实的过坡道记录，回放一次麦克纳姆横移，再对比车的 Vive 位置和队员卷尺实测的位置。</p>
-<div class="atlas-nav"><a href="field-replay/">回放一次真实的横移和转向</a><a href="#ramp-crossings">开过坡道</a><a href="#survey">场地和 Vive 位姿</a><a href="#tof">测距记录</a><a href="#drawn-route">仿真路线</a><a href="#history">开发历史</a></div>
-</div></div>
+<header class="container page-head" id="top">
+<p class="page-kicker">机器人系统</p>
+<h1>场地与定位</h1>
+<p class="page-lead">机器人怎么知道自己在哪：Vive 接收器、六个测距传感器和轮子计数，再和真场地上的卷尺测量对照。</p>
+<div class="page-actions"><a class="dark-button" href="field-replay/">回放一次真实的横移和转弯 <span aria-hidden="true">→</span></a></div>
+</header>
 <p class="container" hidden="" id="atlas-error" role="alert"></p>
 <noscript><p class="container">交互测量需要 JavaScript。原始场地文件和记录链接在下面。</p></noscript>
 <section aria-labelledby="crossing-title" class="container atlas-section" id="ramp-crossings">
@@ -93,15 +91,15 @@
 <canvas aria-label="实测场地俯视图。可以用测量点和朝向选择器通过键盘查看每个位姿。" id="floor-map">可以在上方选择测量点。</canvas>
 <div class="chart-key"><span><i class="dot fit"></i>拟合参考点</span><span><i class="diamond"></i>留出参考点</span><span><i class="dot estimate"></i>Vive 车身估计</span></div>
 <label class="photo-overlay"><input checked="" id="photo-layout" type="checkbox"/>显示实测起始区、低篮和护栏</label>
-<p class="map-help" id="photo-layout-note">11 月 30 日我们量了两个起始区，量到 26 毫米胶带的内侧。每面端墙有一个 128 毫米的篮口。篮子旁边的四根立柱量过。护栏下方净空 75 毫米。护栏的外伸和其他立柱的位置还没有量。<a download="" href="experiments/field-layout.json">下载实测几何</a>。</p>
-<p class="map-help">在地图上点一个测量点、坡道或篮子，或者用选择器。缩放会以选中的位姿为中心。轮廓是收起夹爪时的测量车身。五个青色标记是单次 Vive 估计。</p>
+<details class="more"><summary>更多细节</summary><p class="map-help" id="photo-layout-note">11 月 30 日我们量了两个起始区，量到 26 毫米胶带的内侧。每面端墙有一个 128 毫米的篮口。篮子旁边的四根立柱量过。护栏下方净空 75 毫米。护栏的外伸和其他立柱的位置还没有量。<a download="" href="experiments/field-layout.json">下载实测几何</a>。</p>
+<p class="map-help">在地图上点一个测量点、坡道或篮子，或者用选择器。缩放会以选中的位姿为中心。轮廓是收起夹爪时的测量车身。五个青色标记是单次 Vive 估计。</p></details>
 <p aria-live="polite" class="feature-description" id="feature-detail"></p>
 </div>
 <aside aria-label="选中的测量结果" class="pose-card">
 <h3 id="pose-name">测量位姿</h3>
 <p id="pose-kind"></p>
 <dl class="readings" id="pose-readings"></dl>
-<p class="method">位置误差取车身中心和两个接收器中最大的那个。这里显示的都是静止位姿的误差。</p>
+<details class="more"><summary>更多细节</summary><p class="method">位置误差取车身中心和两个接收器中最大的那个。这里显示的都是静止位姿的误差。</p></details>
 <details class="exposures"><summary>单次 Vive 估计</summary><table><caption>按采集顺序的车身中心和朝向</caption><thead><tr><th scope="col">帧</th><th scope="col">x（米）</th><th scope="col">y（米）</th><th scope="col">偏航角</th></tr></thead><tbody id="exposure-readings"></tbody></table></details>
 </aside>
 </div>
@@ -109,7 +107,7 @@
 <div><h3>坡道剖面</h3><p id="profile-note"></p></div>
 <canvas aria-label="沿坡道和高台的纵向高度剖面。" id="ramp-profile">实测坡道剖面。</canvas>
 </div>
-<div class="survey-records"><h3>测量记录</h3><p id="survey-total"></p><p>俯视轮廓和篮子使用和车上界面共用的尺寸文件。测量坐标以红方端右角为原点，x 正方向指向蓝方端，y 正方向朝左。在车目前的手机界面上，<span lang="zh-Hans">自主任务</span>标签页可以接收地图目标，Vive 数据采集在<span lang="zh-Hans">标定</span>标签页。</p>
+<div class="survey-records"><h3>测量记录</h3><p id="survey-total"></p><details class="more"><summary>更多细节</summary><p>俯视轮廓和篮子使用和车上界面共用的尺寸文件。测量坐标以红方端右角为原点，x 正方向指向蓝方端，y 正方向朝左。在车目前的手机界面上，<span lang="zh-Hans">自主任务</span>标签页可以接收地图目标，Vive 数据采集在<span lang="zh-Hans">标定</span>标签页。</p></details>
 <div class="record-links"><a download="" href="data/vive-stationary.json">下载静止 Vive 测量</a><a href="experiments/field-layout.json">实测场地尺寸</a><a href="https://github.com/zilangchen/MEAM5100-final/tree/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit">原始测量和保存的拟合 <small>（团队源码）</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/web/vive-fit.mjs">标定实现 <small>（团队源码）</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-pilot-tasks.md">车上地图和目标控件 <small>（团队源码）</small></a></div>
 </div>
 </section>
@@ -125,7 +123,7 @@
 <div class="chart-key"><span><i class="line recorded"></i><b id="first-series">修正后距离</b></span><span><i class="line raw"></i><b id="second-series">原始距离</b></span><span>× 无效读数</span></div>
 <div class="time-controls"><button id="range-play" type="button">播放曲线</button><label for="range-cursor">采样</label><input id="range-cursor" min="0" step="1" type="range" value="0"/><output for="range-cursor" id="sample-time"></output></div>
 <div class="trace-details"><div><h3 id="range-name">传感器读数</h3><dl class="readings" id="range-readings"></dl></div>
-<div><h3>怎么看这条曲线</h3><p id="capture-summary"></p><p>每个传感器序号只出现一次。空缺表示漏掉的序号或无效回波。阴影区间是人工标注的挡板位置。挡板拿开后的背景距离没有测量。</p><p>这些曲线保留了采集固件记录的状态。源时间相对于第一个控制器快照，传感器读数可能比这个快照早几毫秒。</p>
+<div><h3>怎么看这条曲线</h3><p id="capture-summary"></p><details class="more"><summary>更多细节</summary><p>每个传感器序号只出现一次。空缺表示漏掉的序号或无效回波。阴影区间是人工标注的挡板位置。挡板拿开后的背景距离没有测量。</p><p>这些曲线保留了采集固件记录的状态。源时间相对于第一个控制器快照，传感器读数可能比这个快照早几毫秒。</p></details>
 <div class="record-links"><a download="" href="data/tof-bench.json">下载六条台架曲线</a><a href="https://github.com/zilangchen/MEAM5100-final/tree/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return" id="capture-download">原始采集 <small>（团队源码）</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return/windows.json">标注的时间窗 <small>（团队源码）</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return/README.md">测量和回放报告 <small>（团队源码）</small></a></div>
 </div>
 </div>
@@ -164,7 +162,7 @@
 <div class="record-links"><a download="" href="experiments/path-gentle-arc.csv">下载全部 1,295 个采样</a><a href="experiments/path-record.json">运行记录和复现命令</a><a href="docs.zh.html#navigation-updates">导航软件说明</a></div>
 </section>
 <section aria-labelledby="field-history-title" class="container atlas-section field-history" id="history">
-<div class="section-head"><h2 id="field-history-title">开发历史</h2><p>团队照片记录了测量时的实验室布置。<a href="index.zh.html#history">项目开发历史</a></p></div>
+<div class="section-head"><h2 id="field-history-title">开发历史</h2><p>团队照片记录了测量时的实验室布置。<a href="robot.zh.html#history">项目开发历史</a></p></div>
 <details><summary>2026 年 11 月 29 日 · 车在场地边界</summary><figure><a href="media/photos/field-corner.jpg"><img alt="R6 停在实验室木质场地边界旁的团队照片。" height="440" loading="lazy" src="media/photos/field-corner.jpg" width="680"/></a><figcaption>开发期间停在木质墙角旁的车。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details>
 </section>
 </main>

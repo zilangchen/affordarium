@@ -3,42 +3,37 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7f1">
-  <meta name="description" content="Affordarium is a low-cost mobile manipulation project at Penn. Explore its R6 mecanum robot, field simulator, embedded vision, and build journal.">
+  <meta name="description" content="Affordarium is a MEAM 5100 final project at Penn: R6, a small mecanum robot that drives itself, finds white cubes with a gripper camera and scores them, tested first in a simulator that runs the same code.">
   <title>Affordarium · Simulation and Embedded Vision for Low-Cost Mobile Manipulation</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=293c27577519">
-  <link rel="stylesheet" href="pickup-replay.css?v=766f69e8b40b"><script defer src="pickup-replay.js?v=1b8102b57270"></script>
-  <link rel="stylesheet" href="simulation-results.css?v=6fe81789128d"><script defer src="pilot-player.js?v=28c5bd17f553"></script>
-  <script src="orbit.js?v=81fbbe34857c" defer></script><script src="history.js?v=991576216a0b" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=293c27577519"><link rel="stylesheet" href="site.css?v=2e1bae8e2d29">
+  <script src="overview.js?v=d1062ff23f1c" defer></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
   <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
   <nav class="main-links" aria-label="Project navigation">
-    <a href="index.html" aria-current="page">Overview</a>
-    <details class="robot-nav"><summary>Robot systems</summary><div>
-      <a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a>
-      <a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a>
-    </div></details>
-    <a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+    <a href="index.html" aria-current="page">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
   <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="index.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="index.zh.html">中文</a></div>
   <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html" aria-current="page">Overview</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+    <a href="index.html" aria-current="page">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
+<script defer src="navigation.js?v=f30ca94ab97d"></script>
+
 <script defer src="navigation.js?v=f30ca94ab97d"></script>
 
 <div class="page-layout wrap">
   <aside class="reading-nav">
     <div class="reading-label">On this page</div>
     <nav aria-label="Reading progress" id="chapter-rail">
-      <a href="#overview" aria-current="location">Overview</a><a href="#summary">Project film</a><a href="#systems">Explore the robot</a><a href="#assembly">3D assembly</a><a href="#simulation">Simulation</a><a href="#development">Development</a><a href="#qa">Questions &amp; filming</a><a href="#history">Design history</a>
+      <a href="#overview" aria-current="location">Overview</a><a href="#built">What we built</a><a href="#tasks">Seven tasks</a><a href="#summary">Project film</a><a href="#latest">Latest progress</a><a href="#qa">Questions</a>
     </nav>
-    <p class="rail-docs"><a href="development.html#build-journal">Build journal ↗</a><a href="docs.html">Build guide ↗</a><a href="library.html#source">Find a file ↗</a></p>
+    <p class="rail-docs"><a href="robot.html">Meet the robot →</a><a href="simulation.html">Simulation results →</a><a href="docs.html">Build guide →</a></p>
   </aside>
   <div class="mobile-progress"><details id="mobile-toc"><summary id="mobile-chapter">Overview</summary><nav aria-label="Page chapters on mobile"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
   <main class="chapters" id="main">
@@ -50,13 +45,39 @@
       <div class="intro-copy"><div class="project-identity"><h1 id="name">Affordarium</h1>
         <p class="project-subtitle">Simulation and Embedded Vision for Low-Cost Mobile Manipulation</p>
         <p class="byline">Zilang Chen <span>·</span> Xi Chen <span>·</span> Hengrun Zhao</p></div>
-        <div class="intro-text"><p>How does a robot get from seeing an object to knowing it has picked it up?</p>
-        <p>Explore R6, our four-wheel mecanum robot, through its field simulator, gripper-camera images and the measurements we took on the real course.</p>
-        <div class="intro-actions"><a class="dark-button" id="watch-film" href="#summary">Watch the film <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#assembly">Rotate in 3D <span aria-hidden="true">↓</span></a><a class="quiet-link" href="simulation.html">Simulation results ↗</a></div></div>
+        <div class="intro-text"><p>We built R6, a small robot that drives itself around the course field, finds white foam cubes with a camera in its gripper, and drops them into baskets.</p>
+        <p>Every change runs first in a simulator that uses the same code as the car. Then it goes onto the real field.</p>
+        <div class="intro-actions"><a class="dark-button" id="watch-film" href="#summary">Watch the 1-minute film <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#tasks">See the seven tasks <span aria-hidden="true">↓</span></a><a class="quiet-link" href="robot.html">Meet the robot <span aria-hidden="true">→</span></a></div></div>
       </div>
     </section>
+    <section id="built" class="chapter" aria-labelledby="built-title">
+      <div class="kicker">What we built</div><div class="section-heading"><h2 id="built-title">A robot, a simulator and a camera.</h2><p>Three pieces that we built and tested together.</p></div>
+      <div class="atlas-grid three">
+        <a href="robot.html" class="tile"><div class="tile-image"><img src="vehicle-v5/assembly.jpg" width="1920" height="1080" alt="The v5 robot with its front gripper and camera on a black acrylic chassis." loading="lazy"></div><div class="tile-heading"><h3>The robot</h3><span>→</span></div><p>A 25 cm car on mecanum wheels that can drive sideways, with a gripper camera, six range sensors and two Vive receivers.</p></a>
+        <a href="simulation.html" class="tile"><div class="tile-image"><img src="simulation-results/iterations/2026-12-05-corner-pail/match.jpg" width="1600" height="900" alt="A simulated full match on the course field." loading="lazy"></div><div class="tile-heading"><h3>The simulator</h3><span>→</span></div><p>A MuJoCo copy of the field that runs the car’s own code, so we can try a change hundreds of times before it touches the real car.</p></a>
+        <a href="vision.html" class="tile"><div class="tile-image"><img src="vision/field-selection.jpg" width="754" height="502" alt="Six exposures from the robot's gripper camera." loading="lazy"></div><div class="tile-heading"><h3>The camera</h3><span>→</span></div><p>A small detector that runs on the gripper camera’s own board and tells the car where the nearest cube is.</p></a>
+      </div>
+    </section>
+    <section id="tasks" class="chapter" aria-labelledby="tasks-title">
+      <div class="kicker">The course</div><div class="section-heading"><h2 id="tasks-title">Seven tasks, all done in simulation.</h2><p>The course scores seven things the robot must do on its own. All seven work in the simulator. On 4 December the real car tried five of them for the first time.</p></div>
+      <table class="task-table">
+        <thead><tr><th scope="col">Task</th><th scope="col">Points</th><th scope="col">Simulation</th><th scope="col">Real car, 4 December</th></tr></thead>
+        <tbody>
+<tr><th scope="row"><a href="simulation.html#task-points">Visit three Vive points</a></th><td class="pts">9 pts</td><td data-label="Simulation" class="ok">3 of 3 points · 60.6 s</td><td data-label="Real car" class="none">Not tried yet</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-lap">Drive a lap along the wall</a></th><td class="pts">10 pts</td><td data-label="Simulation" class="ok">Full lap · 41.3 s</td><td data-label="Real car" class="part">1 of 4 runs finished</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-low">Score a cube in the low basket</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Scored · 13.6 s</td><td data-label="Real car" class="part">Reached the basket, did not drop (1 run)</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-high">Score a cube in the high basket</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Scored · 19.5 s</td><td data-label="Real car" class="part">2 of 3 runs finished</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-beacon-read">Find and read the beacon</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Read · 8.9 s</td><td data-label="Real car" class="part">3 of 4 runs finished</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-beacon-goal">Score in the basket the beacon names</a></th><td class="pts">4 pts</td><td data-label="Simulation" class="ok">Scored · 35.8 s</td><td data-label="Real car" class="none">Not tried yet</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-cubes">Find and score three loose cubes</a></th><td class="pts">12 pts</td><td data-label="Simulation" class="ok">3 of 3 · 73 s</td><td data-label="Real car" class="part">Stalled at 51 s (1 run)</td></tr>
+<tr class="match-row"><th scope="row"><a href="simulation.html#match">All of it in a three-minute match</a></th><td class="pts"></td><td data-label="Simulation" class="ok">3 cubes scored</td><td data-label="Real car" class="none">Not tried yet</td></tr>
+        </tbody>
+        <caption>“Finished” means the car ended the task on its own. Click a task to watch its film.</caption>
+      </table>
+      <a class="section-action" href="simulation.html">Watch every task <span aria-hidden="true">→</span></a>
+    </section>
     <section id="summary" class="film-chapter" aria-labelledby="film-title">
-      <div class="chapter-line"><h2 id="film-title">Project film</h2><span>December edition · real field logs and MuJoCo</span></div>
+      <div class="chapter-line"><h2 id="film-title">Project film</h2><span>1 minute</span></div>
       <figure class="project-movie"><div class="movie-frame"><video id="summary-video" tabindex="0" controls playsinline preload="metadata" width="1280" height="720" poster="media/r6-story.jpg" aria-label="Project film with Q&A"><source src="media/r6-story.mp4?v=e661eddb5f96" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/r6-story.vtt?v=277b461da40e"><track kind="chapters" srclang="en" label="Chapters" src="media/r6-story.chapters.vtt"><a href="media/r6-story.mp4?v=e661eddb5f96">Download the MP4</a></video><button class="film-play" type="button" aria-label="Play the project film" hidden><span aria-hidden="true"></span></button></div><figcaption><span>1:00 · Heart narration · field footage, measured wheel speeds and MuJoCo</span><span><a href="media/r6-story.mp4?v=e661eddb5f96" download>Download film</a> · <a href="evidence/story.json">Film sources</a></span></figcaption><p id="summary-status" role="status" class="film-status"></p></figure>
       <div class="film-chapters" aria-label="Jump to a film chapter"><a href="media/r6-story.mp4?v=e661eddb5f96#t=0" data-film-time="0"><span class="timecode">0:00</span>From the workshop to the field</a>
 <a href="media/r6-story.mp4?v=e661eddb5f96#t=6" data-film-time="6"><span class="timecode">0:06</span>Inside the v5 chassis</a>
@@ -66,154 +87,22 @@
 <a href="media/r6-story.mp4?v=e661eddb5f96#t=36" data-film-time="36"><span class="timecode">0:36</span>Did it lift the cube?</a>
 <a href="media/r6-story.mp4?v=e661eddb5f96#t=52" data-film-time="52"><span class="timecode">0:52</span>The next field recording</a></div>
     </section>
-    <section id="systems" class="chapter" aria-labelledby="systems-title">
-      <div class="kicker">Hardware &amp; datasets</div><div class="section-heading"><h2 id="systems-title">Explore the robot.</h2><p>Pick a subsystem to see what the camera sees, where the robot is on the field, or how the parts fit together.</p></div>
-      <div class="atlas-grid">
-        <a href="field.html" class="tile"><div class="tile-image field-pair"><img src="media/photos/field-corner.jpg" width="1440" height="1920" alt="The robot beside a surveyed corner on the competition field." loading="lazy"><img src="media/photos/field-layout.jpg" width="1440" height="1920" alt="The car seen across the field with the ramp and a loose cube." loading="lazy"></div><div class="tile-heading"><h3>Field &amp; localization</h3><span>↗</span></div><p>Course geometry, ramp height, 22 Vive poses and six-channel ranging.</p></a>
-        <a href="vision.html" class="tile"><div class="tile-image"><img src="vision/field-selection.jpg" width="754" height="502" alt="Six full exposures from the robot's gripper camera." loading="lazy"></div><div class="tile-heading"><h3>Machine vision</h3><span>↗</span></div><p>Look inside a real exposure, compare detector boxes and see how an INT8 model learns white cubes.</p></a>
-        <a href="electronics.html" class="tile"><div class="tile-image"><img src="media/photos/camera-front.jpg" width="1920" height="1440" alt="The real camera board and wiring on the front of the chassis." loading="lazy"></div><div class="tile-heading"><h3>Electronics &amp; control</h3><span>↗</span></div><p>Motor boards, controller–camera communication, Top Hat and the beacon receiver.</p></a>
-        <a href="fabrication.html" class="tile"><div class="tile-image"><img src="vehicle-v5/assembly.jpg" width="1920" height="1080" alt="The v5 assembly with its front gripper and camera installed on the black acrylic chassis." loading="lazy"></div><div class="tile-heading"><h3>Design &amp; fabrication</h3><span>↗</span></div><p>Rotate the v5 assembly, pull it apart and download the parts that went on the car.</p></a>
-      </div>
-      <a id="manual-drive" class="field-run-feature" href="field-replay/"><img src="field-replay/preview.png" width="1280" height="720" loading="lazy" alt="Measured wheel response and offline Vive reconstruction from the November 30 field session."><div><h3>A real mecanum strafe</h3><p>Scrub through 53 seconds of manual driving. Watch all four wheels change direction and see when the robot’s own position fix drops out during a turn.</p><span class="go">Replay the field log ↗</span></div></a>
-    </section>
-    <section id="assembly" class="chapter" aria-labelledby="cad-title">
-      <div class="kicker">Mechanical design · v5</div><div class="section-heading"><h2 id="cad-title">Inside the chassis.</h2><p>Turn the car toward you to see how the jaws, camera and two micro servos fit between the black acrylic decks. The buttons below open each installed gripper part on its own.</p></div>
-      <div id="gripper" class="model-strip" role="group" aria-label="Choose a 3D model"><button data-model="vehicle" aria-pressed="true">Vehicle assembly</button><button data-model="Jaws" aria-pressed="false">Jaws</button><button data-model="Gripper_body" aria-pressed="false">Gripper body</button><button data-model="Servo_rack" aria-pressed="false">Servo rack</button></div>
-      <div class="orbit-shell" id="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb">
-        <img class="orbit-poster" src="vehicle-v5/assembly.jpg" alt="The v5 robot with its installed jaws, camera, black acrylic decks and two-tone mecanum wheels." width="1920" height="1080" loading="lazy">
-        <canvas id="orbit" hidden tabindex="0" aria-label="3D model. Drag to rotate. Shift-drag or use two fingers to pan. Pinch or use plus and minus to zoom. Arrow keys rotate, Shift and arrow keys pan, Home resets."></canvas>
-        <button type="button" id="orbit-retry" class="orbit-start" hidden>Retry 3D</button>
-        <div class="orbit-tools" hidden><button id="orbit-left" aria-label="Rotate left">↶</button><button id="orbit-right" aria-label="Rotate right">↷</button><button id="pan-mode" aria-pressed="false">Pan</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="orbit-reset">Reset</button></div>
-        <p id="orbit-status" class="orbit-status" role="status"></p>
-      </div>
-      <div class="model-note"><p id="model-description">V5 assembly · installed gripper and camera</p><p>Drag to rotate. Shift-drag or select Pan to move. Pinch to zoom.</p></div>
-      <details class="finish-photos" id="finish-photos"><summary>Compare the assembly with the real robot <span>Two field photographs · Nov 29</span></summary>
-        <div class="finish-comparison">
-          <figure><a href="media/photos/field-corner.jpg"><img src="media/photos/field-corner.jpg" alt="Field-side view of the black decks, dark rollers, silver wheel plates and pale Top Hat." loading="lazy"></a><figcaption>Field-side view · wheel plates, rollers and Top Hat</figcaption></figure>
-          <figure><a href="media/photos/camera-front.jpg"><img src="media/photos/camera-front.jpg" alt="Front of the real chassis with a dark sensor bracket and silver deck posts." loading="lazy"></a><figcaption>Front view · sensor supports and deck posts</figcaption></figure>
-        </div><p class="finish-source">The v5 assembly contains 267 visible CAD instances, including six range sensors and the gray ground reference beneath the wheels. Each chassis deck is cut from 1/8 in (3.175 mm) black acrylic. The photographs guide the visible finishes. <a href="vehicle-v5/record.json">V5 CAD and finish record ↗</a></p>
-      </details>
-      <div class="film-links"><a id="model-original" href="vehicle-v5/assembly.zip" download>Native SolidWorks assembly ↓</a><a id="model-download" href="vehicle-v5/assembly.glb" download>Browser mesh ↓</a><a id="model-record" href="vehicle-v5/record.json">Model record ↗</a><a href="fabrication.html#latest-gripper">Gripper STEP files ↗</a></div>
-    </section>
-    <section id="simulation" class="chapter" aria-labelledby="sim-title">
-      <div class="kicker">Autonomous navigation · MuJoCo</div>
-      <div class="section-heading"><h2 id="sim-title">From pixels to pickup.</h2><p>The gripper camera catches a white cube. Follow one autonomous approach from the first detection to the referee’s final check, with the jaw angle and cube clearance alongside.</p></div>
-      <figure class="pilot-player" id="pilot-player" data-view="both">
-  <div class="pilot-head"><span>MuJoCo <b>Pickup · L1 · Seed 1</b></span>
-    <div class="pilot-views" role="group" aria-label="Video view" hidden>
-      <button type="button" data-view="both" aria-pressed="true">Both</button><button type="button" data-view="camera" aria-pressed="false">Camera</button><button type="button" data-view="field" aria-pressed="false">Field</button>
-    </div>
-  </div>
-  <div class="pilot-screen">
-    <div class="pilot-view-labels" aria-hidden="true"><span>Gripper camera</span><span>Field view</span></div>
-    <video id="pilot-video" width="1440" height="720" preload="metadata" controls playsinline muted poster="experiments/pickup-pilot/poster.jpg" aria-label="Autonomous pickup in MuJoCo, detector exposure on the left and field camera on the right">
-      <source src="experiments/pickup-pilot/pickup.mp4" type="video/mp4">
-      <a href="experiments/pickup-pilot/pickup.mp4">Download the pickup film</a>
-    </video>
-  </div>
-  <div class="pilot-transport" hidden>
-    <button type="button" data-play aria-controls="pilot-video">Play</button>
-    <input type="range" data-seek aria-label="Pickup video frame" min="0" max="1" step="1" value="0">
-    <output data-clock aria-label="Video time"></output>
-  </div>
-  <div class="pilot-board" hidden>
-    <div class="pilot-moment"><p>Pilot command</p><strong data-phase></strong><div class="pilot-events" role="group" aria-label="Jump to a recorded event"></div></div>
-    <div class="pilot-instruments">
-      <dl><div><dt>Body speed</dt><dd data-speed></dd></div><div><dt>Jaw angle · left</dt><dd data-jaw></dd></div><div><dt>Gripper pitch</dt><dd data-pitch></dd></div><div><dt>Cube clearance</dt><dd data-clearance></dd></div></dl>
-      <p class="pilot-front"><span>Front ToF · left / right</span> <strong data-range></strong></p>
-      <p class="pilot-verdict" data-verdict></p>
-      <div class="pilot-plot"><p>Cube clearance through the run <span data-scale></span></p><svg viewBox="0 0 320 46" preserveAspectRatio="none" role="img" aria-label="Cube underside height above the floor, with the selected frame marked"><path data-line></path><line data-cursor y1="0" y2="46"></line></svg></div>
-      <details class="pilot-tofs"><summary>All six range sensors</summary><dl data-ranges></dl><p>At very close range, simulated sensor noise can push a reading below zero. The pilot skips those readings. “No echo” means the ray had no return.</p></details>
-    </div>
-  </div>
-  <figcaption>Left, the 4 Hz camera exposure with its Pico box. Right, the same run viewed from the field. The physics referee checks the cube after the controller stops.</figcaption>
-  <details class="pilot-source"><summary>Exposure timing and downloads</summary><p data-exposure>Exposure and delivery timestamps are included in the frame data.</p><p>All 16 delivered boxes touched the image border in this run. By the closing command the latest packet had no box. The final score uses the cube’s position between the jaws and above the floor.</p>
-    <div class="result-links"><a href="experiments/pickup-pilot/pickup.mp4" download>Video ↓</a><a href="experiments/pickup-pilot/telemetry.json" download>Frames &amp; exposures ↓</a><a href="experiments/pickup-pilot/source.json">Run record ↗</a></div>
-  </details>
-  <p data-player-error role="status" hidden></p>
-</figure>
-
-      <div class="simulation-link"><a class="dark-button" href="simulation.html#tasks">See all seven course tasks <span aria-hidden="true">↗</span></a></div>
-      <div class="field-film-pair">
-        <a href="simulation.html#match"><img src="simulation-results/iterations/2026-12-05-corner-pail/match.jpg" loading="lazy" alt="Film panels of a simulated full match with a long pail in the field corner."><span>A full three-minute match</span><small>3 cubes scored · the build going onto the car</small></a>
-        <a href="simulation.html#task-cubes"><img src="simulation-results/iterations/2026-12-05-corner-pail/three-cubes.jpg" loading="lazy" alt="Film panels of the simulated robot finding loose cubes with its gripper camera."><span>Find and score three cubes</span><small>3 of 3 in 73 s · gripper camera only</small></a>
-      </div>
-      <details class="mechanism-archive" id="mechanism-replay"><summary>Earlier experiment · the scripted gripper mechanism</summary>
-      <figure class="pickup-console" id="sim-player" data-view="both">
-        <div class="pickup-top"><div class="pickup-view-names"><span class="camera-name">Gripper camera</span><span class="field-name">Field view</span></div>
-          <div class="pickup-switch" role="group" aria-label="Simulation view" hidden><button type="button" data-pickup-view="both" aria-pressed="true">Both</button><button type="button" data-pickup-view="camera" aria-pressed="false">Camera</button><button type="button" data-pickup-view="field" aria-pressed="false">Field</button></div>
-        </div>
-        <div class="pickup-viewport"><video id="pickup-video" controls playsinline muted preload="metadata" width="1440" height="720" poster="experiments/mujoco-pickup.jpg" aria-label="MuJoCo pickup sequence with gripper camera on the left and the field view on the right"><source src="experiments/mujoco-pickup.mp4" type="video/mp4"><a href="experiments/mujoco-pickup.mp4">Download the pickup simulation</a></video></div>
-        <div class="pickup-transport" hidden>
-          <button type="button" id="pickup-play" aria-controls="pickup-video">Play</button>
-          <input type="range" id="pickup-seek" aria-label="Simulation frame" min="0" max="0" step="1" value="0">
-          <span class="pickup-clock" id="pickup-clock"></span>
-        </div>
-        <div class="pickup-instruments" hidden aria-live="off">
-          <div class="pickup-action"><span class="pickup-legend">Scripted action</span><strong id="pickup-phase"></strong><div id="pickup-phases" role="group" aria-label="Jump to an action"></div>
-            <div class="pickup-history"><div><span>Body speed over time</span><span id="pickup-speed-scale"></span></div>
-              <svg viewBox="0 0 300 54" preserveAspectRatio="none" role="img" aria-label="Planar body speed through the run, with the selected video frame marked"><path class="speed-guide" d="M1 52H299"></path><path id="pickup-speed-line"></path><line id="pickup-speed-cursor" y1="1" y2="52"></line><circle id="pickup-speed-dot" r="3"></circle></svg>
-            </div>
-          </div>
-          <div class="pickup-readings"><h3 class="pickup-legend">Vehicle telemetry</h3>
-            <dl class="pickup-metrics"><div><dt>Body speed</dt><dd><span id="pickup-speed"></span> <small>m/s</small></dd></div><div><dt>Gripper pitch</dt><dd id="pickup-pitch"></dd></div><div><dt>Jaws · L / R</dt><dd id="pickup-jaws"></dd></div></dl>
-            <div class="pickup-range-title"><span>Range sensors</span><span>mm · 1,200 full scale</span></div>
-            <dl class="pickup-ranges" id="pickup-ranges"></dl>
-            <details class="pickup-wheels"><summary>Wheel speeds · target and actual</summary><table><caption>Revolutions per second</caption><thead><tr><th>Wheel</th><th>Target</th><th>Actual</th></tr></thead><tbody id="pickup-wheels"></tbody></table></details>
-          </div>
-        </div>
-        <figcaption>The script starts with a known cube position. The simulation uses the three final gripper designs on a rev3 chassis.</figcaption>
-      </figure>
-      <p class="pickup-error" id="pickup-error" role="status" hidden></p>
-      <div class="film-links"><a href="experiments/mujoco-pickup.mp4" download>Download the replay ↓</a><a href="experiments/mujoco-pickup.json" download>Frame-by-frame telemetry ↓</a><a href="experiments/mujoco-pickup-source.json">Simulation setup ↗</a><a href="field.html#drawn-route">Replay the navigation test ↗</a><a href="vision.html#camera-fit">Compare real camera exposures ↗</a></div>
-      </details>
-      <details class="pickup-replay" id="pickup-replay"><summary>Watch the earlier pickup test <span>15 s · camera, lift height and controller state</span></summary>
-        <p>The referee in this host simulation measured a 25.4 mm lift. The controller still reported an unknown load and stopped. The film aligns the simulated camera, height trace and controller decision.</p>
-        <figure class="project-movie"><div class="movie-frame"><video id="diagnostic-video" tabindex="0" controls playsinline preload="metadata" width="1920" height="1080" poster="media/r6-host-pickup.jpg" aria-label="Simulated pickup and controller diagnosis"><source src="media/r6-host-pickup.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/r6-host-pickup.vtt"><track kind="chapters" srclang="en" label="Chapters" src="media/r6-host-pickup.chapters.vtt"><a href="media/r6-host-pickup.mp4">Download the MP4</a></video></div><figcaption><span>0:15 · Host simulation · synchronized camera, referee and controller</span><span><a href="media/r6-host-pickup.mp4" download>Download film</a> · <a href="evidence/story.json">Film sources</a></span></figcaption></figure>
-        <div class="film-links"><a href="library.html#simulation">Inspect all 63 exposures ↗</a><a href="simulation/referee.csv" download>Download referee trace ↓</a><a href="docs.html#simulation">Reproduce this run ↗</a></div>
-      </details>
-    </section>
-    <section id="development" class="chapter" aria-labelledby="journey-title">
-      <div class="kicker">Engineering notebook</div>
-      <div class="section-heading"><h2 id="journey-title">From the bench<br> to the field.</h2><p>A wheel can turn correctly on the bench while the robot still misreads a wall. The notebook follows seven stages of integration and pairs each result with the measurements that explain it.</p></div>
+    <section id="latest" class="chapter" aria-labelledby="latest-title">
+      <div class="kicker">Latest progress</div><div class="section-heading"><h2 id="latest-title">What changed this week.</h2><p>The full story is in the build journal.</p></div>
       <div class="journey-list">
-        <a href="development.html#drive"><span class="journey-name">Drive &amp; board bring-up</span><span>Four motors, two ESP32-S3 boards and the first checks on their wiring.</span><i aria-hidden="true">↗</i></a>
-        <a href="development.html#vive"><span class="journey-name">Measure a known pose</span><span>Fit Vive against measured field positions and inspect the six held-out poses.</span><i aria-hidden="true">↗</i></a>
-        <a href="development.html#tof"><span class="journey-name">Debug a wall return</span><span>Compare six range channels as the team sweeps a target past a stationary car.</span><i aria-hidden="true">↗</i></a>
-        <a href="development.html#system"><span class="journey-name">Integrate the system</span><span>Trace how sensor readings enter navigation, what was exercised and what still needs a field run.</span><i aria-hidden="true">↗</i></a>
+        <a href="development.html#first-field-autonomy"><span class="journey-name">First runs on the real field</span><span>4–5 December. The car drove itself for the first time, and we froze the code it runs.</span><i aria-hidden="true">→</i></a>
+        <a href="development.html#nav-rewrite"><span class="journey-name">One task at a time</span><span>We rewrote navigation so each task has its own plan instead of one shared set of rules.</span><i aria-hidden="true">→</i></a>
+        <a href="development.html#logs-vs-sim"><span class="journey-name">Real logs against the simulator</span><span>The car’s own logs showed where the simulator was too kind, and we fixed it.</span><i aria-hidden="true">→</i></a>
       </div>
-      <a class="section-action" href="development.html">Explore all seven stages <span aria-hidden="true">→</span></a>
-      <a class="journal-feature" href="development.html#build-journal">
-        <img src="media/photos/field-corner.jpg" alt="The assembled robot beside the edge of the field, with its wheels and sensors installed." width="216" height="144" loading="lazy">
-        <div><span class="kicker">Build journal</span><h3>The night a sensor stopped a wheel</h3>
-        <p>Moving the left-rear range sensor cleared its view. The new position also put it in the wheel’s path. We spent the night tracing a controller restart back to that adjustment.</p></div>
-        <span class="journal-arrow" aria-hidden="true">↗</span>
-      </a>
+      <a class="section-action" href="development.html">Open the build journal <span aria-hidden="true">→</span></a>
     </section>
-    <section id="qa" class="chapter" aria-labelledby="qa-title">
-      <div class="kicker">Q&amp;A</div><div class="section-heading"><h2 id="qa-title">What did we verify?</h2><p>Hear the answer in the project film, then open the same drive log, camera frame or simulated pickup.</p></div>
-      <div class="qa-list"><details><summary>How does it move sideways?</summary><div class="qa-answer"><p>During this manual strafe, the two diagonal wheel pairs turned in opposite directions. The phone export preserves all four targets and all four encoder speeds.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=12" data-film-time="12">Watch at 0:12 ↗</a><a href="field-replay/?t=37">Read the four wheel encoders ↗</a></div></div></details>
-<details><summary>How accurately can it locate itself?</summary><div class="qa-answer"><p>In the stationary survey, the largest error over the six reserved poses was 4.92 cm across the chassis center and two receivers.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=21" data-film-time="21">Watch at 0:21 ↗</a><a href="field.html#survey">Explore the field survey ↗</a></div></div></details>
-<details><summary>What does the camera see?</summary><div class="qa-answer"><p>The original rule missed the cube in six development frames that included a white beacon. On exposure 30752 its recorded main box covers the distractor. The hand label identifies the cube.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=28" data-film-time="28">Watch at 0:28 ↗</a><a href="vision.html?frame=2026-12-01-30752#explorer">Inspect exposure 30752 ↗</a></div></div></details>
-<details><summary>Did it lift the cube?</summary><div class="qa-answer"><p>In this MuJoCo run the jaws started closing at 10.26 s. At the 15.36 s check the designated cube was still held, with its underside 23.17 mm above the floor.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=36" data-film-time="36">Watch at 0:36 ↗</a><a href="simulation.html#pickup">Scrub the autonomous pickup ↗</a></div></div></details></div>
-      <div class="recording"><div><h3>Next field recordings</h3><p>The two shot lists below are public here. Their GitHub tracking issues require team access.</p></div>
-        <ul><li><a href="https://github.com/zilangchen/MEAM5100-final/issues/106">Vive localization <span>↗</span></a><p>Film two measured marks and a turn with the live position and heading in view.</p></li>
-        <li><a href="https://github.com/zilangchen/MEAM5100-final/issues/107">Autonomous wall following <span>↗</span></a><p>Capture one uninterrupted run from start to stop and save its six-sensor and drive log.</p></li></ul>
-      </div>
-    </section>
-    <section id="history" class="chapter archive" aria-labelledby="history-title">
-      <div class="kicker">Earlier builds</div><div class="section-heading"><h2 id="history-title">Design history.</h2><p>The early chassis used 1/8 in MDF. These records show earlier physical builds, cutting layouts and gripper concepts in their original context.</p></div>
-      <div class="history-tree">
-        <details id="archived-v4"><summary><span>Mechanical design · v4</span><strong>Earlier whole-vehicle assembly</strong></summary><div class="history-body"><p>This saved configuration hides the gripper. V5 above includes the installed parts.</p><a href="fabrication.html#package-v4">Inspect the v4 native package ↗</a><details class="cad-film"><summary>Watch the neutral-finish geometry turntable</summary><video controls playsinline preload="none" poster="media/r6-v4.jpg" aria-label="R6 v4 SolidWorks turntable"><source src="media/r6-v4.mp4" type="video/mp4"></video></details></div></details>
-        <details><summary><span>Lab 4 and early R6</span><strong>MDF chassis &amp; gripper concepts</strong></summary><div class="history-body"><p>The original MDF cutting sheets and jaw concepts document how the mechanism evolved.</p><a href="fabrication.html#history">Historical drawings and cut files ↗</a></div></details>
-        <details><summary><span>Nov 3–23 · workshop</span><strong>Drive, wiring &amp; gripper photographs</strong></summary><div class="history-body"><div class="photo-strip">
-          <figure><a href="media/photos/drive-bench.jpg"><img src="media/photos/drive-bench.jpg" alt="Four motors and mecanum wheels on the bench." loading="lazy"></a><figcaption>Nov 3 · motor bench</figcaption></figure>
-          <figure><a href="media/photos/top-deck.jpg"><img src="media/photos/top-deck.jpg" alt="A lit Top Hat on an early deck." loading="lazy"></a><figcaption>Nov 17 · Top Hat</figcaption></figure>
-          <figure><a href="media/photos/gripper.jpg"><img src="media/photos/gripper.jpg" alt="Open jaws during gripper development." loading="lazy"></a><figcaption>Nov 23 · gripper integration</figcaption></figure>
-        </div><a href="media/photos/sources.json">Original photography record ↗</a></div></details>
-        <details id="field-film"><summary><span>November · workshop and field</span><strong>Watch field footage</strong></summary><div class="history-body"><p>The workshop and phone-control records show the vehicle on the dates filmed.</p><figure><video class="field-player" controls playsinline preload="none" width="1920" height="1080" poster="media/field-film.jpg" aria-label="Bench and field development film"><source src="media/field-film.mp4" type="video/mp4"></video><figcaption class="film-meta">Team footage · real time · silent <a href="media/field-film.mp4" download>Download film</a><a href="evidence/field-film.json">Shot record</a></figcaption></figure></div></details>
-      </div>
-    </section>
+<section id="qa" class="chapter" aria-labelledby="qa-title">
+      <div class="kicker">Questions</div><div class="section-heading"><h2 id="qa-title">Common questions.</h2><p>Each answer links to the moment in the film and to the data behind it.</p></div>
+      <div class="qa-list"><details><summary>How does it move sideways?</summary><div class="qa-answer"><p>Each mecanum wheel has rollers set at 45°. When the two diagonal pairs spin in opposite directions, the car slides sideways. The field log shows all four wheels doing exactly that.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=12" data-film-time="12">Watch at 0:12 ↗</a><a href="field-replay/?t=37">Read the four wheel encoders ↗</a></div></div></details>
+<details><summary>How accurately can it locate itself?</summary><div class="qa-answer"><p>To about 5 cm when it stands still: we checked Vive against measured spots on the field, and the worst held-back spot was 4.9 cm off. While driving the fix sometimes drops out, so the car also counts wheel turns and reads its range sensors.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=21" data-film-time="21">Watch at 0:21 ↗</a><a href="field.html#survey">Explore the field survey ↗</a></div></div></details>
+<details><summary>What does the camera see?</summary><div class="qa-answer"><p>A small detector on the camera board puts a box around each cube. A white beacon used to fool it. Exposure 30752 shows one of those cases next to the hand label.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=28" data-film-time="28">Watch at 0:28 ↗</a><a href="vision.html?frame=2026-12-01-30752#explorer">Inspect exposure 30752 ↗</a></div></div></details>
+<details><summary>Did it lift the cube?</summary><div class="qa-answer"><p>In simulation, yes. In this run the cube was still held 23 mm above the floor at the final check. On the real car, the first full three-cube run stalled before it finished.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=36" data-film-time="36">Watch at 0:36 ↗</a><a href="simulation.html#pickup">Scrub the autonomous pickup ↗</a></div></div></details></div>
+          </section>
   </main>
 </div>
 <footer class="home-footer"><div class="wrap"><b>Affordarium · Penn Engineering</b><span>Zilang Chen, Xi Chen &amp; Hengrun Zhao</span><a href="docs.html">Documentation ↗</a></div></footer>

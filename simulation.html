@@ -8,21 +8,17 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="simulation-results.css?v=6fe81789128d">
   <script defer src="pilot-player.js?v=28c5bd17f553"></script><link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><script defer src="page-rail.js?v=0266c5fe1bcc"></script><script defer src="simulation-results.js?v=d3af688a5e31"></script>
+  <link rel="stylesheet" href="site.css?v=2e1bae8e2d29">
 </head><body class="results-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
   <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
   <nav class="main-links" aria-label="Project navigation">
-    <a href="index.html">Overview</a>
-    <details class="robot-nav"><summary>Robot systems</summary><div>
-      <a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a>
-      <a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a>
-    </div></details>
-    <a href="simulation.html" aria-current="page">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+    <a href="index.html">Overview</a><a href="robot.html">Robot</a><a href="simulation.html" aria-current="page">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
   <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="simulation.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="simulation.zh.html">中文</a></div>
   <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html">Overview</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a><a href="simulation.html" aria-current="page">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+    <a href="index.html">Overview</a><a href="robot.html">Robot</a><a href="simulation.html" aria-current="page">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
 <script defer src="navigation.js?v=f30ca94ab97d"></script>
@@ -31,9 +27,9 @@
   <aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#tasks">Seven tasks</a><a href="#task-points" class=rail-sub>1 · Three points</a><a href="#task-lap" class=rail-sub>2 · Wall lap</a><a href="#task-low" class=rail-sub>3 · Low basket</a><a href="#task-high" class=rail-sub>4 · High basket</a><a href="#task-beacon-read" class=rail-sub>5 · Read the beacon</a><a href="#task-beacon-goal" class=rail-sub>6 · Beacon to basket</a><a href="#task-cubes" class=rail-sub>7 · Three cubes</a><a href="#match">Full match</a><a href="#on-car">On the real car</a><a href="#earlier">Earlier studies</a></nav></aside>
   <div class="rail-mobile"><details><summary>Seven tasks</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 <main id="main" class="results-wrap rail-main">
-  <header class="results-intro">
-    <div><a class="results-back" href="index.html#simulation">Affordarium / R6</a><h1>Simulation results</h1></div>
-    <p>Every autonomous task the course asks for, run in MuJoCo with the same controller code that goes on the car. Each task shows its newest film first, with earlier versions folded underneath.</p>
+  <header class="page-head" id="top">
+    <p class="page-kicker">Simulation</p><h1>Simulation results</h1>
+    <p class="page-lead">Every course task, run in a MuJoCo copy of the field with the same code that goes on the car. Newest film first, older versions folded underneath.</p>
   </header>
   <section id="tasks" class="results-section task-overview" aria-labelledby="tasks-heading">
     <div class="result-heading"><h2 id="tasks-heading">Seven tasks at a glance</h2><p>The course scores seven autonomous tasks. Each card shows the newest result and jumps to its film. Every film is a MuJoCo run of the same controller code that goes on the car.</p></div>
