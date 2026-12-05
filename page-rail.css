@@ -28,3 +28,23 @@
   .rail-mobile .progress-line {flex:1;height:2px;background:linear-gradient(to right,var(--leaf) var(--progress,0%),var(--rule,#ccd4c9) var(--progress,0%));}
 }
 @media(prefers-reduced-motion:reduce){#chapter-rail::after{transition:none;}}
+/* Pages whose sections run full-bleed: the rail is fixed in a left gutter and main moves over. */
+.rail-fixed>.rail-nav {display:none;}
+@media(min-width:1180px){
+  .rail-fixed>.rail-nav {display:block;position:fixed;z-index:5;left:clamp(14px,1.6vw,30px);top:84px;width:152px;padding:0;max-height:calc(100vh - 100px);}
+  .rail-fixed>main,.rail-fixed>footer,.rail-fixed>.home-footer {margin-left:184px;}
+}
+@media(max-width:1179px){
+  .rail-fixed>.rail-mobile {z-index:6;position:sticky;top:0;display:flex;align-items:center;gap:14px;background:var(--rail-page);border-bottom:1px solid var(--rule,#ccd4c9);min-height:36px;padding:4px clamp(16px,4vw,32px);font-size:.8rem;}
+  .rail-fixed>.rail-mobile details {position:relative;margin:0;}
+  .rail-fixed>.rail-mobile summary {color:var(--leaf);font-weight:700;white-space:nowrap;cursor:pointer;}
+  .rail-fixed>.rail-mobile nav {position:absolute;top:130%;left:0;display:grid;min-width:210px;max-height:70vh;overflow-y:auto;padding:7px 14px;background:var(--rail-page);border:1px solid var(--rule,#ccd4c9);box-shadow:0 8px 15px #193c301a;border-radius:4px;}
+  .rail-fixed>.rail-mobile nav a {display:flex;align-items:center;min-height:36px;font-size:.86rem;color:inherit;}
+  .rail-fixed>.rail-mobile nav a[aria-current] {font-weight:700;color:var(--leaf);}
+  .rail-fixed>.rail-mobile .progress-line {flex:1;height:2px;background:linear-gradient(to right,var(--leaf) var(--progress,0%),var(--rule,#ccd4c9) var(--progress,0%));}
+}
+.rail-fixed {--leaf:#2b584a;--mono:"SFMono-Regular",Consolas,monospace;--rail-page:#f7f7f1;}
+@media(min-width:1180px){
+  .rail-fixed>main.wrap {width:min(100% - 184px - clamp(18px,4vw,72px),1530px);margin-right:auto;}
+  .rail-fixed .chapter-nav,.rail-fixed .atlas-nav,.rail-fixed .vision-nav {display:none;}
+}
