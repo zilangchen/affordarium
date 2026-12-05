@@ -29,7 +29,7 @@
     <div><a class="results-back" href="index.html#simulation">Affordarium / R6</a><h1>Simulation results</h1></div>
     <p>Follow a cube from the gripper camera into the jaws. Then take a lap around the field and watch a preloaded cube fall into the high basket. Each film follows a separate scored MuJoCo run.</p>
   </header>
-  <nav class="results-sections" aria-label="Simulation chapters"><a href="#pickup">Visual pickup</a><a href="#field-tasks">Field films</a><a href="#lap-iterations">Lap iterations</a><a href="#cube-iterations">Cube iterations</a><a href="#task-iterations">Beacon and points</a><a href="#match-iterations">Full match</a><a href="#corner-iterations">Corner pail</a><a href="#scores">All 840 runs</a><a href="#ramp-study">Ramp experiments</a><a href="#grip-check">Grip experiments</a></nav>
+  <nav class="results-sections" aria-label="Simulation chapters"><a href="#pickup">Visual pickup</a><a href="#field-tasks">Field films</a><a href="#lap-iterations">Lap iterations</a><a href="#cube-iterations">Cube iterations</a><a href="#task-iterations">Beacon and points</a><a href="#match-iterations">Full match</a><a href="#scores">All 840 runs</a><a href="#ramp-study">Ramp experiments</a><a href="#grip-check">Grip experiments</a></nav>
   <section id="pickup" aria-labelledby="pickup-heading">
     <h2 id="pickup-heading" class="result-subhead">One autonomous pickup</h2>
     <figure class="pilot-player" id="pilot-player" data-view="both">
@@ -290,67 +290,6 @@
             <p class="iteration-meta"><time datetime="2026-12-04">4 December 2026</time> · Controller <code>267b5c4</code> · played at 1.5× speed</p>
             <h4>Find and score three loose cubes</h4><span class="iteration-status is-done">3 of 3 cubes · 68 s</span>
             <p>The car searches the field with its camera, picks up each cube it finds and carries it to a basket. All three cubes went in by 68 s, and it brushed the wall 9 times. The previous controller, <code>bc69fa3</code>, managed two of the three.</p>
-          </div>
-        </li>
-      </ol>
-    </details>
-  </section>
-  <section id="corner-iterations" class="results-section" aria-labelledby="corner-iterations-heading">
-    <div class="result-heading"><h2 id="corner-iterations-heading">The long pail in the corner</h2><p>On the real field a long pail was set in a corner with its short end against the wall and its long side facing into the field. The lap could not get around it, so this layout became a test every task has to pass. These are the first runs on it, all from the red start.</p></div>
-    <article class="iteration-feature" id="corner-2026-12-05-match">
-      <header class="iteration-head"><div><p><time datetime="2026-12-05">5 December 2026</time> · Controller <code>e588c44</code> · 662 Hz beacon · played at 2× speed</p><h3>A full match around the corner pail</h3></div><span class="iteration-status is-done">3 scored · 180 s</span></header>
-      <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-05-corner-pail/match.jpg" aria-label="MuJoCo run of a full 180 second match with a long pail in the corner, played at double speed">
-            <source src="simulation-results/iterations/2026-12-05-corner-pail/match.mp4" type="video/mp4">
-            <a href="simulation-results/iterations/2026-12-05-corner-pail/match.mp4">Download the film</a>
-          </video>
-      <div class="iteration-notes">
-        <div>
-          <p>With the long pail in the corner, the car still scored once in the low basket and twice in the high basket over the full 180 s. Contact with obstacles added up to 0.33 s.</p>
-          <p>Late in the match the car turned in place around one cube without managing to pick it up. That is the next thing to fix.</p>
-          <div class="result-links"><a href="simulation-results/iterations/2026-12-05-corner-pail/match.mp4" download>Film ↓</a><a href="https://github.com/zilangchen/MEAM5100-final/commit/e588c44e13eb6ed30d0850d8dfffbb0ce5fe62e1">Controller revision ↗</a></div>
-        </div>
-      </div>
-    </article>
-    <details class="iteration-history">
-      <summary>Single tasks on this layout <span>3</span></summary>
-      <ol class="iteration-list">
-        <li class="iteration-compact" id="corner-2026-12-05-low">
-          <figure>
-          <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-05-corner-pail/low-basket.jpg" aria-label="MuJoCo run that delivers the preloaded cube to the low basket with a long pail in the corner">
-            <source src="simulation-results/iterations/2026-12-05-corner-pail/low-basket.mp4" type="video/mp4">
-            <a href="simulation-results/iterations/2026-12-05-corner-pail/low-basket.mp4">Download the film</a>
-          </video>
-          </figure>
-          <div>
-            <p class="iteration-meta"><time datetime="2026-12-05">5 December 2026</time> · Controller <code>8d9355c</code></p>
-            <h4>Preloaded cube to the low basket</h4><span class="iteration-status is-done">Scored · 13.6 s</span>
-            <p>The car carried its preloaded cube past the corner pail and scored in the low basket at 13.6 s. It touched the end wall 3 times.</p>
-          </div>
-        </li>
-        <li class="iteration-compact" id="corner-2026-12-05-high">
-          <figure>
-          <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-05-corner-pail/high-basket.jpg" aria-label="MuJoCo run that delivers the preloaded cube to the high basket with a long pail in the other corner">
-            <source src="simulation-results/iterations/2026-12-05-corner-pail/high-basket.mp4" type="video/mp4">
-            <a href="simulation-results/iterations/2026-12-05-corner-pail/high-basket.mp4">Download the film</a>
-          </video>
-          </figure>
-          <div>
-            <p class="iteration-meta"><time datetime="2026-12-05">5 December 2026</time> · Controller <code>8d9355c</code> · pail in the east corner</p>
-            <h4>Preloaded cube to the high basket</h4><span class="iteration-status is-done">Scored · 19.3 s</span>
-            <p>With the pail in the other corner, the car climbed the ramp and pushed its cube into the high basket at 19.3 s. It touched the rail’s crossbar once while pushing, which we allow.</p>
-          </div>
-        </li>
-        <li class="iteration-compact" id="corner-2026-12-05-cubes">
-          <figure>
-          <video controls playsinline preload="metadata" width="1600" height="900" poster="simulation-results/iterations/2026-12-05-corner-pail/three-cubes.jpg" aria-label="MuJoCo run that finds and scores three loose cubes with a long pail in the corner, played at one and a half times speed">
-            <source src="simulation-results/iterations/2026-12-05-corner-pail/three-cubes.mp4" type="video/mp4">
-            <a href="simulation-results/iterations/2026-12-05-corner-pail/three-cubes.mp4">Download the film</a>
-          </video>
-          </figure>
-          <div>
-            <p class="iteration-meta"><time datetime="2026-12-05">5 December 2026</time> · Controller <code>7ab974e</code> · played at 1.5× speed</p>
-            <h4>Find and score three loose cubes</h4><span class="iteration-status is-done">3 of 3 cubes · 75 s</span>
-            <p>All three loose cubes went in by 75 s. The car brushed the wall 19 times, more than on the layout with the pails against the wall.</p>
           </div>
         </li>
       </ol>
