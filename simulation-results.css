@@ -134,6 +134,7 @@
 .iteration-status {padding:.3em .75em;border:1px solid #c98a6b;border-radius:999px;background:#fbefe6;color:#8a3f1f;font-size:.82rem;font-weight:700;white-space:nowrap;}
 .iteration-feature {min-width:0;scroll-margin-top:1rem;}
 .iteration-feature>video {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#25392e;border-radius:8px;}
+.on-car-log {margin-bottom:2.5rem;}.on-car-log .geometry-table {table-layout:fixed;overflow-wrap:anywhere;}.on-car-log .geometry-table td {white-space:normal;}.on-car-path {margin:0;}.on-car-path img {display:block;width:100%;height:auto;border-radius:8px;}
 .iteration-history {margin-top:clamp(26px,3.4vw,44px);padding-top:14px;border-top:1px solid var(--rule);}
 .iteration-history>summary {color:#264f40;font-size:1.02rem;}
 .iteration-history>summary span {display:inline-block;margin-left:6px;padding:.05em .55em;border-radius:999px;background:#e3ebe2;color:#2b5144;font-size:.78rem;}
