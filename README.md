@@ -25,4 +25,18 @@ python3 serve_preview.py . --port 8000
 
 Open [the local site](http://127.0.0.1:8000/) in a WebGL 2 browser. The videos, browser models, final assembly downloads and data exhibits are bundled with the site. Pinned links into the team's development repository require team access.
 
-Zilang Chen · Xi Chen · Hengrun Zhao
+## License
+
+- **Code** (the site's HTML, CSS and JavaScript, and the Python and other scripts) is under the [MIT License](LICENSE).
+- **Content** (photos, videos, text, drawings, CAD files and data) is under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Credit "Zilang Chen, Xi Chen and Hengrun Zhao, Affordarium" and link to this site.
+
+Not covered by either license:
+
+- The Penn Engineering and GRASP Laboratory logos in `brand/` are trademarks of the University of Pennsylvania.
+- The Instrument Sans font in `fonts/` is under the SIL Open Font License (`fonts/InstrumentSans-OFL.txt`).
+- The cube detector files in `vision/evidence/` (weights, ONNX and ESP32-S3 model) were fine-tuned from Espressif's [ESPDet](https://github.com/espressif/esp-detection), which is published under the GNU AGPL-3.0 and built on Ultralytics YOLO. They are not under MIT or CC BY; treat them under AGPL-3.0.
+- Course materials and other third-party documents shown or linked here stay with their owners.
+
+## Contact
+
+Zilang Chen · Xi Chen · Hengrun Zhao — [zilang@engineering.upenn.edu](mailto:zilang@engineering.upenn.edu)

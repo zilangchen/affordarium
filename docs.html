@@ -4,45 +4,53 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>R6 deployment and field guide · Affordarium</title>
   <meta name="description" content="Reproduce the R6 simulation, build both ESP32-S3 boards and follow the vehicle commissioning and data workflows.">
-  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=dc0c61e9a148"><link rel="stylesheet" href="docs.css?v=e7cb419d6114">
-  <script src="docs.js?v=0e9dc09172f2" defer></script>
+  <link rel="alternate" data-lang="en" hreflang="en" href="docs.html">
+  <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="docs.zh.html">
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><link rel="stylesheet" href="docs.css?v=e7cb419d6114">
+  <script src="page-rail.js?v=0266c5fe1bcc" defer></script>
+  <link rel="stylesheet" href="site.css?v=d713a20231e8">
 </head>
 <body class="docs-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="sitebar project-nav"><div class="wrap bar-inner">
   <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
   <nav class="main-links" aria-label="Project navigation">
-    <a href="index.html">Overview</a>
-    <details class="robot-nav"><summary>Robot systems</summary><div>
-      <a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a>
-      <a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a>
-    </div></details>
-    <a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html" aria-current="page">Documentation</a><a href="library.html">Source library</a>
+    <a href="index.html">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html" aria-current="page">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
+  <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="docs.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="docs.zh.html">中文</a></div>
   <div class="mobile-links"><a href="docs.html" aria-current="page">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html">Overview</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html" aria-current="page">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+    <a href="index.html">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html" aria-current="page">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
-<script defer src="navigation.js?v=f9c3db999e9b"></script>
+<script defer src="navigation.js?v=8d66beecbbd9"></script>
 
-  <main id="main" class="wrap docs-shell">
-    <aside class="docs-rail" aria-label="Guide contents">
-      <details id="docs-menu" open><summary>In this guide</summary>
-        <nav aria-label="Documentation chapters">
-          <a href="#field-workflows">Field, simulation and vision</a><a href="#source">Get the source</a><a href="#simulation">Run the first replay</a>
-          <a href="#assembly">Assemble and check wiring</a><a href="#firmware">Build both boards</a>
-          <a href="#bringup">Bring up the robot</a><a href="#calibration">Calibrate the installation</a>
-          <a href="#capture">Capture and replay data</a><a href="#troubleshooting">Troubleshoot</a>
-          <a href="#versions">Versions and originals</a>
-        </nav>
-      </details>
-    </aside>
-    <div class="docs-content">
-      <div class="docs-intro"><p class="doc-kicker">R6 · Operator and developer guide</p><h1>Documentation</h1>
-        <p>Start at a laptop, build the two board images, then check the vehicle and recover a field recording. Commands run from the repository root unless a step specifies a different directory.</p>
-        <div class="doc-shortcuts"><a href="#manual-log">Replay a field log</a><a href="#score-a-run">Score a MuJoCo run</a><a href="#camera-batch">Check a camera sample</a><a href="#firmware">Build the boards</a></div>
+<div class="rail-layout">
+  <aside class="rail-nav" aria-label="Guide contents"><div class="rail-label">In this guide</div><nav id="chapter-rail"><a href="#december-build">Run the seven tasks</a><a href="#field-workflows">Field, simulation and vision</a><a href="#source">Get the source</a><a href="#simulation">Run the first replay</a><a href="#assembly">Assemble and check wiring</a><a href="#firmware">Build both boards</a><a href="#bringup">Bring up the robot</a><a href="#calibration">Calibrate the installation</a><a href="#capture">Capture and replay data</a><a href="#troubleshooting">Troubleshoot</a><a href="#versions">Versions and originals</a></nav></aside>
+  <div class="rail-mobile"><details><summary>In this guide</summary><nav aria-label="Guide chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
+  <main id="main" class="rail-main docs-content">
+      <div class="docs-intro page-head"><p class="page-kicker">Operator and developer guide</p><h1>Documentation</h1>
+        <p class="page-lead">How to build both boards, run the seven tasks on the car, and replay a run on a laptop. Commands run from the repository root.</p>
+        <div class="doc-shortcuts"><a href="#december-build">Run the frozen build</a><a href="#manual-log">Replay a field log</a><a href="#score-a-run">Score a MuJoCo run</a><a href="#camera-batch">Check a camera sample</a><a href="#firmware">Build the boards</a></div>
       </div>
+
+      <section class="chapter" id="december-build"><h2>Run the seven tasks on the frozen build</h2>
+        <p>On 5 December the team froze the on-car controller firmware at <code>7e4e12b2</code>. The camera board keeps its earlier image. After the freeze, only fixes for regressions or for faults found on the car go in, so record the exact build before every field session.</p>
+        <p><strong class="doc-label">Start a task</strong> Open the <strong>自主任务</strong> tab. Each card has its own <strong>开始任务</strong> button. Keep the page in the foreground: the car stops 1.6 s after the last heartbeat, and leaving the tab sends STOP. If Vive has no fix 1.3 s after the start, the car uses the typed <strong>起步位置</strong> (<code>x,y,degrees</code>) and drives on wheel speeds and ranges at half speed.</p>
+        <div class="doc-table"><table><thead><tr><th>Course task</th><th>Card · command</th><th>Ends by itself when</th></tr></thead><tbody>
+          <tr><th>1 · Three Vive points</th><td>三个 Vive 目标点 · <code>points</code></td><td>All three reached, or 30 s spent on each</td></tr>
+          <tr><th>2 · Wall lap</th><td>沿墙一圈 · <code>lap</code></td><td>Back at the home wall. There is no clock; STOP ends it.</td></tr>
+          <tr><th>3 · Low basket</th><td>预装方块 → 低球门 · <code>low_goal</code></td><td>Cube let go in the end-wall notch with the hull on the wall</td></tr>
+          <tr><th>4 · High basket</th><td>预装方块 → 坡顶高球门 · <code>high_goal</code></td><td>Cube pushed under the rail, car back on the ramp lane</td></tr>
+          <tr><th>5 · Find and read the beacon</th><td>寻找并识别信标 · <code>beacon</code></td><td>Facing the beacon with its tone read, or three stands without it</td></tr>
+          <tr><th>6 · Beacon to the valid basket</th><td>识别信标 → 生效球门 · <code>beacon_goal</code></td><td>25 Hz goes to the low basket, 662 Hz to the high basket</td></tr>
+          <tr><th>7 · Find and score three cubes</th><td>连续找块并投放三次 · <code>cubes</code></td><td>Three cubes let go in the far low basket, or nothing found in three rounds</td></tr>
+        </tbody></table></div>
+        <p><strong class="doc-label">Gripper poses</strong> While the car is not looking for a cube, the lift turns up 90° and the closed jaws fold into the chassis notch. During a cube search and approach the jaws open and the camera looks ahead and down. Preloaded basket tasks start with the jaws closed on the cube. Before the first powered fold on a rebuilt car, move the gripper through the fold slowly by hand: the CAD clearance on one side is a fraction of a millimetre.</p>
+        <p><strong class="doc-label">Record the run</strong> Export every run with <strong>导出本趟</strong>. The per-tick log holds wheel speeds, the six ranges and Vive. Autonomous tasks also log the car’s own position estimate, every gripper-camera answer and the planned route. The <a href="#capture">capture and replay steps</a> below read the same export.</p>
+        <p><strong class="doc-label">Known limits</strong> On the real floor the two rear side sensors can read the floor at 170–250 mm. Vive dropped out for 12 s at the east end wall in the 4 December low-basket run. A finished task means the controller ended normally; film the basket to confirm a drop.</p>
+        <p class="doc-links"><a href="simulation.html#tasks">Each task in simulation</a><a href="simulation.html#on-car">Real-car results</a><a href="development.html#first-field-autonomy">What happened on 4 December</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7e4e12b2c2d090a162da2e45b6cb9069ce986734/docs/guides/r6-pilot-tasks.md">Full task rules at 7e4e12b2 · team access</a></p>
+      </section>
 
       <section class="chapter" id="field-workflows"><h2>Start with an experiment</h2>
         <article id="manual-log"><h3>Replay a field log</h3><p>Open the <a href="field-replay/?t=37">37-second mark in the manual drive</a>. Compare the four requested wheel speeds with the encoders. Move back to 26 s to see the onboard position drop out. You can also <a href="field.html#ramp-crossings">play both ramp crossings</a> on the same measured map.</p>
@@ -105,7 +113,7 @@ pio --version</code></pre>
           <li>Trace the sensor bus from controller SDA/SCL GPIO8/9 to the six ToF sensors, MCP23017 and Camera2. The camera board uses GPIO47/48 for SDA/SCL. Top Hat has its own 40 kHz bus on controller GPIO5/6. Check the gripper-root camera harness throughout the jaw and pitch travel.</li>
         </ol>
         <p><strong class="doc-label">Check before motor power</strong> Compare the label on each wheel, XSHUT lead and USB port against the electrical guide. The installed controller targets the MCP at <code>0x27</code>. A different board strap changes the address to build for.</p>
-        <p><strong class="doc-label">If a drawing differs</strong> Compare it with the <a href="index.html#assembly">installed positions in v5</a>. The earlier 1/8 in MDF chassis and older gripper designs have dated entries in <a href="fabrication.html#history">Design history</a>.</p>
+        <p><strong class="doc-label">If a drawing differs</strong> Compare it with the <a href="robot.html#model">installed positions in v5</a>. The earlier 1/8 in MDF chassis and older gripper designs have dated entries in <a href="fabrication.html#history">Design history</a>.</p>
         <p class="doc-links"><a href="vehicle-v5/record.json">V5 assembly and finish record</a><a href="electronics.html">Wiring and board overview</a><a href="evidence/bom.csv" download>Parts list</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/electrical/competition-mcp-rev6.md">R6 connector and pin tables</a></p>
       </section>
 
@@ -180,20 +188,20 @@ pio device monitor --port "$R6_CONTROLLER_PORT" --baud 115200</code></pre>
       </section>
       <section class="chapter" id="versions"><h2>Versions and originals</h2>
         <p>The historical firmware build and centered host replay below the field workflows use snapshot <code>7c49d290</code>. The v5 vehicle archive comes from <code>0fa52214</code>. Its gripper files match the three separate originals from <code>6b32170</code>. Use the <a href="vehicle-v5/record.json">v5 source and checksums</a> when exporting the installed geometry. The <a href="fabrication.html#v4-workbench">earlier v4 assembly</a> from <code>c27d9c6</code> saves its gripper suppressed.</p>
-        <p><strong>Autonomous visual pickup.</strong> Follow one pilot run from the gripper camera’s first detection to the simulator referee’s final check. <a href="simulation.html#pickup">Watch the autonomous replay</a> · <a href="simulation.html#scores">Explore all 840 trials</a>.</p>
+        <p><strong>Simulation results.</strong> Each of the seven course tasks and a full match has its latest film on the <a href="simulation.html#tasks">simulation page</a>. The 1 December pickup replay and the 840-trial table are kept under <a href="simulation.html#earlier">Earlier studies</a>.</p>
         <h3 id="navigation-updates">Navigation and simulation revisions</h3>
         <p>On November 30 the driver page adopted a directional pad, and the manual recorder exported four-wheel commands and feedback every 10 ms. The archived electronics and firmware tutorial below the workflows uses the earlier <code>7c49d290</code> phone layout. Follow the <a href="#manual-log">manual log workflow</a> for the newer interface.</p>
         <details class="doc-extra"><summary>Match experimental features to their builds</summary><p>The Vive fit restore, recorder flash recovery and parked camera capture were developed independently. Record the actual board build and read back its configuration before using a procedure. The field camera gallery distinguishes on-car captures from offline inference.</p><p class="doc-links"><a href="https://github.com/zilangchen/MEAM5100-final/pull/128">Vive configuration restore</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/131">Recorder storage and power cycle</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/136">Parked camera capture</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/137">Detection preview</a></p></details>
         <p><strong>Following a drawn route.</strong> A driver can trace a path on the field map. The phone reduces the stroke to at most eight waypoints. The pilot drives through gentle bends and turns to face the next leg at sharper corners. The five-waypoint example in the field atlas runs the controller on a simulated floor. <a href="field.html#drawn-route">Explore the recorded route</a>.</p>
         <p><strong>Recovering after a restart.</strong> During the opening 30 seconds, a controller reset can preserve the task and its elapsed time in RTC memory. The controller checks for a fresh Vive pose, sufficient time and permission to drive before it replans. A full power loss clears that memory. The change includes automated tests. Physical restart and recovery still need a field recording. <a href="https://github.com/zilangchen/MEAM5100-final/blob/e8bc6876ae98df71b3ed37977626076066d6a7d4/docs/guides/r6-pilot-tasks.md#the-match-tab">Team operating guide</a>.</p>
-        <p><strong>Earlier scripted mechanism replay.</strong> This ten-second MuJoCo run exercises the three final gripper designs on a rev3 chassis. A script starts with a known cube position. Each of its 300 frames pairs the simulated gripper image with a field camera and samples the same joint, wheel and range-sensor state. <a href="index.html#mechanism-replay">Play or scrub the scripted run</a> · <a href="experiments/mujoco-pickup-source.json">Scene and camera settings</a> · <a href="experiments/record_mujoco_pickup.py" download>Recording script</a> · <a href="https://github.com/zilangchen/MEAM5100-final/tree/0783d3ac1b899f58a1da6a418d54415fd2a20c55/tools/sim/mujoco3d">Team simulator at the recorded revision</a>.</p>
+        <p><strong>Earlier scripted mechanism replay.</strong> This ten-second MuJoCo run exercises the three final gripper designs on a rev3 chassis. A script starts with a known cube position. Each of its 300 frames pairs the simulated gripper image with a field camera and samples the same joint, wheel and range-sensor state. <a href="experiments/mujoco-pickup.mp4">Watch the scripted run</a> · <a href="experiments/mujoco-pickup-source.json">Scene and camera settings</a> · <a href="experiments/record_mujoco_pickup.py" download>Recording script</a> · <a href="https://github.com/zilangchen/MEAM5100-final/tree/0783d3ac1b899f58a1da6a418d54415fd2a20c55/tools/sim/mujoco3d">Team simulator at the recorded revision</a>.</p>
         <h3 id="match-tab">Pilot match panel · 4114d42f</h3>
         <p>Main revision <code>4114d42f</code> adds the pilot panel at the top of <strong>比赛</strong>. Its 30-second lock and three-minute stop are timed by the phone page. The original guide records that the on-vehicle SP cost of a request still needs measurement. The build and replay checks in this tutorial apply to <code>7c49d290</code>.</p>
         <p class="doc-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/4114d42f4b0ab4a3b81432260bda540f2e848817/docs/guides/r6-pilot-tasks.md#the-match-tab">Original match-tab operating guide</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/105">Match-tab change</a></p>
         <p>Final build materials and installed parts are team-confirmed. The project separately records simulation results, physical field observations and offline detector replays. Each record links to its original inputs and validation scope.</p>
         <p class="doc-links"><a href="library.html#source">Mechanical downloads and pinned file index</a><a href="fabrication.html#history">Earlier mechanical designs</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/results/README.md">Field results index</a></p>
       </section>
-    </div>
   </main>
+</div>
   <footer class="home-footer"><div class="wrap"><a href="index.html">← Project overview</a><a href="library.html">Engineering library →</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a></div></footer>
 </body></html>

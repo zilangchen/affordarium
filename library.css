@@ -49,3 +49,8 @@
 .shelves {margin-bottom:clamp(22px,3vw,48px);}
 #search-hint {font-size:.9rem;}
 @media(max-width:540px){.shelves{grid-template-columns:minmax(0,1fr);} .directory-map dl>div{grid-template-columns:minmax(0,1fr);gap:2px;} .shelves article{padding:9px 0;}}
+/* Round 5: earlier simulation folded */
+.sim-fold {border-top:1px solid var(--rule); padding:15px 0; margin-top:28px;}
+.sim-fold > summary {cursor:pointer; font-weight:700; color:var(--blue, #1f5a4a);}
+.sim-fold .sim-record {margin-top:16px;}
+.sim-fold + .library-history {margin-top:0;}

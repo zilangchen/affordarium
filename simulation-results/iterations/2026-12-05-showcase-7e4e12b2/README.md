@@ -1,0 +1,17 @@
+# Showcase films, on-car build 7e4e12b2 (2026-12-05)
+
+All runs: firmware 7e4e12b2 (p7ar2h), simulator 63k0yi 3805ec01, layout random-wall (three pails against random walls), real-like ToF model (--tof real), Vive on, 25 fps, rendered by tools/sim/mujoco3d/render_review.py. Picked as the fastest run with zero counted contacts from a sweep of 8 runs per task (12 for beacon-to-goal, 6 for the match).
+
+| File | Task | Home / seed | Time | Result | Contacts |
+|---|---|---|---|---|---|
+| points-blue-s0.mp4 | Three Vive points | blue / 0 | 18.2 s | 3/3 points | none |
+| lap-red-s0.mp4 | Wall lap | red / 0 | 53.2 s | full lap, 4/4 gates | none |
+| lowgoal-blue-s3.mp4 | Low goal | blue / 3 | 15.4 s | scored, red low goal | front at the notch (allowed) |
+| highgoal-blue-s0.mp4 | High goal | blue / 0 | 21.1 s | scored, red basket | one rail touch while pushing the cube (allowed) |
+| beaconread-blue-s3.mp4 | Read beacon | blue / 3 | 8.8 s | read 662 Hz | none |
+| beacongoal25-blue-s2.mp4 | Beacon to valid goal, 25 Hz | blue / 2 | 20.9 s | scored, low goal | front at the notch (allowed) |
+| beacongoal662-blue-s3.mp4 | Beacon to valid goal, 662 Hz | blue / 3 | 39.3 s | scored, high basket | one rail touch while pushing (allowed) |
+| cubes-blue-s1.mp4 | Three cubes to the low goal | blue / 1 | 90.0 s | 3/3 | at the notch only (allowed) |
+| match-blue-s1.mp4 | Full match, 662 Hz beacon (video at 2x) | blue / 1 | 180 s | 1 low + 2 high | notch and rail-push only (allowed) |
+
+Sweep pass rates on this layout with Vive: lap 8/8, points 8/8, low goal 8/8, high goal 8/8, beacon read 8/8, beacon to goal 12/12, three cubes 2/8 all three in (the rest 1–2 of 3 by the 95 s limit), full match 6/6 scored (0–1 low, 1–2 high).

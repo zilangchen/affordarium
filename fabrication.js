@@ -46,7 +46,7 @@
   let copy = params.get("instance") === "all" ? "all" : Number(params.get("instance") || 1) - 1;
   if (copy !== "all" && (!Number.isInteger(copy) || copy < 0 || copy >= (chosen?.occurrences.length || 1))) copy=0;
   let mode = params.get("view") === "locate" ? "locate" : "isolate";
-  let model = "vehicle", source = null, sourceFile = null, preview = null, viewer, percent = 0;
+  let model = "vehicle", source = null, sourceFile = null, preview = null, viewer, percent = 35;
   const grippers = {Jaws:"Jaws",Gripper_body:"Gripper body",Servo_rack:"Servo rack"};
 
   function fileLink(path,label) {
@@ -204,7 +204,7 @@
   }
   function selectPart(part, instance=0, display="isolate", fromLink=false) {
     chosen=part;copy=instance;mode=display;
-    if(!part) {percent=0;finder.value="";}
+    if(!part) {percent=35;finder.value="";}
     if(fromLink || (part && !Array.from(picker.options).some(o=>o.value===part.id))) finder.value="";
     if(model!=="vehicle") viewer.select("vehicle");
     else if(!source && part && byId("orbit-shell").getAttribute("aria-busy")!=="true") viewer?.load();

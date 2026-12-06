@@ -6,7 +6,7 @@
   const entries = Array.from(container.querySelectorAll(".entry"));
   const stageLinks = Array.from(document.querySelectorAll(".timeline a"));
   const keys = entries.map(entry => entry.id);
-  let current = "system";
+  let current = "december";
 
   function startJournal() {
     const links = Array.from(document.querySelectorAll(".journal-side a"));
@@ -55,7 +55,7 @@
   startJournal();
 
   function showStage(key) {
-    current = keys.includes(key) ? key : "system";
+    current = keys.includes(key) ? key : "december";
     const index = keys.indexOf(current);
     for (const entry of entries) {
       const selected = entry.id === current;

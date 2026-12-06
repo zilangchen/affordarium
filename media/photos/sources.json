@@ -61,5 +61,59 @@
     "sourceSha256": "333f68ff855e369b3e9b753a8fb51cd57a776a1c5976e4d4d16b646bf0e5edcb",
     "sha256": "b088835b8f8f13df4f5a7aa9ce6a9f4efcf9c5dd33f1e07f4a844062826ace92",
     "caption": "The vehicle and a loose cube inside the marked field."
+  },
+  "gallery/car-and-cube.jpg": {
+    "source": "IMG_1674.HEIC",
+    "sourceSha256": "1223a3ee23152cf01ee32ccd968fb18efa3900355e43ee1c2382467eaa033222",
+    "sha256": "0d132488b8c02e2293e840b3a50b4a965f72bc6f2ab818943f10ad1282685aaa",
+    "caption": "The car in a start corner with a white cube in front of its jaws. Cropped."
+  },
+  "gallery/car-at-baskets.jpg": {
+    "source": "IMG_1329.HEIC",
+    "sourceSha256": "7b0153d225777cf6c2183b4306ba447c4faf04eaa2e2d0a3212859ff34f5809e",
+    "sha256": "6c674175c29e55262f409ed550427abe18ea7fc622f1a2617723b025b37a44bf",
+    "caption": "The car on the field below the red and blue baskets beside the ramp. Cropped."
+  },
+  "gallery/car-on-field.jpg": {
+    "source": "IMG_1331.HEIC",
+    "sourceSha256": "01e1c06d2e5b5e3c1c11ed3d1bf8fd72cbd1c885bea6c79d87feef098b3b41f6",
+    "sha256": "ef50bb482bede62cad8e43df1544d1ca12eb6c748665bf3ff4eb72b5c28d1498",
+    "caption": "The car on the course field, with a Vive base-station stand on the left. Cropped."
+  },
+  "gallery/car-front.jpg": {
+    "source": "IMG_1646.jpg",
+    "sourceSha256": "179d4950068fff5503c5dbc6317d3ed159f678d0a526111b6efdfca5e7fb7d48",
+    "sha256": "b1e540ae4ff2f20d48e38045b92d2e8955c5756b3367cf4b8c0803e50f7dd19f",
+    "caption": "The finished car from the front: jaws, camera board, decks and mecanum wheels. Cropped."
+  },
+  "gallery/gripper-raised.jpg": {
+    "source": "IMG_1250.HEIC",
+    "sourceSha256": "f285f90ceb7d744afac17ca47a888e11bb0ee6d8e6754846a3c8bdd1e463e595",
+    "sha256": "d1c19375fb35c43d60c0a9c32297101e76584eac912ddc74a9ae50127a4ea5ae",
+    "caption": "The finished gripper raised at the front of the car, camera board between the jaws. Cropped."
+  },
+  "gallery/gripper-open-front.jpg": {
+    "source": "IMG_1677.HEIC",
+    "sourceSha256": "21ab94bf3e3517ca62bdb30d05c1644e0328a87763fca27a1ef28e0bee3e030f",
+    "sha256": "fff21edc6db24c23b4da831dda2f33d9a9d2664da1dbe105ac41ff7c5c90d088",
+    "caption": "The car from the front on the field with the jaws open. Cropped."
+  },
+  "gallery/gripper-side.jpg": {
+    "source": "IMG_1251.HEIC",
+    "sourceSha256": "ddbf5a4526b76c7669c62065ff67747ce6c7334da856e6297058eea02c5ae461",
+    "sha256": "bcd0de2e6f8af767eb4001da1ff305a921597a7fcd43ec9dec06808ef9dfbad6",
+    "caption": "Side view of the finished car: jaws, decks and mecanum wheels. Cropped."
+  },
+  "gallery/decks-three-quarter.jpg": {
+    "source": "IMG_1676.HEIC",
+    "sourceSha256": "b2aab75043ea9ee430e91d94c25b3c38c4d8c4b27fc1b690aa3304db1fb5aa82",
+    "sha256": "1752be84163c2183a09407b8d492d2837def7f3844c133ab4b96765470db7bbc",
+    "caption": "The car on the field from above at an angle, showing the three acrylic decks. Cropped."
+  },
+  "gallery/front-tof.jpg": {
+    "source": "IMG_1599.HEIC",
+    "sourceSha256": "8c2886134162ec8b175b85e335ce735b79065d9220c7afec093b6f6a1c52db56",
+    "sha256": "966f987b3387312f9d5b9f45af9368cff3f705536d943bc34a5ce4854af7a298",
+    "caption": "The camera board and the two forward range sensors below it. Cropped."
   }
 }
