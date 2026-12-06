@@ -139,5 +139,11 @@
     "sourceSha256": "29cd6564e41a2079c69c706d2c2aa02678115f429d61b51949231153e3bcd528",
     "sha256": "2e31dcd54be9f1f84d2edc193d4ebb6bbd5ae74366e86b8eeca1b56ca9c51333",
     "caption": "The car holding a cube lifted in its jaws. Cropped video frame."
+  },
+  "gallery/beacon-receiver.jpg": {
+    "source": "hardware-guide/beacon-lab4-board.jpg",
+    "sourceSha256": "1c330106d5c8348fb12201ae33b53ab77d91578d8d00308346a32f4f7b86b2f9",
+    "sha256": "db03dcc7e3e4d339c4cbe586fe151dbf38bf114c21401b2b6a585d65e7a5679e",
+    "caption": "Our hand-soldered beacon receiver board. Cropped."
   }
 }

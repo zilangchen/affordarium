@@ -4,16 +4,17 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7f1">
   <meta name="description" content="Affordarium is a MEAM 5100 final project at Penn: R6, a small mecanum robot that drives itself, finds white cubes with a gripper camera and scores them, tested first in a simulator that runs the same code.">
-  <title>Affordarium · R6, a small robot car that finds cubes and scores them on its own</title>
+  <title>Affordarium · A low-cost robot car with its own vision model, hand-built sensors and simulation-tested navigation</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=706245bbd62c"><link rel="stylesheet" href="site.css?v=ae514d7d9158">
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=e2a8c6d1db8c"><link rel="stylesheet" href="site.css?v=d722c70d7f2d">
   <script src="orbit.js?v=81fbbe34857c" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
-  <a class="brand" href="index.html" aria-label="Affordarium project home"><img class="r6-mark" src="brand/r6-mark.svg" width="31" height="25" alt="">Affordarium<span class="brand-course">MEAM 5100</span></a>
+  <a class="brand" href="index.html" aria-label="Affordarium project home"><img class="r6-mark" src="brand/r6-mark.svg" width="31" height="25" alt="">Affordarium</a>
+  <span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory, University of Pennsylvania"></a></span>
   <nav class="main-links" aria-label="Project navigation">
     <a href="index.html" aria-current="page">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
@@ -42,10 +43,15 @@
         <a class="grasp-affiliation" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory: General Robotics, Automation, Sensing and Perception Lab"></a>
       </div>
       <div class="intro-copy"><div class="project-identity"><h1 id="name">Affordarium</h1>
-        <p class="project-subtitle">R6, a small robot car that finds cubes, picks them up and scores them on its own</p>
+        <p class="project-subtitle">A low-cost robot car that finds cubes with a vision model we trained, knows where it is through boards we soldered, and learned to navigate in simulation</p>
         <p class="byline">Zilang Chen <span>·</span> Xi Chen <span>·</span> Hengrun Zhao</p></div>
-        <div class="intro-text"><p>We built R6, a small robot that drives itself around the course field, finds white foam cubes with a camera in its gripper, and drops them into baskets.</p>
-        <p>Every change runs first in a simulator that uses the same code as the car. Then it goes onto the real field.</p>
+        <div class="intro-text"><p>We built R6, a low-cost robot that drives itself around the course field, picks up white foam cubes and drops them into baskets.</p>
+        <ul class="r6-highlights">
+          <li><strong>Steers clear on its own.</strong> Six time-of-flight range sensors see walls, pails and the ramp, and the car drives around them.</li>
+          <li><strong>Finds cubes with our own model.</strong> We trained a small detector that runs on the camera board in the gripper. It tells the car where each cube sits, and the car drives up and grabs it.</li>
+          <li><strong>Knows where it is with boards we soldered.</strong> Hand-built Vive receivers give its position on the field. A hand-built infrared receiver reads the beacon to pick the right basket.</li>
+          <li><strong>Puts it all together.</strong> Navigation combines Vive, range sensors and wheel counts. We built a simulator from real range-sensor data and ran every build hundreds of times there before it went on the car.</li>
+        </ul>
         <div class="intro-actions"><a class="dark-button" id="watch-film" href="#summary">Watch the 1-minute film <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#tasks">See the seven tasks <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#robot">See it in 3D <span aria-hidden="true">↓</span></a></div></div>
       </div>
     </section>
@@ -77,26 +83,26 @@
     <section id="abilities" class="chapter" aria-labelledby="abilities-title">
       <div class="kicker">Functions</div><div class="section-heading"><h2 id="abilities-title">What it can do</h2></div>
       <ul class="ability-grid">
-        <li><a href="electronics.html#drive"><img src="media/photos/drive-bench.jpg" width="1920" height="1440" alt="The four motors and mecanum wheels laid out on a bench." loading="lazy"><h3>Drive in any direction</h3><p>Four mecanum wheels let it slide sideways and spin in place.</p></a></li>
-        <li><a href="field.html"><img src="media/photos/gallery/car-on-field.jpg" width="1200" height="900" alt="The car on the course field, with a Vive base station on its stand at the left." loading="lazy"><h3>Know where it is</h3><p>Two Vive receivers, six distance sensors and the wheel counts tell it where it is on the field.</p></a></li>
-        <li><a href="vision.html#models"><img src="media/photos/gallery/car-and-cube.jpg" width="1200" height="900" alt="The car with a white foam cube on the floor in front of its jaws." loading="lazy"><h3>See cubes</h3><p>A camera between the jaws finds white cubes. Our detector, Sophie V3, runs on the camera board itself.</p></a></li>
+        <li><a href="electronics.html#drive"><img src="media/photos/drive-bench.jpg" width="1920" height="1440" alt="The four motors and mecanum wheels laid out on a bench." loading="lazy"><h3>Drive around obstacles</h3><p>Four mecanum wheels slide it in any direction, and six range sensors keep it clear of walls and pails.</p></a></li>
+        <li><a href="field.html"><img src="media/photos/gallery/car-on-field.jpg" width="1200" height="900" alt="The car on the course field, with a Vive base station on its stand at the left." loading="lazy"><h3>Know where it is</h3><p>Two Vive receivers we soldered, six range sensors and the wheel counts, combined, tell it where it is on the field.</p></a></li>
+        <li><a href="vision.html#models"><img src="media/photos/gallery/car-and-cube.jpg" width="1200" height="900" alt="The car with a white foam cube on the floor in front of its jaws." loading="lazy"><h3>See cubes</h3><p>Sophie V3, a detector we trained, runs on the small camera board between the jaws and works out where each cube sits on the floor.</p></a></li>
         <li><a href="simulation.html#on-car"><img src="media/photos/real-car/cube-lifted.jpg" width="680" height="510" alt="The car on the field holding a cube lifted off the floor in its gripper." loading="lazy"><h3>Grab and lift</h3><p>Two jaws close on a cube, and a third servo lifts it off the floor.</p></a></li>
-        <li><a href="electronics.html#beacon"><img src="hardware-guide/beacon-lab4-board.jpg" width="880" height="720" alt="Our hand-soldered infrared receiver board, an earlier version of the one on the car." loading="lazy"><h3>Read the beacon</h3><p>An infrared receiver reads the beacon to learn which basket counts.</p></a></li>
+        <li><a href="electronics.html#beacon"><img src="media/photos/gallery/beacon-receiver.jpg" width="765" height="510" alt="Our hand-soldered infrared receiver board: a phototransistor, an amplifier chip, resistors and white jumper wires on perfboard." loading="lazy"><h3>Read the beacon</h3><p>An infrared receiver we soldered ourselves tells 25 Hz from 662 Hz, which says which basket counts.</p></a></li>
         <li><a href="simulation.html#real-high-basket"><img src="media/photos/real-car/high-basket-scored.jpg" width="960" height="720" alt="A cube sitting in the red high basket, just pushed in by the car on the deck above." loading="lazy"><h3>Score in a basket</h3><p>It puts cubes in the low basket, or carries one up the ramp to the high basket.</p></a></li>
       </ul>
     </section>
     <section id="tasks" class="chapter" aria-labelledby="tasks-title">
       <div class="kicker">The course</div><div class="section-heading"><h2 id="tasks-title">The seven tasks</h2><p>The course scores seven things the robot has to do on its own. We test each one in a simulator that runs the car’s own code. All seven work there. On 4 December the real car tried five of them for the first time.</p></div>
       <table class="task-table">
-        <thead><tr><th scope="col">Task</th><th scope="col">Points</th><th scope="col">Simulation</th><th scope="col">Real car, 4 December</th></tr></thead>
+        <thead><tr><th scope="col">Task</th><th scope="col">Points</th><th scope="col">Simulation</th><th scope="col">Real car</th></tr></thead>
         <tbody>
 <tr><th scope="row"><a href="simulation.html#task-points">Visit three Vive points</a></th><td class="pts">9 pts</td><td data-label="Simulation" class="ok">3 of 3 points · 18.2 s · 8 of 8 runs</td><td data-label="Real car" class="none">Not tried yet</td></tr>
-<tr><th scope="row"><a href="simulation.html#task-lap">Drive a lap along the wall</a></th><td class="pts">10 pts</td><td data-label="Simulation" class="ok">Full lap · 53.2 s · 8 of 8 runs</td><td data-label="Real car" class="part">1 of 4 runs finished</td></tr>
-<tr><th scope="row"><a href="simulation.html#task-low">Score a cube in the low basket</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Scored · 15.4 s · 8 of 8 runs</td><td data-label="Real car" class="part">Reached the basket, did not drop (1 run)</td></tr>
-<tr><th scope="row"><a href="simulation.html#task-high">Score a cube in the high basket</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Scored · 21.1 s · 8 of 8 runs</td><td data-label="Real car" class="part">2 of 3 runs finished</td></tr>
-<tr><th scope="row"><a href="simulation.html#task-beacon-read">Find and read the beacon</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Read · 8.8 s · 8 of 8 runs</td><td data-label="Real car" class="part">3 of 4 runs finished</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-lap">Drive a lap along the wall</a></th><td class="pts">10 pts</td><td data-label="Simulation" class="ok">Full lap · 53.2 s · 8 of 8 runs</td><td data-label="Real car" class="ok"><a href="simulation.html#on-car">Full lap · 60 s</a> · 6 Dec</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-low">Score a cube in the low basket</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Scored · 15.4 s · 8 of 8 runs</td><td data-label="Real car" class="part">Reached the basket, did not drop · 4 Dec</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-high">Score a cube in the high basket</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Scored · 21.1 s · 8 of 8 runs</td><td data-label="Real car" class="ok"><a href="simulation.html#real-high-basket">Scored · 83 s</a> · 6 Dec</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-beacon-read">Find and read the beacon</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Read · 8.8 s · 8 of 8 runs</td><td data-label="Real car" class="part">3 of 4 runs finished · 4 Dec</td></tr>
 <tr><th scope="row"><a href="simulation.html#task-beacon-goal">Score in the basket the beacon names</a></th><td class="pts">4 pts</td><td data-label="Simulation" class="ok">Scored · 39.3 s · 12 of 12 runs</td><td data-label="Real car" class="none">Not tried yet</td></tr>
-<tr><th scope="row"><a href="simulation.html#task-cubes">Find and score three loose cubes</a></th><td class="pts">12 pts</td><td data-label="Simulation" class="ok">3 of 3 · 90 s · all three in 2 of 8 runs</td><td data-label="Real car" class="part">Stalled at 51 s (1 run)</td></tr>
+<tr><th scope="row"><a href="simulation.html#task-cubes">Find and score three loose cubes</a></th><td class="pts">12 pts</td><td data-label="Simulation" class="ok">3 of 3 · 90 s · all three in 2 of 8 runs</td><td data-label="Real car" class="part">Stalled at 51 s · 4 Dec</td></tr>
 <tr class="match-row"><th scope="row"><a href="simulation.html#match">All of it in a three-minute match</a></th><td class="pts"></td><td data-label="Simulation" class="ok">3 cubes scored · all 6 runs scored</td><td data-label="Real car" class="none">Not tried yet</td></tr>
         </tbody>
         <caption>Simulation: the build on the car now, tested on 5 December with pails against the walls. “Finished” means the car ended the task on its own. Click a task to watch its film. <a href="simulation.html#release">Pass rates over 300 runs</a>.</caption>
