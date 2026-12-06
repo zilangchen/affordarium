@@ -155,3 +155,12 @@
 
 /* Hero: title block and summary centred against each other, logos stay above. */
 @media(min-width:901px){.home .intro-copy{align-items:center;}}
+/* Overview 3D sliders (same look as the fabrication page's controls). */
+.model-sliders {display:grid;gap:2px;margin-top:10px;padding:6px 0 2px;}
+.model-sliders .model-slider {display:grid;grid-template-columns:9.5em minmax(60px,1fr) 3.4em auto;align-items:center;gap:12px;}
+.model-sliders label {font-size:.86rem;font-weight:700;}
+.model-sliders input {width:100%;accent-color:#011f5b;cursor:pointer;height:26px;margin:0;}
+.model-sliders output {text-align:right;font:600 .8rem/1 var(--site-mono,monospace);font-variant-numeric:tabular-nums;color:#2a2a2a;}
+.model-sliders .jaw-play {min-height:32px;min-width:9.6em;padding:0 13px;border:1px solid #9da5b7;border-radius:999px;background:#f7f8fb;font:inherit;font-size:.82rem;font-weight:700;color:#2a2a2a;cursor:pointer;}
+.model-sliders .jaw-play[aria-pressed="true"] {background:#011f5b;color:#f4f4f4;border-color:#0d2048;}
+@media(max-width:620px){.model-sliders .model-slider{grid-template-columns:minmax(0,1fr) 3.4em auto;gap:4px 10px;}.model-sliders label{grid-column:1/-1;}.model-sliders .jaw-play{min-width:0;}}

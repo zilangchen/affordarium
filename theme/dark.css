@@ -122,6 +122,10 @@
 :root[data-theme="dark"] .r6-highlights strong{color:var(--ink,#c8d9fc)}
 :root[data-theme="dark"] .model-pair .finish-photos figcaption{color:var(--quiet)}
 :root[data-theme="dark"] .finish-note{color:var(--quiet)}
+:root[data-theme="dark"] .model-sliders input{accent-color:#bed4fc}
+:root[data-theme="dark"] .model-sliders output{color:#d0d0d0}
+:root[data-theme="dark"] .model-sliders .jaw-play{border:1px solid #474e5d;background:#141517;color:#d0d0d0}
+:root[data-theme="dark"] .model-sliders .jaw-play[aria-pressed="true"]{background:#011f5b;color:#f4f4f4;border-color:#c1d6fc}
 /* development.css */
 :root[data-theme="dark"] .development{--page:#16181a;--ink:#d5d5d5;--muted:#a4a4a4;--blue:#acc7fa;--rule:#2a2d33;--sage:#1a1d22;background:var(--page);color:var(--ink)}
 :root[data-theme="dark"] .development .bar-inner a{color:var(--ink)}

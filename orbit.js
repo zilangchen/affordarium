@@ -50,6 +50,37 @@
     return out;
   }
   document.addEventListener("r6-tilt", event => { tiltAngle = Number(event.detail) || 0; schedule(); });
+  // Overview explode: pull each top-level subassembly away from the middle, and its parts a little apart.
+  // The fabrication page has its own explorer that does this together with part selection.
+  let explodeAmount = 0, exploded = null;
+  document.addEventListener("r6-explode", event => {
+    explodeAmount = Math.max(0, Math.min(1, Number(event.detail) || 0)); exploded = null; schedule();
+  });
+  function explodedView() {
+    if (explorer || !scene || !explodeAmount || mounted !== "vehicle") return null;
+    if (exploded && exploded.source === scene) return exploded;
+    const box = () => ({low:[Infinity,Infinity,Infinity], high:[-Infinity,-Infinity,-Infinity]});
+    const extend = (b, node, d=[0,0,0]) => { for (let a=0;a<3;a++) { b.low[a]=Math.min(b.low[a],node.low[a]+d[a]); b.high[a]=Math.max(b.high[a],node.high[a]+d[a]); } };
+    const mid = b => b.low.map((v,a)=>(v+b.high[a])/2);
+    const clusters = new Map(), whole = box(), drawing = box();
+    for (const node of scene.nodes) {
+      const key = node.name.split("/")[0];
+      if (!clusters.has(key)) clusters.set(key, box());
+      extend(clusters.get(key), node); extend(whole, node);
+    }
+    const origin = mid(whole), amount = explodeAmount;
+    const nodes = scene.nodes.map(node => {
+      const root = mid(clusters.get(node.name.split("/")[0])), local = mid(node);
+      const board = node.name.startsWith("YD-ESP32-S3-");
+      const delta = root.map((c,a)=>amount*((c-origin[a])*(a===1?1.45:.98)+(board?0:(local[a]-c)*.56)));
+      const matrix = node.matrix.slice();
+      for (let a=0;a<3;a++) matrix[12+a] += delta[a];
+      extend(drawing, node, delta);
+      return {...node, matrix};
+    });
+    exploded = {source:scene, nodes, center:mid(drawing), span:Math.hypot(...drawing.high.map((v,a)=>v-drawing.low[a]))};
+    return exploded;
+  }
   const uniforms = {};
   const vertex = `#version 300 es
   precision highp float;
@@ -266,7 +297,7 @@
     if(picking) {gl.disable(gl.DITHER);gl.clearColor(0,0,0,1);}
     else {gl.enable(gl.DITHER);if(document.documentElement.getAttribute('data-theme')==='dark') gl.clearColor(.235,.255,.29,1); else gl.clearColor(.875,.882,.91,1);}
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    const view=explorer?.view()||scene;
+    const view=explorer?.view()||explodedView()||scene;
     const sin=Math.sin(yaw),cos=Math.cos(yaw),up=Math.sin(pitch),flat=Math.cos(pitch);
     const aspect=width/height, extent=view.span*.49/zoom;
     gl.useProgram(program);gl.uniform3fv(uniforms.center,view.center);
@@ -481,7 +512,7 @@
   });
   canvas.addEventListener("webglcontextrestored",openModel);
   const initial=new URLSearchParams(location.search).get("model");
-  if (initial && Object.hasOwn(urls,initial)) chosen=initial;
+  if (initial && Object.hasOwn(urls,initial) && (explorer || options.length > 1)) chosen=initial;
   describe(chosen);
   if(explorer && (!location.hash || location.hash==="#assembly" || initial || new URLSearchParams(location.search).has("part"))) {
     openModel();

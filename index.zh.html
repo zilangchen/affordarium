@@ -9,9 +9,9 @@
 <title>Affordarium · 低成本自主小车：自训视觉模型、自焊传感器、仿真迭代的导航</title>
 <link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="overview.css?v=a7ac52e464a0" rel="stylesheet"/><link href="site.css?v=306e5a4fbf0a" rel="stylesheet"/>
-<script defer="" src="orbit.js?v=9b3b365af7f2"></script><script defer="" src="overview.js?v=d1062ff23f1c"></script>
-<link href="theme/dark.css?v=1337851dafc9" rel="stylesheet"/>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="overview.css?v=aaac89c32a31" rel="stylesheet"/><link href="site.css?v=306e5a4fbf0a" rel="stylesheet"/>
+<script defer="" src="orbit.js?v=cccf305d66f2"></script><script defer="" src="overview.js?v=d1062ff23f1c"></script><script defer="" src="model-sliders.js?v=3ca59acdaf34"></script>
+<link href="theme/dark.css?v=b1576af44e06" rel="stylesheet"/>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -58,7 +58,6 @@
 </section>
 <section aria-labelledby="cad-title" class="chapter" id="robot">
 <div class="kicker">机器人</div><div class="section-heading"><h2 id="cad-title">R6 三维模型</h2></div>
-<div aria-label="选择三维模型" class="model-strip" id="gripper" role="group"><button aria-pressed="true" data-model="vehicle">整车装配</button><button aria-pressed="false" data-model="Jaws">夹指</button><button aria-pressed="false" data-model="Gripper_body">夹爪本体</button><button aria-pressed="false" data-model="Servo_rack">舵机架</button></div>
 <div class="model-pair">
 <div class="model-3d">
 <div class="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=0fa8079319bc" id="orbit-shell">
@@ -67,6 +66,11 @@
 <button class="orbit-start" hidden="" id="orbit-retry" type="button">重新加载三维</button>
 <div class="orbit-tools" hidden=""><button aria-label="向左转" id="orbit-left">↶</button><button aria-label="向右转" id="orbit-right">↷</button><button aria-pressed="false" id="pan-mode">平移</button><button aria-label="放大" id="zoom-in">+</button><button aria-label="缩小" id="zoom-out">−</button><button id="orbit-reset">复位</button></div>
 <p class="orbit-status" id="orbit-status" role="status"></p>
+</div>
+<div aria-label="操作模型" class="model-sliders" role="group">
+<div class="model-slider"><label for="model-explode">爆炸视图</label><input aria-valuetext="0%" id="model-explode" max="100" min="0" step="1" type="range" value="0"/><output for="model-explode" id="model-explode-value">0%</output><button class="jaw-play" id="model-explode-play" type="button">拆开再装回</button></div>
+<div class="model-slider"><label for="model-jaws">打开夹爪</label><input aria-valuetext="0%" id="model-jaws" max="100" min="0" step="1" type="range" value="0"/><output for="model-jaws" id="model-jaws-value">0%</output><button class="jaw-play" id="model-jaws-play" type="button">开合演示</button></div>
+<div class="model-slider"><label for="model-tilt">俯仰夹爪</label><input aria-valuetext="0°" id="model-tilt" max="90" min="-30" step="1" type="range" value="0"/><output for="model-tilt" id="model-tilt-value">0°</output><button class="jaw-play" id="model-tilt-play" type="button">放低再抬起</button></div>
 </div>
 <div class="model-note"><p id="model-description">V5 装配 · 已装夹爪和相机</p></div>
 </div>

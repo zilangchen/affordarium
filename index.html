@@ -8,9 +8,9 @@
   <title>Affordarium · A low-cost robot car with its own vision model, hand-built sensors and simulation-tested navigation</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=f722190a85cd"><link rel="stylesheet" href="home.css?v=8b192c233f97"><link rel="stylesheet" href="overview.css?v=a7ac52e464a0"><link rel="stylesheet" href="site.css?v=306e5a4fbf0a">
-  <script src="orbit.js?v=9b3b365af7f2" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
-  <link rel="stylesheet" href="theme/dark.css?v=1337851dafc9">
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=f722190a85cd"><link rel="stylesheet" href="home.css?v=8b192c233f97"><link rel="stylesheet" href="overview.css?v=aaac89c32a31"><link rel="stylesheet" href="site.css?v=306e5a4fbf0a">
+  <script src="orbit.js?v=cccf305d66f2" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script><script src="model-sliders.js?v=3ca59acdaf34" defer></script>
+  <link rel="stylesheet" href="theme/dark.css?v=b1576af44e06">
 </head>
 <body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -59,7 +59,6 @@
     </section>
     <section id="robot" class="chapter" aria-labelledby="cad-title">
       <div class="kicker">The robot</div><div class="section-heading"><h2 id="cad-title">R6 in 3D</h2></div>
-      <div id="gripper" class="model-strip" role="group" aria-label="Choose a 3D model"><button data-model="vehicle" aria-pressed="true">Vehicle assembly</button><button data-model="Jaws" aria-pressed="false">Jaws</button><button data-model="Gripper_body" aria-pressed="false">Gripper body</button><button data-model="Servo_rack" aria-pressed="false">Servo rack</button></div>
       <div class="model-pair">
         <div class="model-3d">
       <div class="orbit-shell" id="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=0fa8079319bc">
@@ -68,6 +67,11 @@
         <button type="button" id="orbit-retry" class="orbit-start" hidden>Retry 3D</button>
         <div class="orbit-tools" hidden><button id="orbit-left" aria-label="Rotate left">↶</button><button id="orbit-right" aria-label="Rotate right">↷</button><button id="pan-mode" aria-pressed="false">Pan</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="orbit-reset">Reset</button></div>
         <p id="orbit-status" class="orbit-status" role="status"></p>
+      </div>
+      <div class="model-sliders" role="group" aria-label="Move the model">
+        <div class="model-slider"><label for="model-explode">Exploded view</label><input type="range" id="model-explode" min="0" max="100" step="1" value="0" aria-valuetext="0%"><output id="model-explode-value" for="model-explode">0%</output><button type="button" id="model-explode-play" class="jaw-play">Take apart</button></div>
+        <div class="model-slider"><label for="model-jaws">Open the jaws</label><input type="range" id="model-jaws" min="0" max="100" step="1" value="0" aria-valuetext="0%"><output id="model-jaws-value" for="model-jaws">0%</output><button type="button" id="model-jaws-play" class="jaw-play">Open and close</button></div>
+        <div class="model-slider"><label for="model-tilt">Tilt the gripper</label><input type="range" id="model-tilt" min="-30" max="90" step="1" value="0" aria-valuetext="0°"><output id="model-tilt-value" for="model-tilt">0°</output><button type="button" id="model-tilt-play" class="jaw-play">Lower and lift</button></div>
       </div>
       <div class="model-note"><p id="model-description">V5 assembly · installed gripper and camera</p></div>
         </div>
