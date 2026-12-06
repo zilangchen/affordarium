@@ -159,5 +159,12 @@
     "note": "still frame cropped from the 1080p original video",
     "sha256": "94fcff75b428002c2a641d9cf2374b8e65064c8bee2e0fd3b3dcee549d6324b8",
     "caption": "Real car on the ramp during the 6 December high-basket run."
+  },
+  "real-car/past-obstacle.jpg": {
+    "source": "media/real-car/2026-12/wall-lap.mp4",
+    "frameSeconds": 48,
+    "note": "still frame from the 720p site copy of the wall-lap video",
+    "sha256": "94d7129bb565a5898a31821d21e2d7665635102cfbd7f2c9bdac3c8e82b2c60e",
+    "caption": "Real car passing a box set out as an obstacle during the 6 December wall lap."
   }
 }

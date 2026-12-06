@@ -412,6 +412,7 @@
 :root[data-theme="dark"] .team-frame figcaption strong{color:var(--site-text)}
 :root[data-theme="dark"] .lift-row h3 span{color:var(--site-quiet)}
 :root[data-theme="dark"] .lift-note{color:var(--site-quiet)}
+:root[data-theme="dark"] .team-frame img{background:#1b2230}
 /* field.css */
 :root[data-theme="dark"] .atlas{--rule:#2a2d33;--ink:#d5d5d5;--blue:#b6cfff;--ice:#181a1c;--line:#2a2d33}
 :root[data-theme="dark"] .atlas .brand,:root[data-theme="dark"] .atlas .repo-link{color:var(--ink)}
@@ -574,7 +575,7 @@
 :root[data-theme="dark"] .task-card img{background:#282b30}
 :root[data-theme="dark"] .task-num{color:#b4b4b4}
 :root[data-theme="dark"] .task-title{color:#d4d4d4}
-:root[data-theme="dark"] .task-card-car .task-card-art{background:#1b1913 url("simulation-results/on-car/2026-12-04/low-goal-path.svg") center/94% no-repeat;border-bottom:1px solid var(--rule)}
+:root[data-theme="dark"] .task-card-car .task-card-art{background:#1b1913 url("../simulation-results/on-car/2026-12-04/low-goal-path.svg") center/94% no-repeat;border-bottom:1px solid var(--rule)}
 :root[data-theme="dark"] .archive-study{border-top:1px solid var(--rule)}
 :root[data-theme="dark"] .archive-study:last-child{border-bottom:1px solid var(--rule)}
 :root[data-theme="dark"] .archive-study>summary::before{color:#b4b4b4}
@@ -601,6 +602,20 @@
 :root[data-theme="dark"] .release-chart figcaption{color:var(--site-quiet)}
 :root[data-theme="dark"] .release-table th,:root[data-theme="dark"] .release-table td{border-bottom:1px solid var(--site-rule)}
 :root[data-theme="dark"] .release-table thead th{color:var(--site-leaf)}
+:root[data-theme="dark"] .sim-live-section{border-top:0}
+:root[data-theme="dark"] .sim-live-frame{background:#1b2230}
+:root[data-theme="dark"] .sim-live-start{border:0;background:#011f5b;color:#fff}
+:root[data-theme="dark"] .sim-live-start:hover,:root[data-theme="dark"] .sim-live-start:focus-visible{background:#0b3a8f}
+:root[data-theme="dark"] .sim-live-play{border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+:root[data-theme="dark"] .sim-live-frame iframe{border:0}
+:root[data-theme="dark"] .sim-live-note{color:#505050}
+:root[data-theme="dark"] .sim-live-note kbd{border:1px solid var(--rule);background:rgba(1,31,91,.05);color:inherit}
+:root[data-theme="dark"] .real-photos img{background:#1e2024}
+:root[data-theme="dark"] .real-photos figcaption{color:var(--quiet)}
+:root[data-theme="dark"] .real-car-link{border:1px solid var(--rule);background:#121212;color:inherit}
+:root[data-theme="dark"] .real-car-link:hover,:root[data-theme="dark"] .real-car-link:focus-visible{border-color:#bed4fc}
+:root[data-theme="dark"] .real-car-link small{color:var(--quiet)}
+:root[data-theme="dark"] .real-car-link > span:last-child{color:#bed4fc}
 /* pickup-replay.css */
 :root[data-theme="dark"] .pickup-console{--display-ink:#e8ecf3;--display-muted:#b5bbc8;--display-accent:#b0c3ed;border:1px solid #1f2b44;background:#131d32;color:#e8ecf3}
 :root[data-theme="dark"] .pickup-view-names span{background:#0b152cdf;color:#fff}
@@ -716,7 +731,6 @@
 :root[data-theme="dark"] .fact-row div+div{border-left:1px solid var(--site-rule)}
 :root[data-theme="dark"] .fact-row dt{color:var(--site-leaf)}
 @media (max-width:760px){:root[data-theme="dark"] .fact-row div:nth-child(n/**/+3){border-top:1px solid var(--site-rule)}}
-:root[data-theme="dark"] .page-head + section,:root[data-theme="dark"] .page-head + .chapter{border-top:1px solid var(--site-rule)}
 :root[data-theme="dark"] .home h2,:root[data-theme="dark"] .results-page .result-heading h2,:root[data-theme="dark"] .docs-page .chapter > h2,:root[data-theme="dark"] .vision-page .vision-section h2,:root[data-theme="dark"] .atlas .section-head h2,:root[data-theme="dark"] .electronics-page main section > .wrap h2,:root[data-theme="dark"] .electronics-page .section-title h2,:root[data-theme="dark"] .fabrication main section h2:not(#inspector-heading),:root[data-theme="dark"] .development .lead-story h2,:root[data-theme="dark"] .library-page section > h2,:root[data-theme="dark"] .library-page .sim-record h2{color:var(--site-text)}
 :root[data-theme="dark"] .task-table caption{color:var(--site-quiet)}
 :root[data-theme="dark"] .task-table th,:root[data-theme="dark"] .task-table td{border-bottom:1px solid var(--site-rule)}
@@ -779,3 +793,4 @@
 :root[data-theme="dark"] .theme-toggle{border:1px solid #343943;background:#141517;color:#d0d0d0}
 :root[data-theme="dark"] .theme-toggle:hover{border-color:#7383a3}
 :root[data-theme="dark"] .theme-toggle:focus-visible{outline:2px solid #7383a3}
+:root[data-theme="dark"] .home .film-chapters{border-block:0}

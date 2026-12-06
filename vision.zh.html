@@ -13,13 +13,13 @@
 <link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="styles.css?v=f722190a85cd" rel="stylesheet"/>
 <link href="home.css?v=8b192c233f97" rel="stylesheet"/>
-<link href="vision.css?v=f5cc952cbd7c" rel="stylesheet"/>
+<link href="vision.css?v=ea762bccaa3d" rel="stylesheet"/>
 <script defer="" src="vision/field-data.js?v=826d04f6020b"></script>
 <script defer="" src="vision-method/study-data.js?v=f427f2209b0c"></script>
 <script defer="" src="vision.js?v=1d5773048f42"></script>
 <link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=458c65bb2301" rel="stylesheet"/>
-<link href="theme/dark.css?v=0990bffb29c1" rel="stylesheet"/>
+<link href="site.css?v=010e79dd50d7" rel="stylesheet"/>
+<link href="theme/dark.css?v=01a67ad9bb29" rel="stylesheet"/>
 </head>
 <body class="vision-page rail-fixed has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -28,16 +28,16 @@
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><img alt="" class="r6-mark" height="25" src="brand/r6-mark.svg" width="31"/>Affordarium</a>
 <span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span>
 <nav aria-label="项目导航" class="main-links">
-<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="real-car.zh.html">实车运行</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
 </nav>
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="vision.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="vision.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
 <div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="real-car.zh.html">实车运行</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=6d0dbeb39f45"></script>
-<nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a aria-current="page" href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a></div></nav>
+<nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a aria-current="page" href="vision.zh.html">机器视觉</a><a href="field.zh.html">导航系统</a></div></nav>
 <aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#models">识别模型版本</a><a href="#lift-check">抬爪验夹照片</a><a href="#explorer">相机视角</a><a href="#records">照片和数据</a><a href="#espdet">早期阶段</a></nav></aside>
 <div class="rail-mobile"><details><summary>识别模型版本</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
@@ -67,7 +67,7 @@
 <p class="table-note">带来的变化：小车现在每次抬起都会用摄像头确认，再开去篮子，不会再拿着空爪子跑过整个场地。</p>
 </div>
 <figure class="team-frame" id="team-frame">
-<div aria-label="夹爪相机拍的团队合照，待补" class="team-frame-photo photo-pending" role="img"><span>照片待补</span></div>
+<img alt="我们三个在实验室里笑着看向夹爪相机，其中一人捧着笔记本电脑。" height="240" loading="lazy" src="media/vision/lift-check/team.png?v=3da035bef2a1" width="240"/>
 <figcaption><strong>抬爪数据集的最后一张。</strong>我们三个人，由夹爪相机自己在 12 月 3 日拍下。模型学过的每一张照片都来自这台相机。</figcaption>
 </figure>
 </div>

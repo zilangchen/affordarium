@@ -209,3 +209,4 @@ figcaption .photo-legend { display:inline-flex; align-items:center; gap:7px; }
 .lift-row img {display:block;width:100%;height:auto;border-radius:6px;}
 .lift-note {margin-top:16px;max-width:70ch;font-size:.92rem;line-height:1.5;color:var(--site-quiet);}
 @media(max-width:600px){.lift-row ul{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.team-frame img {image-rendering:auto;background:#1b2230;}

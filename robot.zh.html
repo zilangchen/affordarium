@@ -9,9 +9,9 @@
 <title>机器人 · Affordarium</title>
 <link data-lang="en" href="robot.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="robot.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="overview.css?v=a7ac52e464a0" rel="stylesheet"/><link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><link href="site.css?v=458c65bb2301" rel="stylesheet"/>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="overview.css?v=a7ac52e464a0" rel="stylesheet"/><link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><link href="site.css?v=010e79dd50d7" rel="stylesheet"/>
 <script defer="" src="history.js?v=991576216a0b"></script><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="theme/dark.css?v=0990bffb29c1" rel="stylesheet"/>
+<link href="theme/dark.css?v=01a67ad9bb29" rel="stylesheet"/>
 </head>
 <body class="home robot-page has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -20,16 +20,16 @@
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><img alt="" class="r6-mark" height="25" src="brand/r6-mark.svg" width="31"/>Affordarium</a>
 <span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span>
 <nav aria-label="项目导航" class="main-links">
-<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="real-car.zh.html">实车运行</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
 </nav>
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="robot.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="robot.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
 <div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="real-car.zh.html">实车运行</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=6d0dbeb39f45"></script>
-<nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a aria-current="page" href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a></div></nav>
+<nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a aria-current="page" href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">导航系统</a></div></nav>
 <div class="rail-layout">
 <aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#robot">R6 一览</a><a href="#systems">四个系统</a><a href="#parts">零件清单</a><a href="#history">设计历史</a></nav></aside>
 <div class="rail-mobile"><details><summary>R6 一览</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
@@ -54,7 +54,7 @@
 <a class="tile" href="fabrication.zh.html"><div class="tile-image"><img alt="小车正面：夹爪、相机板、黑色亚克力层板和麦克纳姆轮。" height="800" loading="lazy" src="media/photos/gallery/car-front.jpg" width="1200"/></div><div class="tile-heading"><h3>设计与制作</h3><span>→</span></div><p>三层亚克力板、前置夹爪，以及上车用的 CAD 文件。</p></a>
 <a class="tile" href="electronics.zh.html"><div class="tile-image"><img alt="车头的真实相机板和接线。" height="1440" loading="lazy" src="media/photos/camera-front.jpg" width="1920"/></div><div class="tile-heading"><h3>电子与控制</h3><span>→</span></div><p>两块板子、四个电机、各种传感器，以及它们之间怎么通信。</p></a>
 <a class="tile" href="vision.zh.html"><div class="tile-image"><img alt="夹爪相机拍下的六张完整图像。" height="502" loading="lazy" src="vision/field-selection.jpg" width="754"/></div><div class="tile-heading"><h3>机器视觉</h3><span>→</span></div><p>夹爪摄像头怎么找方块：从简单的颜色规则到 Sophie V3。</p></a>
-<a class="tile" href="field.zh.html"><div class="tile-image field-pair"><img alt="车停在比赛场地上一个测量过的墙角旁。" height="1920" loading="lazy" src="media/photos/field-corner.jpg" width="1440"/><img alt="隔着场地看到的车，旁边是坡道和一块散落的方块。" height="1920" loading="lazy" src="media/photos/field-layout.jpg" width="1440"/></div><div class="tile-heading"><h3>场地与定位</h3><span>→</span></div><p>机器人怎么知道自己在哪，以及在真场地上准不准。</p></a>
+<a class="tile" href="field.zh.html"><div class="tile-image field-pair"><img alt="车停在比赛场地上一个测量过的墙角旁。" height="1920" loading="lazy" src="media/photos/field-corner.jpg" width="1440"/><img alt="隔着场地看到的车，旁边是坡道和一块散落的方块。" height="1920" loading="lazy" src="media/photos/field-layout.jpg" width="1440"/></div><div class="tile-heading"><h3>导航系统</h3><span>→</span></div><p>小车怎么决定往哪走、怎么知道自己在哪，以及在真实场地上表现如何。</p></a>
 </div>
 </section>
 <section aria-labelledby="parts-title" class="chapter" id="parts">

@@ -161,6 +161,14 @@ def light_literal(v):
     return bool(re.search(r"(?<![-\w])white\b", v))
 
 
+URL = re.compile(r"""url\(\s*(['"]?)(?!data:|https?:|/|#)([^'")]+)\1\s*\)""")
+BASE = ["../"]  # dark.css sits in theme/, so a sheet's relative url() needs this prefix
+
+
+def rebase(v):
+    return URL.sub(lambda m: "url(%s%s%s%s)" % (m.group(1), BASE[0], m.group(2), m.group(1)), v)
+
+
 def rules(nodes, depth=0):
     out = []
     for r in nodes:
@@ -187,6 +195,7 @@ def rules(nodes, depth=0):
                         nv = ORIG_VARS[m.group(1)]
                     # var()-only and unchanged declarations are copied too, so later light rules keep winning in dark mode
                     if keep or nv != v or "var(" in v or d.lower_name in ("color", "background", "background-color"):
+                        nv = rebase(nv)
                         body.append("%s:%s%s" % (d.name, nv, " !important" if d.important else ""))
                 if body:
                     out.append("%s{%s}" % (scope(",".join(group)), ";".join(body)))
@@ -215,6 +224,7 @@ def main():
         if not p.exists():
             continue
         sheet = tinycss2.parse_stylesheet(p.read_text(), skip_whitespace=True, skip_comments=True)
+        BASE[0] = "../" + (str(Path(name).parent) + "/" if "/" in name else "")
         got = rules(sheet)
         if got:
             parts.append("/* %s */" % name)

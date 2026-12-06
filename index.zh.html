@@ -9,9 +9,9 @@
 <title>Affordarium · 低成本自主小车：自训视觉模型、自焊传感器、仿真迭代的导航</title>
 <link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="overview.css?v=a7ac52e464a0" rel="stylesheet"/><link href="site.css?v=458c65bb2301" rel="stylesheet"/>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="overview.css?v=a7ac52e464a0" rel="stylesheet"/><link href="site.css?v=010e79dd50d7" rel="stylesheet"/>
 <script defer="" src="orbit.js?v=f746c9d0e352"></script><script defer="" src="overview.js?v=d1062ff23f1c"></script>
-<link href="theme/dark.css?v=0990bffb29c1" rel="stylesheet"/>
+<link href="theme/dark.css?v=01a67ad9bb29" rel="stylesheet"/>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -19,12 +19,12 @@
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><img alt="" class="r6-mark" height="25" src="brand/r6-mark.svg" width="31"/>Affordarium</a>
 <span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span>
 <nav aria-label="项目导航" class="main-links">
-<a aria-current="page" href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
+<a aria-current="page" href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="real-car.zh.html">实车运行</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
 </nav>
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="index.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="index.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
 <div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a aria-current="page" href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<a aria-current="page" href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="real-car.zh.html">实车运行</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=6d0dbeb39f45"></script>
@@ -91,20 +91,20 @@
 <li><a href="electronics.zh.html#drive"><img alt="四个电机和麦克纳姆轮摆在工作台上。" height="1440" loading="lazy" src="media/photos/drive-bench.jpg" width="1920"/><h3>避开障碍</h3><p>四个麦轮能往任何方向走，六个测距传感器让它不撞墙、不撞桶。</p></a></li>
 <li><a href="field.zh.html"><img alt="场地上的小车，左边立着 Vive 基站。" height="900" loading="lazy" src="media/photos/gallery/car-on-field.jpg" width="1200"/><h3>知道自己在哪</h3><p>我们自己焊的两个 Vive 接收器、六个测距传感器加上轮子计数，合起来告诉它自己在场上哪里。</p></a></li>
 <li><a href="vision.zh.html#models"><img alt="小车和它爪子前面地上的一个白色泡沫方块。" height="900" loading="lazy" src="media/photos/gallery/car-and-cube.jpg" width="1200"/><h3>看见方块</h3><p>我们训练的检测模型 Sophie V3 跑在夹爪中间的小相机板上，算出每个方块在地上的位置。</p></a></li>
-<li><a href="simulation.zh.html#on-car"><img alt="小车在场地上，夹爪夹着一个离开地面的方块。" height="510" loading="lazy" src="media/photos/real-car/cube-lifted.jpg" width="680"/><h3>夹起和抬起</h3><p>两片夹爪合上夹住方块，第三个舵机把它抬离地面。</p></a></li>
+<li><a href="real-car.zh.html"><img alt="小车在场地上，夹爪夹着一个离开地面的方块。" height="510" loading="lazy" src="media/photos/real-car/cube-lifted.jpg" width="680"/><h3>夹起和抬起</h3><p>两片夹爪合上夹住方块，第三个舵机把它抬离地面。</p></a></li>
 <li><a href="electronics.zh.html#beacon"><img alt="我们手焊的红外接收板：洞洞板上的光电三极管、放大芯片、电阻和白色跳线。" height="510" loading="lazy" src="media/photos/gallery/beacon-receiver.jpg" width="765"/><h3>读信标</h3><p>我们自己焊的红外接收器能分辨 25 Hz 和 662 Hz，由此知道哪个篮子算分。</p></a></li>
-<li><a href="simulation.zh.html#real-high-basket"><img alt="方块落在红色高篮里，是小车刚从上方平台推进去的。" height="720" loading="lazy" src="media/photos/real-car/high-basket-scored.jpg" width="960"/><h3>投进篮子</h3><p>把方块放进低篮，或者带上坡道放进高篮。</p></a></li>
+<li><a href="real-car.zh.html#real-high-basket"><img alt="方块落在红色高篮里，是小车刚从上方平台推进去的。" height="720" loading="lazy" src="media/photos/real-car/high-basket-scored.jpg" width="960"/><h3>投进篮子</h3><p>把方块放进低篮，或者带上坡道放进高篮。</p></a></li>
 </ul>
 </section>
 <section aria-labelledby="tasks-title" class="chapter" id="tasks">
 <div class="kicker">比赛任务</div><div class="section-heading"><h2 id="tasks-title">七项比赛任务</h2><p>课程要求机器人自己完成七件事。每一项我们都先在仿真器里测，仿真器跑的就是车上的代码，七项在仿真里都能做成。12 月 4 日真车第一次试了其中五项。</p></div>
 <table class="task-table">
-<thead><tr><th scope="col">任务</th><th scope="col">分值</th><th scope="col">仿真</th><th scope="col">真车</th></tr></thead>
+<thead><tr><th scope="col">任务</th><th scope="col">分值</th><th scope="col">仿真</th><th scope="col">实车运行</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="simulation.zh.html#task-points">依次到达三个 Vive 点</a></th><td class="pts">9 分</td><td class="ok" data-label="Simulation">3/3 个点 · 18.2 秒 · 8 次全成</td><td class="none" data-label="Real car">还没试</td></tr>
-<tr><th scope="row"><a href="simulation.zh.html#task-lap">沿墙跑一圈</a></th><td class="pts">10 分</td><td class="ok" data-label="Simulation">跑完一圈 · 53.2 秒 · 8 次全成</td><td class="ok" data-label="Real car"><a href="simulation.zh.html#on-car">跑完一圈 · 60 秒</a> · 12 月 6 日</td></tr>
+<tr><th scope="row"><a href="simulation.zh.html#task-lap">沿墙跑一圈</a></th><td class="pts">10 分</td><td class="ok" data-label="Simulation">跑完一圈 · 53.2 秒 · 8 次全成</td><td class="ok" data-label="Real car"><a href="real-car.zh.html">沿墙一圈 · 60 秒</a> · 12 月 6 日</td></tr>
 <tr><th scope="row"><a href="simulation.zh.html#task-low">把方块投进低篮</a></th><td class="pts">3 分</td><td class="ok" data-label="Simulation">投进 · 15.4 秒 · 8 次全成</td><td class="part" data-label="Real car">到了篮口，没投下去 · 12 月 4 日</td></tr>
-<tr><th scope="row"><a href="simulation.zh.html#task-high">把方块投进高篮</a></th><td class="pts">3 分</td><td class="ok" data-label="Simulation">投进 · 21.1 秒 · 8 次全成</td><td class="ok" data-label="Real car"><a href="simulation.zh.html#real-high-basket">投进 · 83 秒</a> · 12 月 6 日</td></tr>
+<tr><th scope="row"><a href="simulation.zh.html#task-high">把方块投进高篮</a></th><td class="pts">3 分</td><td class="ok" data-label="Simulation">投进 · 21.1 秒 · 8 次全成</td><td class="ok" data-label="Real car"><a href="real-car.zh.html#real-high-basket">投进 · 83 秒</a> · 12 月 6 日</td></tr>
 <tr><th scope="row"><a href="simulation.zh.html#task-beacon-read">找到并读出信标</a></th><td class="pts">3 分</td><td class="ok" data-label="Simulation">读到 · 8.8 秒 · 8 次全成</td><td class="part" data-label="Real car">4 次里完成 3 次 · 12 月 4 日</td></tr>
 <tr><th scope="row"><a href="simulation.zh.html#task-beacon-goal">按信标指示投进对应的篮</a></th><td class="pts">4 分</td><td class="ok" data-label="Simulation">投进 · 39.3 秒 · 12 次全成</td><td class="none" data-label="Real car">还没试</td></tr>
 <tr><th scope="row"><a href="simulation.zh.html#task-cubes">自己找三个散落方块并投进</a></th><td class="pts">12 分</td><td class="ok" data-label="Simulation">3/3 · 90 秒 · 8 次里 2 次三块全进</td><td class="part" data-label="Real car">51 秒时卡住 · 12 月 4 日</td></tr>
@@ -113,7 +113,7 @@
 <caption>仿真：现在车上的版本，12 月 5 日在桶贴墙的场地上测。“跑完”指小车自己结束了任务。点任务名看视频。<a href="simulation.zh.html#release">300 局通过率</a>。</caption>
 </table>
 <a class="section-action" href="simulation.zh.html">看全部任务 <span aria-hidden="true">→</span></a>
-<a class="section-action" href="simulation.zh.html#on-car">看实车视频 <span aria-hidden="true">→</span></a>
+<a class="section-action" href="real-car.zh.html">看实车视频 <span aria-hidden="true">→</span></a>
 </section>
 <section aria-labelledby="film-title" class="film-chapter" id="summary">
 <div class="chapter-line"><h2 id="film-title">项目短片</h2><span>1 分钟</span></div>
@@ -139,7 +139,7 @@
 <div class="qa-list"><details><summary>它怎么横着走？</summary><div class="qa-answer"><p>每个麦轮上都有 45° 斜放的小滚子。两组对角轮反向转，小车就横着滑。场地日志里四个轮子正是这样转的。</p><div class="film-links"><a href="field-replay/?t=37">查看四个轮子的编码器读数 ↗</a></div></div></details>
 <details><summary>它定位能有多准？</summary><div class="qa-answer"><p>静止时大约 5 厘米以内：我们拿 Vive 和场地上量好的点对比，留作检验的点里最差的差 4.9 厘米。行驶中定位偶尔会掉，所以小车同时数轮子转数、看测距传感器。</p><div class="film-links"><a data-film-time="25" href="media/r6-story.mp4?v=32b4061d5fea#t=25">在 0:25 观看 ↗</a><a href="field.zh.html#survey">查看场地测量 ↗</a></div></div></details>
 <details><summary>相机看到了什么？</summary><div class="qa-answer"><p>相机板上的小检测模型会给每个方块画一个框。以前白色信标会骗过它，第 30752 张画面就是这样一例，旁边是人工标注。</p><div class="film-links"><a data-film-time="15" href="media/r6-story.mp4?v=32b4061d5fea#t=15">在 0:15 观看 ↗</a><a href="vision.zh.html?frame=2026-12-01-30752#explorer">查看第 30752 张图像 ↗</a></div></div></details>
-<details><summary>方块夹起来了吗？</summary><div class="qa-answer"><p>夹起来了。12 月 6 日实车从地上夹起方块，带着它开上坡道，推进了高篮。仿真里方块也一直夹在爪里，直到放手。</p><div class="film-links"><a data-film-time="44" href="media/r6-story.mp4?v=32b4061d5fea#t=44">在 0:44 观看 ↗</a><a href="simulation.zh.html#real-high-basket">看实车视频 ↗</a><a href="simulation.zh.html#pickup">拖动查看仿真夹取 ↗</a></div></div></details>
+<details><summary>方块夹起来了吗？</summary><div class="qa-answer"><p>夹起来了。12 月 6 日实车从地上夹起方块，带着它开上坡道，推进了高篮。仿真里方块也一直夹在爪里，直到放手。</p><div class="film-links"><a data-film-time="44" href="media/r6-story.mp4?v=32b4061d5fea#t=44">在 0:44 观看 ↗</a><a href="real-car.zh.html#real-high-basket">看实车视频 ↗</a><a href="simulation.zh.html#pickup">拖动查看仿真夹取 ↗</a></div></div></details>
 <details><summary>为什么叫 R6？</summary><div class="qa-answer"><p>R6 是 revision 6 的缩写，即小车硬件布局的第六版。前几版测距传感器的摆法不同：R4 有六个，车头一低一高；R5 有七个，其中一个跟着夹爪动。R6 是六个固定的测距传感器，加上夹爪里的相机。</p></div></details></div>
 </section>
 <section aria-labelledby="team-title" class="chapter" id="team">

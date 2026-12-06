@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the measured R6 competition field, two-receiver Vive calibration and six recorded time-of-flight sensor traces.">
+  <meta name="description" content="How R6 decides where to go and knows where it is: per-task plans, obstacle handling, sensor fusion, the measured field, Vive calibration and range sensor recordings.">
   <meta name="theme-color" content="#eceef2">
-  <title>Field atlas · Affordarium</title>
+  <title>Navigation system · Affordarium</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="field.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="field.zh.html">
   <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml">
   <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
   <link rel="stylesheet" href="styles.css?v=f722190a85cd">
   <link rel="stylesheet" href="home.css?v=8b192c233f97">
-  <link rel="stylesheet" href="field.css?v=1f70a2f07aff">
+  <link rel="stylesheet" href="field.css?v=c80340880d8e">
   <script defer src="data/field-atlas.js?v=f3c891bab72d"></script>
   <script defer src="field.js?v=170bc828b9ba"></script>
   <script defer src="field-ramp.js?v=dc4c889fd769"></script>
 <link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
-  <link rel="stylesheet" href="site.css?v=458c65bb2301">
-  <link rel="stylesheet" href="theme/dark.css?v=0990bffb29c1">
+  <link rel="stylesheet" href="site.css?v=010e79dd50d7">
+  <link rel="stylesheet" href="theme/dark.css?v=01a67ad9bb29">
 </head>
 <body class="atlas rail-fixed has-subbar">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,31 +27,42 @@
   <a class="brand" href="index.html" aria-label="Affordarium project home"><img class="r6-mark" src="brand/r6-mark.svg" width="31" height="25" alt="">Affordarium</a>
   <span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory, University of Pennsylvania"></a></span>
   <nav class="main-links" aria-label="Project navigation">
-    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation</a><a href="real-car.html">Real car</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
   <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="field.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="field.zh.html">中文</a></div>
   <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation results</a><a href="real-car.html">Real car</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
 <script defer src="navigation.js?v=6d0dbeb39f45"></script>
-<nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html">R6 at a glance</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html" aria-current="page">Field and localization</a></div></nav>
-<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#now">Final build</a><a href="#survey">Vive calibration</a><a href="#ramp-crossings">Across the ramp</a><a href="#tof">Range recordings</a><a href="#history">Development history</a></nav></aside>
-<div class="rail-mobile"><details><summary>Final build</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
+<nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html">R6 at a glance</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html" aria-current="page">Navigation system</a></div></nav>
+<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#decide">Where to go</a><a href="#now">Where it is</a><a href="#survey">Vive calibration</a><a href="#ramp-crossings">Across the ramp</a><a href="#tof">Range recordings</a><a href="#history">Development history</a></nav></aside>
+<div class="rail-mobile"><details><summary>Where to go</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 
   <main id="main">
     <header class="container page-head" id="top">
       <p class="page-kicker">Robot system</p>
-      <h1>Field and localization</h1>
-      <p class="page-lead">How the robot knows where it is on the field, and the measurements we took on the real field to check it.</p>
+      <h1>Navigation system</h1>
+      <p class="page-lead">How the robot decides where to go, how it knows where it is, and the measurements we took on the real field to check both.</p>
       <div class="page-actions"><a class="dark-button" href="field-replay/">Replay a real strafe and turn <span aria-hidden="true">→</span></a></div>
     </header>
     <p id="atlas-error" class="container" role="alert" hidden></p>
     <noscript><p class="container">JavaScript displays the interactive measurements. The original field files and recordings are linked below.</p></noscript>
 
+    <section id="decide" class="container atlas-section nav-decide" aria-labelledby="decide-title">
+      <div class="section-head"><div><h2 id="decide-title">How the car decides where to go</h2><p class="measurement-date">Second release · 6 December</p></div>
+        <p>Each task has its own short plan, built from a few shared moves: drive to a spot, follow a wall, look for a cube, pick it up and drop it in a basket. The range sensors watch for anything in the way while it drives.</p></div>
+      <ul class="ability-grid four">
+        <li><a href="simulation.html#tasks"><img src="media/real-car/2026-12/wall-lap.jpg" width="1280" height="720" alt="The real car following the outer wall during a lap." loading="lazy"><h3>One plan per task</h3><p>The wall lap follows the outer wall, staying within about 8 cm of it. The basket runs line up with the basket opening and push the cube in. The cube hunt sweeps the field with the gripper camera.</p></a></li>
+        <li><a href="#tof"><img src="media/photos/real-car/past-obstacle.jpg" width="1280" height="720" alt="The real car passing a box set out as an obstacle beside the wall." loading="lazy"><h3>Around obstacles</h3><p>A pail against the wall is treated as a new bend in the wall and passed with a few centimetres to spare. A loose cube may be nudged aside. The ramp rails are never touched.</p></a></li>
+        <li><a href="real-car.html"><img src="media/real-car/2026-12/cube-hunt.jpg" width="1280" height="720" alt="The real car searching the field for a cube." loading="lazy"><h3>When it gets stuck</h3><p>If the wheels turn but the car does not move, it stops pushing, backs off and tries another way. Losing Vive never ends a run: the car carries on with wheels and walls.</p></a></li>
+        <li><a href="simulation.html#release"><img src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s1.jpg" width="1600" height="900" alt="A simulated full match on the course field." loading="lazy"><h3>Tested in simulation</h3><p>Every change ran hundreds of times in a copy of the field built from our own range sensor data. A release goes on the car only if no task gets worse over 300 runs.</p></a></li>
+      </ul>
+    </section>
+
         <section id="now" class="container atlas-section localize-now" aria-labelledby="now-title">
-      <div class="section-head"><div><h2 id="now-title">Localization on the final build</h2><p class="measurement-date">5 December · On-car firmware</p></div>
+      <div class="section-head"><div><h2 id="now-title">How the car knows where it is</h2><p class="measurement-date">5 December · On-car firmware</p></div>
         <p>The car keeps its own estimate of where it is and checks each sensor against the others. Walls seen by the range sensors count most, wheel counts next, Vive last. When Vive drops out, the car keeps driving on wheels and walls instead of stopping.</p></div>
       <ul class="ability-grid">
         <li><a href="#tof"><img src="media/photos/field-corner.jpg" width="1440" height="1920" alt="The car beside the wooden wall at a corner of the field." loading="lazy"><h3>Walls</h3><p>When two side sensors read the same outer wall over 15 cm of driving, the car corrects its position and heading from that wall.</p></a></li>
