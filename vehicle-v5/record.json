@@ -118,8 +118,8 @@
   },
   "colourPass": {
     "date": "2026-12-06",
-    "note": "Surface colours matched to photos of the finished car: brass and aluminium standoffs, aluminium couplings and wheel hubs, blue GPIO expansion board, black controller and driver boards with metal module shields, red Top Hat antenna, smoky MG90D cases, taped Vive boards and a perfboard beacon receiver. Geometry unchanged.",
-    "glbSha256": "4f4f41967d9cfde19c0eb159913215287e0e0f2188d5b72187b6472d8b6b0e15",
+    "note": "Surface colours matched to photos of the finished car: brass and grey standoffs, aluminium couplings and wheel hubs, blue GPIO expansion board, black controller and driver boards with metal module shields. Second pass (6 Dec evening): a ring of 24 green status LEDs on the Top Hat cover, the upright receiver blue at the front and black at the back, red range sensors, gold servo horns and splines, black perfboards with gold pads (Vive) and copper pads with white wires (beacon), and connector, USB-C, button and LED details on the camera board. Added geometry is surface detail only; the CAD parts are unchanged.",
+    "glbSha256": "559ec6966bfbf27a99a0974a178c67b95f5bf18084341a5687f7a5a0f80091ad",
     "poster": "assembly.jpg rendered from the browser viewer after the colour pass"
   }
 }

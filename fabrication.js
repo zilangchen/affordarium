@@ -7,7 +7,7 @@
   const historical = params.get("cad")==="v4" || (!params.has("cad") &&
     (params.has("part") || location.hash==="#v4-workbench"));
   const revision = historical ? "v4" : "v5";
-  const meshURL = historical ? "media/r6-v4-color.glb" : "vehicle-v5/assembly.glb?v=4f4f41967d9c";
+  const meshURL = historical ? "media/r6-v4-color.glb" : "vehicle-v5/assembly.glb?v=559ec6966bfb";
   const archiveURL = historical ? "fabrication/robot-model-v4.zip" : "vehicle-v5/assembly.zip";
   const index = JSON.parse(byId(historical ? "fab-record" : "fab-record-v5").textContent);
   document.body.dataset.cadRevision=revision;
