@@ -2,11 +2,11 @@
 .library-intro h1 {margin-block:14px;}
 .library-intro>p:last-child {font-size:clamp(1.05rem,1.65vw,1.6rem);color:var(--quiet);}
 .shelves {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:8px 0 6vw;}
-.shelves article {border-top:2px solid #779080;padding:16px 0;}
+.shelves article {border-top:2px solid #757e92;padding:16px 0;}
 .library-page h2 {letter-spacing:-.045em; font-size:clamp(2rem,3.5vw,3.8rem);}
 .shelves h2 {font-size:clamp(1.12rem,1.6vw,1.5rem);line-height:1.2;margin-bottom:10px;}
 .shelves a {display:block;width:fit-content;margin-top:7px;font-size:.9rem;}
-.sim-record {display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:clamp(20px,3.6vw,52px);border-radius:6px;background:#193336;color:#f3f5ee;}
+.sim-record {display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:clamp(20px,3.6vw,52px);border-radius:6px;background:#101f3f;color:#edf0f6;}
 .sim-record h2,.file-search h2 {margin:10px 0 14px;}
 .sim-record p + p {margin-top:13px;}
 .sim-record p:not(.eyebrow) {max-width:55ch;}
@@ -14,13 +14,13 @@
 .sim-device {display:grid;grid-template-columns:minmax(110px,1.1fr) minmax(110px,.9fr);align-items:center;gap:16px;}
 .sim-device img {width:100%;height:auto;image-rendering:pixelated;border-radius:4px;}
 .sim-control label,.sim-control output {display:block;}
-.sim-control input {width:100%;accent-color:#adc8a1;}
+.sim-control input {width:100%;accent-color:#9eaccb;}
 .sim-control p {font-size:.87rem;}
 .file-search {padding-block:clamp(34px,5vw,72px);}
 .file-search>p {max-width:76ch;}
 .query {display:grid;grid-template-columns:minmax(0,2fr) minmax(140px,1fr);gap:14px;margin-block:22px 10px;}
 .query label {font-size:.85rem;font-weight:700;}
-.query input,.query select,#more {display:block;width:100%;font:inherit;border:1px solid #a5b6aa;border-radius:4px;background:white;color:var(--text);padding:10px;margin-top:5px;}
+.query input,.query select,#more {display:block;width:100%;font:inherit;border:1px solid #a4aab7;border-radius:4px;background:white;color:var(--text);padding:10px;margin-top:5px;}
 #file-count,.file-size {color:var(--quiet);font-size:.82rem;}
 #file-list {list-style:none;padding:0;}
 #file-list li {display:flex;align-items:baseline;gap:12px;justify-content:space-between;border-top:1px solid var(--rule);padding:9px 0;}
@@ -32,7 +32,7 @@
 @media(max-width:900px){.shelves{grid-template-columns:repeat(2,minmax(0,1fr));}.sim-record {grid-template-columns:1fr;gap:20px;}.sim-device{grid-template-columns:minmax(110px,220px) 1fr;}}
 @media(max-width:540px){.shelves{gap:10px 16px;}.query{grid-template-columns:1fr;gap:6px;}.sim-device{grid-template-columns:1fr;}.sim-device img{max-width:240px;}.file-size{display:none;}}
 
-.run-details summary,.run-details a {color:#dbeae0;}.run-details pre {color:#17322b;font-size:.85rem;}
+.run-details summary,.run-details a {color:#dadfeb;}.run-details pre {color:#0f1d3a;font-size:.85rem;}
 
 .library-history {border-block:1px solid var(--rule); padding:15px 0; margin-top:28px;}
 .library-history p {margin:8px 0;}
@@ -51,6 +51,6 @@
 @media(max-width:540px){.shelves{grid-template-columns:minmax(0,1fr);} .directory-map dl>div{grid-template-columns:minmax(0,1fr);gap:2px;} .shelves article{padding:9px 0;}}
 /* Round 5: earlier simulation folded */
 .sim-fold {border-top:1px solid var(--rule); padding:15px 0; margin-top:28px;}
-.sim-fold > summary {cursor:pointer; font-weight:700; color:var(--blue, #1f5a4a);}
+.sim-fold > summary {cursor:pointer; font-weight:700; color:var(--blue, #0d2b6c);}
 .sim-fold .sim-record {margin-top:16px;}
 .sim-fold + .library-history {margin-top:0;}

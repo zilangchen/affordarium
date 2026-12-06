@@ -22,10 +22,10 @@
   function drawCourse() {
     map.replaceChildren();
     const r = run.field.ramp;
-    shape("rect", {x:20,y:9,width:360,height:145,fill:"#285448",stroke:"#bbd1bf"});
-    shape("rect", {x:X(1000*r.x0),y:9,width:100*(r.x3-r.x0),height:100*(run.field.widthM-r.innerY),fill:"#43695a"});
-    shape("rect", {x:X(1000*r.x1),y:9,width:100*(r.x2-r.x1),height:100*(run.field.widthM-r.innerY),fill:"#60806c"});
-    const text = (x,y,value) => shape("text",{x,y,fill:"#e6eee6","font-size":7,"font-family":"sans-serif"},value);
+    shape("rect", {x:20,y:9,width:360,height:145,fill:"#1b3161",stroke:"#b9c1d3"});
+    shape("rect", {x:X(1000*r.x0),y:9,width:100*(r.x3-r.x0),height:100*(run.field.widthM-r.innerY),fill:"#384b74"});
+    shape("rect", {x:X(1000*r.x1),y:9,width:100*(r.x2-r.x1),height:100*(run.field.widthM-r.innerY),fill:"#5e6982"});
+    const text = (x,y,value) => shape("text",{x,y,fill:"#e5e8ef","font-size":7,"font-family":"sans-serif"},value);
     text(22,167,"Red end"); text(348,167,"Blue end"); text(160,101,"FIELD FLOOR");
     text(172,55,"RAISED DECK");
     let path = "", move = true;
@@ -35,8 +35,8 @@
       path += (move ? "M" : "L") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1);
       move = false;
     }
-    shape("path", {d:path,stroke:"#9be2ce","stroke-width":1.5,fill:"none","stroke-linejoin":"round"});
-    marker = shape("path", {d:"M7 0 L-4 -3.5 L-2 0 L-4 3.5 Z",fill:"#ffe3a3",stroke:"#173d35","stroke-width":.8});
+    shape("path", {d:path,stroke:"#96b0e7","stroke-width":1.5,fill:"none","stroke-linejoin":"round"});
+    marker = shape("path", {d:"M7 0 L-4 -3.5 L-2 0 L-4 3.5 Z",fill:"#ffe3a3",stroke:"#0c1f48","stroke-width":.8});
   }
   function latestLogged(events, timeMs) {
     let first = 0, end = events.length;

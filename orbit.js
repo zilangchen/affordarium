@@ -248,7 +248,7 @@
     }
     gl.viewport(0,0,width,height);
     if(picking) {gl.disable(gl.DITHER);gl.clearColor(0,0,0,1);}
-    else {gl.enable(gl.DITHER);gl.clearColor(.875,.907,.882,1);}
+    else {gl.enable(gl.DITHER);gl.clearColor(.875,.882,.91,1);}
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const view=explorer?.view()||scene;
     const sin=Math.sin(yaw),cos=Math.cos(yaw),up=Math.sin(pitch),flat=Math.cos(pitch);

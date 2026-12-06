@@ -14,14 +14,14 @@
 
 :root {
   color-scheme: light;
-  --ink: #142c3a;
-  --muted: #455d6c;
-  --blue: #1c506b;
-  --ice: #f2f5f7;
-  --line: #c7d3d9;
+  --ink: #091c45;
+  --muted: #394d78;
+  --blue: #042c83;
+  --ice: #f2f3f7;
+  --line: #c6ccda;
   --paper: #fff;
   --gutter: clamp(20px, 4.5vw, 76px);
-  --focus: #af5a13;
+  --focus: #b70b0b;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

@@ -1,6 +1,6 @@
 /* Shared design language for every page: page colours, the page head, the robot tabs,
    section headings and the task table. Loaded last so it settles page-to-page differences. */
-:root {--site-page:#f7f7f1;--site-text:#172e30;--site-quiet:#445b58;--site-rule:#ccd4c9;--site-leaf:#2b584a;--site-mono:"SFMono-Regular",Consolas,monospace;--paper:#f7f7f1;}
+:root {--site-page:#f1f3f7;--site-text:#0f1c38;--site-quiet:#3d4962;--site-rule:#c8ccd5;--site-leaf:#1d3466;--site-mono:"SFMono-Regular",Consolas,monospace;--paper:#f1f3f7;}
 body {background:var(--site-page);color:var(--site-text);}
 
 /* Second bar under the site header on the robot pages. */
@@ -8,8 +8,8 @@ body {background:var(--site-page);color:var(--site-text);}
 .robot-tabs .wrap {display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:7px;}
 .robot-tabs .wrap::-webkit-scrollbar {display:none;}
 .robot-tabs a {flex:none;display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border:1px solid transparent;border-radius:999px;font-size:.84rem;color:var(--site-quiet);text-decoration:none;white-space:nowrap;}
-.robot-tabs a:hover {border-color:#b8c9b8;color:var(--site-text);}
-.robot-tabs a[aria-current="page"] {background:#183d31;color:#f7f7f1;font-weight:700;}
+.robot-tabs a:hover {border-color:#b7bdca;color:var(--site-text);}
+.robot-tabs a[aria-current="page"] {background:#011f5b;color:#f1f3f7;font-weight:700;}
 @media(min-width:1180px){body.has-subbar.rail-fixed>.rail-nav{top:132px;}}
 
 /* Page head: kicker, title, one or two lines of lead. Same on every page. */
@@ -20,7 +20,7 @@ body {background:var(--site-page);color:var(--site-text);}
 .page-lead {margin-top:18px;max-width:58ch;font-size:clamp(1.04rem,1.35vw,1.3rem);line-height:1.42;letter-spacing:-.015em;color:var(--site-quiet);}
 .page-actions {display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:20px;}
 .page-actions a {font-weight:700;font-size:.9rem;}
-.page-actions a.dark-button,.page-head a.dark-button {display:inline-flex;align-items:center;gap:14px;border-radius:4px;background:#234b40;padding:10px 15px;color:#fff;text-decoration:none;}
+.page-actions a.dark-button,.page-head a.dark-button {display:inline-flex;align-items:center;gap:14px;border-radius:4px;background:#011f5b;padding:10px 15px;color:#fff;text-decoration:none;}
 .fact-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:28px 0 0;border-block:1px solid var(--site-rule);}
 .fact-row div {padding:13px 16px 13px 0;}
 .fact-row div+div {padding-left:16px;border-left:1px solid var(--site-rule);}
@@ -53,9 +53,9 @@ body {background:var(--site-page);color:var(--site-text);}
 .task-table tbody th a {text-decoration:none;}
 .task-table tbody th a:hover {text-decoration:underline;}
 .task-table .pts {font:500 .75rem/1 var(--site-mono);color:var(--site-quiet);white-space:nowrap;}
-.task-table .ok {color:#1f5a3d;font-weight:700;}
+.task-table .ok {color:#0d2b6c;font-weight:700;}
 .task-table .part {color:#7a5410;font-weight:700;}
-.task-table .none {color:#7b8d86;}
+.task-table .none {color:#7a808e;}
 .task-table tr.match-row th, .task-table tr.match-row td {border-top:2px solid var(--site-text);}
 @media(max-width:640px){
   .task-table thead {display:none;}
@@ -82,7 +82,7 @@ body {background:var(--site-page);color:var(--site-text);}
 .atlas main > .page-head, .vision-page main > .page-head {padding-left:0;padding-right:0;}
 
 /* Build journal: its own left list now looks like the chapter rail on every other page. */
-.development {--leaf:#2b584a;--mono:"SFMono-Regular",Consolas,monospace;--rail-page:#f7f7f1;}
+.development {--leaf:#1d3466;--mono:"SFMono-Regular",Consolas,monospace;--rail-page:#f1f3f7;}
 .development .journal-side {border-top:0;position:sticky;top:20px;align-self:start;padding-top:6px;}
 .development .journal-side nav#chapter-rail {position:relative;display:grid;gap:0;padding:0 0 0 15px;}
 .development .journal-side #chapter-rail a {border-left:0;padding:0;min-height:32px;font-size:.83rem;}
@@ -91,29 +91,29 @@ body {background:var(--site-page);color:var(--site-text);}
   .development .journal-side nav#chapter-rail {display:flex;flex-wrap:wrap;gap:2px 13px;padding:4px 0 8px;}
   .development .journal-side #chapter-rail::before,.development .journal-side #chapter-rail::after,.development .journal-side #chapter-rail a::before {display:none;}
   .development .journal-side #chapter-rail a {border-bottom:2px solid transparent;}
-  .development .journal-side #chapter-rail a[aria-current] {border-bottom-color:#40745e;}
+  .development .journal-side #chapter-rail a[aria-current] {border-bottom-color:#304b84;}
 }
 
 /* Folded detail inside a section: the conclusion stays visible, the method folds away. */
 details.more {margin:8px 0 10px;}
 details.more > summary {display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;font-weight:700;color:var(--site-leaf);list-style:none;}
 details.more > summary::-webkit-details-marker {display:none;}
-details.more > summary::before {content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid #9fb5a6;border-radius:50%;font-size:.8rem;line-height:1;}
+details.more > summary::before {content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid #9da5b7;border-radius:50%;font-size:.8rem;line-height:1;}
 details.more[open] > summary::before {content:"−";}
 details.more > p {margin-top:8px;}
 
 /* Overview: Penn Engineering and GRASP Laboratory logos. */
 .home .intro-meta {flex-wrap:wrap;gap:14px 28px;}
 .home .intro-meta .penn-affiliation {width:clamp(170px,15vw,236px);}
-.home .intro-meta .grasp-affiliation {display:block;padding-left:28px;border-left:1px solid #aebfb4;}
+.home .intro-meta .grasp-affiliation {display:block;padding-left:28px;border-left:1px solid #adb3c0;}
 .home .intro-meta .grasp-affiliation img {display:block;height:clamp(38px,3.6vw,56px);width:auto;}
 @media(max-width:640px){.home .intro-meta .grasp-affiliation{padding-left:0;border-left:0;}.home .intro-meta .penn-affiliation{width:180px;}.home .intro-meta .grasp-affiliation img{height:auto;width:min(100%,320px);}}
 
 /* Overview: what the robot can do. */
 .ability-grid {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;}
 .ability-grid a {display:block;text-decoration:none;color:inherit;}
-.ability-grid img,.ability-grid .photo-missing {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#e5e8e1;}
-.photo-missing {display:grid !important;place-items:center;border:1px dashed #a9b8ac;color:#6c7f78;font:600 .7rem/1.4 var(--site-mono);letter-spacing:.09em;text-transform:uppercase;background:repeating-linear-gradient(135deg,#eef0ea 0 10px,#e7eae3 10px 20px) !important;}
+.ability-grid img,.ability-grid .photo-missing {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#e0e3e9;}
+.photo-missing {display:grid !important;place-items:center;border:1px dashed #a8adb9;color:#6b7180;font:600 .7rem/1.4 var(--site-mono);letter-spacing:.09em;text-transform:uppercase;background:repeating-linear-gradient(135deg,#eaecf0 0 10px,#e2e5eb 10px 20px) !important;}
 .ability-grid h3 {margin-top:11px;font-size:clamp(1.08rem,1.4vw,1.35rem);letter-spacing:-.03em;line-height:1.2;}
 .ability-grid p {margin-top:4px;color:var(--site-quiet);font-size:.92rem;line-height:1.45;}
 .ability-grid a:hover h3,.ability-grid a:focus-visible h3 {text-decoration:underline;text-underline-offset:.14em;}
@@ -132,17 +132,17 @@ details.more > p {margin-top:8px;}
 /* Site search in the top bar. */
 .site-search {position:relative;flex:none;margin-left:auto;}
 .project-nav .main-links + .repo-link {margin-left:0;}
-.search-open {display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 9px 0 11px;border:1px solid #b8c9b8;border-radius:999px;background:#fbfbf7;color:#3c5a4b;font:600 .78rem/1 inherit;font-family:inherit;cursor:pointer;min-width:150px;}
-.search-open:hover,.site-search.is-open .search-open {border-color:#638b74;color:#183d31;}
+.search-open {display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 9px 0 11px;border:1px solid #b7bdca;border-radius:999px;background:#f7f8fb;color:#334263;font:600 .78rem/1 inherit;font-family:inherit;cursor:pointer;min-width:150px;}
+.search-open:hover,.site-search.is-open .search-open {border-color:#606f8e;color:#0d2048;}
 .search-open svg {width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;}
-.search-open .search-label {flex:1;text-align:left;font-weight:500;color:#5d7268;}
-.search-open kbd {font:600 .66rem/1 var(--site-mono);padding:3px 6px;border:1px solid #c9d3c8;border-radius:4px;color:#6c7f78;background:#f2f4ee;}
-.search-panel {position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(460px,calc(100vw - 32px));padding:12px;background:#fbfbf7;border:1px solid #b8c9b8;border-radius:8px;box-shadow:0 14px 34px #152d2526;}
-.search-panel input {width:100%;box-sizing:border-box;min-height:40px;padding:0 12px;border:1px solid #9fb5a6;border-radius:6px;background:#fff;font:inherit;font-size:1rem;color:var(--site-text);}
-.search-panel input:focus {outline:2px solid #638b74;outline-offset:1px;}
+.search-open .search-label {flex:1;text-align:left;font-weight:500;color:#576178;}
+.search-open kbd {font:600 .66rem/1 var(--site-mono);padding:3px 6px;border:1px solid #c7cbd4;border-radius:4px;color:#6b7180;background:#eef0f4;}
+.search-panel {position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(460px,calc(100vw - 32px));padding:12px;background:#f7f8fb;border:1px solid #b7bdca;border-radius:8px;box-shadow:0 14px 34px #152d2526;}
+.search-panel input {width:100%;box-sizing:border-box;min-height:40px;padding:0 12px;border:1px solid #9da5b7;border-radius:6px;background:#fff;font:inherit;font-size:1rem;color:var(--site-text);}
+.search-panel input:focus {outline:2px solid #606f8e;outline-offset:1px;}
 .search-panel ul {list-style:none;margin:8px 0 0;padding:0;max-height:min(60vh,520px);overflow:auto;}
 .search-panel li a {display:grid;gap:2px;padding:9px 10px;border-radius:6px;text-decoration:none;color:var(--site-text);}
-.search-panel li a:hover,.search-panel li[aria-selected="true"] a {background:#e8eee5;}
+.search-panel li a:hover,.search-panel li[aria-selected="true"] a {background:#e4e8ef;}
 .search-panel .search-page {font:600 .62rem/1.4 var(--site-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--site-leaf);}
 .search-panel strong {font-size:.95rem;line-height:1.3;}
 .search-panel .search-text {font-size:.82rem;line-height:1.4;color:var(--site-quiet);}
@@ -190,7 +190,7 @@ details.more > p {margin-top:8px;}
   .connection-band > .wrap, .connection-band > .container, .car-band > .wrap, .car-band > .container, .soft-band > .wrap, .soft-band > .container {padding-left:clamp(24px,3vw,44px) !important;padding-right:clamp(24px,3vw,44px) !important;}
 }
 /* Headings on dark panels stay light. */
-.connection-band h2, .vision-bench h2, .library-page .sim-record h2 {color:#f4f7f2 !important;}
+.connection-band h2, .vision-bench h2, .library-page .sim-record h2 {color:#f2f3f7 !important;}
 .robot-cover img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;}
 .robot-cover figcaption{font-size:.82rem;margin-top:6px;}
 .page-head.split#robot{align-items:center;}
@@ -201,20 +201,25 @@ details.more > p {margin-top:8px;}
 .affil-inner{display:flex;align-items:center;gap:22px;min-height:60px;padding-block:8px;}
 .affil-inner a{display:block;line-height:0;}
 .affil-penn img{height:42px;width:auto;}
-.affil-grasp{padding-left:22px;border-left:1px solid #c3cec6;}
+.affil-grasp{padding-left:22px;border-left:1px solid #c2c6cf;}
 .affil-grasp img{height:20px;width:auto;}
 @media(min-width:1180px) and (max-width:1399px){body.rail-fixed>.rail-nav{top:180px;max-height:calc(100vh - 196px);}body.has-subbar.rail-fixed>.rail-nav{top:230px;max-height:calc(100vh - 246px);}}
 @media(min-width:1400px){body.rail-fixed>.rail-nav{top:137px;max-height:calc(100vh - 153px);}body.has-subbar.rail-fixed>.rail-nav{top:186px;max-height:calc(100vh - 202px);}}
 @media(max-width:520px){.affil-inner{gap:14px;min-height:48px;}.affil-penn img{height:34px;}.affil-grasp{padding-left:14px;}.affil-grasp img{height:15px;}}
 
 /* Penn and GRASP sit beside the name on wide screens; the white bar above the header takes over below 1400px. */
-.project-nav .nav-affil{display:none;align-items:center;gap:16px;padding-left:16px;margin-left:2px;border-left:1px solid #aebcb3;flex:none;}
+.project-nav .nav-affil{display:none;align-items:center;gap:16px;padding-left:16px;margin-left:2px;border-left:1px solid #adb2bd;flex:none;}
 .project-nav .nav-affil a{display:block;line-height:0;}
 .project-nav .nav-affil .affil-penn img{height:42px;width:auto;}
-.project-nav .nav-affil .affil-grasp{padding-left:16px;border-left:1px solid #c3cec6;}
+.project-nav .nav-affil .affil-grasp{padding-left:16px;border-left:1px solid #c2c6cf;}
 .project-nav .nav-affil .affil-grasp img{height:18px;width:auto;}
 @media(min-width:1400px){.project-nav .nav-affil{display:flex;}.affil-bar{display:none;}.project-nav .main-links{gap:clamp(11px,1.15vw,22px);}.project-nav .bar-inner{min-height:78px;}.project-nav .search-open{min-width:0;}.project-nav .search-open .search-label,.project-nav .search-open kbd{display:none;}.project-nav .search-open{padding:0 9px;min-height:34px;}}
 @media(min-width:1760px){.project-nav .search-open{min-width:150px;padding:0 9px 0 11px;}.project-nav .search-open .search-label,.project-nav .search-open kbd{display:inline;}}
 .project-nav .main-links a,.project-nav .repo-link{white-space:nowrap;}
 /* Phones: keep the small mono labels at a readable 11px or more. */
 @media(max-width:520px){.fact-row dt,.task-num,.model-when,thead th,.chapter-line span,small.source-kind,small.team-source{font-size:11px !important;}}
+
+/* Penn colours: Penn blue for the main colour, Penn red for small accents. */
+:root {--site-leaf:#990000;--penn-blue:#011f5b;--penn-red:#990000;}
+.page-actions a.dark-button,.page-head a.dark-button,.robot-tabs a[aria-current="page"] {background:var(--penn-blue);}
+.home .kicker,.kicker {color:var(--penn-red);}

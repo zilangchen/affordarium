@@ -55,22 +55,22 @@
       const g = svg(ground,"g",{"clip-path":"url(#court-clip)"});
       const box = (parent,x1,y1,x2,y2,props) => svg(parent,"rect",{x:X(x1),y:Y(y2),width:(x2-x1)*scale,height:(y2-y1)*scale,...props});
       const line = (parent,x1,y1,x2,y2,props) => svg(parent,"line",{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),...props});
-      const txt = (p,x,y,s,props={}) => svg(p,"text",{x,y,fill:"#c2d5c6","font-size":w<420?8:10,...props},s);
-      box(g,0,0,f.lengthM,f.widthM,{fill:"#25483d"});
+      const txt = (p,x,y,s,props={}) => svg(p,"text",{x,y,fill:"#c1c7d6","font-size":w<420?8:10,...props},s);
+      box(g,0,0,f.lengthM,f.widthM,{fill:"#1b2c52"});
       const r = f.ramp;
-      box(g,r.x0,r.innerY,r.x3,f.widthM,{fill:"#365448"});
+      box(g,r.x0,r.innerY,r.x3,f.widthM,{fill:"#2d3c5d"});
       box(g,r.x0,r.innerY,r.x3,f.widthM,{fill:"url(#floor-hatch)"});
-      box(g,r.x1,r.innerY,r.x2,f.widthM,{fill:"#3e5c4e"});
-      for (const x of [r.x0,r.x1,r.x2,r.x3]) line(g,x,r.innerY,x,f.widthM,{stroke:"#6c8574","stroke-width":.8});
-      line(g,r.x0,r.innerY,r.x3,r.innerY,{stroke:"#6c8574","stroke-width":.8});
-      for (const [i,b] of f.baskets.entries()) box(g,...b,{fill:i?"#557c94":"#9c6961",stroke:"#b1beb1","stroke-width":.65});
-      for (let i=0;i<=14;i++) line(g,i*.25,0,i*.25,f.widthM,{stroke:"#95b49c","stroke-opacity":i%2?.12:.23,"stroke-width":.8});
-      for (let i=0;i<=5;i++) line(g,0,i*.25,f.lengthM,i*.25,{stroke:"#95b49c","stroke-opacity":i%2?.12:.23,"stroke-width":.8});
-      box(g,0,0,f.lengthM,f.widthM,{fill:"none",stroke:"#abc3ac","stroke-width":1.7});
+      box(g,r.x1,r.innerY,r.x2,f.widthM,{fill:"#354465"});
+      for (const x of [r.x0,r.x1,r.x2,r.x3]) line(g,x,r.innerY,x,f.widthM,{stroke:"#6a7387","stroke-width":.8});
+      line(g,r.x0,r.innerY,r.x3,r.innerY,{stroke:"#6a7387","stroke-width":.8});
+      for (const [i,b] of f.baskets.entries()) box(g,...b,{fill:i?"#506799":"#9f5e5e",stroke:"#b0b5bf","stroke-width":.65});
+      for (let i=0;i<=14;i++) line(g,i*.25,0,i*.25,f.widthM,{stroke:"#939eb6","stroke-opacity":i%2?.12:.23,"stroke-width":.8});
+      for (let i=0;i<=5;i++) line(g,0,i*.25,f.lengthM,i*.25,{stroke:"#939eb6","stroke-opacity":i%2?.12:.23,"stroke-width":.8});
+      box(g,0,0,f.lengthM,f.widthM,{fill:"none",stroke:"#a9b2c5","stroke-width":1.7});
       line(g,f.lengthM,0,f.lengthM,f.widthM,{stroke:"#8aafcc","stroke-width":4});
-      if (full) line(g,0,0,0,f.widthM,{stroke:"#c98b80","stroke-width":4});
+      if (full) line(g,0,0,0,f.widthM,{stroke:"#cd7c7c","stroke-width":4});
       const labelRampX = full ? 1.84 : 2.66;
-      txt(g,X(labelRampX),Y(1.23),full?"RAISED DECK":"BLUE-END RAMP",{"text-anchor":"middle","font-size":w<420?7:9,fill:"#ccdbcc"});
+      txt(g,X(labelRampX),Y(1.23),full?"RAISED DECK":"BLUE-END RAMP",{"text-anchor":"middle","font-size":w<420?7:9,fill:"#cbd0dc"});
       for (let x=Math.ceil(bounds[0]*2)/2;x<=bounds[2];x+=.5)
         txt(labels,X(x),y0+height+14,x.toFixed(1),{"text-anchor":"middle"});
       for (let y=Math.ceil(bounds[1]*2)/2;y<bounds[3];y+=.5)
@@ -79,15 +79,15 @@
       txt(labels,x0-5,y0+5,"y (m)",{"text-anchor":"end","font-size":w<420?7:9});
       if (withLocator) {
         const iw = Math.min(left-27,117), ix=7, iy=h*.36, ih=iw*f.widthM/f.lengthM;
-        txt(labels,ix,iy-13,"FULL FIELD",{"font-size":9,fill:"#c9dcca","letter-spacing":".8"});
-        svg(labels,"rect",{x:ix,y:iy,width:iw,height:ih,fill:"#2d4d40",stroke:"#6a8371"});
+        txt(labels,ix,iy-13,"FULL FIELD",{"font-size":9,fill:"#c8cedd","letter-spacing":".8"});
+        svg(labels,"rect",{x:ix,y:iy,width:iw,height:ih,fill:"#233457",stroke:"#687185"});
         const lx = v => ix+v/f.lengthM*iw, ly = v => iy+ih-v/f.widthM*ih;
-        svg(labels,"rect",{x:lx(r.x0),y:iy,width:(r.x3-r.x0)/f.lengthM*iw,height:(f.widthM-r.innerY)/f.widthM*ih,fill:"#577061"});
+        svg(labels,"rect",{x:lx(r.x0),y:iy,width:(r.x3-r.x0)/f.lengthM*iw,height:(f.widthM-r.innerY)/f.widthM*ih,fill:"#505c78"});
         const iw2 = (bounds[2]-bounds[0])/f.lengthM*iw, ih2 = (bounds[3]-bounds[1])/f.widthM*ih;
-        svg(labels,"rect",{x:lx(bounds[0]),y:ly(bounds[3]),width:iw2,height:ih2,fill:"#9ae9c7","fill-opacity":.1,stroke:"#a7d3b6","stroke-width":1.1,"stroke-dasharray":"3 2"});
+        svg(labels,"rect",{x:lx(bounds[0]),y:ly(bounds[3]),width:iw2,height:ih2,fill:"#94b1ef","fill-opacity":.1,stroke:"#a4b4d6","stroke-width":1.1,"stroke-dasharray":"3 2"});
         txt(labels,ix,iy+ih+16,"3.60 × 1.45 m",{"font-size":9});
         const by=iy+ih+45;
-        svg(labels,"line",{x1:ix,y1:by,x2:ix+scale*.25,y2:by,stroke:"#bcd2c0","stroke-width":2});
+        svg(labels,"line",{x1:ix,y1:by,x2:ix+scale*.25,y2:by,stroke:"#bac2d4","stroke-width":2});
         txt(labels,ix,by+15,"0.25 m",{"font-size":9});
       }
       lines = [];
@@ -107,15 +107,15 @@
       }
       for (const s of lines) {
         const d=s.coords.join(" ");
-        svg(fullPath,"path",{d,fill:"none",stroke:"#769887","stroke-opacity":.75,"stroke-width":2.2,"stroke-linecap":"round","stroke-linejoin":"round"});
-        s.active=svg(fullPath,"path",{d,fill:"none",stroke:"#99edc9","stroke-width":2.8,"stroke-linecap":"round","stroke-linejoin":"round"});
+        svg(fullPath,"path",{d,fill:"none",stroke:"#73809b","stroke-opacity":.75,"stroke-width":2.2,"stroke-linecap":"round","stroke-linejoin":"round"});
+        s.active=svg(fullPath,"path",{d,fill:"none",stroke:"#93b1f3","stroke-width":2.8,"stroke-linecap":"round","stroke-linejoin":"round"});
       }
       const glyph = svg(marker,"g",{id:"robot-symbol"});
-      svg(glyph,"rect",{x:-.0908,y:-.124,width:.1908,height:.248,rx:.023,fill:"#172924",stroke:"#d6e3ce","stroke-width":1.2,"vector-effect":"non-scaling-stroke"});
+      svg(glyph,"rect",{x:-.0908,y:-.124,width:.1908,height:.248,rx:.023,fill:"#121b2e",stroke:"#ccd4e5","stroke-width":1.2,"vector-effect":"non-scaling-stroke"});
       for (const x of [-.062,.062]) for (const y of [-.112,.112])
-        svg(glyph,"rect",{x:x-.021,y:y-.013,width:.042,height:.026,rx:.006,fill:"#a8bcaa"});
+        svg(glyph,"rect",{x:x-.021,y:y-.013,width:.042,height:.026,rx:.006,fill:"#a6aebe"});
       svg(glyph,"path",{d:"M-.041 -.056 L.076 0 L-.041 .056 L-.017 0 Z",fill:"#ffc27f"});
-      svg(glyph,"circle",{cx:0,cy:0,r:.008,fill:"#1d382d"});
+      svg(glyph,"circle",{cx:0,cy:0,r:.008,fill:"#152340"});
       el("scale-text").textContent=full?"Whole field":"Blue-end detail";
       render(latest);
     }
