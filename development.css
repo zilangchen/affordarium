@@ -225,3 +225,6 @@
   #build-journal.page-head { display: grid; grid-template-columns: minmax(140px, .26fr) minmax(0, 1.6fr); column-gap: clamp(22px, 4vw, 78px); max-width: none; }
   #build-journal.page-head > * { grid-column: 2; }
 }
+
+/* The journal uses the shared left rail now. */
+.development .journal-layout{display:block;padding-block:0 clamp(35px,4.2vw,72px);}

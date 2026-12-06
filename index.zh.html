@@ -8,7 +8,7 @@
 <title>Affordarium · 低成本自主小车：自训视觉模型、自焊传感器、仿真迭代的导航</title>
 <link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="overview.css?v=e2a8c6d1db8c" rel="stylesheet"/><link href="site.css?v=d722c70d7f2d" rel="stylesheet"/>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="overview.css?v=e2a8c6d1db8c" rel="stylesheet"/><link href="site.css?v=dacd916648c3" rel="stylesheet"/>
 <script defer="" src="orbit.js?v=81fbbe34857c"></script><script defer="" src="overview.js?v=d1062ff23f1c"></script>
 </head>
 <body class="home">
@@ -47,9 +47,9 @@
 <div class="intro-text"><p>我们做了 R6：一台低成本小车，能在比赛场地上自己跑，夹起白色泡沫方块，投进篮子。</p>
 <ul class="r6-highlights">
 <li><strong>自己避障。</strong>六个 ToF 测距传感器看到墙、桶和坡道，小车自己绕开。</li>
-<li><strong>用自己训练的模型找方块。</strong>我们训练了一个小型检测模型，直接跑在夹爪里的相机板上。它告诉小车方块在哪，小车开过去夹起来。</li>
+<li><strong>用自己训练的模型找方块。</strong>我们用夹爪相机在场地上拍了 323 张照片，手工标出方块，在乐鑫的小型检测模型 ESPDet-Pico 上重新训练。得到的 Sophie V3 只有 502 kB，直接跑在 ESP32-S3 相机板上。小车根据检测框算出方块在地上的位置，误差约 2 厘米，然后开过去夹起来。</li>
 <li><strong>用自己焊的板子定位。</strong>手焊的 Vive 接收器给出它在场上的位置；手焊的红外接收器读信标，选对篮子。</li>
-<li><strong>把这些合在一起。</strong>导航融合 Vive、测距传感器和轮子计数。我们用真实测距数据搭了仿真器，每一版上车前都在里面跑几百局。</li>
+<li><strong>把这些合在一起。</strong>导航建立在我们自己搭的传感系统上：测距传感器、Vive 接收器、轮子计数和相机，互相校验。我们用真实测距数据搭了仿真器，每一版上车前每项任务都在里面跑几百局。</li>
 </ul>
 <div class="intro-actions"><a class="dark-button" href="#summary" id="watch-film">看 1 分钟影片 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#tasks">看七项任务 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#robot">看三维模型 <span aria-hidden="true">↓</span></a></div></div>
 </div>
@@ -134,7 +134,8 @@
 <div class="qa-list"><details><summary>它怎么横着走？</summary><div class="qa-answer"><p>每个麦轮上都有 45° 斜放的小滚子。两组对角轮反向转，小车就横着滑。场地日志里四个轮子正是这样转的。</p><div class="film-links"><a data-film-time="12" href="media/r6-story.mp4?v=e661eddb5f96#t=12">从 0:12 看 ↗</a><a href="field-replay/?t=37">看四个轮子的编码器 ↗</a></div></div></details>
 <details><summary>它定位能有多准？</summary><div class="qa-answer"><p>静止时大约 5 厘米以内：我们拿 Vive 和场地上量好的点对比，留作检验的点里最差的差 4.9 厘米。行驶中定位偶尔会掉，所以小车同时数轮子转数、看测距传感器。</p><div class="film-links"><a data-film-time="21" href="media/r6-story.mp4?v=e661eddb5f96#t=21">从 0:21 看 ↗</a><a href="field.zh.html#survey">查看场地测量 ↗</a></div></div></details>
 <details><summary>相机看到了什么？</summary><div class="qa-answer"><p>相机板上的小检测模型会给每个方块画一个框。以前白色信标会骗过它，第 30752 张画面就是这样一例，旁边是人工标注。</p><div class="film-links"><a data-film-time="28" href="media/r6-story.mp4?v=e661eddb5f96#t=28">从 0:28 看 ↗</a><a href="vision.zh.html?frame=2026-12-01-30752#explorer">查看第 30752 张图像 ↗</a></div></div></details>
-<details><summary>方块夹起来了吗？</summary><div class="qa-answer"><p>仿真里可以：这一局最后检查时方块还夹着，离地 23 毫米。真车上，第一次完整的三方块任务中途卡住了，没跑完。</p><div class="film-links"><a data-film-time="36" href="media/r6-story.mp4?v=e661eddb5f96#t=36">从 0:36 看 ↗</a><a href="simulation.zh.html#pickup">拖动查看自主夹取 ↗</a></div></div></details></div>
+<details><summary>方块夹起来了吗？</summary><div class="qa-answer"><p>夹起来了。12 月 6 日实车从地上夹起方块，带着它开上坡道，推进了高篮。仿真里方块也一直夹在爪里，直到放手。</p><div class="film-links"><a href="simulation.zh.html#real-high-basket">看实车视频 ↗</a><a href="simulation.zh.html#pickup">拖动查看仿真夹取 ↗</a></div></div></details>
+<details><summary>为什么叫 R6？</summary><div class="qa-answer"><p>R6 是 revision 6 的缩写，即小车硬件布局的第六版。前几版测距传感器的摆法不同：R4 有六个，车头一低一高；R5 有七个，其中一个跟着夹爪动。R6 是六个固定的测距传感器，加上夹爪里的相机。</p></div></details></div>
 </section>
 <section aria-labelledby="team-title" class="chapter" id="team">
 <div class="kicker">团队</div><div class="section-heading"><h2 id="team-title">团队和联系方式</h2></div>

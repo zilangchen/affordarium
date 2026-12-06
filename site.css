@@ -198,19 +198,21 @@ details.more > p {margin-top:8px;}
 /* Round 6: R6 logo and Penn / GRASP bar on every page */
 .project-nav .r6-mark{display:block;width:31px;height:25px;flex:none;}
 .affil-bar{background:#fff;border-bottom:1px solid var(--site-rule);}
-.affil-inner{display:flex;align-items:center;gap:20px;min-height:46px;padding-block:6px;}
+.affil-inner{display:flex;align-items:center;gap:22px;min-height:60px;padding-block:8px;}
 .affil-inner a{display:block;line-height:0;}
-.affil-penn img{height:32px;width:auto;}
-.affil-grasp{padding-left:20px;border-left:1px solid #c3cec6;}
-.affil-grasp img{height:17px;width:auto;}
-@media(min-width:1180px) and (max-width:1399px){body.rail-fixed>.rail-nav{top:130px;}body.has-subbar.rail-fixed>.rail-nav{top:178px;}}
-@media(max-width:520px){.affil-inner{gap:14px;min-height:40px;}.affil-penn img{height:26px;}.affil-grasp{padding-left:14px;}.affil-grasp img{height:13px;}}
+.affil-penn img{height:42px;width:auto;}
+.affil-grasp{padding-left:22px;border-left:1px solid #c3cec6;}
+.affil-grasp img{height:20px;width:auto;}
+@media(min-width:1180px) and (max-width:1399px){body.rail-fixed>.rail-nav{top:180px;max-height:calc(100vh - 196px);}body.has-subbar.rail-fixed>.rail-nav{top:230px;max-height:calc(100vh - 246px);}}
+@media(min-width:1400px){body.rail-fixed>.rail-nav{top:137px;max-height:calc(100vh - 153px);}body.has-subbar.rail-fixed>.rail-nav{top:186px;max-height:calc(100vh - 202px);}}
+@media(max-width:520px){.affil-inner{gap:14px;min-height:48px;}.affil-penn img{height:34px;}.affil-grasp{padding-left:14px;}.affil-grasp img{height:15px;}}
 
 /* Penn and GRASP sit beside the name on wide screens; the white bar above the header takes over below 1400px. */
-.project-nav .nav-affil{display:none;align-items:center;gap:12px;padding-left:12px;margin-left:2px;border-left:1px solid #aebcb3;flex:none;}
+.project-nav .nav-affil{display:none;align-items:center;gap:16px;padding-left:16px;margin-left:2px;border-left:1px solid #aebcb3;flex:none;}
 .project-nav .nav-affil a{display:block;line-height:0;}
-.project-nav .nav-affil .affil-penn img{height:29px;width:auto;}
-.project-nav .nav-affil .affil-grasp{padding-left:12px;border-left:1px solid #c3cec6;}
-.project-nav .nav-affil .affil-grasp img{height:12.5px;width:auto;}
-@media(min-width:1400px){.project-nav .nav-affil{display:flex;}.affil-bar{display:none;}.project-nav .main-links{gap:clamp(11px,1.15vw,22px);}}
+.project-nav .nav-affil .affil-penn img{height:42px;width:auto;}
+.project-nav .nav-affil .affil-grasp{padding-left:16px;border-left:1px solid #c3cec6;}
+.project-nav .nav-affil .affil-grasp img{height:18px;width:auto;}
+@media(min-width:1400px){.project-nav .nav-affil{display:flex;}.affil-bar{display:none;}.project-nav .main-links{gap:clamp(11px,1.15vw,22px);}.project-nav .bar-inner{min-height:78px;}.project-nav .search-open{min-width:0;}.project-nav .search-open .search-label,.project-nav .search-open kbd{display:none;}.project-nav .search-open{padding:0 9px;min-height:34px;}}
+@media(min-width:1760px){.project-nav .search-open{min-width:150px;padding:0 9px 0 11px;}.project-nav .search-open .search-label,.project-nav .search-open kbd{display:inline;}}
 .project-nav .main-links a,.project-nav .repo-link{white-space:nowrap;}

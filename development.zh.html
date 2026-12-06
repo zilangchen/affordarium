@@ -12,11 +12,12 @@
 <link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="styles.css?v=72d7d4833965" rel="stylesheet"/>
 <link href="home.css?v=1be6276a9726" rel="stylesheet"/>
-<link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><link href="development.css?v=6daa1f0021dc" rel="stylesheet"/>
+<link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><link href="development.css?v=3106e67a4176" rel="stylesheet"/>
 <script defer="" src="data/field-atlas.js?v=f3c891bab72d"></script>
 <script defer="" src="vision/gallery-data.js?v=f3aa4bb1ae05"></script>
-<script defer="" src="development.js?v=02a54720a6ee"></script>
-<link href="site.css?v=d722c70d7f2d" rel="stylesheet"/>
+<script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
+<script defer="" src="development.js?v=22fdebf4826d"></script>
+<link href="site.css?v=dacd916648c3" rel="stylesheet"/>
 </head>
 <body class="development">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -34,21 +35,15 @@
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=8d66beecbbd9"></script>
-<main id="main">
-<header class="wrap page-head" id="build-journal">
+<div class="rail-layout">
+<aside aria-label="开发日志章节" class="rail-nav"><div class="rail-label">日志目录</div><nav id="chapter-rail"><a href="#first-field-autonomy">首次场地自主运行</a><a href="#nav-rewrite">一项一项任务来</a><a href="#corner-pail">墙角的长桶</a><a href="#logs-vs-sim">实车日志对照仿真</a><a href="#gripper-stow">把夹爪收起来</a><a href="#wheel-clearance">轮子间隙</a><a href="#i2c-timing">I²C 时序</a><a href="#board-startup">板子启动</a><a href="#wheel-wiring">轮子接线</a><a href="#camera-handedness">哪边是左？</a><a href="#drive-timeout">夹指合上之后</a><a href="#timeline">工程时间线</a></nav></aside>
+<div class="rail-mobile"><details><summary>日志目录</summary><nav aria-label="日志章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
+<main class="rail-main" id="main">
+<header class="page-head" id="build-journal">
 <p class="page-kicker">2026 年 11–12 月</p><h1>开发日志</h1>
 <p class="page-lead">12 月 4 日，小车第一次在真场地上自己完成任务。这里记的是一路上遇到的问题，最新的在前。</p>
 </header>
-<div class="wrap journal-layout">
-<aside class="journal-side"><div class="rail-label">日志目录</div><nav aria-label="开发日志章节" id="chapter-rail">
-<a aria-current="location" href="#first-field-autonomy">首次场地自主运行</a>
-<a href="#nav-rewrite">一项一项任务来</a><a href="#corner-pail">墙角的长桶</a><a href="#logs-vs-sim">实车日志对照仿真</a><a href="#gripper-stow">把夹爪收起来</a>
-<a href="#wheel-clearance">轮子间隙</a>
-<a href="#i2c-timing">I²C 时序</a>
-<a href="#board-startup">板子启动</a>
-<a href="#wheel-wiring">轮子接线</a><a href="#camera-handedness">哪边是左？</a><a href="#drive-timeout">夹指合上之后</a>
-<a href="#timeline">工程时间线</a>
-</nav></aside>
+<div class="journal-layout">
 <div class="journal-pages">
 <article aria-labelledby="field-story-title" class="lead-story" id="first-field-autonomy">
 <p class="date-line">12 月 4–5 日 · 第一次在场地上自主运行</p>
@@ -332,6 +327,7 @@
 <div class="entry-pager" hidden="" id="entry-pager"><button id="earlier" type="button">← 上一阶段</button><output aria-live="polite" id="chapter-position"></output><button id="later" type="button">下一阶段 →</button></div>
 </div>
 </main>
+</div>
 <footer class="home-footer"><div class="wrap"><a href="index.zh.html">← 项目概览</a><span>R6 · 宾夕法尼亚大学</span><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <title>Affordarium · A low-cost robot car with its own vision model, hand-built sensors and simulation-tested navigation</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=e2a8c6d1db8c"><link rel="stylesheet" href="site.css?v=d722c70d7f2d">
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=e2a8c6d1db8c"><link rel="stylesheet" href="site.css?v=dacd916648c3">
   <script src="orbit.js?v=81fbbe34857c" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
 </head>
 <body class="home">
@@ -48,9 +48,9 @@
         <div class="intro-text"><p>We built R6, a low-cost robot that drives itself around the course field, picks up white foam cubes and drops them into baskets.</p>
         <ul class="r6-highlights">
           <li><strong>Steers clear on its own.</strong> Six time-of-flight range sensors see walls, pails and the ramp, and the car drives around them.</li>
-          <li><strong>Finds cubes with our own model.</strong> We trained a small detector that runs on the camera board in the gripper. It tells the car where each cube sits, and the car drives up and grabs it.</li>
+          <li><strong>Finds cubes with our own model.</strong> We took 323 photos with the gripper camera on the field, labelled the cubes by hand, and retrained Espressif’s small ESPDet-Pico detector on them. The result, Sophie V3, is a 502 kB model that runs on the ESP32-S3 camera board. From each box the car works out where the cube sits on the floor, to about 2 cm, then drives up and grabs it.</li>
           <li><strong>Knows where it is with boards we soldered.</strong> Hand-built Vive receivers give its position on the field. A hand-built infrared receiver reads the beacon to pick the right basket.</li>
-          <li><strong>Puts it all together.</strong> Navigation combines Vive, range sensors and wheel counts. We built a simulator from real range-sensor data and ran every build hundreds of times there before it went on the car.</li>
+          <li><strong>Puts it all together.</strong> The navigation runs on the sensing we built: range sensors, Vive receivers, wheel counts and the camera, each checked against the others. We built a simulator from real range-sensor data and ran every build hundreds of times per task before it went on the car.</li>
         </ul>
         <div class="intro-actions"><a class="dark-button" id="watch-film" href="#summary">Watch the 1-minute film <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#tasks">See the seven tasks <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#robot">See it in 3D <span aria-hidden="true">↓</span></a></div></div>
       </div>
@@ -135,7 +135,8 @@
       <div class="qa-list"><details><summary>How does it move sideways?</summary><div class="qa-answer"><p>Each mecanum wheel has rollers set at 45°. When the two diagonal pairs spin in opposite directions, the car slides sideways. The field log shows all four wheels doing exactly that.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=12" data-film-time="12">Watch at 0:12 ↗</a><a href="field-replay/?t=37">Read the four wheel encoders ↗</a></div></div></details>
 <details><summary>How accurately can it locate itself?</summary><div class="qa-answer"><p>To about 5 cm when it stands still: we checked Vive against measured spots on the field, and the worst held-back spot was 4.9 cm off. While driving the fix sometimes drops out, so the car also counts wheel turns and reads its range sensors.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=21" data-film-time="21">Watch at 0:21 ↗</a><a href="field.html#survey">Explore the field survey ↗</a></div></div></details>
 <details><summary>What does the camera see?</summary><div class="qa-answer"><p>A small detector on the camera board puts a box around each cube. A white beacon used to fool it. Exposure 30752 shows one of those cases next to the hand label.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=28" data-film-time="28">Watch at 0:28 ↗</a><a href="vision.html?frame=2026-12-01-30752#explorer">Inspect exposure 30752 ↗</a></div></div></details>
-<details><summary>Did it lift the cube?</summary><div class="qa-answer"><p>In simulation, yes. In this run the cube was still held 23 mm above the floor at the final check. On the real car, the first full three-cube run stalled before it finished.</p><div class="film-links"><a href="media/r6-story.mp4?v=e661eddb5f96#t=36" data-film-time="36">Watch at 0:36 ↗</a><a href="simulation.html#pickup">Scrub the autonomous pickup ↗</a></div></div></details></div>
+<details><summary>Did it lift the cube?</summary><div class="qa-answer"><p>Yes. On 6 December the real car picked a cube off the floor, carried it up the ramp and pushed it into the high basket. In simulation the cube stays in the jaws until it is let go.</p><div class="film-links"><a href="simulation.html#real-high-basket">Watch the real car ↗</a><a href="simulation.html#pickup">Scrub the simulated pickup ↗</a></div></div></details>
+<details><summary>Why is it called R6?</summary><div class="qa-answer"><p>R6 stands for revision 6. It is the sixth version of the car’s hardware layout. Earlier versions placed the range sensors differently: R4 had six, with a low and a high one at the front, and R5 had seven, one of them moving with the gripper. R6 has six fixed range sensors and the camera in the gripper.</p></div></details></div>
           </section>
     <section id="team" class="chapter" aria-labelledby="team-title">
       <div class="kicker">Team</div><div class="section-heading"><h2 id="team-title">Team and contact</h2></div>

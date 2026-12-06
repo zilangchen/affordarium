@@ -11,11 +11,12 @@
   <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=72d7d4833965">
   <link rel="stylesheet" href="home.css?v=1be6276a9726">
-  <link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><link rel="stylesheet" href="development.css?v=6daa1f0021dc">
+  <link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><link rel="stylesheet" href="development.css?v=3106e67a4176">
   <script defer src="data/field-atlas.js?v=f3c891bab72d"></script>
   <script defer src="vision/gallery-data.js?v=f3aa4bb1ae05"></script>
-  <script defer src="development.js?v=02a54720a6ee"></script>
-  <link rel="stylesheet" href="site.css?v=d722c70d7f2d">
+  <script defer src="page-rail.js?v=0266c5fe1bcc"></script>
+  <script defer src="development.js?v=22fdebf4826d"></script>
+  <link rel="stylesheet" href="site.css?v=dacd916648c3">
 </head>
 <body class="development">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,21 +36,16 @@
 <script defer src="navigation.js?v=8d66beecbbd9"></script>
 
 
-  <main id="main">
-    <header id="build-journal" class="wrap page-head">
+<div class="rail-layout">
+  <aside class="rail-nav" aria-label="Build journal sections"><div class="rail-label">In the journal</div><nav id="chapter-rail"><a href="#first-field-autonomy">First field autonomy</a><a href="#nav-rewrite">One task at a time</a><a href="#corner-pail">The pail in the corner</a><a href="#logs-vs-sim">Logs against the simulator</a><a href="#gripper-stow">Folding the gripper away</a><a href="#wheel-clearance">Wheel clearance</a><a href="#i2c-timing">I²C timing</a><a href="#board-startup">Board startup</a><a href="#wheel-wiring">Wheel wiring</a><a href="#camera-handedness">Which way is left?</a><a href="#drive-timeout">After the jaws closed</a><a href="#timeline">Engineering timeline</a></nav></aside>
+  <div class="rail-mobile"><details><summary>In the journal</summary><nav aria-label="Journal chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
+  <main id="main" class="rail-main">
+    <header id="build-journal" class="page-head">
       <p class="page-kicker">November–December 2026</p><h1>Build journal</h1>
       <p class="page-lead">On 4 December the car ran its first tasks on its own on the real field. These are the problems we hit on the way, newest first.</p>
     </header>
-    <div class="wrap journal-layout">
-      <aside class="journal-side"><div class="rail-label">In the journal</div><nav aria-label="Build journal sections" id="chapter-rail">
-        <a href="#first-field-autonomy" aria-current="location">First field autonomy</a>
-        <a href="#nav-rewrite">One task at a time</a><a href="#corner-pail">The pail in the corner</a><a href="#logs-vs-sim">Logs against the simulator</a><a href="#gripper-stow">Folding the gripper away</a>
-        <a href="#wheel-clearance">Wheel clearance</a>
-        <a href="#i2c-timing">I²C timing</a>
-        <a href="#board-startup">Board startup</a>
-        <a href="#wheel-wiring">Wheel wiring</a><a href="#camera-handedness">Which way is left?</a><a href="#drive-timeout">After the jaws closed</a>
-        <a href="#timeline">Engineering timeline</a>
-      </nav></aside>
+    <div class="journal-layout">
+      
       <div class="journal-pages">
         <article class="lead-story" id="first-field-autonomy" aria-labelledby="field-story-title">
           <p class="date-line">4–5 December · First autonomous runs on the field</p>
@@ -341,6 +337,7 @@
       <div class="entry-pager" id="entry-pager" hidden><button type="button" id="earlier">← Earlier stage</button><output id="chapter-position" aria-live="polite"></output><button type="button" id="later">Later stage →</button></div>
     </div>
   </main>
+</div>
   <footer class="home-footer"><div class="wrap"><a href="index.html">← Project overview</a><span>R6 · University of Pennsylvania</span><a class="school-footer" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a></div></footer>
 </body>
 </html>
