@@ -259,3 +259,22 @@ details.more > p {margin-top:8px;}
   body.rail-fixed>.rail-nav{left:max(clamp(14px,1.6vw,30px), calc((100vw - min(100vw - 368px, 1140px)) / 2 - 216px));width:158px;}
 }
 @media(min-width:1180px){body.rail-fixed:has(>main.wrap)>.rail-nav{left:max(clamp(14px,1.6vw,30px), calc((100vw - min(100vw - 368px, 1240px)) / 2 - 216px));}}
+
+/* Day / night switch (button added by navigation.js, beside the language switch) */
+.theme-toggle {display:inline-flex;flex:none;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid #b7bdca;border-radius:999px;background:#f7f8fb;color:#2a2a2a;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,transform .18s ease;}
+.theme-toggle:hover {border-color:#606f8e;transform:rotate(-14deg);}
+.theme-toggle:focus-visible {outline:2px solid #606f8e;outline-offset:2px;}
+.theme-toggle svg {width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.theme-toggle .icon-sun,[data-theme="dark"] .theme-toggle .icon-moon {display:none;}
+[data-theme="dark"] .theme-toggle .icon-sun {display:block;}
+.theme-toggle .icon-moon path {fill:currentColor;stroke:none;}
+.theme-toggle + .lang-switch {margin-left:0;}
+@media(max-width:520px){
+  .project-nav .brand{font-size:1.02rem;gap:6px;}
+  .project-nav .brand .r6-mark{width:25px;height:auto;}
+  .project-nav .lang-switch a{padding:0 7px;}
+  .project-nav .mobile-links summary{padding:0 9px;}
+  .project-nav .theme-toggle,.project-nav .search-open{width:30px;height:30px;min-height:30px;padding:0;justify-content:center;}
+  .project-nav .bar-inner{gap:5px;}
+}
+@media(max-width:370px){.project-nav .brand{font-size:.92rem;}.project-nav .bar-inner{gap:4px;}.project-nav .lang-switch a{padding:0 6px;}}

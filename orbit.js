@@ -248,7 +248,7 @@
     }
     gl.viewport(0,0,width,height);
     if(picking) {gl.disable(gl.DITHER);gl.clearColor(0,0,0,1);}
-    else {gl.enable(gl.DITHER);gl.clearColor(.875,.882,.91,1);}
+    else {gl.enable(gl.DITHER);if(document.documentElement.getAttribute('data-theme')==='dark') gl.clearColor(.235,.255,.29,1); else gl.clearColor(.875,.882,.91,1);}
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const view=explorer?.view()||scene;
     const sin=Math.sin(yaw),cos=Math.cos(yaw),up=Math.sin(pitch),flat=Math.cos(pitch);
@@ -296,6 +296,7 @@
     gl.bindVertexArray(null);
   }
   function schedule() {if(!pending) pending=requestAnimationFrame(()=>{pending=null;draw();});}
+  document.addEventListener('affordarium-theme',()=>schedule());
   function reset() { yaw=2.36; pitch=.44; zoom=1.22; panX=0; panY=0; schedule(); }
   function orbit(dx,dy) {
     yaw+=dx;

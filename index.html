@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
   <meta name="theme-color" content="#f1f3f7">
   <meta name="description" content="Affordarium is a MEAM 5100 final project at Penn: R6, a small mecanum robot that drives itself, finds white cubes with a gripper camera and scores them, tested first in a simulator that runs the same code.">
   <title>Affordarium · A low-cost robot car with its own vision model, hand-built sensors and simulation-tested navigation</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=f722190a85cd"><link rel="stylesheet" href="home.css?v=8b192c233f97"><link rel="stylesheet" href="overview.css?v=a7ac52e464a0"><link rel="stylesheet" href="site.css?v=51b82566f6bb">
-  <script src="orbit.js?v=ee6717c9740c" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=f722190a85cd"><link rel="stylesheet" href="home.css?v=8b192c233f97"><link rel="stylesheet" href="overview.css?v=a7ac52e464a0"><link rel="stylesheet" href="site.css?v=26cf8068fa5b">
+  <script src="orbit.js?v=f746c9d0e352" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
+  <link rel="stylesheet" href="theme/dark.css?v=d018b93d3931">
 </head>
 <body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -24,7 +26,7 @@
     <a href="index.html" aria-current="page">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
-<script defer src="navigation.js?v=8d66beecbbd9"></script>
+<script defer src="navigation.js?v=6d0dbeb39f45"></script>
 
 
 <div class="page-layout wrap">
@@ -60,7 +62,7 @@
       <div id="gripper" class="model-strip" role="group" aria-label="Choose a 3D model"><button data-model="vehicle" aria-pressed="true">Vehicle assembly</button><button data-model="Jaws" aria-pressed="false">Jaws</button><button data-model="Gripper_body" aria-pressed="false">Gripper body</button><button data-model="Servo_rack" aria-pressed="false">Servo rack</button></div>
       <div class="model-pair">
         <div class="model-3d">
-      <div class="orbit-shell" id="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=084e9e75a87c">
+      <div class="orbit-shell" id="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=fddf6849a018">
         <img class="orbit-poster" src="vehicle-v5/assembly.jpg?v=05150198bebd" alt="The v5 robot with its installed jaws, camera, black acrylic decks and two-tone mecanum wheels." width="1920" height="1080" loading="lazy">
         <canvas id="orbit" hidden tabindex="0" aria-label="3D model. Drag to rotate. Shift-drag or use two fingers to pan. Pinch or use plus and minus to zoom. Arrow keys rotate, Shift and arrow keys pan, Home resets."></canvas>
         <button type="button" id="orbit-retry" class="orbit-start" hidden>Retry 3D</button>

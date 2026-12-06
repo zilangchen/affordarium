@@ -3,13 +3,15 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
 <meta content="#f1f3f7" name="theme-color"/>
 <meta content="Affordarium 是宾大 MEAM 5100 的期末项目：R6 是一台小型麦轮机器人，能自己跑场地、用夹爪相机找白色方块并投进篮子；每次改动都先在跑同一份代码的仿真器里试。" name="description"/>
 <title>Affordarium · 低成本自主小车：自训视觉模型、自焊传感器、仿真迭代的导航</title>
 <link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="overview.css?v=a7ac52e464a0" rel="stylesheet"/><link href="site.css?v=51b82566f6bb" rel="stylesheet"/>
-<script defer="" src="orbit.js?v=ee6717c9740c"></script><script defer="" src="overview.js?v=d1062ff23f1c"></script>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="overview.css?v=a7ac52e464a0" rel="stylesheet"/><link href="site.css?v=26cf8068fa5b" rel="stylesheet"/>
+<script defer="" src="orbit.js?v=f746c9d0e352"></script><script defer="" src="overview.js?v=d1062ff23f1c"></script>
+<link href="theme/dark.css?v=d018b93d3931" rel="stylesheet"/>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -25,7 +27,7 @@
 <a aria-current="page" href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
-<script defer="" src="navigation.js?v=8d66beecbbd9"></script>
+<script defer="" src="navigation.js?v=6d0dbeb39f45"></script>
 <div class="page-layout wrap">
 <aside class="reading-nav">
 <div class="reading-label">本页目录</div>
@@ -59,7 +61,7 @@
 <div aria-label="选择三维模型" class="model-strip" id="gripper" role="group"><button aria-pressed="true" data-model="vehicle">整车装配</button><button aria-pressed="false" data-model="Jaws">夹指</button><button aria-pressed="false" data-model="Gripper_body">夹爪本体</button><button aria-pressed="false" data-model="Servo_rack">舵机架</button></div>
 <div class="model-pair">
 <div class="model-3d">
-<div class="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=084e9e75a87c" id="orbit-shell">
+<div class="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=fddf6849a018" id="orbit-shell">
 <img alt="v5 机器人：装好的夹指、相机、黑色亚克力层板和双色麦克纳姆轮。" class="orbit-poster" height="1080" loading="lazy" src="vehicle-v5/assembly.jpg?v=05150198bebd" width="1920"/>
 <canvas aria-label="三维模型。拖动旋转，Shift 拖动或双指平移，捏合或加减号缩放。方向键旋转，Shift 加方向键平移，Home 复位。" hidden="" id="orbit" tabindex="0"></canvas>
 <button class="orbit-start" hidden="" id="orbit-retry" type="button">重新加载三维</button>

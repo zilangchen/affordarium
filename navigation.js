@@ -145,3 +145,42 @@ revealTarget();
     if (e.key === "/" && !typing && panel.hidden) { e.preventDefault(); open(); }
   });
 })();
+
+// Day / night switch at the top right. The choice is remembered; without one the page follows the system setting.
+(() => {
+  const bar = document.querySelector(".project-nav .bar-inner");
+  if (!bar || bar.querySelector(".theme-toggle")) return;
+  const root = document.documentElement;
+  const zh = (root.lang || "").startsWith("zh");
+  const KEY = "affordarium-theme";
+  const stored = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const system = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "theme-toggle";
+  button.innerHTML =
+    '<svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1z"/></svg>' +
+    '<svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5"/></svg>';
+  const sync = () => {
+    const dark = root.getAttribute("data-theme") === "dark";
+    button.setAttribute("aria-pressed", String(dark));
+    const label = dark ? (zh ? "切换到白天模式" : "Switch to light mode") : (zh ? "切换到夜间模式" : "Switch to dark mode");
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) { if (!meta.dataset.light) meta.dataset.light = meta.content; meta.content = dark ? "#16181d" : meta.dataset.light; }
+    for (const img of document.querySelectorAll('img[src*="brand/penn-engineering"]'))
+      img.src = img.getAttribute("src").replace(/penn-engineering(-dark)?\.png/, dark ? "penn-engineering-dark.png" : "penn-engineering.png");
+    document.dispatchEvent(new CustomEvent("affordarium-theme", {detail: {dark}}));
+  };
+  const apply = t => { root.setAttribute("data-theme", t); sync(); };
+  button.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    try { localStorage.setItem(KEY, next); } catch (e) { /* private window: still switch for this page */ }
+    apply(next);
+  });
+  if (system && system.addEventListener) system.addEventListener("change", e => { if (!stored()) apply(e.matches ? "dark" : "light"); });
+  const lang = bar.querySelector(".lang-switch");
+  bar.insertBefore(button, lang || null);
+  sync();
+})();
