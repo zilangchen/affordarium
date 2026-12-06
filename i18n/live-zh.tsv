@@ -1,0 +1,384 @@
+# candidate.	# 个候选。
+# candidates.	# 个候选。
+# distinct sensor sequences appear in this channel’s # controller snapshots.	这个通道的 {2} 份主控快照里出现了 {1} 个不同的传感器序号。
+# fitting frames and # held-out frames.	# 帧用于拟合，# 帧留出检验。
+# frames	# 帧
+# frames.	# 帧。
+# matching photographs	# 张符合条件的照片
+# mm forward	前方 # mm
+# mm forward, # mm left.	前方 # mm，偏左 # mm。
+# mm forward, # mm right.	前方 # mm，偏右 # mm。
+# mm forward, centered.	前方 # mm，居中。
+# mm shaft clamp coupling	# mm 轴夹紧联轴器
+# mm shaft clamp coupling (#)	# mm 轴夹紧联轴器（#）
+# of # files	# / # 个文件
+# of # matching photographs	# / # 张符合条件的照片
+# saved instance.	# 个保存的实例。
+# saved instances.	# 个保存的实例。
+# to # mm	# 到 # mm
+# visible CAD instances include the installed gripper and camera, plus the gray CAD ground reference beneath the wheels.	# 个可见 CAD 实例，包括装好的夹爪和相机，以及轮子下方灰色的 CAD 地面参考。
+# × # m measured floor.	实测场地 # × # m。
+# mm board	# mm 板
+# + # + # mm standoff stack (#)	# + # + # mm 铜柱叠加（#）
+# + # mm standoff stack (#)	# + # mm 铜柱叠加（#）
+A green obstacle occupies the course.	场地上有一个绿色障碍物。
+Age # ms	数据龄 # ms
+Age at first snapshot	首份快照时的数据龄
+All # instances	全部 # 个实例
+All # source records ↓	全部 # 份原始记录 ↓
+Ambient light	环境光
+Annotated interval	标注区间
+Available	可用
+Awaiting the final grip check	等待最后一次验夹
+Base	底座
+Baseline completed.	基线版完成。
+Baseline incomplete.	基线版未完成。
+Beacon receiver	信标接收器
+Beacon scoring trajectory sample	信标送篮轨迹示例
+Beacon to basket	读信标投篮
+Best overlap per cube #	每块最佳重叠 #
+Best overlap per cube # / #	每块最佳重叠 # / #
+Between annotations	两次标注之间
+Blue basket	蓝方篮子
+Blue basket spans # × # m.	蓝方篮子 # × # m。
+Blue end	蓝方一端
+Blue low goal	蓝方低篮
+Blue low goal spans # × # m.	蓝方低篮 # × # m。
+Blue starting box	蓝方起点区
+Blue starting box spans # × # m.	蓝方起点区 # × # m。
+Blue-end slope	蓝方坡道
+Blue-end slope spans # × # m.	蓝方坡道 # × # m。
+Board farther away	板子放远
+Board removed	拿走板子
+Body	主体
+Both later INT8 models left the image clear.	后两个 INT8 模型都没有在这张图上出框。
+Both models meet the whole-frame criterion.	两个模型都满足整图判据。
+Build the R6 gripper camera	组装 R6 夹爪相机
+Build the R6 motion controller	组装 R6 运动主控
+CAD ground reference	CAD 地面参考
+CAD origin (mm)	CAD 原点（mm）
+Calibration exposure # cube # mm forward.	标定曝光 #，方块在前方 # mm。
+Carry	运送
+Carry across the deck	带块过平台
+Carry the preloaded cube	运送预装的方块
+Center at #°	场地中心 #°
+Center, # degrees.	场地中心，# 度。
+Choose detector	选择检测器
+Climb the incline	爬坡
+Climb to the deck	上平台
+Color GLB ↓	彩色 GLB ↓
+Compare the shape template’s box with the frozen December Pico output.	对比形状模板的框和冻结的 12 月 Pico 输出。
+Complete v5 vehicle	完整的 v5 小车
+Completed at # s.	# s 完成。
+Control tick # s	控制节拍 # s
+Coordinates run from x = # to # m and y = # to # m.	坐标范围 x = # 到 # m，y = # 到 # m。
+Corners are [left, top, right, bottom] on the original # px square.	角点为原始 # px 方图上的 [左, 上, 右, 下]。
+Correct for this exposure.	这次曝光判对了。
+Corrected distance	修正后距离
+Correctly left clear.	正确地没有出框。
+Course lap	沿墙一圈
+Cross the raised deck	穿过高台
+Cube	方块
+Cube bottom # mm above the floor	方块底面离地 # mm
+Cube falls below the rim	方块落到篮沿以下
+Cube underside height above the floor, with the selected frame marked	方块底面离地高度，标出所选帧
+Descend toward home	下坡回起点
+Distance from the ramp center during one oblique approach	一次斜向接近时离坡道中线的距离
+Driving	行驶中
+Elevation along +x runs from # to # m.	沿 +x 方向高度从 # 到 # m。
+Encoder sample age # ms	编码器采样数据龄 # ms
+Exposure #	曝光 #
+Exposure # showing multiple cubes, November # detector overlay.	曝光 #，多块方块，叠加 11 月 # 日检测器的框。
+Exposure # showing one cube, November # detector overlay.	曝光 #，一块方块，叠加 11 月 # 日检测器的框。
+Exposure ##	曝光 #{1}
+FIELD FLOOR	场地地面
+Field floor	场地地面
+Field floor spans # × # m.	场地地面 # × # m。
+Final approach begins	开始最后接近
+First camera exposure	第一次相机曝光
+First frame over # mm clearance	第一帧离地超过 # mm
+Fit pose	拟合姿态
+Five-waypoint path on the competition field	比赛场地上的五点路线
+Forward command # m/s	前进指令 # m/s
+Forward fit	前后方向拟合
+Four encoders # / # / # / # rev/s	四个编码器 # / # / # / # 转/秒
+Four legs complete	四段都完成
+Four posts beside the baskets were measured.	量了篮子旁的四根立柱。
+Front left	左前
+Front left observation	左前观测
+Front range-sensor mount (#)	前测距传感器支架（#）
+Front right	右前
+Front right observation	右前观测
+Full recording	完整记录
+Full-frame rule	整图规则
+GPIO expansion board	GPIO 扩展板
+Gaps in the line are missing optical observations.	线上的断口是缺失的光学观测。
+General rule replay	通用规则回放
+Grip	夹取
+Gripper body	夹爪主体
+Gripper camera	夹爪相机
+Gripper camera, exposure # empty floor.	夹爪相机，曝光 #，空地面。
+Gripper camera, exposure # green obstacle.	夹爪相机，曝光 #，绿色障碍物。
+Gripper camera, exposure # no cube.	夹爪相机，曝光 #，没有方块。
+Gripper camera, exposure # one cube.	夹爪相机，曝光 #，一块方块。
+Gripper camera, exposure # two cubes.	夹爪相机，曝光 #，两块方块。
+Gripper camera, exposure # white cube with a beacon.	夹爪相机，曝光 #，白色方块和信标。
+Gripper jaws	夹爪手指
+Gripper servo rack	夹爪舵机架
+Guardrail spans # × # m.	护栏 # × # m。
+Held after one-second settle	静置一秒后仍夹住
+High basket	高篮
+Human annotation	人工标注
+Independent held-out pose	独立留出姿态
+Inspect its hand annotation and the detector outputs on the same pixels.	可以在同一张图上对比人工标注和各检测器的输出。
+Instance # of #	第 # 个实例，共 # 个
+Integer tree	整数决策树
+Its center is known to within # mm.	它的中心位置误差在 # mm 以内。
+Its return strength falls below that channel’s minimum.	它的回波强度低于这个通道的下限。
+Jaws start closing	夹爪开始合拢
+Lap trajectory sample	沿墙轨迹示例
+Leave the start box	离开起点区
+Left # mm mecanum wheel	左 # mm 麦克纳姆轮
+Left # mm mecanum wheel (#)	左 # mm 麦克纳姆轮（#）
+Left drive assembly	左驱动组件
+Left drive assembly (#)	左驱动组件（#）
+Left front	左前
+Left front observation	左前观测
+Left rear	左后
+Left rear observation	左后观测
+Level deck	平台
+Level deck spans # × # m.	平台 # × # m。
+Level one, seed seven.	一级场，种子 7。
+Light	亮灯
+Logged at # s	记录于 # s
+Longitudinal position (m)	纵向位置（m）
+Loose cubes	散落的方块
+Lossless sensor PNG	无损传感器 PNG
+Low goal	低篮
+Lower chassis deck	下层底板
+Maximum body-center error	车身中心最大误差
+Maximum heading error	最大朝向误差
+Maximum heading error #°.	最大朝向误差 #°。
+Maximum position error # centimeters.	最大位置误差 # 厘米。
+Maximum position error # cm.	最大位置误差 # cm。
+Maximum receiver error	接收器最大误差
+Measured to the inside edge of # mm tape.	量到 # mm 胶带的内沿。
+Middle chassis deck	中层底板
+Mirrored range-sensor mount (#)	镜像测距传感器支架（#）
+Missed the strict match criterion.	没达到严格匹配判据。
+Motor mounting bracket	电机安装支架
+Motor mounting bracket (#)	电机安装支架（#）
+Native SolidWorks assembly ↓	SolidWorks 原生装配体 ↓
+Native part in the saved v5 configuration.	保存的 v5 配置里的原生零件。
+Native subassembly in the saved v5 configuration.	保存的 v5 配置里的原生子装配体。
+No echo	无回波
+No echo / No echo	无回波 / 无回波
+No measured cube position.	没有方块位置的实测值。
+No return	无回波
+No ruler measurement recorded for this exposure.	这次曝光没有尺量记录。
+Offline x # m	离线 x # m
+On-car gripper rule	车上夹爪规则
+Onboard pose available	车上位姿可用
+Onboard pose unavailable	车上位姿不可用
+One cube shares the frame with a white beacon.	画面里有一块方块和一个白色信标。
+Only the November # model passes the whole-frame criterion.	只有 11 月 # 日的模型满足整图判据。
+Only the cube is a pickup target.	只有方块是要抓的目标。
+Only the primary box coordinates were recorded.	只记录了主框的坐标。
+Open	张开
+Open floor	空旷地面
+Operating the gripper	操作夹爪
+Original SLDASM ↓	原始 SLDASM ↓
+Original SLDPRT ↓	原始 SLDPRT ↓
+Original STEP ↓	原始 STEP ↓
+Original assembly ZIP ↓	原始装配 ZIP ↓
+Original camera JPEG	相机原始 JPEG
+Original pixels	原始像素
+Original selected meshes, materials and saved placements in metres.	原始选中的网格、材质和保存的摆放位置，单位米。
+Original sensor status	传感器原始状态
+Other detectors	其他检测器
+Overhead course with a reconstructed manual driving path.	俯视场地和重建的手动驾驶路线。
+Overhead course, simulated robot path, starting mark and selected pose	俯视场地、仿真车的路线、起点标记和所选位姿
+Overhead, # Hz	俯视，# Hz
+Part #	零件 #
+Part # #	零件 # #
+Pause route	暂停路线
+Pause trace	暂停轨迹
+Pilot finishes	导航结束
+Play trace	播放轨迹
+Play route	播放路线
+Published v5 geometry	发布的 v5 几何
+Push toward the basket	向篮子推
+RAISED DECK	高台
+Raised deck	高台
+Range-sensor mount (#)	测距传感器支架（#）
+Raw / corrected distance	原始 / 修正距离
+Raw range	原始距离
+Read beacon	读信标
+Rear left	左后
+Rear right	右后
+Recorded contact # s.	记录到接触 # s。
+Recorded rule	记录的规则
+Red basket	红方篮子
+Red basket spans # × # m.	红方篮子 # × # m。
+Red end	红方一端
+Red low goal	红方低篮
+Red low goal spans # × # m.	红方低篮 # × # m。
+Red starting box	红方起点区
+Red starting box spans # × # m.	红方起点区 # × # m。
+Red-end slope	红方坡道
+Red-end slope spans # × # m.	红方坡道 # × # m。
+Referee	裁判
+Release beside the rail	在护栏旁松手
+Return / ambient	回波 / 环境光
+Return signal	回波信号
+Right # mm mecanum wheel	右 # mm 麦克纳姆轮
+Right # mm mecanum wheel (#)	右 # mm 麦克纳姆轮（#）
+Right drive assembly	右驱动组件
+Right drive assembly (#)	右驱动组件（#）
+Right front	右前
+Right front observation	右前观测
+Right rear	右后
+Right rear observation	右后观测
+Robot backs away	小车后退
+Round the far end	绕过远端
+Run the long straight	跑长直道
+Scan the infrared signal	扫描红外信号
+Scheduled for delivery at # s.	计划在 # s 送达。
+Score after settling	静置后得分
+Seed #	种子 #
+Selected geometry	所选几何
+Sensor sequence	传感器序号
+Shape template	形状模板
+Sideways error (mm)	横向误差（mm）
+Sideways fit	横向拟合
+Simulated body center	仿真车身中心
+Simulated gripper-camera exposure at # seconds.	仿真夹爪相机在 # 秒的曝光。
+Single-cube criterion met.	满足单块判据。
+Single-cube criterion missed.	没满足单块判据。
+Stopped	已停止
+Switch to the shape template to see what the recorded rule missed.	切到形状模板，可以看到记录的规则漏了什么。
+Take the high-basket route	走高篮路线
+Task completions by field condition	按场地条件统计的任务完成数
+The December detector returned both outlines on this held-out development placement.	在这个留出的开发摆位上，12 月检测器框出了两块。
+The carried cube must settle inside a high basket.	带着的方块要停在高篮里。
+The carried cube must settle through the low-goal opening.	带着的方块要从低篮口进去停稳。
+The controller must complete the beacon identification task.	主控要完成读信标任务。
+The controller must complete the ordered lap and return.	主控要按顺序跑完一圈并返回。
+The controller stopped before delivery.	主控在送达前停下了。
+The cube must settle in the goal designated by the beacon.	方块要停在信标指定的篮子里。
+The cube was # mm ahead and # mm to the right.	方块在前方 # mm、偏右 # mm。
+The designated cube must remain off the floor and between the jaws after settling.	静置后目标方块要离地并留在两指之间。
+The front-left sensor still reported a near object after board removal.	拿走板子后，左前传感器仍报告近处有物体。
+The general rule and template were replayed on the host.	通用规则和模板在电脑上回放。
+The green line follows the simulated body center and the dashed line connects the commanded waypoints.	绿线是仿真车身中心的轨迹，虚线连接指令航点。
+The gripper camera recorded empty floor at this placement.	夹爪相机在这个摆位拍到的是空地面。
+The gripper camera recorded green obstacle at this placement.	夹爪相机在这个摆位拍到了绿色障碍物。
+The gripper camera recorded no cube at this placement.	夹爪相机在这个摆位没有拍到方块。
+The gripper camera recorded one cube at this placement.	夹爪相机在这个摆位拍到了一块方块。
+The gripper camera recorded two cubes at this placement.	夹爪相机在这个摆位拍到了两块方块。
+The gripper camera recorded three cubes at this placement.	夹爪相机在这个摆位拍到了三块方块。
+The largest held-out heading error was #°.	留出数据里最大朝向误差 #°。
+The largest held-out position error was # cm.	留出数据里最大位置误差 # cm。
+The lower image edge clips the cube.	画面下沿切掉了一部分方块。
+The on-car gripper layer shows its recorded observation.	车上夹爪图层显示它当时记录的观测。
+The primary box matched a cube.	主框对上了一块方块。
+The right-hand overlap falls from # to # against the # threshold.	右侧重叠从 # 降到 #，门限是 #。
+The signed side label is disputed at this # mm placement.	在这个 # mm 摆位上，左右方向的标注有争议。
+The vertical scale is enlarged.	竖直方向放大显示。
+This section follows the ramp strip from y = # m to the side wall.	这个剖面沿坡道带从 y = # m 到侧墙。
+This seed’s CSV trace ↓	这个种子的 CSV 轨迹 ↓
+Three out of three commanded points must be reached.	三个指令点都要到达。
+Three recorded paths from the same red-end start, initially twenty degrees off the uphill heading.	从红方同一起点出发的三条记录路线，起步时偏离上坡方向二十度。
+Three waypoints	三个航点
+Top Hat mount	Top Hat 支架
+Turn toward the ramp	转向坡道
+Two cubes sit on opposite sides of the frame.	两块方块分在画面两侧。
+Two moving cars	两辆移动的车
+Two posts	两根立柱
+Unavailable at this tick	这一拍不可用
+Upper chassis deck	上层底板
+Valid	有效
+Vehicle assembly v5.#	小车装配 v5.#
+Visual pickup	视觉取块
+Watch this seed ↑	看这个种子 ↑
+Where was the target when the jaws started to close?	夹爪开始合拢时，目标在哪里？
+With the forward fit it was # mm ahead and # mm right.	用前后方向拟合，它在前方 # mm、偏右 # mm。
+With the sideways fit the cube was # mm ahead and # mm right of the jaw center.	用横向拟合，方块在夹爪中心前方 # mm、偏右 # mm。
+X # / Y # / Z # +X is right, +Y is up, −Z faces front.	X # / Y # / Z #，+X 向右，+Y 向上，−Z 朝前。
+beacon, no cube	信标，没有方块
+blue obstacle	蓝色障碍物
+board import	板子导入
+board import (#)	板子导入（#）
+camera JPEG	相机 JPEG
+captured at # s.	拍摄于 # s。
+completed	完成
+cube held	夹住方块
+decoded RGB565	解码后的 RGB565
+detected region # × # px	检出区域 # × # px
+device #	设备 #
+done	完成
+empty floor	空地面
+encoder no progress at # s.	# s 时编码器没有进展。
+evening session	晚间采集
+fence at # s.	# s 时碰到围栏。
+four-edge RMS on this image # px.	这张图上四边 RMS 为 # px。
+green obstacle	绿色障碍物
+grey tape	灰色胶带
+incomplete	未完成
+initializing	初始化中
+multiple cubes	多块方块
+no cube	没有方块
+no cube at # s.	# s 时没有方块。
+no cube.	没有方块。
+one cube	一块方块
+one cube.	一块方块。
+open circle marks start	空心圆是起点
+open circle marks start.	空心圆是起点。
+partial at # s.	# s 时部分完成。
+rule development check	规则开发检查
+rule fitting	规则拟合
+sequence #	序号 #
+three cubes	三块方块
+timeout at # s.	# s 时超时。
+two cubes	两块方块
+wheel fault	轮子故障
+white and grey tape	白色和灰色胶带
+white cube with a beacon	白色方块和信标
+white cylindrical beacon	白色圆柱信标
+white square marks the cube’s resting place.	白色方块标出方块停放的位置。
+white tape	白色胶带
+wrong encoder direction at # s.	# s 时编码器方向错误。
+yaw #°	偏航 #°
+December Pico development check after freezing	12 月 Pico 冻结后的开发检查
+December Pico fitting	12 月 Pico 拟合
+Dec # ONNX FP32	12 月 # 日 ONNX FP32
+Dec # PyTorch FP32	12 月 # 日 PyTorch FP32
+Dec # host INT8	12 月 # 日 主机 INT8
+Nov # ONNX FP32	11 月 # 日 ONNX FP32
+Nov # PyTorch FP32	11 月 # 日 PyTorch FP32
+Nov # host INT8	11 月 # 日 主机 INT8
+The JPEG and RGB565 come from the same shutter.	JPEG 和 RGB565 来自同一次快门。
+The PNG preserves the RGB565 pixels.	PNG 保留了 RGB565 的像素。
+The general rule replay reproduces the camera's recorded primary box and count on all # evening images.	在全部 # 张晚间照片上，通用规则回放都复现了相机记录的主框和数量。
+The November # model predicted a cube here.	11 月 # 日的模型在这里预测有一块方块。
+The bar stands about # mm high with # mm clear beneath it.	横条高约 # mm，下方净空 # mm。
+The car starts on the left and follows a shallow arc across the level floor.	车从左边出发，沿一条平缓的弧线穿过平地。
+Top Hat LED	Top Hat 灯
+Gripper_body.step	Gripper_body.step
+Ambient	环境光
+Return	回波
+Raw	原始
+MG513P30 # V motor	MG513P30 # V 电机
+MG513P30 # V motor (#)	MG513P30 # V 电机（#）
+M3 × # mm brass female–female standoff (#)	M3 × # mm 黄铜双母铜柱（#）
+M3 × # mm female–female standoff (#)	M3 × # mm 双母铜柱（#）
+M3 × # mm male–female standoff (#)	M3 × # mm 公母铜柱（#）
+MG90D micro servo (#)	MG90D 微型舵机（#）
+MG90D servo horn (#)	MG90D 舵盘（#）
+MG996R servo (#)	MG996R 舵机（#）
+TOF200C range sensor (#)	TOF200C 测距传感器（#）
+USB Connector Type C female 6pin (#)	USB Type-C 母座 6 针（#）
+Vehicle assembly v5.0	小车装配 v5.0
+Vive receiver (#)	Vive 接收器（#）
+ESP32-S3 controller board	ESP32-S3 主控板
+D24A motor driver	D24A 电机驱动

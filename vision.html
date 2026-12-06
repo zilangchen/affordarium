@@ -12,13 +12,13 @@
   <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=f722190a85cd">
   <link rel="stylesheet" href="home.css?v=8b192c233f97">
-  <link rel="stylesheet" href="vision.css?v=0b3592fbf79a">
+  <link rel="stylesheet" href="vision.css?v=f5cc952cbd7c">
   <script defer src="vision/field-data.js?v=826d04f6020b"></script>
   <script defer src="vision-method/study-data.js?v=f427f2209b0c"></script>
   <script defer src="vision.js?v=1d5773048f42"></script>
 <link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
-  <link rel="stylesheet" href="site.css?v=26cf8068fa5b">
-  <link rel="stylesheet" href="theme/dark.css?v=d018b93d3931">
+  <link rel="stylesheet" href="site.css?v=458c65bb2301">
+  <link rel="stylesheet" href="theme/dark.css?v=0990bffb29c1">
 </head>
 <body class="vision-page rail-fixed has-subbar">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
 </div></header>
 <script defer src="navigation.js?v=6d0dbeb39f45"></script>
 <nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html">R6 at a glance</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html" aria-current="page">Machine vision</a><a href="field.html">Field and localization</a></div></nav>
-<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#models">Detector versions</a><a href="#explorer">Camera view</a><a href="#records">Photos and data</a><a href="#espdet">Earlier stage</a></nav></aside>
+<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#models">Detector versions</a><a href="#lift-check">Lift check photos</a><a href="#explorer">Camera view</a><a href="#records">Photos and data</a><a href="#espdet">Earlier stage</a></nav></aside>
 <div class="rail-mobile"><details><summary>Detector versions</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 
   <main id="main">
@@ -56,7 +56,8 @@
         <li><p class="model-when">2 December</p><h3>SeanV2</h3><p>Retrained on 160 real photos, now with tilted and partly hidden cubes.</p><p class="model-result"><strong>33 of 33</strong> new photos right (the last version got 29). Tilted cubes: 12 of 12.</p></li>
         <li class="model-now"><p class="model-when">4 December · on the car</p><h3>Sophie V3</h3><p>One network for two jobs: finding cubes on the floor, and checking that a cube is really in the jaws after a lift. It is told where the gripper is, so it knows which view it is looking at.</p><p class="model-result">Sees a held cube in <strong>10 of 10</strong> photos. SeanV2 saw 1.</p></li>
       </ol>
-      <div class="model-compare">
+      <div class="model-row">
+        <div class="model-compare">
         <h3>SeanV2 and Sophie V3 on the same 52 real photos</h3>
         <table><thead><tr><th scope="col">Test</th><th scope="col">SeanV2</th><th scope="col">Sophie V3</th></tr></thead><tbody>
           <tr><th scope="row">Cube on the floor found</th><td>34 / 34</td><td>34 / 34</td></tr>
@@ -65,6 +66,11 @@
           <tr><th scope="row">Distance within 5 cm of the ruler</th><td>5 / 6</td><td><strong>6 / 6</strong></td></tr>
         </tbody></table>
         <p class="table-note">What this changed: the car can now check every lift with its camera before it drives to a basket, instead of carrying an empty gripper across the field.</p>
+      </div>
+        <figure class="team-frame" id="team-frame">
+          <div class="team-frame-photo photo-pending" role="img" aria-label="Team photo from the gripper camera, to be added"><span>Photo coming</span></div>
+          <figcaption><strong>The last photo in our lift set.</strong> The three of us, taken by the gripper camera itself on 3 December. Every photo the model learned from came from this camera.</figcaption>
+        </figure>
       </div>
       <details class="more"><summary>More detail</summary>
         <p>The 52 photos are earlier real captures from the gripper camera, replayed on a computer through the same integer model and message code the boards use. Speed on the board and pickup success on the field are measured separately on the car.</p>
@@ -78,6 +84,26 @@
         <p>Earlier steps: a shape template raised the color rule to 13 of 15 test photos. The first ESPDet-Pico build on 28 November got 14 of 15, and the 30 November build 15 of 15. The sections below cover that ESPDet-Pico stage in depth.</p>
       </details>
     </section>
+    <section id="lift-check" class="container vision-section" aria-labelledby="lift-title">
+      <div class="page-kicker">Our own data</div>
+      <div class="section-heading"><h2 id="lift-title">Lift check photos</h2><p>After each lift the camera looks up between the raised jaws. A held cube fills the bottom of the picture. With empty jaws it sees only the ceiling. We took 80 of these on 3 December at 17 spots on the field and labelled each one by what really happened.</p></div>
+      <div class="lift-grid">
+        <div class="lift-row"><h3>Holding a cube <span>40 photos</span></h3><ul>
+          <li><img src="media/vision/lift-check/held-1.jpg" width="240" height="240" loading="lazy" alt="Lifted jaws holding a cube: the white cube fills the bottom of the frame under the ceiling lights."></li>
+          <li><img src="media/vision/lift-check/held-2.jpg" width="240" height="240" loading="lazy" alt="Another held cube seen from the lifted gripper camera, ceiling light above."></li>
+          <li><img src="media/vision/lift-check/held-3.jpg" width="240" height="240" loading="lazy" alt="Held cube at a third spot, ceiling duct above."></li>
+          <li><img src="media/vision/lift-check/held-4.jpg" width="240" height="240" loading="lazy" alt="Held cube at a fourth spot."></li>
+        </ul></div>
+        <div class="lift-row"><h3>Empty jaws <span>40 photos</span></h3><ul>
+          <li><img src="media/vision/lift-check/empty-1.jpg" width="240" height="240" loading="lazy" alt="Empty lifted jaws: only the ceiling and a light are in view."></li>
+          <li><img src="media/vision/lift-check/empty-2.jpg" width="240" height="240" loading="lazy" alt="Empty jaws at another spot: ceiling pipes and a light."></li>
+          <li><img src="media/vision/lift-check/empty-3.jpg" width="240" height="240" loading="lazy" alt="Empty jaws: ceiling beam, light and a hanging cable reel."></li>
+          <li><img src="media/vision/lift-check/empty-4.jpg" width="240" height="240" loading="lazy" alt="Empty jaws: ceiling, a duct and a pipe."></li>
+        </ul></div>
+      </div>
+      <p class="lift-note">These 80 photos and 245 floor photos make up all 325 pictures we collected with the gripper camera. Sophie V3 trained on 323 of them; on held-out photos it saw the cube in 10 of 10 lifts and never called empty jaws full (0 of 8). <a href="https://github.com/zilangchen/MEAM5100-final/tree/bbd4679149dc9ff99e8a250bc6275c1ddb4ba625/docs/evidence/camera/field-corpus-325">Photos and labels in the team repository</a></p>
+    </section>
+
     <section id="explorer" class="vision-bench" aria-labelledby="explorer-title">
       <div class="container bench-grid">
         <figure class="camera-view">

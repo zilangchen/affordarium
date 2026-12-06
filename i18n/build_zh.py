@@ -109,6 +109,12 @@ def build(name, table, missing):
                 a["aria-current"] = "true"
             elif a.has_attr("aria-current"):
                 del a["aria-current"]
+    # Run-time text from page scripts: translated in the browser by i18n/live.zh.js (built by i18n/build_live.py).
+    live = os.path.join(ROOT, "i18n", "live.zh.js")
+    if os.path.exists(live) and soup.body is not None:
+        tag = soup.new_tag("script", src="i18n/live.zh.js?v=" + hashlib.sha256(open(live, "rb").read()).hexdigest()[:12])
+        tag["defer"] = ""
+        soup.body.append(tag)
     out = str(soup)
     out = page_links(out, True)
     dest = os.path.join(ROOT, name + ".zh.html")

@@ -190,7 +190,7 @@ details.more > p {margin-top:8px;}
   .connection-band > .wrap, .connection-band > .container, .car-band > .wrap, .car-band > .container, .soft-band > .wrap, .soft-band > .container {padding-left:clamp(24px,3vw,44px) !important;padding-right:clamp(24px,3vw,44px) !important;}
 }
 /* Headings on dark panels stay light. */
-.connection-band h2, .vision-bench h2, .library-page .sim-record h2 {color:#f4f4f4 !important;}
+.connection-band h2, .library-page .sim-record h2 {color:#f4f4f4 !important;}
 .robot-cover img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;}
 .robot-cover figcaption{font-size:.82rem;margin-top:6px;}
 .page-head.split#robot{align-items:center;}
