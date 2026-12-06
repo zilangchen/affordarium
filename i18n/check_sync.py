@@ -8,6 +8,7 @@ fails if
   * a rebuilt Chinese page differs from the staged one (English was edited but
     the Chinese page was not rebuilt and staged with it), or
   * the rebuilt site search index (search/index.*.json) differs from the staged one.
+  * theme/dark.css differs from what theme/build_dark.py makes from the light stylesheets.
 Text that should stay as it is (file names, register addresses) is entered in
 zh.json with the English text as its translation.
 """
@@ -34,7 +35,12 @@ problems = []
 if count:
     problems.append(f"{count} English segments have no Chinese yet: translate them (i18n/missing.tsv), --merge, rebuild")
 subprocess.run([sys.executable, os.path.join(ROOT, "search", "build_index.py")], cwd=ROOT, capture_output=True, text=True, check=True)
-stale = subprocess.run(["git", "diff", "--name-only", "--", "*.zh.html", "search/index.*.json"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+subprocess.run([sys.executable, os.path.join(ROOT, "i18n", "build_live.py")], cwd=ROOT, capture_output=True, text=True, check=True)
+try:  # dark theme is generated from the light stylesheets
+    subprocess.run([sys.executable, os.path.join(ROOT, "theme", "build_dark.py")], cwd=ROOT, capture_output=True, text=True, check=True)
+except subprocess.CalledProcessError as e:
+    problems.append("theme/build_dark.py failed (pip install tinycss2?): " + e.stderr.strip()[-300:])
+stale = subprocess.run(["git", "diff", "--name-only", "--", "*.zh.html", "search/index.*.json", "theme/dark.css", "i18n/live.zh.js"], cwd=ROOT, capture_output=True, text=True).stdout.split()
 if stale:
     problems.append("Chinese pages or the search index changed on rebuild and are not staged: " + " ".join(stale))
 untracked = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--", "*.zh.html", "search/index.*.json"], cwd=ROOT, capture_output=True, text=True).stdout.split()

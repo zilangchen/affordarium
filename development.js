@@ -10,6 +10,7 @@
 
   function startJournal() {
     const links = Array.from(document.querySelectorAll(".journal-side a"));
+    if (!links.length) return;
     const sections = links.map(link => byId(link.hash.slice(1)));
     let pending = false;
     function mark(id) {

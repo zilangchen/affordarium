@@ -5,199 +5,178 @@
       "poster": "r6-story.jpg",
       "captions": "r6-story.vtt",
       "chapterTrack": "r6-story.chapters.vtt",
-      "fps": 24,
+      "fps": 30,
       "durationSeconds": 60,
-      "posterSeconds": 1.125,
+      "posterSeconds": 2.4,
+      "edited": "2026-12-06",
       "chapters": [
         {
-          "id": "opening",
-          "title": "From the workshop to the field",
+          "id": "meet",
+          "title": "Meet R6",
           "startSeconds": 0,
-          "endSeconds": 6,
+          "endSeconds": 8,
           "sourceIds": [
-            "fieldFootage"
+            "realCar"
           ]
         },
         {
-          "id": "decks",
-          "title": "Inside the v5 chassis",
-          "startSeconds": 6,
-          "endSeconds": 12,
+          "id": "obstacles",
+          "title": "Around obstacles with range sensors",
+          "startSeconds": 8,
+          "endSeconds": 15,
           "sourceIds": [
-            "currentCAD"
+            "realCar"
           ]
         },
         {
-          "id": "drive",
-          "title": "How does it move sideways?",
-          "startSeconds": 12,
-          "endSeconds": 21,
+          "id": "cubes",
+          "title": "Finding cubes with our own model",
+          "startSeconds": 15,
+          "endSeconds": 25,
           "sourceIds": [
-            "manualRun"
+            "realCar",
+            "detectorFrame"
           ]
         },
         {
-          "id": "vive",
-          "title": "How accurately can it locate itself?",
-          "startSeconds": 21,
-          "endSeconds": 28,
+          "id": "boards",
+          "title": "Boards we soldered",
+          "startSeconds": 25,
+          "endSeconds": 32,
           "sourceIds": [
-            "vive"
+            "boardPhotos"
           ]
         },
         {
-          "id": "camera",
-          "title": "What does the camera see?",
-          "startSeconds": 28,
-          "endSeconds": 36,
+          "id": "simulation",
+          "title": "Hundreds of runs in simulation",
+          "startSeconds": 32,
+          "endSeconds": 44,
           "sourceIds": [
-            "eveningCamera"
+            "showcase"
           ]
         },
         {
-          "id": "pickup",
-          "title": "Did it lift the cube?",
-          "startSeconds": 36,
-          "endSeconds": 52,
+          "id": "high-basket",
+          "title": "Scoring on the real field",
+          "startSeconds": 44,
+          "endSeconds": 57,
           "sourceIds": [
-            "pilot"
+            "realCar"
           ]
         },
         {
-          "id": "closing",
-          "title": "The next field recording",
-          "startSeconds": 52,
+          "id": "team",
+          "title": "Team",
+          "startSeconds": 57,
           "endSeconds": 60,
-          "sourceIds": [
-            "fieldFootage"
-          ]
+          "sourceIds": []
         }
       ],
-      "qa": [
+      "cuts": [
         {
-          "question": "How does it move sideways?",
-          "answer": "During this manual strafe, the two diagonal wheel pairs turned in opposite directions. The phone export preserves all four targets and all four encoder speeds.",
-          "startSeconds": 12,
-          "endSeconds": 21,
-          "sourceIds": [
-            "manualRun"
-          ]
+          "start": 0,
+          "end": 8,
+          "source": "media/real-car/2026-12/pickup.mp4",
+          "from": 0,
+          "speed": 1
         },
         {
-          "question": "How accurately can it locate itself?",
-          "answer": "In the stationary survey, the largest error over the six reserved poses was 4.92 cm across the chassis center and two receivers.",
-          "startSeconds": 21,
-          "endSeconds": 28,
-          "sourceIds": [
-            "vive"
-          ]
+          "start": 8,
+          "end": 15,
+          "source": "media/real-car/2026-12/wall-lap.mp4",
+          "from": 15,
+          "speed": 1.5
         },
         {
-          "question": "What does the camera see?",
-          "answer": "The original rule missed the cube in six development frames that included a white beacon. On exposure 30752 its recorded main box covers the distractor. The hand label identifies the cube.",
-          "startSeconds": 28,
-          "endSeconds": 36,
-          "sourceIds": [
-            "eveningCamera"
-          ]
+          "start": 15,
+          "end": 25,
+          "source": "media/real-car/2026-12/pickup.mp4",
+          "from": 8,
+          "speed": 1,
+          "note": "cropped 880x495 at (290,120); inset vision/frames/2026-11-28-28657.jpg with its frozen ESPDet-Pico box"
         },
         {
-          "question": "Did it lift the cube?",
-          "answer": "In this MuJoCo run the jaws started closing at 10.26 s. At the 15.36 s check the designated cube was still held, with its underside 23.17 mm above the floor.",
-          "startSeconds": 36,
-          "endSeconds": 52,
-          "sourceIds": [
-            "pilot"
-          ]
+          "start": 25,
+          "end": 32,
+          "source": "media/photos/gallery/vive-receiver.jpg + beacon-receiver.jpg",
+          "speed": null
+        },
+        {
+          "start": 32,
+          "end": 38,
+          "source": "simulation-results/iterations/2026-12-05-showcase-7e4e12b2/cubes-blue-s1.mp4",
+          "from": 4,
+          "speed": 2
+        },
+        {
+          "start": 38,
+          "end": 44,
+          "source": "simulation-results/iterations/2026-12-05-showcase-7e4e12b2/highgoal-blue-s0.mp4",
+          "from": 4,
+          "speed": 2
+        },
+        {
+          "start": 44,
+          "end": 48,
+          "source": "media/real-car/2026-12/high-basket.mp4",
+          "from": 66,
+          "speed": 2
+        },
+        {
+          "start": 48,
+          "end": 57,
+          "source": "media/real-car/2026-12/high-basket.mp4",
+          "from": 74,
+          "speed": 1
+        },
+        {
+          "start": 57,
+          "end": 60,
+          "source": "end card"
         }
       ],
       "narration": {
         "voice": "af_heart",
         "language": "English",
-        "model": "Kokoro-82M v1.0",
-        "modelCard": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model": "Kokoro-82M v1.0 (int8 ONNX, kokoro-onnx 0.4.9)",
         "license": "Apache-2.0",
-        "artifacts": {
-          "onnx/model_quantized.onnx": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
-          "tokenizer.json": "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34",
-          "voices/af_heart.bin": "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b"
-        },
-        "masterSha256": "edb6de35c9d7e5c8d7c4e78fe3aab6846ebf737f1018b9e9b0400672f77b9aa0",
         "cues": [
           {
-            "start": 0.09,
-            "end": 4.674916666666666,
-            "caption": "We built Affordarium to explore how a low-cost robot can find and lift a cube.",
-            "tempo": 1.0
+            "start": 0.5,
+            "end": 6.708,
+            "caption": "This is R6, a low-cost robot car that finds cubes, picks them up, and scores them in a basket."
           },
           {
-            "start": 6.09,
-            "end": 10.9255,
-            "caption": "Four mecanum wheels carry three black acrylic decks. The camera rides on the gripper.",
-            "tempo": 1.0
+            "start": 8.5,
+            "end": 13.172,
+            "caption": "Six range sensors let it follow the walls and steer around the pails on its own."
           },
           {
-            "start": 12.09,
-            "end": 15.361208333333334,
-            "caption": "How does it move sideways? The diagonal wheels turn together.",
-            "tempo": 1.0
+            "start": 15.6,
+            "end": 22.32,
+            "caption": "We trained a small detector on our own photos. It runs on the camera board and tells the car where each cube sits."
           },
           {
-            "start": 16.59,
-            "end": 20.287791666666667,
-            "caption": "These are the encoder readings from one real, manually driven run.",
-            "tempo": 1.0
+            "start": 25.5,
+            "end": 30.236,
+            "caption": "Boards we soldered ourselves read the Vive lighthouses and the infrared beacon."
           },
           {
-            "start": 21.09,
-            "end": 22.979291666666665,
-            "caption": "How accurately can it locate itself?",
-            "tempo": 1.0
+            "start": 32.6,
+            "end": 39.789,
+            "caption": "We rebuilt the field in simulation from real sensor readings, and ran every build hundreds of times before it went on the car."
           },
           {
-            "start": 24.09,
-            "end": 27.906041666666667,
-            "caption": "Across six held-out poses, the largest error was just under five centimeters.",
-            "tempo": 1.2231
-          },
-          {
-            "start": 28.09,
-            "end": 31.073041666666665,
-            "caption": "What does the camera see? A white cube beside a beacon.",
-            "tempo": 1.0
-          },
-          {
-            "start": 32.09,
-            "end": 34.993375,
-            "caption": "In six such frames, the original rule missed the cube.",
-            "tempo": 1.0
-          },
-          {
-            "start": 36.09,
-            "end": 40.90354166666667,
-            "caption": "Can the robot lift what it sees? In simulation, a small vision model guides the approach.",
-            "tempo": 1.0924
-          },
-          {
-            "start": 42.09,
-            "end": 45.118125,
-            "caption": "The jaws start closing just over ten seconds into the run.",
-            "tempo": 1.0
-          },
-          {
-            "start": 47.59,
-            "end": 51.32033333333333,
-            "caption": "After settling, the cube clears the floor by twenty-three millimeters.",
-            "tempo": 1.0
-          },
-          {
-            "start": 52.39,
-            "end": 58.687416666666664,
-            "caption": "Our next field check pairs a clear view of the cube in the jaws with the camera and sensor readings from that same run.",
-            "tempo": 1.0
+            "start": 48.5,
+            "end": 53.791,
+            "caption": "On December sixth, the second build carried a cube up the ramp and dropped it into the high basket."
           }
-        ],
-        "captionCues": 12
+        ]
+      },
+      "previous": {
+        "edited": "2026-12-04",
+        "note": "The first film (workshop, chassis, encoders, Vive survey, camera rule, simulated pickup) is in the git history of media/r6-story.mp4."
       }
     },
     "diagnostic": {
@@ -459,17 +438,42 @@
         "6.50–12.50 s plays source 5.00–6.20 s at 0.20×.",
         "12.50–15.00 s holds the terminal 6.20 s shutter."
       ]
+    },
+    "realCar": {
+      "files": {
+        "pickup.mp4": "bf820918f9dddb3bc7212abe2c44fcb46fe3d809928e36d38e33d141fb966c4b",
+        "wall-lap.mp4": "0f80e3e6fdb90f238ee1c5a9cb2e2ee4621425a3da4ef53cc93d884913b912ad",
+        "high-basket.mp4": "ac7f80a392c62f1992ff961740b4dfc05cfb39bef74cf8a0399801ba03a60873"
+      },
+      "recorded": "2026-12-06 afternoon, second release df7c70dd on the real car"
+    },
+    "detectorFrame": {
+      "publicPath": "vision/frames/2026-11-28-28657.jpg",
+      "sha256": "a8fbaba9bb06fa9fbf1f5308a6dc48a3d4a604bd8e7eff611979cb7138ec26d4",
+      "box": [
+        112,
+        148,
+        148,
+        184
+      ],
+      "measuredForwardMm": 450
+    },
+    "boardPhotos": {
+      "vive-receiver.jpg": "b571a2638a097eb4964601b99332103ab31b6574f31d30fb8ceafcefd2db1162",
+      "beacon-receiver.jpg": "db03dcc7e3e4d339c4cbe586fe151dbf38bf114c21401b2b6a585d65e7a5679e"
+    },
+    "showcase": {
+      "build": "7e4e12b2",
+      "readme": "simulation-results/iterations/2026-12-05-showcase-7e4e12b2/README.md"
     }
   },
-  "audio": "Kokoro Heart narrates the December project film. The archived host diagnostic has its own soundtrack.",
+  "audio": {
+    "narrationOnly": true
+  },
   "files": {
-    "r6-story.mp4": "e661eddb5f96fb8139fc924c373c4d382c67df5c011ad8b1fa6f03d584e57fde",
-    "r6-story.jpg": "f121666c293b3076172993bd6db9b1b625e3da04ab1d44eadc0bfeeb880d833c",
-    "r6-story.vtt": "277b461da40eb08069f2bd97402fcc6792b3e49408f6222f94d5a62dc2832be2",
-    "r6-story.chapters.vtt": "f42dfccf8e3661c70a5419e824a7185eaafea0b9df67a75483a4a7415cab1a28",
-    "r6-host-pickup.mp4": "e11a0ee25c01203ae5de05fd00ac6fcaf2d696f8f3010739442cd604c909b07a",
-    "r6-host-pickup.jpg": "249d381ca654a61ea456a2fbaef53e27d00f98610fa568846d4327fcb610406e",
-    "r6-host-pickup.vtt": "fd9612528ea6e4aa39a8d769893ffab8c6f5090410e64722728f62847a8d6dc1",
-    "r6-host-pickup.chapters.vtt": "c156b6ffa86f8710d293e0f389c0e0ca56f9eef2332e2dca293e17ffd40a2ebf"
+    "r6-story.mp4": "32b4061d5feaf396139457577960904e8655a21916baa92ea8f0c12b4be5f7b5",
+    "r6-story.jpg": "a25312aa84857f9c4a5df0878b0287338b573426cc511ccabcd7402c4bb1868a",
+    "r6-story.vtt": "151c5f698ec01650ccec3beab4b0ac1113c00c3b4928ec410e1c1164dff76c9d",
+    "r6-story.chapters.vtt": "7d01e3559d495bc4e02ca80a43396ac99610bf11242ec9aa6a037a7914b36af0"
   }
 }

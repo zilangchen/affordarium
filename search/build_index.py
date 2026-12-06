@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ["index", "robot", "fabrication", "electronics", "vision", "field",
-         "simulation", "development", "docs", "library"]
+         "simulation", "real-car", "development", "docs", "library"]
 HEAD = ["h1", "h2", "h3"]
 TEXT_CAP = 700
 

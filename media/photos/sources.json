@@ -115,5 +115,56 @@
     "sourceSha256": "8c2886134162ec8b175b85e335ce735b79065d9220c7afec093b6f6a1c52db56",
     "sha256": "966f987b3387312f9d5b9f45af9368cff3f705536d943bc34a5ce4854af7a298",
     "caption": "The camera board and the two forward range sensors below it. Cropped."
+  },
+  "gallery/vive-receiver.jpg": {
+    "source": "3187.jpeg (sent by the team, 6 December)",
+    "sourceSha256": "d27b1fcbd2a84c527613a3c97fa46780f20038502780f7ed9f966d1f3d2aa934",
+    "sha256": "b571a2638a097eb4964601b99332103ab31b6574f31d30fb8ceafcefd2db1162",
+    "caption": "One of the car's two hand-soldered Vive receiver boards. Cropped."
+  },
+  "real-car/high-basket-carry.jpg": {
+    "source": "3034_raw.MP4 at 75.0 s",
+    "sourceSha256": "62e29b801342f31ddf048dc43577b9212112ab83f73645315e4acaea46e1046f",
+    "sha256": "1cef145b128ce2a834d4097a4644f11080caea15ce198bf57131db39c907daaf",
+    "caption": "The car on the raised deck carrying a cube toward the red high basket. Cropped video frame."
+  },
+  "real-car/high-basket-scored.jpg": {
+    "source": "3034_raw.MP4 at 82.2 s",
+    "sourceSha256": "62e29b801342f31ddf048dc43577b9212112ab83f73645315e4acaea46e1046f",
+    "sha256": "9f31cf004f3a8dead4f1e91e32eb4d047fff7ad84f2dc1ea071e85e2379a216e",
+    "caption": "The cube in the red high basket after the car pushed it off the deck. Cropped video frame."
+  },
+  "real-car/cube-lifted.jpg": {
+    "source": "3075_raw.MP4 at 101.8 s",
+    "sourceSha256": "29cd6564e41a2079c69c706d2c2aa02678115f429d61b51949231153e3bcd528",
+    "sha256": "2e31dcd54be9f1f84d2edc193d4ebb6bbd5ae74366e86b8eeca1b56ca9c51333",
+    "caption": "The car holding a cube lifted in its jaws. Cropped video frame."
+  },
+  "gallery/beacon-receiver.jpg": {
+    "source": "hardware-guide/beacon-lab4-board.jpg",
+    "sourceSha256": "1c330106d5c8348fb12201ae33b53ab77d91578d8d00308346a32f4f7b86b2f9",
+    "sha256": "db03dcc7e3e4d339c4cbe586fe151dbf38bf114c21401b2b6a585d65e7a5679e",
+    "caption": "Our hand-soldered beacon receiver board. Cropped."
+  },
+  "real-car/car-top-6dec.jpg": {
+    "source": "3040_raw.MP4",
+    "frameSeconds": 47,
+    "note": "still frame cropped from the 1080p original video",
+    "sha256": "eaeb91ac9be6a86c34b4fa59bcd244678223955863f143a170858fcc9065f7f7",
+    "caption": "Real car from above during the 6 December wall lap (second release)."
+  },
+  "real-car/car-ramp-6dec.jpg": {
+    "source": "3034_raw.MP4",
+    "frameSeconds": 73,
+    "note": "still frame cropped from the 1080p original video",
+    "sha256": "94fcff75b428002c2a641d9cf2374b8e65064c8bee2e0fd3b3dcee549d6324b8",
+    "caption": "Real car on the ramp during the 6 December high-basket run."
+  },
+  "real-car/past-obstacle.jpg": {
+    "source": "media/real-car/2026-12/wall-lap.mp4",
+    "frameSeconds": 48,
+    "note": "still frame from the 720p site copy of the wall-lap video",
+    "sha256": "94d7129bb565a5898a31821d21e2d7665635102cfbd7f2c9bdac3c8e82b2c60e",
+    "caption": "Real car passing a box set out as an obstacle during the 6 December wall lap."
   }
 }

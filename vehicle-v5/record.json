@@ -115,5 +115,11 @@
     "assembly.glb": "1f41317200f3f4cc489dda1d3abc851ef63d447913752a723a08f2837ac9de82",
     "assembly.jpg": "a1599ddb7dfb729b06d80005381257046b15a6eecca9447a3a6f289a239b1ae6",
     "assembly.zip": "4cfbefbb397932d4111a52c26f06c232d969265b8bb99171e1a05d0da177a48f"
+  },
+  "colourPass": {
+    "date": "2026-12-06",
+    "note": "Surface colours matched to photos of the finished car: brass and grey standoffs, aluminium couplings and wheel hubs, blue GPIO expansion board, black controller and driver boards with metal module shields. Second pass (6 Dec evening): a ring of 24 green status LEDs on the Top Hat cover, the upright receiver blue at the front and black at the back, red range sensors, gold servo horns and splines, black perfboards with gold pads (Vive) and copper pads with white wires (beacon), and connector, USB-C, button and LED details on the camera board. Added geometry is surface detail only; the CAD parts are unchanged.",
+    "glbSha256": "559ec6966bfbf27a99a0974a178c67b95f5bf18084341a5687f7a5a0f80091ad",
+    "poster": "assembly.jpg rendered from the browser viewer after the colour pass"
   }
 }

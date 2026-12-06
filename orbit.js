@@ -21,6 +21,66 @@
   let gl, program, scene, pending, pickTarget, sequence = 0;
   let chosen = "vehicle", mounted = null, request;
   let yaw, pitch, zoom, panX = 0, panY = 0, panMode = false;
+  let jawAngle = 0;
+  // The two jaws share one CAD node. Each half turns about its MG90D shaft (metres, vehicle frame).
+  const jawPivots = {left:[-0.034,-0.099], right:[0.049,-0.099]}, jawSplitX = 0.0075;
+  function jawMatrix(base, pivot, angle) {
+    const c=Math.cos(angle), s=Math.sin(angle), px=pivot[0], pz=pivot[1];
+    // Rotation about the vertical axis through (px, pz), applied after the node's own transform.
+    const r=[c,0,-s,0, 0,1,0,0, s,0,c,0, px-c*px-s*pz,0,pz+s*px-c*pz,1];
+    const out=new Array(16);
+    for(let col=0;col<4;col++) for(let row=0;row<4;row++) {
+      let v=0; for(let k=0;k<4;k++) v+=r[k*4+row]*base[col*4+k]; out[col*4+row]=v;
+    }
+    return out;
+  }
+  document.addEventListener("r6-jaws", event => { jawAngle = Number(event.detail) || 0; schedule(); });
+  // The gripper body, jaws, jaw servos and camera tip together about the MG996R shaft: a sideways axis
+  // 83 mm ahead of the wheel centre and 58.5 mm above the floor (CAD frame: y up, forward is -z).
+  let tiltAngle = 0;
+  const tiltPivot = [-0.0165, -0.083], tiltParts = /^(Gripper_body|Jaws-1@|MG90D-|MG90D_horn|Camera-1@|996R_Hron)/;
+  function tiltMatrix(base, shift, angle) {
+    const c=Math.cos(angle), s=Math.sin(angle), py=tiltPivot[0]+shift[1], pz=tiltPivot[1]+shift[2];
+    // Rotation about the sideways axis through (py, pz); a positive angle lifts the jaws.
+    const r=[1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,py-c*py+s*pz,pz-s*py-c*pz,1];
+    const out=new Array(16);
+    for(let col=0;col<4;col++) for(let row=0;row<4;row++) {
+      let v=0; for(let k=0;k<4;k++) v+=r[k*4+row]*base[col*4+k]; out[col*4+row]=v;
+    }
+    return out;
+  }
+  document.addEventListener("r6-tilt", event => { tiltAngle = Number(event.detail) || 0; schedule(); });
+  // Overview explode: pull each top-level subassembly away from the middle, and its parts a little apart.
+  // The fabrication page has its own explorer that does this together with part selection.
+  let explodeAmount = 0, exploded = null;
+  document.addEventListener("r6-explode", event => {
+    explodeAmount = Math.max(0, Math.min(1, Number(event.detail) || 0)); exploded = null; schedule();
+  });
+  function explodedView() {
+    if (explorer || !scene || !explodeAmount || mounted !== "vehicle") return null;
+    if (exploded && exploded.source === scene) return exploded;
+    const box = () => ({low:[Infinity,Infinity,Infinity], high:[-Infinity,-Infinity,-Infinity]});
+    const extend = (b, node, d=[0,0,0]) => { for (let a=0;a<3;a++) { b.low[a]=Math.min(b.low[a],node.low[a]+d[a]); b.high[a]=Math.max(b.high[a],node.high[a]+d[a]); } };
+    const mid = b => b.low.map((v,a)=>(v+b.high[a])/2);
+    const clusters = new Map(), whole = box(), drawing = box();
+    for (const node of scene.nodes) {
+      const key = node.name.split("/")[0];
+      if (!clusters.has(key)) clusters.set(key, box());
+      extend(clusters.get(key), node); extend(whole, node);
+    }
+    const origin = mid(whole), amount = explodeAmount;
+    const nodes = scene.nodes.map(node => {
+      const root = mid(clusters.get(node.name.split("/")[0])), local = mid(node);
+      const board = node.name.startsWith("YD-ESP32-S3-");
+      const delta = root.map((c,a)=>amount*((c-origin[a])*(a===1?1.45:.98)+(board?0:(local[a]-c)*.56)));
+      const matrix = node.matrix.slice();
+      for (let a=0;a<3;a++) matrix[12+a] += delta[a];
+      extend(drawing, node, delta);
+      return {...node, matrix};
+    });
+    exploded = {source:scene, nodes, center:mid(drawing), span:Math.hypot(...drawing.high.map((v,a)=>v-drawing.low[a]))};
+    return exploded;
+  }
   const uniforms = {};
   const vertex = `#version 300 es
   precision highp float;
@@ -133,6 +193,41 @@
             bounds:doc.accessors[prim.attributes.POSITION]};
         }));
       }
+      function readAccessor(id) {
+        const acc=doc.accessors[id], view=doc.bufferViews[acc.bufferView];
+        const start=bin.byteOffset+(view.byteOffset||0)+(acc.byteOffset||0), width=acc.type==="VEC3"?3:1;
+        const Kind=acc.componentType===gl.FLOAT?Float32Array:acc.componentType===gl.UNSIGNED_INT?Uint32Array:Uint16Array;
+        if(view.byteStride && view.byteStride!==width*Kind.BYTES_PER_ELEMENT) throw Error("Unsupported interleaved CAD data.");
+        return new Kind(bin.buffer.slice(start,start+acc.count*width*Kind.BYTES_PER_ELEMENT));
+      }
+      function splitJaws(node,matrix) {
+        const halves={left:[],right:[]};
+        for(const prim of doc.meshes[node.mesh].primitives) {
+          const pos=readAccessor(prim.attributes.POSITION), idx=readAccessor(prim.indices);
+          const lists={left:[],right:[]};
+          for(let t=0;t<idx.length;t+=3) {
+            let x=0;
+            for(let k=0;k<3;k++) { const v=idx[t+k]*3; x+=matrix[0]*pos[v]+matrix[4]*pos[v+1]+matrix[8]*pos[v+2]+matrix[12]; }
+            lists[x/3<jawSplitX?"left":"right"].push(idx[t],idx[t+1],idx[t+2]);
+          }
+          const material=prim.material===undefined?defaultMaterial:materials[prim.material];
+          for(const side of ["left","right"]) {
+            if(!lists[side].length) continue;
+            const vao=gl.createVertexArray();vaos.push(vao);gl.bindVertexArray(vao);
+            for(const [slot,name] of ["POSITION","NORMAL"].entries()) {
+              const acc=doc.accessors[prim.attributes[name]],view=doc.bufferViews[acc.bufferView];
+              gl.bindBuffer(gl.ARRAY_BUFFER,buffers[acc.bufferView]);gl.enableVertexAttribArray(slot);
+              gl.vertexAttribPointer(slot,3,gl.FLOAT,false,view.byteStride||0,acc.byteOffset||0);
+            }
+            const element=gl.createBuffer();buffers.push(element);
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,element);
+            gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(lists[side]),gl.STATIC_DRAW);
+            halves[side].push({vao,material,count:lists[side].length,type:gl.UNSIGNED_INT,offset:0});
+          }
+        }
+        gl.bindVertexArray(null);
+        return {left:halves.left,right:halves.right,base:[matrix[12],matrix[13],matrix[14]]};
+      }
       const nodes=doc.scenes[doc.scene||0].nodes.map(i=>{
         const node=doc.nodes[i];
         if(node.children || node.translation || node.rotation || node.scale)
@@ -150,7 +245,10 @@
               });
             }
         }
-        return {id:i,name:node.name,matrix,primitives,low,high};
+        const result={id:i,name:node.name,matrix,primitives,low,high};
+        if(/^Jaws-1@/.test(node.name)) result.jaw=splitJaws(node,matrix);
+        if(tiltParts.test(node.name)) result.tiltBase=[matrix[12],matrix[13],matrix[14]];
+        return result;
       });
       const center=min.map((v,k)=>(v+max[k])/2), span=Math.hypot(...max.map((v,k)=>v-min[k]));
       if(!Number.isFinite(span)||span<=0) throw Error("Empty model bounds.");
@@ -197,9 +295,9 @@
     }
     gl.viewport(0,0,width,height);
     if(picking) {gl.disable(gl.DITHER);gl.clearColor(0,0,0,1);}
-    else {gl.enable(gl.DITHER);gl.clearColor(.875,.907,.882,1);}
+    else {gl.enable(gl.DITHER);if(document.documentElement.getAttribute('data-theme')==='dark') gl.clearColor(.235,.255,.29,1); else gl.clearColor(.875,.882,.91,1);}
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    const view=explorer?.view()||scene;
+    const view=explorer?.view()||explodedView()||scene;
     const sin=Math.sin(yaw),cos=Math.cos(yaw),up=Math.sin(pitch),flat=Math.cos(pitch);
     const aspect=width/height, extent=view.span*.49/zoom;
     gl.useProgram(program);gl.uniform3fv(uniforms.center,view.center);
@@ -221,8 +319,19 @@
         const id=node.id+1, low=id & 255, high=id >> 8;
         gl.uniform3f(uniforms.pickColor,low/255,high/255,(low ^ high ^ 97)/255);
       }
-      gl.uniformMatrix4fv(uniforms.model,false,node.matrix);
-      for(const part of node.primitives) {
+      const jawParts=node.jaw && jawAngle ? [["left",jawAngle],["right",-jawAngle]] : null;
+      const passes=jawParts ? jawParts.map(([side,angle])=>{
+        const shift=[0,1,2].map(k=>node.matrix[12+k]-node.jaw.base[k]);
+        const pivot=[jawPivots[side][0]+shift[0],jawPivots[side][1]+shift[2]];
+        return {matrix:jawMatrix(node.matrix,pivot,angle),parts:node.jaw[side]};
+      }) : [{matrix:node.matrix,parts:node.primitives}];
+      if(node.tiltBase && tiltAngle) {
+        const shift=[0,1,2].map(k=>node.matrix[12+k]-node.tiltBase[k]);
+        for(const pass of passes) pass.matrix=tiltMatrix(pass.matrix,shift,tiltAngle);
+      }
+      for(const pass of passes) {
+      gl.uniformMatrix4fv(uniforms.model,false,pass.matrix);
+      for(const part of pass.parts) {
         if (part.material!==activeMaterial) {
           activeMaterial=part.material;
           const [r,g,b]=activeMaterial.baseColorFactor||[1,1,1];
@@ -233,10 +342,12 @@
         gl.bindVertexArray(part.vao);
         gl.drawElements(gl.TRIANGLES,part.count,part.type,part.offset);
       }
+      }
     }
     gl.bindVertexArray(null);
   }
   function schedule() {if(!pending) pending=requestAnimationFrame(()=>{pending=null;draw();});}
+  document.addEventListener('affordarium-theme',()=>schedule());
   function reset() { yaw=2.36; pitch=.44; zoom=1.22; panX=0; panY=0; schedule(); }
   function orbit(dx,dy) {
     yaw+=dx;
@@ -401,7 +512,7 @@
   });
   canvas.addEventListener("webglcontextrestored",openModel);
   const initial=new URLSearchParams(location.search).get("model");
-  if (initial && Object.hasOwn(urls,initial)) chosen=initial;
+  if (initial && Object.hasOwn(urls,initial) && (explorer || options.length > 1)) chosen=initial;
   describe(chosen);
   if(explorer && (!location.hash || location.hash==="#assembly" || initial || new URLSearchParams(location.search).has("part"))) {
     openModel();

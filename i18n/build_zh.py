@@ -17,7 +17,7 @@ import hashlib, json, os, re, sys
 from bs4 import BeautifulSoup, NavigableString, Comment, Doctype
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["index", "robot", "simulation", "development", "docs", "fabrication", "electronics", "vision", "field", "library"]
+PAGES = ["index", "robot", "simulation", "development", "docs", "fabrication", "electronics", "vision", "field", "library", "real-car"]
 SKIP = {"script", "style", "svg", "code", "pre", "kbd", "samp", "math", "template", "textarea"}
 INLINE = {"a", "span", "strong", "em", "b", "i", "code", "time", "abbr", "small", "sup", "sub", "br", "kbd", "mark",
           "q", "s", "u", "img", "wbr", "var", "cite", "dfn", "bdi", "data", "label", "output", "samp"}
@@ -109,6 +109,12 @@ def build(name, table, missing):
                 a["aria-current"] = "true"
             elif a.has_attr("aria-current"):
                 del a["aria-current"]
+    # Run-time text from page scripts: translated in the browser by i18n/live.zh.js (built by i18n/build_live.py).
+    live = os.path.join(ROOT, "i18n", "live.zh.js")
+    if os.path.exists(live) and soup.body is not None:
+        tag = soup.new_tag("script", src="i18n/live.zh.js?v=" + hashlib.sha256(open(live, "rb").read()).hexdigest()[:12])
+        tag["defer"] = ""
+        soup.body.append(tag)
     out = str(soup)
     out = page_links(out, True)
     dest = os.path.join(ROOT, name + ".zh.html")

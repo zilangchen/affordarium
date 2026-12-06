@@ -3,51 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f6f0">
+  <meta name="theme-color" content="#f0f2f6">
   <meta name="description" content="Affordarium’s build journal follows a wheel-clearance problem, I²C timing, two-board startup and the wiring behind the R6 field robot.">
   <title>Build Journal · Affordarium</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="development.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="development.zh.html">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=72d7d4833965">
-  <link rel="stylesheet" href="home.css?v=1be6276a9726">
-  <link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><link rel="stylesheet" href="development.css?v=6daa1f0021dc">
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml">
+  <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+  <link rel="stylesheet" href="styles.css?v=f722190a85cd">
+  <link rel="stylesheet" href="home.css?v=8b192c233f97">
+  <link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><link rel="stylesheet" href="development.css?v=68e738768b4e">
   <script defer src="data/field-atlas.js?v=f3c891bab72d"></script>
   <script defer src="vision/gallery-data.js?v=f3aa4bb1ae05"></script>
-  <script defer src="development.js?v=02a54720a6ee"></script>
-  <link rel="stylesheet" href="site.css?v=d713a20231e8">
+  <script defer src="page-rail.js?v=0266c5fe1bcc"></script>
+  <script defer src="development.js?v=22fdebf4826d"></script>
+  <link rel="stylesheet" href="site.css?v=306e5a4fbf0a">
+  <link rel="stylesheet" href="theme/dark.css?v=b1576af44e06">
 </head>
 <body class="development">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="sitebar project-nav"><div class="wrap bar-inner">
-  <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
+  <div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory, University of Pennsylvania"></a></div></div>
+<header class="sitebar project-nav"><div class="wrap bar-inner">
+  <a class="brand" href="index.html" aria-label="Affordarium project home"><img class="r6-mark" src="brand/r6-mark.svg" width="31" height="25" alt="">Affordarium</a>
+  <span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory, University of Pennsylvania"></a></span>
   <nav class="main-links" aria-label="Project navigation">
-    <a href="index.html">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation</a><a href="development.html" aria-current="page">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+    <a href="index.html">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation</a><a href="real-car.html">Real car</a><a href="development.html" aria-current="page">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
   <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="development.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="development.zh.html">中文</a></div>
   <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation results</a><a href="development.html" aria-current="page">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+    <a href="index.html">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation results</a><a href="real-car.html">Real car</a><a href="development.html" aria-current="page">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
-<script defer src="navigation.js?v=8d66beecbbd9"></script>
+<script defer src="navigation.js?v=6d0dbeb39f45"></script>
 
 
-  <main id="main">
-    <header id="build-journal" class="wrap page-head">
+<div class="rail-layout">
+  <aside class="rail-nav" aria-label="Build journal sections"><div class="rail-label">In the journal</div><nav id="chapter-rail"><a href="#first-field-autonomy">First field autonomy</a><a href="#nav-rewrite">One task at a time</a><a href="#corner-pail">The pail in the corner</a><a href="#logs-vs-sim">Logs against the simulator</a><a href="#gripper-stow">Folding the gripper away</a><a href="#wheel-clearance">Wheel clearance</a><a href="#i2c-timing">I²C timing</a><a href="#board-startup">Board startup</a><a href="#wheel-wiring">Wheel wiring</a><a href="#camera-handedness">Which way is left?</a><a href="#drive-timeout">After the jaws closed</a><a href="#timeline">Engineering timeline</a></nav></aside>
+  <div class="rail-mobile"><details><summary>In the journal</summary><nav aria-label="Journal chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
+  <main id="main" class="rail-main">
+    <header id="build-journal" class="page-head">
       <p class="page-kicker">November–December 2026</p><h1>Build journal</h1>
       <p class="page-lead">On 4 December the car ran its first tasks on its own on the real field. These are the problems we hit on the way, newest first.</p>
     </header>
-    <div class="wrap journal-layout">
-      <aside class="journal-side"><div class="rail-label">In the journal</div><nav aria-label="Build journal sections" id="chapter-rail">
-        <a href="#first-field-autonomy" aria-current="location">First field autonomy</a>
-        <a href="#nav-rewrite">One task at a time</a><a href="#corner-pail">The pail in the corner</a><a href="#logs-vs-sim">Logs against the simulator</a><a href="#gripper-stow">Folding the gripper away</a>
-        <a href="#wheel-clearance">Wheel clearance</a>
-        <a href="#i2c-timing">I²C timing</a>
-        <a href="#board-startup">Board startup</a>
-        <a href="#wheel-wiring">Wheel wiring</a><a href="#camera-handedness">Which way is left?</a><a href="#drive-timeout">After the jaws closed</a>
-        <a href="#timeline">Engineering timeline</a>
-      </nav></aside>
+    <div class="journal-layout">
+      
       <div class="journal-pages">
         <article class="lead-story" id="first-field-autonomy" aria-labelledby="field-story-title">
           <p class="date-line">4–5 December · First autonomous runs on the field</p>
@@ -66,7 +66,7 @@
               <tbody><tr><th scope="row">Wall lap</th><td>4</td><td>1</td></tr><tr><th scope="row">Read the beacon</th><td>4</td><td>3</td></tr><tr><th scope="row">High basket</th><td>3</td><td>2</td></tr><tr><th scope="row">Low basket</th><td>1</td><td>0</td></tr><tr><th scope="row">Three cubes</th><td>1</td><td>0</td></tr></tbody>
             </table>
             <p>“Finished” means the controller ended the task normally. The logs do not record whether a cube landed in a basket. The wheel contact comes from the team’s inspection, not from a measurement.</p>
-            <div class="entry-links"><a href="simulation.html#on-car">Real-car logs and the low-basket path</a><a href="simulation.html#tasks">The seven tasks in simulation</a><a href="docs.html#december-build">Run the frozen build</a></div>
+            <div class="entry-links"><a href="real-car.html">Real-car logs and the low-basket path</a><a href="simulation.html#tasks">The seven tasks in simulation</a><a href="docs.html#december-build">Run the frozen build</a></div>
           </figure>
         </article>
         <details class="journal-story" id="nav-rewrite">
@@ -86,7 +86,7 @@
           <summary><span>5 December · Real logs against the simulator</span><strong>The rear side ranges were reading the floor.</strong></summary>
           <div class="detail-copy"><p>The low-basket run from 4 December was the first with a complete per-tick log. In free driving, distance from the wheels agreed with Vive within 0.8%. Vive gave a pose on 66% of ticks and dropped out for 12 s at the end wall. The two rear side sensors read 170–250 mm with no wall nearby: they were seeing the floor.</p>
           <p>We added both effects to the simulator as options. With floor echoes on, the build then on the car finished the wall lap from 3 of 8 starts, down from 8 of 8. That moved the next day’s work to filtering floor echoes. These numbers come from one run and are fits, not specifications.</p>
-          <div class="entry-links"><a href="simulation-results/on-car/2026-12-04/low-goal-track.json" download>20 Hz track from that run</a><a href="simulation.html#on-car">The path the car thought it drove</a></div></div>
+          <div class="entry-links"><a href="simulation-results/on-car/2026-12-04/low-goal-track.json" download>20 Hz track from that run</a><a href="real-car.html">The path the car thought it drove</a></div></div>
         </details>
         <details class="journal-story" id="gripper-stow">
           <summary><span>5 December · Gripper travel pose</span><strong>Open jaws caught on everything.</strong></summary>
@@ -328,7 +328,7 @@
             <p>The first evening of autonomous runs gave us complete per-tick logs: wheel speeds, the six ranges, Vive and the car’s own position estimate. The low-basket run is the clearest one. Carrying its cube, the car reached the east end wall in about 11 s, close to the 13.6 s the simulation takes, and then kept adjusting at the wall until it was stopped by hand.</p>
             <h3>Compare the logs with the simulator</h3><p>The simulator did not lose Vive at the end wall, and its rear side sensors never saw the floor. Both effects are now optional models in the simulator, and the stress layouts use the floor-echo model. The frozen build <code>7e4e12b2</code> carries the fixes that came out of these runs.</p>
             <p class="check"><strong>Next field record</strong> Run each of the seven tasks on the frozen build, export every run with <strong>导出本趟</strong>, and film the basket so a drop can be checked against the log.</p>
-            <div class="entry-links"><a href="simulation.html#on-car">Real-car results</a><a href="simulation.html#tasks">Seven tasks in simulation</a><a href="docs.html#december-build">Frozen build guide</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7e4e12b2c2d090a162da2e45b6cb9069ce986734/docs/guides/r6-pilot-tasks.md">Task rules · team source</a></div>
+            <div class="entry-links"><a href="real-car.html">Real-car results</a><a href="simulation.html#tasks">Seven tasks in simulation</a><a href="docs.html#december-build">Frozen build guide</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7e4e12b2c2d090a162da2e45b6cb9069ce986734/docs/guides/r6-pilot-tasks.md">Task rules · team source</a></div>
           </div>
           <figure class="exhibit">
             <img src="simulation-results/on-car/2026-12-04/low-goal-path.svg" width="964" height="405" alt="Top-down field with the car's own estimated path from the west end to the east end wall, solid where it had a pose and dashed where it had none." loading="lazy">
@@ -339,6 +339,7 @@
       <div class="entry-pager" id="entry-pager" hidden><button type="button" id="earlier">← Earlier stage</button><output id="chapter-position" aria-live="polite"></output><button type="button" id="later">Later stage →</button></div>
     </div>
   </main>
+</div>
   <footer class="home-footer"><div class="wrap"><a href="index.html">← Project overview</a><span>R6 · University of Pennsylvania</span><a class="school-footer" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a></div></footer>
 </body>
 </html>

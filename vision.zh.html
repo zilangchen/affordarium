@@ -3,38 +3,42 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
+<script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="透过机器人的夹爪相机看场地。查看真实的场地图像，对比检测框，跟着一个像素变成场上的位置。" name="description"/>
-<meta content="#edf2ee" name="theme-color"/>
+<meta content="#edeef2" name="theme-color"/>
 <title>机器视觉 · Affordarium</title>
 <link data-lang="en" href="vision.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="vision.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="data:," rel="icon"/>
-<link href="styles.css?v=72d7d4833965" rel="stylesheet"/>
-<link href="home.css?v=1be6276a9726" rel="stylesheet"/>
-<link href="vision.css?v=979728303c0c" rel="stylesheet"/>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="styles.css?v=f722190a85cd" rel="stylesheet"/>
+<link href="home.css?v=8b192c233f97" rel="stylesheet"/>
+<link href="vision.css?v=ea762bccaa3d" rel="stylesheet"/>
 <script defer="" src="vision/field-data.js?v=826d04f6020b"></script>
 <script defer="" src="vision-method/study-data.js?v=f427f2209b0c"></script>
 <script defer="" src="vision.js?v=1d5773048f42"></script>
-<link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=d713a20231e8" rel="stylesheet"/>
+<link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
+<link href="site.css?v=306e5a4fbf0a" rel="stylesheet"/>
+<link href="theme/dark.css?v=b1576af44e06" rel="stylesheet"/>
 </head>
 <body class="vision-page rail-fixed has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
+<div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></div></div>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
-<a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><span aria-hidden="true" class="wheel-mark"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
+<a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><img alt="" class="r6-mark" height="25" src="brand/r6-mark.svg" width="31"/>Affordarium</a>
+<span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span>
 <nav aria-label="项目导航" class="main-links">
-<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="real-car.zh.html">实车运行</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
 </nav>
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="vision.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="vision.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
 <div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="real-car.zh.html">实车运行</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
-<script defer="" src="navigation.js?v=8d66beecbbd9"></script>
-<nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a aria-current="page" href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a></div></nav>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#models">识别模型版本</a><a href="#explorer">相机视角</a><a href="#records">照片和数据</a><a href="#espdet">早期阶段</a></nav></aside>
+<script defer="" src="navigation.js?v=6d0dbeb39f45"></script>
+<nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a aria-current="page" href="vision.zh.html">机器视觉</a><a href="field.zh.html">导航系统</a></div></nav>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#models">识别模型版本</a><a href="#lift-check">抬爪验夹照片</a><a href="#explorer">相机视角</a><a href="#records">照片和数据</a><a href="#espdet">早期阶段</a></nav></aside>
 <div class="rail-mobile"><details><summary>识别模型版本</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
 <header class="container page-head" id="top">
@@ -51,6 +55,7 @@
 <li><p class="model-when">12 月 2 日</p><h3>SeanV2</h3><p>用 160 张实拍重新训练，这次加入了倾斜和被挡住一部分的方块。</p><p class="model-result">新照片对了 <strong>33/33</strong>（上一版 29 张）。倾斜方块 12/12。</p></li>
 <li class="model-now"><p class="model-when">12 月 4 日 · 现在车上</p><h3>Sophie V3</h3><p>一个网络干两件事：在地上找方块，以及抬起后确认方块真的在爪子里。它会被告知夹爪当前的姿势，所以知道自己看的是哪种画面。</p><p class="model-result">抬起后在 <strong>10/10</strong> 张照片里看到爪中的方块，SeanV2 只看到 1 张。</p></li>
 </ol>
+<div class="model-row">
 <div class="model-compare">
 <h3>SeanV2 和 Sophie V3 在同样 52 张实拍上的对比</h3>
 <table><thead><tr><th scope="col">测试</th><th scope="col">SeanV2</th><th scope="col">Sophie V3</th></tr></thead><tbody>
@@ -60,6 +65,11 @@
 <tr><th scope="row">距离和尺量相差 5 厘米以内</th><td>5 / 6</td><td><strong>6 / 6</strong></td></tr>
 </tbody></table>
 <p class="table-note">带来的变化：小车现在每次抬起都会用摄像头确认，再开去篮子，不会再拿着空爪子跑过整个场地。</p>
+</div>
+<figure class="team-frame" id="team-frame">
+<img alt="我们三个在实验室里笑着看向夹爪相机，其中一人捧着笔记本电脑。" height="240" loading="lazy" src="media/vision/lift-check/team.png?v=3da035bef2a1" width="240"/>
+<figcaption><strong>抬爪数据集的最后一张。</strong>我们三个人，由夹爪相机自己在 12 月 3 日拍下。模型学过的每一张照片都来自这台相机。</figcaption>
+</figure>
 </div>
 <details class="more"><summary>更多细节</summary>
 <p>这 52 张是夹爪摄像头以前的实拍，在电脑上用和板子相同的整数模型和通信代码重放。板上运行速度和实地夹取成功率在车上另外测。</p>
@@ -72,6 +82,25 @@
 <p>Sophie V3 是相机板（ESP32-S3）上一个 502 kB 的 INT8 文件。主控板每次请求都附上夹爪姿势：地面找块或抬起确认。框和人工框重叠至少 70% 才算框得准。尺量照片上的相对距离误差，Sophie V3 是 3.9%，SeanV2 是 6.0%。SeanV2 也叫 Pico B2。双类姿势模型是两者之间的过渡版本。</p>
 <p>更早的几步：形状模板把颜色规则提高到测试照片 13/15。11 月 28 日第一版 ESPDet-Pico 是 14/15，11 月 30 日那版是 15/15。下面几节详细讲 ESPDet-Pico 这一阶段。</p>
 </details>
+</section>
+<section aria-labelledby="lift-title" class="container vision-section" id="lift-check">
+<div class="page-kicker">我们自己的数据</div>
+<div class="section-heading"><h2 id="lift-title">抬爪验夹照片</h2><p>每次抬起夹爪后，相机从两指之间朝上看。夹住方块时，方块占满画面下方；夹空时只能看到天花板。我们 12 月 3 日在场地上 17 个位置拍了 80 张，每张都按实际结果标注。</p></div>
+<div class="lift-grid">
+<div class="lift-row"><h3>夹着方块 <span>40 张</span></h3><ul>
+<li><img alt="抬起的夹爪夹着方块：白色方块占满画面下方，上面是天花板灯。" height="240" loading="lazy" src="media/vision/lift-check/held-1.jpg" width="240"/></li>
+<li><img alt="另一处夹住的方块，从抬起的夹爪相机看，上方是天花板灯。" height="240" loading="lazy" src="media/vision/lift-check/held-2.jpg" width="240"/></li>
+<li><img alt="第三处夹住的方块，上方是天花板风管。" height="240" loading="lazy" src="media/vision/lift-check/held-3.jpg" width="240"/></li>
+<li><img alt="第四处夹住的方块。" height="240" loading="lazy" src="media/vision/lift-check/held-4.jpg" width="240"/></li>
+</ul></div>
+<div class="lift-row"><h3>夹空 <span>40 张</span></h3><ul>
+<li><img alt="抬起的空夹爪：画面里只有天花板和一盏灯。" height="240" loading="lazy" src="media/vision/lift-check/empty-1.jpg" width="240"/></li>
+<li><img alt="另一处的空夹爪：天花板管道和灯。" height="240" loading="lazy" src="media/vision/lift-check/empty-2.jpg" width="240"/></li>
+<li><img alt="空夹爪：天花板横梁、灯和一个吊着的线盘。" height="240" loading="lazy" src="media/vision/lift-check/empty-3.jpg" width="240"/></li>
+<li><img alt="空夹爪：天花板、风管和一根管子。" height="240" loading="lazy" src="media/vision/lift-check/empty-4.jpg" width="240"/></li>
+</ul></div>
+</div>
+<p class="lift-note">这 80 张和 245 张地面照片，就是我们用夹爪相机采集的全部 325 张。Sophie V3 用了其中 323 张训练；在没参与训练的照片上，抬起后 10 次夹住都认出了方块，8 次夹空一次也没误判成夹住。<a href="https://github.com/zilangchen/MEAM5100-final/tree/bbd4679149dc9ff99e8a250bc6275c1ddb4ba625/docs/evidence/camera/field-corpus-325">照片和标注在团队仓库里</a></p>
 </section>
 <section aria-labelledby="explorer-title" class="vision-bench" id="explorer">
 <div class="container bench-grid">
@@ -168,5 +197,5 @@
 </div>
 </main>
 <footer><div class="container footer-inner"><p>Zilang Chen、Xi Chen 和 Hengrun Zhao</p><a href="index.zh.html">Affordarium 项目首页</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer>
-</body>
+<script defer="" src="i18n/live.zh.js?v=dec61040bcb4"></script></body>
 </html>

@@ -1,37 +1,25 @@
 WEBVTT
 
-00:00:00.090 --> 00:00:04.675
-We built Affordarium to explore how a low-cost robot can find and lift a cube.
+00:00:00.500 --> 00:00:06.708
+This is R6, a low-cost robot car that finds cubes, picks them up, and scores them in a basket.
 
-00:00:06.090 --> 00:00:10.926
-Four mecanum wheels carry three black acrylic decks. The camera rides on the gripper.
+00:00:08.500 --> 00:00:13.172
+Six range sensors let it follow the walls and steer around the pails on its own.
 
-00:00:12.090 --> 00:00:15.361
-How does it move sideways? The diagonal wheels turn together.
+00:00:15.600 --> 00:00:18.336
+We trained a small detector on our own photos.
 
-00:00:16.590 --> 00:00:20.288
-These are the encoder readings from one real, manually driven run.
+00:00:18.336 --> 00:00:22.320
+It runs on the camera board and tells the car where each cube sits.
 
-00:00:21.090 --> 00:00:22.979
-How accurately can it locate itself?
+00:00:25.500 --> 00:00:30.236
+Boards we soldered ourselves read the Vive lighthouses and the infrared beacon.
 
-00:00:24.090 --> 00:00:27.906
-Across six held-out poses, the largest error was just under five centimeters.
+00:00:32.600 --> 00:00:35.900
+We rebuilt the field in simulation from real sensor readings,
 
-00:00:28.090 --> 00:00:31.073
-What does the camera see? A white cube beside a beacon.
+00:00:35.900 --> 00:00:39.789
+and ran every build hundreds of times before it went on the car.
 
-00:00:32.090 --> 00:00:34.993
-In six such frames, the original rule missed the cube.
-
-00:00:36.090 --> 00:00:40.904
-Can the robot lift what it sees? In simulation, a small vision model guides the approach.
-
-00:00:42.090 --> 00:00:45.118
-The jaws start closing just over ten seconds into the run.
-
-00:00:47.590 --> 00:00:51.320
-After settling, the cube clears the floor by twenty-three millimeters.
-
-00:00:52.390 --> 00:00:58.687
-Our next field check pairs a clear view of the cube in the jaws with the camera and sensor readings from that same run.
+00:00:48.500 --> 00:00:53.791
+On December sixth, the second build carried a cube up the ramp and dropped it into the high basket.

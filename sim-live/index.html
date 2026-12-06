@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>R6 Live Sim</title>
+<link rel="stylesheet" href="live.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.min.js",
+ "three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js",
+ "three/addons/environments/RoomEnvironment.js":"./vendor/RoomEnvironment.js"}}
+</script>
+</head>
+<body>
+<main id="view">
+  <div id="loading"><div class="spin"></div><div id="loadmsg">Loading…</div></div>
+
+  <header id="top">
+    <span class="brand"><b>R6</b> <span data-t="title">Live field sim</span></span>
+    <span class="seg" id="camsel">
+      <button data-cam="follow" class="on" data-t="follow">Follow</button><button data-cam="orbit" data-t="free">Free</button><button data-cam="top" data-t="top">Top</button>
+    </span>
+    <button id="resetBtn" class="ghost" data-t="reset">Reset</button>
+    <button id="helpBtn" class="ghost" aria-label="help">?</button>
+  </header>
+
+  <aside id="side">
+    <section class="card" id="camcard">
+      <h3><span class="dot live"></span><span data-t="gripcam">Gripper camera</span></h3>
+      <div class="camwrap"><canvas id="gripcam" width="480" height="480"></canvas><div class="wb" title="white balance of the car camera"></div><canvas id="gripov" width="480" height="480"></canvas></div>
+      <div class="caption" id="camcap"></div>
+    </section>
+    <section class="card" id="tofcard">
+      <h3 data-t="tof">ToF range sensors</h3>
+      <div id="tofbars"></div>
+    </section>
+    <section class="card" id="mapcard">
+      <h3 data-t="map">Field map</h3>
+      <canvas id="minimap" width="720" height="300"></canvas>
+      <div class="stats" id="stats"></div>
+    </section>
+  </aside>
+
+  <footer id="controls">
+    <div id="stick" aria-label="drive joystick"><div id="knob"></div></div>
+    <div id="pad">
+      <div class="row">
+        <button class="hold" id="turnL" data-t="turnL">⟲ Turn</button><button class="hold" id="turnR" data-t="turnR">Turn ⟳</button>
+      </div>
+      <div class="row">
+        <button data-pose="travel" data-t="look">Look</button><button data-pose="pick" data-t="pick">Lower</button><button data-pose="carry" data-t="carry">Lift</button><button data-pose="stow" data-t="stow">Stow</button>
+      </div>
+      <div class="row">
+        <button data-jaw="open" data-t="open">Open jaws</button><button data-jaw="close" data-t="close">Close jaws</button>
+      </div>
+      <label class="speed"><span data-t="speed">Speed</span> <input id="speed" type="range" min="25" max="80" step="5" value="50"> <b id="speedv">50%</b></label>
+    </div>
+  </footer>
+
+  <div id="help" hidden>
+    <h4 data-t="howto">How to drive</h4>
+    <p class="keys"><kbd>W</kbd><kbd>S</kbd> <span data-t="k1">forward / back</span> · <kbd>A</kbd><kbd>D</kbd> <span data-t="k2">sideways</span> · <kbd>Q</kbd><kbd>E</kbd> <span data-t="k3">turn</span> · <kbd>Shift</kbd> <span data-t="k4">80 %</span></p>
+    <p class="keys"><kbd>1</kbd> <span data-t="look">Look</span> · <kbd>2</kbd> <span data-t="pick">Lower</span> · <kbd>3</kbd> <span data-t="carry">Lift</span> · <kbd>4</kbd> <span data-t="stow">Stow</span> · <kbd>J</kbd> <span data-t="open">Open jaws</span> · <kbd>K</kbd> <span data-t="close">Close jaws</span> · <kbd>R</kbd> <span data-t="reset">Reset</span></p>
+    <p data-t="about">Everything runs in your browser: MuJoCo physics with the same field, car, wheel and motor model we used for thousands of simulated runs. Try lowering the gripper in front of a cube, closing the jaws and lifting it.</p>
+    <button id="helpClose" data-t="ok">Got it</button>
+  </div>
+</main>
+<script type="module" src="live.js"></script>
+</body>
+</html>

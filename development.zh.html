@@ -4,49 +4,48 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#f6f6f0" name="theme-color"/>
+<meta content="#f0f2f6" name="theme-color"/>
 <meta content="Affordarium 的开发日志：首次实车自主运行、冻结的上车固件、轮子间隙问题、I²C 时序、双板启动，以及 R6 场地机器人背后的接线。" name="description"/>
 <title>开发日志 · Affordarium</title>
 <link data-lang="en" href="development.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="development.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="data:," rel="icon"/>
-<link href="styles.css?v=72d7d4833965" rel="stylesheet"/>
-<link href="home.css?v=1be6276a9726" rel="stylesheet"/>
-<link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><link href="development.css?v=6daa1f0021dc" rel="stylesheet"/>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/>
+<script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<link href="styles.css?v=f722190a85cd" rel="stylesheet"/>
+<link href="home.css?v=8b192c233f97" rel="stylesheet"/>
+<link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><link href="development.css?v=68e738768b4e" rel="stylesheet"/>
 <script defer="" src="data/field-atlas.js?v=f3c891bab72d"></script>
 <script defer="" src="vision/gallery-data.js?v=f3aa4bb1ae05"></script>
-<script defer="" src="development.js?v=02a54720a6ee"></script>
-<link href="site.css?v=d713a20231e8" rel="stylesheet"/>
+<script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
+<script defer="" src="development.js?v=22fdebf4826d"></script>
+<link href="site.css?v=306e5a4fbf0a" rel="stylesheet"/>
+<link href="theme/dark.css?v=b1576af44e06" rel="stylesheet"/>
 </head>
 <body class="development">
 <a class="skip-link" href="#main">跳到正文</a>
+<div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></div></div>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
-<a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><span aria-hidden="true" class="wheel-mark"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
+<a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><img alt="" class="r6-mark" height="25" src="brand/r6-mark.svg" width="31"/>Affordarium</a>
+<span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span>
 <nav aria-label="项目导航" class="main-links">
-<a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a aria-current="page" href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
+<a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="real-car.zh.html">实车运行</a><a aria-current="page" href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
 </nav>
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="development.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="development.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
 <div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a aria-current="page" href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="real-car.zh.html">实车运行</a><a aria-current="page" href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
-<script defer="" src="navigation.js?v=8d66beecbbd9"></script>
-<main id="main">
-<header class="wrap page-head" id="build-journal">
+<script defer="" src="navigation.js?v=6d0dbeb39f45"></script>
+<div class="rail-layout">
+<aside aria-label="开发日志章节" class="rail-nav"><div class="rail-label">日志目录</div><nav id="chapter-rail"><a href="#first-field-autonomy">首次场地自主运行</a><a href="#nav-rewrite">一项一项任务来</a><a href="#corner-pail">墙角的长桶</a><a href="#logs-vs-sim">实车日志对照仿真</a><a href="#gripper-stow">把夹爪收起来</a><a href="#wheel-clearance">轮子间隙</a><a href="#i2c-timing">I²C 时序</a><a href="#board-startup">板子启动</a><a href="#wheel-wiring">轮子接线</a><a href="#camera-handedness">哪边是左？</a><a href="#drive-timeout">夹指合上之后</a><a href="#timeline">工程时间线</a></nav></aside>
+<div class="rail-mobile"><details><summary>日志目录</summary><nav aria-label="日志章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
+<main class="rail-main" id="main">
+<header class="page-head" id="build-journal">
 <p class="page-kicker">2026 年 11–12 月</p><h1>开发日志</h1>
 <p class="page-lead">12 月 4 日，小车第一次在真场地上自己完成任务。这里记的是一路上遇到的问题，最新的在前。</p>
 </header>
-<div class="wrap journal-layout">
-<aside class="journal-side"><div class="rail-label">日志目录</div><nav aria-label="开发日志章节" id="chapter-rail">
-<a aria-current="location" href="#first-field-autonomy">首次场地自主运行</a>
-<a href="#nav-rewrite">一项一项任务来</a><a href="#corner-pail">墙角的长桶</a><a href="#logs-vs-sim">实车日志对照仿真</a><a href="#gripper-stow">把夹爪收起来</a>
-<a href="#wheel-clearance">轮子间隙</a>
-<a href="#i2c-timing">I²C 时序</a>
-<a href="#board-startup">板子启动</a>
-<a href="#wheel-wiring">轮子接线</a><a href="#camera-handedness">哪边是左？</a><a href="#drive-timeout">夹指合上之后</a>
-<a href="#timeline">工程时间线</a>
-</nav></aside>
+<div class="journal-layout">
 <div class="journal-pages">
 <article aria-labelledby="field-story-title" class="lead-story" id="first-field-autonomy">
 <p class="date-line">12 月 4–5 日 · 第一次在场地上自主运行</p>
@@ -65,7 +64,7 @@
 <tbody><tr><th scope="row">沿墙一圈</th><td>4</td><td>1</td></tr><tr><th scope="row">读信标</th><td>4</td><td>3</td></tr><tr><th scope="row">高篮</th><td>3</td><td>2</td></tr><tr><th scope="row">低篮</th><td>1</td><td>0</td></tr><tr><th scope="row">找三块</th><td>1</td><td>0</td></tr></tbody>
 </table>
 <p>“完成”指控制器正常结束了任务。日志里不记录方块有没有落进篮子。轮子碰支架来自团队的检查，不是测量结果。</p>
-<div class="entry-links"><a href="simulation.zh.html#on-car">实车日志和低篮路线</a><a href="simulation.zh.html#tasks">七项任务的仿真</a><a href="docs.zh.html#december-build">运行冻结版</a></div>
+<div class="entry-links"><a href="real-car.zh.html">实车日志和低篮路线</a><a href="simulation.zh.html#tasks">七项任务的仿真</a><a href="docs.zh.html#december-build">运行冻结版</a></div>
 </figure>
 </article>
 <details class="journal-story" id="nav-rewrite">
@@ -85,7 +84,7 @@
 <summary><span>12 月 5 日 · 实车日志对照仿真</span><strong>侧后方的测距一直在读地板。</strong></summary>
 <div class="detail-copy"><p>12 月 4 日的低篮那趟是第一份完整逐拍日志。自由行驶时，轮子算出的距离和 Vive 相差不到 0.8%。Vive 在 66% 的拍里有位姿，在端墙边丢了 12 秒。两个侧后测距在旁边没有墙时读到 170–250 毫米：它们看到的是地板。</p>
 <p>我们把这两种效应作为可选项加进了仿真。打开地板回波后，当时车上的版本沿墙一圈从 8 个起点全完成掉到只完成 3 个。这让第二天的工作转向过滤地板回波。这些数字来自一趟运行，是拟合值，不是规格。</p>
-<div class="entry-links"><a download="" href="simulation-results/on-car/2026-12-04/low-goal-track.json">那趟的 20 Hz 轨迹</a><a href="simulation.zh.html#on-car">车自己以为走过的路线</a></div></div>
+<div class="entry-links"><a download="" href="simulation-results/on-car/2026-12-04/low-goal-track.json">那趟的 20 Hz 轨迹</a><a href="real-car.zh.html">车自己以为走过的路线</a></div></div>
 </details>
 <details class="journal-story" id="gripper-stow">
 <summary><span>12 月 5 日 · 夹爪行进姿态</span><strong>张开的夹指到处挂东西。</strong></summary>
@@ -299,7 +298,7 @@
 <p>硬件记录已经到了场地边：相机装在会动的夹爪上，有静止的 Vive 测量，有六路记录的测距。居中夹取也可以用仿真的相机和测距输入在控制器上回放。</p>
 <h3>给裁判一个独立视角</h3><p>在居中仿真里，裁判在 5.110 秒记录到夹住，最高抬起 25.4 毫米。6.2 秒时控制器以 <code>PayloadUnconfirmed</code>停下。另一次回放对比了一块夹住的方块和一块在最后一张图像前 100 微秒滑落的方块，直到做出判断，两者的相机和测距输入都一样。</p>
 <p>比赛面板启动 pilot 时关闭手机心跳。开局锁定和三分钟 STOP 由手机计时。后来的控制器版本可以在复位后恢复开局任务，前提是保存的指令和新的 Vive 位姿通过检查。面板对无线的开销还需要在车上测量。<a href="docs.zh.html#navigation-updates">阅读 11 月 30 日的导航修改</a>。</p>
-<p class="check"><strong>下一次场地记录</strong> 从侧面拍一次完整的接近、合爪、抬起和松开，方块和夹爪都要在画面里。把这次运行和它的手机日志、相机图像配在一起，夹住和松开就能分别核对。</p>
+<p class="check"><strong>下次实测要拍的</strong> 从侧面拍一次完整的接近、合爪、抬起和松开，方块和夹爪都要在画面里。把这次运行和它的手机日志、相机图像配在一起，夹住和松开就能分别核对。</p>
 <div class="entry-links"><a href="library.zh.html#simulation">拖动查看仿真夹取</a><a download="" href="simulation/referee.csv">裁判记录</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/reports/r6_pickup_load_evidence.md">夹住和滑落对比 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/pull/105">比赛面板 · PR 105 <small class="team-source">团队源码</small></a><a href="robot.zh.html#history">团队场地记录</a></div>
 </div>
 <figure class="exhibit evidence-pair">
@@ -318,8 +317,8 @@
 <div class="story">
 <p>第一晚的自主运行给了我们完整的逐拍日志：轮速、六路测距、Vive 和车自己的位置估计。低篮那趟最清楚：车带着方块大约 11 秒到达东端墙，和仿真的 13.6 秒接近，之后一直在墙边调整，直到被手动停下。</p>
 <h3>对照日志和仿真</h3><p>仿真在端墙边没有丢 Vive，它的侧后测距也从没看到地板。这两种效应现在都是仿真里的可选模型，压力测试布局用地板回波模型。冻结版 <code>7e4e12b2</code> 包含了这些运行带出来的修复。</p>
-<p class="check"><strong>下一次场地记录</strong> 在冻结版上把七项任务各跑一次，每趟都用<strong>导出本趟</strong>导出，并拍下篮子，这样落块可以和日志对照。</p>
-<div class="entry-links"><a href="simulation.zh.html#on-car">实车结果</a><a href="simulation.zh.html#tasks">七项任务的仿真</a><a href="docs.zh.html#december-build">冻结版指南</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7e4e12b2c2d090a162da2e45b6cb9069ce986734/docs/guides/r6-pilot-tasks.md">任务规则 · 团队源码</a></div>
+<p class="check"><strong>下次实测要拍的</strong> 在冻结版上把七项任务各跑一次，每趟都用<strong>导出本趟</strong>导出，并拍下篮子，这样落块可以和日志对照。</p>
+<div class="entry-links"><a href="real-car.zh.html">实车结果</a><a href="simulation.zh.html#tasks">七项任务的仿真</a><a href="docs.zh.html#december-build">冻结版指南</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7e4e12b2c2d090a162da2e45b6cb9069ce986734/docs/guides/r6-pilot-tasks.md">任务规则 · 团队源码</a></div>
 </div>
 <figure class="exhibit">
 <img alt="俯视场地图：车自己估计的路线从西端到东端墙，有位姿处为实线，没有位姿处为虚线。" height="405" loading="lazy" src="simulation-results/on-car/2026-12-04/low-goal-path.svg" width="964"/>
@@ -330,6 +329,7 @@
 <div class="entry-pager" hidden="" id="entry-pager"><button id="earlier" type="button">← 上一阶段</button><output aria-live="polite" id="chapter-position"></output><button id="later" type="button">下一阶段 →</button></div>
 </div>
 </main>
+</div>
 <footer class="home-footer"><div class="wrap"><a href="index.zh.html">← 项目概览</a><span>R6 · 宾夕法尼亚大学</span><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer>
-</body>
+<script defer="" src="i18n/live.zh.js?v=dec61040bcb4"></script></body>
 </html>

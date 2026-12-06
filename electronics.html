@@ -4,33 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore the two ESP32-S3 boards, drive electronics, referee interface, Vive localization and infrared beacon receiver on the R6 competition robot.">
-  <meta name="theme-color" content="#edf2ec">
+  <meta name="theme-color" content="#eceef2">
   <title>Electronics and control · Affordarium</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="electronics.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="electronics.zh.html">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=72d7d4833965">
-  <link rel="stylesheet" href="home.css?v=1be6276a9726">
-  <link rel="stylesheet" href="electronics.css?v=d4dc3edd086a">
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml">
+  <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+  <link rel="stylesheet" href="styles.css?v=f722190a85cd">
+  <link rel="stylesheet" href="home.css?v=8b192c233f97">
+  <link rel="stylesheet" href="electronics.css?v=e98d9f3107cd">
   <script src="electronics.js?v=9e9c7761a8c3" defer></script>
-<link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
-  <link rel="stylesheet" href="site.css?v=d713a20231e8">
+<link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
+  <link rel="stylesheet" href="site.css?v=306e5a4fbf0a">
+  <link rel="stylesheet" href="theme/dark.css?v=b1576af44e06">
 </head>
 <body class="electronics-page rail-fixed has-subbar">
   <a class="skip-link" href="#content">Skip to content</a>
-  <header class="sitebar project-nav"><div class="wrap bar-inner">
-  <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
+  <div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory, University of Pennsylvania"></a></div></div>
+<header class="sitebar project-nav"><div class="wrap bar-inner">
+  <a class="brand" href="index.html" aria-label="Affordarium project home"><img class="r6-mark" src="brand/r6-mark.svg" width="31" height="25" alt="">Affordarium</a>
+  <span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory, University of Pennsylvania"></a></span>
   <nav class="main-links" aria-label="Project navigation">
-    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation</a><a href="real-car.html">Real car</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
   <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="electronics.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="electronics.zh.html">中文</a></div>
   <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation results</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+    <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation results</a><a href="real-car.html">Real car</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
-<script defer src="navigation.js?v=8d66beecbbd9"></script>
-<nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html">R6 at a glance</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html" aria-current="page">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Field and localization</a></div></nav>
+<script defer src="navigation.js?v=6d0dbeb39f45"></script>
+<nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html">R6 at a glance</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html" aria-current="page">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html">Navigation system</a></div></nav>
 <aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#boards">Two boards</a><a href="#i2c">Wiring tree</a><a href="#range">Range sensors</a><a href="#drive">Motor drive</a><a href="#tophat">Top Hat</a><a href="#localization">Vive localization</a><a href="#beacon">IR beacon</a><a href="#software">Firmware</a><a href="#history">Development history</a></nav></aside>
 <div class="rail-mobile"><details><summary>Two boards</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 
@@ -246,17 +250,19 @@
         <div class="sys-text">
           <h2 id="localization-title"><span id="vive">Vive localization</span></h2>
           <p class="system-intro">Two Vive receivers on top pick up light sweeps from base stations beside the field. That gives the car its position and which way it faces.</p>
+          <p>Each receiver is a small board we soldered by hand. A light sensor catches the sweep, and an amplifier chip turns that faint flash into a clean pulse the controller can time.</p>
           
         </div>
         <div class="sys-media">
-          <figure class="guide-figure survey-art"><div class="survey-pair">
-            <a href="field.html#survey" aria-label="Explore the twenty-two stationary survey poses"><img src="hardware-guide/vive-field.svg" alt="Four corners provided the fit. The centre, H1 and H2 supplied the held-out poses on the 3.60 by 1.45 metre field." width="400" height="232" loading="lazy"></a>
-            <a href="hardware-guide/vive-installation.svg" aria-label="Enlarge the fitted receiver positions"><img src="hardware-guide/vive-installation.svg" alt="Fitted Vive positions on the measured chassis footprint: GPIO17 at front right and GPIO20 at rear left, separated by 232.7 millimetres." width="230" height="232" loading="lazy"></a>
-          </div><figcaption>Left: the 22 spots where the car stood still to calibrate. Right: where the two receivers sit on the car · <time datetime="2026-11-28">28 November</time></figcaption></figure>
+          <figure class="guide-figure"><a href="media/photos/gallery/vive-receiver.jpg"><img src="media/photos/gallery/vive-receiver.jpg" width="1500" height="1000" loading="lazy" alt="A hand-soldered Vive receiver on perfboard: the small light sensor at the bottom left and an eight-pin amplifier chip in the middle, with a few resistors around it."></a><figcaption>One of the two receiver boards · light sensor at the bottom left</figcaption></figure>
         </div>
         <details class="fold" id="vive-specs">
           <summary>Receiver wiring, pilot modes and field calibration</summary>
           <div class="fold-body">
+            <figure class="guide-figure survey-art"><div class="survey-pair">
+            <a href="field.html#survey" aria-label="Explore the twenty-two stationary survey poses"><img src="hardware-guide/vive-field.svg" alt="Four corners provided the fit. The centre, H1 and H2 supplied the held-out poses on the 3.60 by 1.45 metre field." width="400" height="232" loading="lazy"></a>
+            <a href="hardware-guide/vive-installation.svg" aria-label="Enlarge the fitted receiver positions"><img src="hardware-guide/vive-installation.svg" alt="Fitted Vive positions on the measured chassis footprint: GPIO17 at front right and GPIO20 at rear left, separated by 232.7 millimetres." width="230" height="232" loading="lazy"></a>
+          </div><figcaption>Left: the 22 spots where the car stood still to calibrate. Right: where the two receivers sit on the car · <time datetime="2026-11-28">28 November</time></figcaption></figure>
             <p>The receivers sit at the same height and send lighthouse pulses to GPIO17 and GPIO20. The decoder timestamps each axis, and the field calibration maps the pair to a pose. Visual–inertial odometry (VIO) is a different method that combines camera and IMU measurements. The recorded R6 field calibration uses Vive.</p>
             <p>In the course receiver design, a photodiode feeds a high-pass filter and gain stage. A comparator produces the digital edges the controller times. MEAM 5100 Lecture 21 shows a teaching build on slide 30 and the signal stages on slide 31. The component inventory for R6’s two installed receiver boards is incomplete. <a href="hardware-guide/sources.json">Receiver reference and survey sources</a>.</p>
             <p>On level ground the pilot steers from Vive. If the initial fix is missing, an entered start pose can seed the estimate after 1.3 seconds. Wheel speeds and wall ranges can then carry the estimate at reduced speed. On the ramp or deck the pilot can follow the outer wall while both flank sensors agree with the predicted wall distance within 10 cm. Elsewhere on the elevated strip, including the approach to the open edge, it waits for Vive.</p>
@@ -290,13 +296,13 @@
       <section id="beacon" class="system sys-row" aria-labelledby="beacon-title">
         <div class="sys-text">
           <h2 id="beacon-title">IR beacon</h2>
-          <p class="system-intro">The beacon blinks infrared light at 25 Hz or 662 Hz to say which basket counts. A receiver on the car tells the two apart. The photo shows our earlier hand-soldered version.</p>
+          <p class="system-intro">The beacon blinks infrared light at 25 Hz or 662 Hz to say which basket counts. A receiver we soldered by hand tells the two apart.</p>
           
         </div>
         <div class="sys-media">
           <figure class="guide-figure">
-            <a href="hardware-guide/beacon-lab4-board.jpg"><img src="hardware-guide/beacon-lab4-board.jpg" alt="Soldered Lab 4.2 receiver on the earlier vehicle's wood deck, with the black phototransistor, dual op-amp and white jumper wires." width="880" height="720" loading="lazy"></a>
-            <figcaption>Team-built receiver · Earlier Lab 4.2 vehicle · November</figcaption>
+            <a href="hardware-guide/beacon-lab4-board.jpg"><img src="media/photos/gallery/beacon-receiver.jpg" alt="Our hand-soldered beacon receiver: the black phototransistor, a dual op-amp and white jumper wires on perfboard." width="765" height="510" loading="lazy"></a>
+            <figcaption>Our hand-soldered beacon receiver</figcaption>
           </figure>
         </div>
         <details class="fold" id="beacon-specs">

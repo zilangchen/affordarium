@@ -138,53 +138,53 @@
       ctx.fillStyle = color;
       ctx.fillRect(X(x1), Y(y2), (x2 - x1) * scale, (y2 - y1) * scale);
     }
-    box(0, 0, layout.length, layout.width, "#f4f7f4");
+    box(0, 0, layout.length, layout.width, "#f4f5f7");
     ctx.save();
     ctx.beginPath();
     ctx.rect(X(0), Y(layout.width), layout.length * scale, layout.width * scale);
     ctx.clip();
-    for (let x = .5; x < layout.length; x += .5) line(ctx, X(x), Y(0), X(x), Y(layout.width), "#d9e3df");
-    for (let y = .5; y < layout.width; y += .5) line(ctx, X(0), Y(y), X(layout.length), Y(y), "#d9e3df");
-    box(ramp.x0, ramp.innerY, ramp.x3, layout.width, "#dce4cf");
-    box(ramp.x1, ramp.innerY, ramp.x2, layout.width, "#bccba9");
+    for (let x = .5; x < layout.length; x += .5) line(ctx, X(x), Y(0), X(x), Y(layout.width), "#d8dce4");
+    for (let y = .5; y < layout.width; y += .5) line(ctx, X(0), Y(y), X(layout.length), Y(y), "#d8dce4");
+    box(ramp.x0, ramp.innerY, ramp.x3, layout.width, "#cdd5e6");
+    box(ramp.x1, ramp.innerY, ramp.x2, layout.width, "#a6b3ce");
     for (const basket of layout.baskets) box(basket.x1, basket.y1, basket.x2, basket.y2, basket.color);
-    ctx.fillStyle = "#405336";
+    ctx.fillStyle = "#2d3c5c";
     ctx.textAlign = "center";
     ctx.fillText("Deck", X((ramp.x1 + ramp.x2) / 2), Y((ramp.innerY + layout.width) / 2) + 3);
     featureHits = features.map(f => ({left:X(f.x1), top:Y(f.y2), right:X(f.x2), bottom:Y(f.y1)}));
     const featureIndex = Number(el("field-feature").value);
     if (featureIndex > 0) {
       const ext = featureHits[featureIndex];
-      ctx.strokeStyle = "#354e32";
+      ctx.strokeStyle = "#2a3856";
       ctx.lineWidth = 2;
       ctx.setLineDash([4,3]);
       ctx.strokeRect(ext.left,ext.top,Math.max(3,ext.right-ext.left),ext.bottom-ext.top);
       ctx.setLineDash([]);
     }
     ctx.restore();
-    ctx.strokeStyle = "#6b8085";
+    ctx.strokeStyle = "#697387";
     ctx.strokeRect(X(0), Y(layout.width), layout.length * scale, layout.width * scale);
     if (el("photo-layout").checked) {
       ctx.save();
       ctx.setLineDash([6,4]);
-      ctx.strokeStyle = "#864a28";
+      ctx.strokeStyle = "#8b2323";
       ctx.lineWidth = 1.6;
       for (const zone of layout.starts) {
         ctx.strokeRect(X(zone.x1), Y(zone.y2), (zone.x2-zone.x1)*scale, (zone.y2-zone.y1)*scale);
       }
-      for (const x of [0,layout.length]) line(ctx,X(x),Y(layout.lowGoal.y1),X(x),Y(layout.lowGoal.y2),"#ad521e",5);
-      line(ctx,X(ramp.x0),Y(layout.rail.y2),X(ramp.x3),Y(layout.rail.y2),"#64503f",2);
+      for (const x of [0,layout.length]) line(ctx,X(x),Y(layout.lowGoal.y1),X(x),Y(layout.lowGoal.y2),"#b41717",5);
+      line(ctx,X(ramp.x0),Y(layout.rail.y2),X(ramp.x3),Y(layout.rail.y2),"#663d3d",2);
       for (const post of layout.rail.posts) box(post.x1,layout.rail.y1,post.x2,layout.rail.y2,"#433728");
       ctx.restore();
     }
     mapHits = vive.poses.map(pose => ({pose, x: X(pose.x), y: Y(pose.y)}));
     const labeled = new Set();
     for (const {pose, x, y} of mapHits) {
-      marker(ctx, x, y, pose.validation ? "#ae4919" : "#214b72", pose.validation ? 4.5 : 3.4, pose.validation);
+      marker(ctx, x, y, pose.validation ? "#b51212" : "#214b72", pose.validation ? 4.5 : 3.4, pose.validation);
       if (!labeled.has(pose.point)) {
         labeled.add(pose.point);
         ctx.textAlign = pose.x > layout.length / 2 ? "right" : "left";
-        ctx.fillStyle = "#263a45";
+        ctx.fillStyle = "#1d2c4e";
         ctx.fillText(pose.point, x + (ctx.textAlign === "right" ? -7 : 7), y + (pose.y > layout.width / 2 ? 13 : -8));
       }
     }
@@ -193,16 +193,16 @@
     ctx.save();
     ctx.translate(x,y);
     ctx.rotate(-heading);
-    ctx.strokeStyle = "#627884"; ctx.lineWidth = 1;
+    ctx.strokeStyle = "#5f6c87"; ctx.lineWidth = 1;
     ctx.strokeRect(-body.rearM*scale,-body.leftM*scale,(body.frontM+body.rearM)*scale,(body.leftM+body.rightM)*scale);
     ctx.restore();
-    line(ctx, x, y, x + 16 * Math.cos(heading), y - 16 * Math.sin(heading), "#253845", 2);
-    ctx.strokeStyle = "#263c49";
+    line(ctx, x, y, x + 16 * Math.cos(heading), y - 16 * Math.sin(heading), "#1b2c4f", 2);
+    ctx.strokeStyle = "#1c2d54";
     ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.stroke();
-    for (const estimate of selected.estimates) marker(ctx, X(estimate.x), Y(estimate.y), "#077b70", 3);
+    for (const estimate of selected.estimates) marker(ctx, X(estimate.x), Y(estimate.y), "#002982", 3);
     if (zoom === 1) {
-      ctx.fillStyle = "#405560";
+      ctx.fillStyle = "#36476a";
       ctx.textAlign = "left"; ctx.fillText("0 m · red end", X(0), Y(0) + 16);
       ctx.textAlign = "right"; ctx.fillText(layout.length.toFixed(2) + " m · blue end", X(layout.length), Y(0) + 16);
     }
@@ -218,10 +218,10 @@
       if (i === 0) ctx.moveTo(X(x), y); else ctx.lineTo(X(x), y);
     }
     ctx.closePath();
-    ctx.fillStyle = "#d2ddc1"; ctx.fill();
-    ctx.strokeStyle = "#506d41"; ctx.lineWidth = 2; ctx.stroke();
-    line(ctx, left, base, right, base, "#7d8a8e");
-    ctx.fillStyle = "#485d64"; ctx.textAlign = "center";
+    ctx.fillStyle = "#bfc9df"; ctx.fill();
+    ctx.strokeStyle = "#344a7a"; ctx.lineWidth = 2; ctx.stroke();
+    line(ctx, left, base, right, base, "#7c828f");
+    ctx.fillStyle = "#404e6c"; ctx.textAlign = "center";
     for (const x of [r.x0,r.x1,r.x2,r.x3]) ctx.fillText(x.toFixed(3).replace(/0+$/, "").replace(/\.$/, "") + " m", X(x), base + 18);
     ctx.fillText("Deck +" + r.rise.toFixed(2) + " m", X((r.x1+r.x2)/2), top - 8);
   }
@@ -311,13 +311,13 @@
     for (const [a,b] of trace.windows) {
       const low = Math.max(a*1000,start), high = Math.min(b*1000,end);
       if (high <= low) continue;
-      ctx.fillStyle = "#edf1f2"; ctx.fillRect(X(low), top, X(high)-X(low), bottom-top);
+      ctx.fillStyle = "#edeef2"; ctx.fillRect(X(low), top, X(high)-X(low), bottom-top);
     }
-    ctx.fillStyle = "#425964";
+    ctx.fillStyle = "#38496e";
     ctx.textAlign = "right";
     for (let i=0; i<=4; i++) {
       const v = topValue * i / 4;
-      line(ctx,left,Y(v),right,Y(v),"#d8e1e5");
+      line(ctx,left,Y(v),right,Y(v),"#d7dce6");
       ctx.fillText(String(Math.round(v)), left-5, Y(v)+4);
     }
     ctx.textAlign = "left"; ctx.fillText(distance ? "Distance (mm)" : "Rate (kcps)", left, top-9);
@@ -329,7 +329,7 @@
       ctx.fillText(seconds.toFixed(seconds < 0 && seconds > -0.1 ? 2 : 1) + " s", X(t), bottom+20);
     }
     for (const [index,key] of keys.entries()) {
-      const color = index === 0 ? "#085b82" : "#ac501d";
+      const color = index === 0 ? "#002c8a" : "#b31616";
       let previous = null;
       for (const r of rows) {
         if (!r.valid || r.status !== "Valid" || !Number.isFinite(r[key])) {
@@ -346,8 +346,8 @@
       }
     }
     const r = rows[cursor];
-    ctx.setLineDash([4,3]); line(ctx,X(r.t),top,X(r.t),bottom,"#263b44",1.5); ctx.setLineDash([]);
-    if (r.valid) marker(ctx,X(r.t),Y(r[keys[0]]),"#10384c",3.5);
+    ctx.setLineDash([4,3]); line(ctx,X(r.t),top,X(r.t),bottom,"#1d2c4d",1.5); ctx.setLineDash([]);
+    if (r.valid) marker(ctx,X(r.t),Y(r[keys[0]]),"#001d5c",3.5);
   }
 
   function updateTrace() {

@@ -1,4 +1,4 @@
-.docs-page { --text:#142d30; --quiet:#425b5d; --rule:#cbd4cb; --blue:#16524e; color:var(--text); }
+.docs-page { --text:#222222; --quiet:#505050; --rule:#caced5; --blue:#042264; color:var(--text); }
 .docs-page .brand,.docs-page .repo-link {color:var(--text);}
 .docs-shell {display:grid;grid-template-columns:minmax(168px,.38fr) minmax(0,1.6fr);gap:clamp(26px,6vw,112px);align-items:start;max-width:1350px;}
 .docs-rail {position:sticky;top:82px;padding:37px 0;align-self:start;}
@@ -24,7 +24,7 @@
 .doc-label {display:block;margin-bottom:2px;color:var(--text);}
 .chapter ol {padding-left:1.35rem;}
 .chapter li {margin:7px 0;padding-left:3px;}
-.chapter pre {margin:13px 0;background:#f0f4ef;border-left:3px solid #557967;line-height:1.4;font-size:.94rem;}
+.chapter pre {margin:13px 0;background:#eff0f4;border-left:3px solid #4a5c84;line-height:1.4;font-size:.94rem;}
 .chapter code {overflow-wrap:anywhere;}
 .doc-links {font-size:.9rem;}
 .doc-extra {padding-left:12px;border-left:2px solid var(--rule);margin:14px 0;}

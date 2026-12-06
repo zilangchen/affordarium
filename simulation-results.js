@@ -73,20 +73,20 @@
       return node;
     }
     const rect = (x0,x1,y0,y1,fill) => draw("rect", {x:X(x0),y:Y(y1),width:(x1-x0)*scale,height:(y1-y0)*scale,fill});
-    rect(0,geometry.length,0,geometry.width,"#e3ebe1").setAttribute("stroke","#799182");
+    rect(0,geometry.length,0,geometry.width,"#e0e4ec").setAttribute("stroke","#778093");
     const r = geometry.ramp;
-    rect(r.x0,r.x3,r.inner_y,geometry.width,"#c4d2c4");
-    rect(r.x1,r.x2,r.inner_y,geometry.width,"#a7bcac");
-    for (const item of geometry.baskets) rect(item.x1,item.x2,item.y1,item.y2,item.name === "red" ? "#af6055" : "#3f6591");
+    rect(r.x0,r.x3,r.inner_y,geometry.width,"#c3c8d3");
+    rect(r.x1,r.x2,r.inner_y,geometry.width,"#a5adbe");
+    for (const item of geometry.baskets) rect(item.x1,item.x2,item.y1,item.y2,item.name === "red" ? "#b35050" : "#3f6591");
     const line = run.track.map(p => X(p[1]).toFixed(2) + "," + Y(p[2]).toFixed(2)).join(" ");
-    draw("polyline", {points:line,fill:"none",stroke:"#285d4e","stroke-width":2.2,"stroke-linejoin":"round"});
+    draw("polyline", {points:line,fill:"none",stroke:"#18336d","stroke-width":2.2,"stroke-linejoin":"round"});
     const first = run.track[0];
-    draw("circle", {cx:X(first[1]), cy:Y(first[2]), r:4.4, fill:"#fff",stroke:"#285d4e","stroke-width":1.8});
+    draw("circle", {cx:X(first[1]), cy:Y(first[2]), r:4.4, fill:"#fff",stroke:"#18336d","stroke-width":1.8});
     if (run.goal) {
       const [x,y] = run.goal.cube;
-      draw("rect",{x:X(x)-3,y:Y(y)-3,width:6,height:6,fill:"#fff",stroke:"#20332a","stroke-width":1.5});
+      draw("rect",{x:X(x)-3,y:Y(y)-3,width:6,height:6,fill:"#fff",stroke:"#1a2439","stroke-width":1.5});
     }
-    const car = draw("path", {d:"M7 0L2 -4H-6V4H2Z",fill:"#274639",stroke:"#fff","stroke-width":1.4});
+    const car = draw("path", {d:"M7 0L2 -4H-6V4H2Z",fill:"#1e2d4f",stroke:"#fff","stroke-width":1.4});
     const caption = document.createElement("figcaption");
     caption.className = "course-caption";
     caption.textContent = "Overhead, 20 Hz · open circle marks start" + (run.goal ? " · white square marks the cube’s resting place." : ".");
@@ -208,15 +208,15 @@
     const limit=Math.ceil(Math.max(...Object.values(paths).flat().map(p=>Math.abs(p[2])))/20)*20;
     const X = x => left + (x-x0)/(x1-x0)*(right-left);
     const Y = mm => bottom-(mm+limit)/(2*limit)*(bottom-top);
-    const colors = {stock:"#9b4c37",align:"#11794e",feedback:"#365a94"};
-    mark("rect",{x:X(.39),y:top,width:X(1.33)-X(.39),height:bottom-top,fill:"#dae6d7"});
+    const colors = {stock:"#a03232",align:"#002c8a",feedback:"#365a94"};
+    mark("rect",{x:X(.39),y:top,width:X(1.33)-X(.39),height:bottom-top,fill:"#d6dbe7"});
     for(const error of [-limit,0,limit]){
-      mark("line",{x1:left,x2:right,y1:Y(error),y2:Y(error),stroke:error===0?"#809889":"#ccd5c9",
+      mark("line",{x1:left,x2:right,y1:Y(error),y2:Y(error),stroke:error===0?"#7e879a":"#c8ccd6",
                    "stroke-dasharray":error===0?"4 4":"none"});
       mark("text",{x:left-6,y:Y(error)+4,"text-anchor":"end"},String(error));
     }
     for(const x of [.2,.4,.8,1.2,1.4]){
-      mark("line",{x1:X(x),x2:X(x),y1:bottom,y2:bottom+4,stroke:"#83998a"});
+      mark("line",{x1:X(x),x2:X(x),y1:bottom,y2:bottom+4,stroke:"#81899b"});
       mark("text",{x:X(x),y:bottom+18,"text-anchor":"middle"},x.toFixed(1));
     }
     mark("text",{x:left,y:17},"Sideways error (mm)");

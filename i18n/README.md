@@ -25,3 +25,17 @@ Text that should stay as it is in Chinese (file names, register addresses, pin n
 ## Site search
 
 `search/build_index.py` builds `search/index.en.json` and `search/index.zh.json` from the pages (one entry per heading). `check_sync.py` rebuilds them, so stage the two files with any page change. The search box itself is in `navigation.js`.
+
+## Text that page scripts write
+
+Scripts (vision.js, simulation-results.js, field.js and others) write English at run time. On the Chinese pages
+`i18n/live.zh.js` (added by build_zh.py) translates that text in the browser. The table is `i18n/live-zh.tsv`:
+English template, a tab, Chinese. Numbers are written as `#` in the English; in the Chinese `#` fills them in order,
+or `{1}` `{2}` picks them by position. Text joined with " · " and multi-sentence text are translated piece by piece.
+After editing the table run `python3 i18n/build_live.py`, then `build_zh.py` (it stamps the file's hash). To find
+English left on a Chinese page, open it with every fold open and the buttons clicked, and look for text without Chinese.
+
+## Dark theme
+
+`theme/dark.css` is generated: `python3 theme/build_dark.py` (needs `pip install tinycss2`). It flips each colour's
+lightness, keeps dark panels and light-on-dark text as they are, and is rebuilt by the pre-commit check.

@@ -5,33 +5,37 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="打开 R6 机器人装配体，下载最新的夹爪 STEP 文件，追溯早期的机械设计。" name="description"/>
-<meta content="#f2f5f7" name="theme-color"/>
+<meta content="#f2f3f7" name="theme-color"/>
 <title>R6 制作与 CAD · Affordarium</title>
 <link data-lang="en" href="fabrication.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="fabrication.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="data:," rel="icon"/>
-<link href="styles.css?v=72d7d4833965" rel="stylesheet"/>
-<link href="home.css?v=1be6276a9726" rel="stylesheet"/>
-<link href="fabrication.css?v=98e342e9fe04" rel="stylesheet"/>
-<script defer="" src="fabrication-glb.js?v=e5c24ad30deb"></script><script defer="" src="fabrication.js?v=05aa2714fb83"></script><script defer="" src="orbit.js?v=81fbbe34857c"></script>
-<link href="page-rail.css?v=d1cd223f9cf3" rel="stylesheet"/><link href="site.css?v=d713a20231e8" rel="stylesheet"/>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/>
+<script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<link href="styles.css?v=f722190a85cd" rel="stylesheet"/>
+<link href="home.css?v=8b192c233f97" rel="stylesheet"/>
+<link href="fabrication.css?v=ae9f6333a44c" rel="stylesheet"/>
+<link href="theme/dark.css?v=b1576af44e06" rel="stylesheet"/>
+<script defer="" src="fabrication-glb.js?v=e5c24ad30deb"></script><script defer="" src="fabrication.js?v=ef635c8cb84a"></script><script defer="" src="orbit.js?v=cccf305d66f2"></script>
+<link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><link href="site.css?v=306e5a4fbf0a" rel="stylesheet"/>
 <script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
 </head>
 <body class="fabrication rail-fixed has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
+<div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></div></div>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
-<a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><span aria-hidden="true" class="wheel-mark"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
+<a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><img alt="" class="r6-mark" height="25" src="brand/r6-mark.svg" width="31"/>Affordarium</a>
+<span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span>
 <nav aria-label="项目导航" class="main-links">
-<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="real-car.zh.html">实车运行</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
 </nav>
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="fabrication.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="fabrication.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
 <div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="real-car.zh.html">实车运行</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
-<script defer="" src="navigation.js?v=8d66beecbbd9"></script>
-<nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a aria-current="page" href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">场地与定位</a></div></nav>
+<script defer="" src="navigation.js?v=6d0dbeb39f45"></script>
+<nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a aria-current="page" href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a href="field.zh.html">导航系统</a></div></nav>
 <aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#assembly">三维装配</a><a href="#gripper">最终夹爪</a><a href="#decks">底盘层板</a><a href="#catalog">源文件</a><a href="#history">设计历史</a></nav></aside>
 <div class="rail-mobile"><details><summary>三维装配</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
@@ -48,14 +52,16 @@
 </nav>
 <div class="workbench">
 <div class="workbench-graphic">
-<div class="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb" id="orbit-shell">
-<img alt="黑色亚克力 v5 车头部已装好的夹爪和相机。" class="orbit-poster" height="1080" src="vehicle-v5/assembly.jpg" width="1920"/>
+<div class="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=0fa8079319bc" id="orbit-shell">
+<img alt="黑色亚克力 v5 车头部已装好的夹爪和相机。" class="orbit-poster" height="1080" src="vehicle-v5/assembly.jpg?v=05150198bebd" width="1920"/>
 <canvas aria-label="三维装配体。拖动或方向键旋转，Shift 加方向键平移，加减号缩放，Home 复位视角。" hidden="" id="orbit" tabindex="0"></canvas>
 <button class="orbit-start" hidden="" id="orbit-retry" type="button">重新加载三维</button>
 <div class="orbit-tools" hidden=""><button aria-label="向左转" id="orbit-left" type="button">↶</button><button aria-label="向右转" id="orbit-right" type="button">↷</button><button aria-pressed="false" id="pan-mode" type="button">平移</button><button aria-label="放大" id="zoom-in" type="button">+</button><button aria-label="缩小" id="zoom-out" type="button">−</button><button id="orbit-reset" type="button">复位视角</button></div>
 <p class="orbit-status" id="orbit-status" role="status"></p>
 </div>
 <div class="explode-bar"><label for="fab-explode">爆炸视图</label><input disabled="" id="fab-explode" max="100" min="0" step="1" type="range" value="35"/><output for="fab-explode" id="fab-explode-value">35%</output></div>
+<div class="explode-bar jaw-bar"><label for="fab-jaws">打开夹爪</label><input id="fab-jaws" max="100" min="0" step="1" type="range" value="0"/><button class="jaw-play" id="fab-jaws-play" type="button">开合演示</button></div>
+<div class="explode-bar jaw-bar tilt-bar"><label for="fab-tilt">俯仰夹爪</label><input aria-valuetext="0°" id="fab-tilt" max="90" min="-30" step="1" type="range" value="0"/><output for="fab-tilt" id="fab-tilt-value">0°</output><button class="jaw-play" id="fab-tilt-play" type="button">放低再抬起</button></div>
 <p class="explosion-note">模型打开时是拆开的，方便看清每一层。拖动可旋转；滑块拉到 0% 所有零件回到原位。</p>
 </div>
 <aside aria-labelledby="inspector-heading" class="part-inspector">
@@ -221,5 +227,5 @@
       });
     }
   </script>
-</body>
+<script defer="" src="i18n/live.zh.js?v=dec61040bcb4"></script></body>
 </html>
