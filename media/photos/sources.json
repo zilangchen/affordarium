@@ -115,5 +115,29 @@
     "sourceSha256": "8c2886134162ec8b175b85e335ce735b79065d9220c7afec093b6f6a1c52db56",
     "sha256": "966f987b3387312f9d5b9f45af9368cff3f705536d943bc34a5ce4854af7a298",
     "caption": "The camera board and the two forward range sensors below it. Cropped."
+  },
+  "gallery/vive-receiver.jpg": {
+    "source": "3187.jpeg (sent by the team, 6 December)",
+    "sourceSha256": "d27b1fcbd2a84c527613a3c97fa46780f20038502780f7ed9f966d1f3d2aa934",
+    "sha256": "b571a2638a097eb4964601b99332103ab31b6574f31d30fb8ceafcefd2db1162",
+    "caption": "One of the car's two hand-soldered Vive receiver boards. Cropped."
+  },
+  "real-car/high-basket-carry.jpg": {
+    "source": "3034_raw.MP4 at 75.0 s",
+    "sourceSha256": "62e29b801342f31ddf048dc43577b9212112ab83f73645315e4acaea46e1046f",
+    "sha256": "1cef145b128ce2a834d4097a4644f11080caea15ce198bf57131db39c907daaf",
+    "caption": "The car on the raised deck carrying a cube toward the red high basket. Cropped video frame."
+  },
+  "real-car/high-basket-scored.jpg": {
+    "source": "3034_raw.MP4 at 82.2 s",
+    "sourceSha256": "62e29b801342f31ddf048dc43577b9212112ab83f73645315e4acaea46e1046f",
+    "sha256": "9f31cf004f3a8dead4f1e91e32eb4d047fff7ad84f2dc1ea071e85e2379a216e",
+    "caption": "The cube in the red high basket after the car pushed it off the deck. Cropped video frame."
+  },
+  "real-car/cube-lifted.jpg": {
+    "source": "3075_raw.MP4 at 101.8 s",
+    "sourceSha256": "29cd6564e41a2079c69c706d2c2aa02678115f429d61b51949231153e3bcd528",
+    "sha256": "2e31dcd54be9f1f84d2edc193d4ebb6bbd5ae74366e86b8eeca1b56ca9c51333",
+    "caption": "The car holding a cube lifted in its jaws. Cropped video frame."
   }
 }

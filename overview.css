@@ -138,3 +138,4 @@
 .field-film-pair small {color:#455e54;}
 .field-film-pair a:hover span,.field-film-pair a:focus-visible span {text-decoration:underline;text-underline-offset:.15em;}
 @media(max-width:620px){.field-film-pair {grid-template-columns:1fr;}}
+.section-action + .section-action{margin-left:28px;}

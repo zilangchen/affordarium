@@ -1,6 +1,6 @@
 # Affordarium
 
-*Simulation and Embedded Vision for Low-Cost Mobile Manipulation*
+*R6, a small robot car that finds cubes, picks them up and scores them on its own*
 
 Affordarium documents a Penn Engineering team's R6 mecanum robot. The project site pairs its field simulator and embedded camera with robot photographs, mechanical drawings and measurements taken on the competition field.
 

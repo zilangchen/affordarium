@@ -4,16 +4,16 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7f1">
   <meta name="description" content="Affordarium is a MEAM 5100 final project at Penn: R6, a small mecanum robot that drives itself, finds white cubes with a gripper camera and scores them, tested first in a simulator that runs the same code.">
-  <title>Affordarium · Simulation and Embedded Vision for Low-Cost Mobile Manipulation</title>
+  <title>Affordarium · R6, a small robot car that finds cubes and scores them on its own</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=293c27577519"><link rel="stylesheet" href="site.css?v=d713a20231e8">
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=706245bbd62c"><link rel="stylesheet" href="site.css?v=ae514d7d9158">
   <script src="orbit.js?v=81fbbe34857c" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
-  <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
+  <a class="brand" href="index.html" aria-label="Affordarium project home"><img class="r6-mark" src="brand/r6-mark.svg" width="31" height="25" alt="">Affordarium<span class="brand-course">MEAM 5100</span></a>
   <nav class="main-links" aria-label="Project navigation">
     <a href="index.html" aria-current="page">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
@@ -42,7 +42,7 @@
         <a class="grasp-affiliation" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory: General Robotics, Automation, Sensing and Perception Lab"></a>
       </div>
       <div class="intro-copy"><div class="project-identity"><h1 id="name">Affordarium</h1>
-        <p class="project-subtitle">Simulation and Embedded Vision for Low-Cost Mobile Manipulation</p>
+        <p class="project-subtitle">R6, a small robot car that finds cubes, picks them up and scores them on its own</p>
         <p class="byline">Zilang Chen <span>·</span> Xi Chen <span>·</span> Hengrun Zhao</p></div>
         <div class="intro-text"><p>We built R6, a small robot that drives itself around the course field, finds white foam cubes with a camera in its gripper, and drops them into baskets.</p>
         <p>Every change runs first in a simulator that uses the same code as the car. Then it goes onto the real field.</p>
@@ -80,9 +80,9 @@
         <li><a href="electronics.html#drive"><img src="media/photos/drive-bench.jpg" width="1920" height="1440" alt="The four motors and mecanum wheels laid out on a bench." loading="lazy"><h3>Drive in any direction</h3><p>Four mecanum wheels let it slide sideways and spin in place.</p></a></li>
         <li><a href="field.html"><img src="media/photos/gallery/car-on-field.jpg" width="1200" height="900" alt="The car on the course field, with a Vive base station on its stand at the left." loading="lazy"><h3>Know where it is</h3><p>Two Vive receivers, six distance sensors and the wheel counts tell it where it is on the field.</p></a></li>
         <li><a href="vision.html#models"><img src="media/photos/gallery/car-and-cube.jpg" width="1200" height="900" alt="The car with a white foam cube on the floor in front of its jaws." loading="lazy"><h3>See cubes</h3><p>A camera between the jaws finds white cubes. Our detector, Sophie V3, runs on the camera board itself.</p></a></li>
-        <li><a href="fabrication.html#gripper"><img src="media/photos/gallery/gripper-raised.jpg" width="2000" height="1500" alt="The gripper raised at the front of the car, with the camera board between the two black jaws." loading="lazy"><h3>Grab and lift</h3><p>Two jaws close on a cube, and a third servo lifts it off the floor.</p></a></li>
+        <li><a href="simulation.html#on-car"><img src="media/photos/real-car/cube-lifted.jpg" width="680" height="510" alt="The car on the field holding a cube lifted off the floor in its gripper." loading="lazy"><h3>Grab and lift</h3><p>Two jaws close on a cube, and a third servo lifts it off the floor.</p></a></li>
         <li><a href="electronics.html#beacon"><img src="hardware-guide/beacon-lab4-board.jpg" width="880" height="720" alt="Our hand-soldered infrared receiver board, an earlier version of the one on the car." loading="lazy"><h3>Read the beacon</h3><p>An infrared receiver reads the beacon to learn which basket counts.</p></a></li>
-        <li><a href="simulation.html#task-low"><img src="media/photos/gallery/car-at-baskets.jpg" width="1200" height="900" alt="The car on the field below the red and blue baskets beside the ramp." loading="lazy"><h3>Score in a basket</h3><p>It puts cubes in the low basket, or carries one up the ramp to the high basket.</p></a></li>
+        <li><a href="simulation.html#real-high-basket"><img src="media/photos/real-car/high-basket-scored.jpg" width="960" height="720" alt="A cube sitting in the red high basket, just pushed in by the car on the deck above." loading="lazy"><h3>Score in a basket</h3><p>It puts cubes in the low basket, or carries one up the ramp to the high basket.</p></a></li>
       </ul>
     </section>
     <section id="tasks" class="chapter" aria-labelledby="tasks-title">
@@ -99,9 +99,10 @@
 <tr><th scope="row"><a href="simulation.html#task-cubes">Find and score three loose cubes</a></th><td class="pts">12 pts</td><td data-label="Simulation" class="ok">3 of 3 · 90 s · all three in 2 of 8 runs</td><td data-label="Real car" class="part">Stalled at 51 s (1 run)</td></tr>
 <tr class="match-row"><th scope="row"><a href="simulation.html#match">All of it in a three-minute match</a></th><td class="pts"></td><td data-label="Simulation" class="ok">3 cubes scored · all 6 runs scored</td><td data-label="Real car" class="none">Not tried yet</td></tr>
         </tbody>
-        <caption>Simulation: the build on the car now, tested on 5 December with pails against the walls. “Finished” means the car ended the task on its own. Click a task to watch its film.</caption>
+        <caption>Simulation: the build on the car now, tested on 5 December with pails against the walls. “Finished” means the car ended the task on its own. Click a task to watch its film. <a href="simulation.html#release">Pass rates over 300 runs</a>.</caption>
       </table>
       <a class="section-action" href="simulation.html">Watch every task <span aria-hidden="true">→</span></a>
+      <a class="section-action" href="simulation.html#on-car">Watch the real car <span aria-hidden="true">→</span></a>
     </section>
     <section id="summary" class="film-chapter" aria-labelledby="film-title">
       <div class="chapter-line"><h2 id="film-title">Project film</h2><span>1 minute</span></div>

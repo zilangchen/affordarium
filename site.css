@@ -195,3 +195,13 @@ details.more > p {margin-top:8px;}
 .robot-cover figcaption{font-size:.82rem;margin-top:6px;}
 .page-head.split#robot{align-items:center;}
 .page-head.split .fact-row{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+/* Round 6: R6 logo and Penn / GRASP bar on every page */
+.project-nav .r6-mark{display:block;width:31px;height:25px;flex:none;}
+.affil-bar{background:#fff;border-bottom:1px solid var(--site-rule);}
+.affil-inner{display:flex;align-items:center;gap:20px;min-height:46px;padding-block:6px;}
+.affil-inner a{display:block;line-height:0;}
+.affil-penn img{height:32px;width:auto;}
+.affil-grasp{padding-left:20px;border-left:1px solid #c3cec6;}
+.affil-grasp img{height:17px;width:auto;}
+@media(min-width:1180px){body.rail-fixed>.rail-nav{top:130px;}body.has-subbar.rail-fixed>.rail-nav{top:178px;}}
+@media(max-width:520px){.affil-inner{gap:14px;min-height:40px;}.affil-penn img{height:26px;}.affil-grasp{padding-left:14px;}.affil-grasp img{height:13px;}}

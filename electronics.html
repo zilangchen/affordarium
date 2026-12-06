@@ -8,18 +8,19 @@
   <title>Electronics and control · Affordarium</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="electronics.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="electronics.zh.html">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=72d7d4833965">
   <link rel="stylesheet" href="home.css?v=1be6276a9726">
-  <link rel="stylesheet" href="electronics.css?v=d4dc3edd086a">
+  <link rel="stylesheet" href="electronics.css?v=83cf6a91a456">
   <script src="electronics.js?v=9e9c7761a8c3" defer></script>
 <link rel="stylesheet" href="page-rail.css?v=d1cd223f9cf3"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
-  <link rel="stylesheet" href="site.css?v=d713a20231e8">
+  <link rel="stylesheet" href="site.css?v=ae514d7d9158">
 </head>
 <body class="electronics-page rail-fixed has-subbar">
   <a class="skip-link" href="#content">Skip to content</a>
-  <header class="sitebar project-nav"><div class="wrap bar-inner">
-  <a class="brand" href="index.html" aria-label="Affordarium project home"><span class="wheel-mark" aria-hidden="true"></span>Affordarium<span class="brand-course">MEAM 5100</span></a>
+  <div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory, University of Pennsylvania"></a></div></div>
+<header class="sitebar project-nav"><div class="wrap bar-inner">
+  <a class="brand" href="index.html" aria-label="Affordarium project home"><img class="r6-mark" src="brand/r6-mark.svg" width="31" height="25" alt="">Affordarium<span class="brand-course">MEAM 5100</span></a>
   <nav class="main-links" aria-label="Project navigation">
     <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
   </nav>
@@ -246,17 +247,19 @@
         <div class="sys-text">
           <h2 id="localization-title"><span id="vive">Vive localization</span></h2>
           <p class="system-intro">Two Vive receivers on top pick up light sweeps from base stations beside the field. That gives the car its position and which way it faces.</p>
+          <p>Each receiver is a small board we soldered by hand. A light sensor catches the sweep, and an amplifier chip turns that faint flash into a clean pulse the controller can time.</p>
           
         </div>
         <div class="sys-media">
-          <figure class="guide-figure survey-art"><div class="survey-pair">
-            <a href="field.html#survey" aria-label="Explore the twenty-two stationary survey poses"><img src="hardware-guide/vive-field.svg" alt="Four corners provided the fit. The centre, H1 and H2 supplied the held-out poses on the 3.60 by 1.45 metre field." width="400" height="232" loading="lazy"></a>
-            <a href="hardware-guide/vive-installation.svg" aria-label="Enlarge the fitted receiver positions"><img src="hardware-guide/vive-installation.svg" alt="Fitted Vive positions on the measured chassis footprint: GPIO17 at front right and GPIO20 at rear left, separated by 232.7 millimetres." width="230" height="232" loading="lazy"></a>
-          </div><figcaption>Left: the 22 spots where the car stood still to calibrate. Right: where the two receivers sit on the car · <time datetime="2026-11-28">28 November</time></figcaption></figure>
+          <figure class="guide-figure"><a href="media/photos/gallery/vive-receiver.jpg"><img src="media/photos/gallery/vive-receiver.jpg" width="1500" height="1000" loading="lazy" alt="A hand-soldered Vive receiver on perfboard: the small light sensor at the bottom left and an eight-pin amplifier chip in the middle, with a few resistors around it."></a><figcaption>One of the two receiver boards · light sensor at the bottom left</figcaption></figure>
         </div>
         <details class="fold" id="vive-specs">
           <summary>Receiver wiring, pilot modes and field calibration</summary>
           <div class="fold-body">
+            <figure class="guide-figure survey-art"><div class="survey-pair">
+            <a href="field.html#survey" aria-label="Explore the twenty-two stationary survey poses"><img src="hardware-guide/vive-field.svg" alt="Four corners provided the fit. The centre, H1 and H2 supplied the held-out poses on the 3.60 by 1.45 metre field." width="400" height="232" loading="lazy"></a>
+            <a href="hardware-guide/vive-installation.svg" aria-label="Enlarge the fitted receiver positions"><img src="hardware-guide/vive-installation.svg" alt="Fitted Vive positions on the measured chassis footprint: GPIO17 at front right and GPIO20 at rear left, separated by 232.7 millimetres." width="230" height="232" loading="lazy"></a>
+          </div><figcaption>Left: the 22 spots where the car stood still to calibrate. Right: where the two receivers sit on the car · <time datetime="2026-11-28">28 November</time></figcaption></figure>
             <p>The receivers sit at the same height and send lighthouse pulses to GPIO17 and GPIO20. The decoder timestamps each axis, and the field calibration maps the pair to a pose. Visual–inertial odometry (VIO) is a different method that combines camera and IMU measurements. The recorded R6 field calibration uses Vive.</p>
             <p>In the course receiver design, a photodiode feeds a high-pass filter and gain stage. A comparator produces the digital edges the controller times. MEAM 5100 Lecture 21 shows a teaching build on slide 30 and the signal stages on slide 31. The component inventory for R6’s two installed receiver boards is incomplete. <a href="hardware-guide/sources.json">Receiver reference and survey sources</a>.</p>
             <p>On level ground the pilot steers from Vive. If the initial fix is missing, an entered start pose can seed the estimate after 1.3 seconds. Wheel speeds and wall ranges can then carry the estimate at reduced speed. On the ramp or deck the pilot can follow the outer wall while both flank sensors agree with the predicted wall distance within 10 cm. Elsewhere on the elevated strip, including the approach to the open edge, it waits for Vive.</p>

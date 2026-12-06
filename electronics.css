@@ -364,3 +364,4 @@
   .sys-row > .sys-media { margin-top: 16px; }
   .sys-media .survey-pair { aspect-ratio: auto; }
 }
+.sys-text .system-intro + p{margin-top:12px;}
