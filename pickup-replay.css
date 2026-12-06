@@ -28,7 +28,7 @@
   line-height: 1.2; min-height: 36px; padding: 4px 13px; font-size: .83rem; border-radius: 20px;
   background: transparent; color: var(--display-muted); border: 1px solid transparent;
 }
-.pickup-switch button[aria-pressed="true"] { color: #0a1733; background: var(--display-accent); }
+.pickup-switch button[aria-pressed="true"] { color: #1e1e1e; background: var(--display-accent); }
 .pickup-console button:focus-visible,.pickup-console input:focus-visible { outline: 2px solid #bdcff5; outline-offset: 1px; }
 .pickup-viewport { position:relative; width:100%; max-width: 100%; margin:auto; aspect-ratio:2; background:#0d121e; overflow:hidden; }
 .pickup-viewport video { display:block; width:100%; height:100%; max-width:100%; object-fit:contain; }

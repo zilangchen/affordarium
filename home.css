@@ -1,5 +1,5 @@
 .home,.library-page {
-  --page:#f0f2f6; --text:#0c1a38; --quiet:#3a4865; --rule:#caced5; --mint:#c5cfe6;
+  --page:#f0f2f6; --text:#222222; --quiet:#505050; --rule:#caced5; --mint:#c5cfe6;
   background:var(--page); color:var(--text);
 }
 .wrap {width:min(100% - clamp(36px,8vw,144px),1530px);margin-inline:auto;}
@@ -31,11 +31,11 @@
 .orbit-poster,#orbit {display:block;width:100%;height:100%;object-fit:contain;}
 .orbit-shell [hidden] {display:none!important;}
 #orbit {touch-action:none;}
-.orbit-start,.orbit-tools button {font:inherit;font-weight:700;border:1px solid #abb3c4;color:#0e1a33;background:#f1f3f7;cursor:pointer;}
+.orbit-start,.orbit-tools button {font:inherit;font-weight:700;border:1px solid #abb3c4;color:#202020;background:#f1f3f7;cursor:pointer;}
 .orbit-start {position:absolute;bottom:16px;left:16px;border-radius:4px;padding:10px 16px;}
 .orbit-tools {position:absolute;bottom:10px;right:10px;display:flex;gap:3px;}
 .orbit-tools button {min-width:36px;min-height:36px;border-radius:4px;}
-.orbit-status {position:absolute;top:12px;left:12px;color:#0d1c3c;background:#eceff6df;padding:3px 8px;border-radius:3px;font-size:.81rem;}
+.orbit-status {position:absolute;top:12px;left:12px;color:#242424;background:#eceff6df;padding:3px 8px;border-radius:3px;font-size:.81rem;}
 .orbit-status:empty {display:none;}
 .cad-film {margin-top:15px;}.cad-film summary {font-size:.9rem;}
 .cad-film video,.field-player {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#081634;border-radius:6px;}
@@ -66,7 +66,7 @@
 /* Global navigation shared by every engineering chapter. */
 .project-nav {position:relative;z-index:6;background:#f1f3f7;border-bottom:1px solid #caced5;}
 .project-nav .bar-inner {min-height:64px;gap:18px;}
-.project-nav .brand {line-height:1;color:#121e38;font-size:1.32rem;gap:9px;letter-spacing:-.048em;white-space:nowrap;}
+.project-nav .brand {line-height:1;color:#252525;font-size:1.32rem;gap:9px;letter-spacing:-.048em;white-space:nowrap;}
 .project-nav .brand-course {display:inline;font-size:.63rem;letter-spacing:.075em;border-color:#adb2bd;}
 .project-nav .wheel-mark {width:22px;height:22px;}
 .project-nav .main-links {display:flex;gap:clamp(15px,2.4vw,40px);}
@@ -77,7 +77,7 @@
  .project-nav .bar-inner {min-height:55px;gap:8px;}
  .project-nav .main-links,.project-nav .repo-link {display:none;}
  .project-nav .mobile-links {display:flex;gap:17px;align-items:center;font-size:.85rem;}
- .mobile-links>a,.mobile-links summary {font-weight:700;color:#0d2048;}
+ .mobile-links>a,.mobile-links summary {font-weight:700;color:#2a2a2a;}
  .mobile-links details {margin:0;}.mobile-links summary{padding:8px 0;}
  .mobile-links nav {display:grid;position:absolute;z-index:15;right:4%;top:95%;min-width:165px;gap:0;padding:9px 16px;background:#f1f3f7;border:1px solid #b7bdca;box-shadow:0 10px 22px #0e1a341c;border-radius:4px;}
  .mobile-links nav a {display:flex;min-height:40px;}
@@ -95,9 +95,9 @@
 /* Language switch (EN / 中文), top right of every page. */
 .project-nav .main-links {margin-left:auto;margin-right:auto;}
 .lang-switch {display:flex;flex:none;align-items:stretch;border:1px solid #b7bdca;border-radius:999px;overflow:hidden;font-size:.78rem;line-height:1;background:#f7f8fb;}
-.lang-switch a {display:flex;align-items:center;min-height:30px;padding:0 11px;text-decoration:none;color:#334263;font-weight:600;}
+.lang-switch a {display:flex;align-items:center;min-height:30px;padding:0 11px;text-decoration:none;color:#4b4b4b;font-weight:600;}
 .lang-switch a+a {border-left:1px solid #b7bdca;}
-.project-nav .lang-switch a[aria-current="true"] {background:#011f5b;color:#f1f3f7;text-decoration:none;}
-.lang-switch a:not([aria-current="true"]):hover {background:#e3e7ee;color:#0d2048;}
+.project-nav .lang-switch a[aria-current="true"] {background:#011f5b;color:#f4f4f4;text-decoration:none;}
+.lang-switch a:not([aria-current="true"]):hover {background:#e3e7ee;color:#2a2a2a;}
 .lang-switch a:focus-visible {outline:2px solid #606f8e;outline-offset:-2px;}
 @media(max-width:900px){.lang-switch{margin-left:auto;}.lang-switch a{min-height:32px;padding:0 10px;}}

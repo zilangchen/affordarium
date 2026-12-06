@@ -8,7 +8,7 @@
 <title>Affordarium · 低成本自主小车：自训视觉模型、自焊传感器、仿真迭代的导航</title>
 <link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=31f0f0b9b033" rel="stylesheet"/><link href="home.css?v=d0f48a827b84" rel="stylesheet"/><link href="overview.css?v=6d4a86dcff57" rel="stylesheet"/><link href="site.css?v=df92a41bb7b3" rel="stylesheet"/>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="overview.css?v=a7ac52e464a0" rel="stylesheet"/><link href="site.css?v=51b82566f6bb" rel="stylesheet"/>
 <script defer="" src="orbit.js?v=ee6717c9740c"></script><script defer="" src="overview.js?v=d1062ff23f1c"></script>
 </head>
 <body class="home">
@@ -57,21 +57,24 @@
 <section aria-labelledby="cad-title" class="chapter" id="robot">
 <div class="kicker">机器人</div><div class="section-heading"><h2 id="cad-title">R6 三维模型</h2></div>
 <div aria-label="选择三维模型" class="model-strip" id="gripper" role="group"><button aria-pressed="true" data-model="vehicle">整车装配</button><button aria-pressed="false" data-model="Jaws">夹指</button><button aria-pressed="false" data-model="Gripper_body">夹爪本体</button><button aria-pressed="false" data-model="Servo_rack">舵机架</button></div>
-<div class="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=559ec6966bfb" id="orbit-shell">
-<img alt="v5 机器人：装好的夹指、相机、黑色亚克力层板和双色麦克纳姆轮。" class="orbit-poster" height="1080" loading="lazy" src="vehicle-v5/assembly.jpg" width="1920"/>
+<div class="model-pair">
+<div class="model-3d">
+<div class="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=084e9e75a87c" id="orbit-shell">
+<img alt="v5 机器人：装好的夹指、相机、黑色亚克力层板和双色麦克纳姆轮。" class="orbit-poster" height="1080" loading="lazy" src="vehicle-v5/assembly.jpg?v=05150198bebd" width="1920"/>
 <canvas aria-label="三维模型。拖动旋转，Shift 拖动或双指平移，捏合或加减号缩放。方向键旋转，Shift 加方向键平移，Home 复位。" hidden="" id="orbit" tabindex="0"></canvas>
 <button class="orbit-start" hidden="" id="orbit-retry" type="button">重新加载三维</button>
 <div class="orbit-tools" hidden=""><button aria-label="向左转" id="orbit-left">↶</button><button aria-label="向右转" id="orbit-right">↷</button><button aria-pressed="false" id="pan-mode">平移</button><button aria-label="放大" id="zoom-in">+</button><button aria-label="缩小" id="zoom-out">−</button><button id="orbit-reset">复位</button></div>
 <p class="orbit-status" id="orbit-status" role="status"></p>
 </div>
 <div class="model-note"><p id="model-description">V5 装配 · 已装夹爪和相机</p></div>
-<details class="finish-photos" id="finish-photos"><summary>和实车照片对照 <span>成车的两张照片</span></summary>
-<div class="finish-comparison">
-<figure><a href="media/photos/gallery/decks-three-quarter.jpg"><img alt="成车在场地上的斜俯视：黑色亚克力板、亮着的 Top Hat、贴着胶带的 Vive 接收板和夹爪。" height="1200" loading="lazy" src="media/photos/gallery/decks-three-quarter.jpg" width="1600"/></a><figcaption>俯视 · 车板、Top Hat 和 Vive 接收板</figcaption></figure>
-<figure><a href="media/photos/gallery/gripper-open-front.jpg"><img alt="成车正面，夹爪张开，相机板在两爪之间。" height="1200" loading="lazy" src="media/photos/gallery/gripper-open-front.jpg" width="1600"/></a><figcaption>正面 · 张开的夹爪和相机板</figcaption></figure>
+</div>
+<aside aria-label="实车照片" class="finish-photos" id="finish-photos">
+<figure><a href="media/photos/real-car/car-top-6dec.jpg"><img alt="12 月 6 日沿墙时从上方拍的实车：黑色层板、亮着灯环的白色 Top Hat 盖板、收起的夹爪。" height="510" loading="lazy" src="media/photos/real-car/car-top-6dec.jpg" width="680"/></a><figcaption>俯视 · Top Hat 灯环和层板</figcaption></figure>
+<figure><a href="media/photos/real-car/car-ramp-6dec.jpg"><img alt="12 月 6 日高篮测试时实车在坡道上，夹爪抬起夹着方块。" height="450" loading="lazy" src="media/photos/real-car/car-ramp-6dec.jpg" width="600"/></a><figcaption>坡道上 · 夹爪抬起夹着方块</figcaption></figure>
+<p class="finish-note">12 月 6 日的实车，截自测试视频。</p>
+</aside>
 </div>
 <p class="finish-source">v5 装配体包含 267 个可见 CAD 实例，包括六个测距传感器和轮子下方的灰色地面参考。每层底盘都用 1/8 英寸（3.175 毫米）黑色亚克力切割。外观颜色参照实拍照片。<a href="vehicle-v5/record.json">V5 CAD 和外观记录 ↗</a></p>
-</details>
 <dl class="fact-row">
 <div><dt>尺寸</dt><dd>25 × 21 厘米，高 27 厘米</dd></div>
 <div><dt>驱动</dt><dd>4 个麦轮</dd></div>

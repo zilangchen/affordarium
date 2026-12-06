@@ -1,4 +1,4 @@
-.docs-page { --text:#0c1a38; --quiet:#3a4865; --rule:#caced5; --blue:#042264; color:var(--text); }
+.docs-page { --text:#222222; --quiet:#505050; --rule:#caced5; --blue:#042264; color:var(--text); }
 .docs-page .brand,.docs-page .repo-link {color:var(--text);}
 .docs-shell {display:grid;grid-template-columns:minmax(168px,.38fr) minmax(0,1.6fr);gap:clamp(26px,6vw,112px);align-items:start;max-width:1350px;}
 .docs-rail {position:sticky;top:82px;padding:37px 0;align-self:start;}

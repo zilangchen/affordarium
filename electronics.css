@@ -1,6 +1,6 @@
 .electronics-page {
-  --ink: #101f40;
-  --muted: #424c62;
+  --ink: #282828;
+  --muted: #525252;
   --blue: #112e6b;
   --line: #bcc1cc;
   --rule: #bcc1cc;
@@ -37,7 +37,7 @@
   letter-spacing: -.057em;
 }
 .electronics-page h3 { font-size: 1.16rem; line-height: 1.18; letter-spacing: -.024em; }
-.electro-cover { color: #ebeff8; background: var(--deep); }
+.electro-cover { color: #f2f2f2; background: var(--deep); }
 .cover-grid {
   display: grid;
   grid-template-columns: minmax(0, .69fr) minmax(0, 1.31fr);
@@ -67,7 +67,7 @@
 .photo-key span {
   padding: 5px 9px;
   border-radius: 2px;
-  color: #eef2fa;
+  color: #f4f4f4;
   background: #0e1b38;
   font-size: clamp(.69rem, 1vw, .9rem);
   font-weight: 700;
@@ -81,7 +81,7 @@
   border-radius: 100%;
   box-shadow: 0 0 0 2px #1d273d;
 }
-.photo-key:hover span, .photo-key:focus-visible span { color: #0f1d3a; background: #cdd8f1; }
+.photo-key:hover span, .photo-key:focus-visible span { color: #242424; background: #cdd8f1; }
 .photo-key:focus-visible { outline-color: white; }
 .hat-key { left: 44.5%; top: 22.1%; flex-direction: row-reverse; transform: translate(-100%, -50%); }
 .camera-key { left: 57.8%; top: 58.7%; transform: translateY(-50%); }
@@ -94,8 +94,8 @@
   font-size: .8rem;
   line-height: 1.4;
 }
-.cover-figure > figcaption { color: #d9dee8; }
-.cover-figure > figcaption a { color: #eef2fb; }
+.cover-figure > figcaption { color: #e0e0e0; }
+.cover-figure > figcaption a { color: #f4f4f4; }
 .cover-figure > figcaption a, .field-photograph > figcaption a { flex: none; }
 .chapter-nav { flex-wrap: wrap; gap: 0 clamp(14px, 2.2vw, 40px); padding-block: 9px; border-bottom: 1px solid var(--line); }
 .chapter-nav a { font-size: .93rem; color: var(--blue); font-weight: 700; }
@@ -120,7 +120,7 @@
 .field-photograph { position: sticky; top: 22px; }
 .field-photograph > a { display: block; background: var(--deep); cursor: zoom-in; }
 .field-photograph img { aspect-ratio: 1.09; object-fit: cover; object-position: 51% 49%; }
-.field-photograph figcaption { color: #384663; }
+.field-photograph figcaption { color: #4e4e4e; }
 .installed-systems .system { padding-block: clamp(23px, 2.55vw, 43px); border-top: 1px solid #a6aebe; }
 .installed-systems .system:first-child { padding-top: 0; border: 0; }
 .installed-systems .system:last-child { padding-bottom: 0; }
@@ -253,7 +253,7 @@
 .board-portrait img { aspect-ratio: 4 / 3; }
 .drive-plate { max-width: 520px; }
 .drive-plate img { aspect-ratio: 1.75; object-fit: cover; object-position: 50% 49%; }
-.connection-band { background: var(--deep); color: #e8ecf6; }
+.connection-band { background: var(--deep); color: #efefef; }
 .wire-layout { padding-block: clamp(35px, 4.8vw, 77px); }
 .connection-band .section-intro { color: var(--pale); }
 .connection-tree { margin-top: clamp(20px, 3vw, 40px); }
@@ -263,7 +263,7 @@
   margin: 0 auto 23px;
   padding: 9px 18px;
   border: 1px solid #9ba6bd;
-  color: #f2f6fe;
+  color: #f8f8f8;
   font-size: clamp(1.12rem, 1.55vw, 1.55rem);
   font-weight: 700;
 }
@@ -276,17 +276,17 @@
 .tree-branches > li { position: relative; min-width: 0; padding: 15px clamp(10px, 1.2vw, 22px); border-top: 2px solid #9aa4ba; background: #e4e8f0; color: var(--ink); }
 .tree-branches > li::before { top: -18px; left: 50%; height: 17px; border-left: 1px solid #9ea8bd; }
 .tree-branches h3 { font-size: clamp(1.25rem, 1.7vw, 1.85rem); }
-.tree-port { margin-top: 3px; font-size: .79rem; color: #3a4764; }
+.tree-port { margin-top: 3px; font-size: .79rem; color: #4f4f4f; }
 .tree-nodes { margin: 12px 0 0 4px; padding-left: 13px; border-left: 1px solid #a8b0c2; }
 .tree-nodes > li { position: relative; margin-bottom: 9px; font-size: .91rem; line-height: 1.34; }
 .tree-nodes > li:last-child { margin-bottom: 0; }
 .tree-nodes > li::before { top: .62em; left: -13px; width: 8px; border-top: 1px solid #848ea2; }
 .tree-nodes a { font-weight: 700; }
-.tree-nodes span, .tree-nodes p { display: block; color: #3f4b64; margin-top: 2px; font-size: .81rem; }
+.tree-nodes span, .tree-nodes p { display: block; color: #525252; margin-top: 2px; font-size: .81rem; }
 .expander-outputs { margin: 5px 0 0 4px; padding-left: 9px; border-left: 1px solid #a8b0c2; font-size: .8rem; }
 .expander-outputs li { margin-top: 3px; }
 .wire-layout > .fold { margin-top: 12px; }
-.wire-layout > .fold > summary { color: #d5ddec; }
+.wire-layout > .fold > summary { color: #e0e0e0; }
 .wire-layout .fold-body { background: var(--paper); padding: 15px 20px; max-width: 890px; }
 .optical-systems { padding-block: clamp(34px, 4.3vw, 72px); }
 .pictured-optics .system {

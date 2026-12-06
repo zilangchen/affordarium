@@ -1,4 +1,4 @@
-.atlas { --rule: #caced5; --ink: #0c1a38; --blue: #0c2762; --ice: #eceef2; --line: #caced5; }
+.atlas { --rule: #caced5; --ink: #222222; --blue: #0c2762; --ice: #eceef2; --line: #caced5; }
 .atlas .brand, .atlas .repo-link { color: var(--ink); }
 .atlas .repo-link { white-space: nowrap; }
 .atlas .container { max-width: 1380px; }
@@ -11,7 +11,7 @@
 .atlas-section { padding-block: clamp(35px,5vw,75px); }
 .section-head, .profile-row, .trace-details { display: grid; grid-template-columns: .8fr 1.2fr; gap: 20px 5%; align-items: start; }
 .section-head p, .survey-records p, .trace-details p, .profile-row p, .map-help, .method { color: var(--muted); }
-.section-head .measurement-date { color: #3a4866; font-weight: 700; font-size: .9rem; margin-top: 4px; }
+.section-head .measurement-date { color: #505050; font-weight: 700; font-size: .9rem; margin-top: 4px; }
 .atlas-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 9px 17px; margin: 23px 0 15px; }
 .atlas-controls label { display: grid; gap: 3px; font-size: .85rem; font-weight: 700; }
 .atlas select, .atlas button {
@@ -104,33 +104,33 @@
   .time-controls input { flex-basis: 86px; }
 }
 
-.crossing-wrap {border:1px solid #2b4171;color:#e6eaf1;background:#0b1f4a;border-radius:12px;padding:clamp(15px,2.8vw,36px);margin:22px 0 12px;}
+.crossing-wrap {border:1px solid #2b4171;color:#ececec;background:#0b1f4a;border-radius:12px;padding:clamp(15px,2.8vw,36px);margin:22px 0 12px;}
 .crossing-switch,.crossing-time {display:flex;gap:9px;align-items:center;flex-wrap:wrap;}
-.atlas .crossing-switch button,.atlas .crossing-time button {border-color:#8390ad;color:#e6eaf1;background:transparent;font-weight:650;}
-.atlas .crossing-switch button[aria-pressed="true"],.atlas .crossing-time button {color:#0b1f4a;background:#e6eaf1;}
+.atlas .crossing-switch button,.atlas .crossing-time button {border-color:#8390ad;color:#ececec;background:transparent;font-weight:650;}
+.atlas .crossing-switch button[aria-pressed="true"],.atlas .crossing-time button {color:#2b2b2b;background:#e6eaf1;}
 #crossing-map {display:block;width:100%;max-height:360px;margin:.6rem 0;}
 .crossing-time input {flex:1;min-width:60px;accent-color:#a1b4dc;}
 .crossing-time output {font-variant-numeric:tabular-nums;min-width:5ch;}
-#crossing-state {margin:.8rem 0 0;color:#dbe0eb;font-variant-numeric:tabular-nums;}
+#crossing-state {margin:.8rem 0 0;color:#e3e3e3;font-variant-numeric:tabular-nums;}
 .crossing-instruments {margin-top:16px;padding-top:12px;border-top:1px solid #5d6b88;font-variant-numeric:tabular-nums;}
 .crossing-instruments[hidden] {display:none;}
-.crossing-instruments summary {color:#ebeff7;font-weight:700;cursor:pointer;padding:.3rem 0;line-height:1.4;}
+.crossing-instruments summary {color:#f1f1f1;font-weight:700;cursor:pointer;padding:.3rem 0;line-height:1.4;}
 .crossing-instruments summary:focus-visible {outline:2px solid #becded;outline-offset:3px;}
 .crossing-wheel-pose {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(16px,4vw,55px);margin:16px 0 22px;}
-.crossing-instruments h3 {font-size:clamp(1.1rem,1.8vw,1.55rem);line-height:1.15;margin:0 0 9px;color:#ecf0f7;}
-.crossing-instruments h4 {font:inherit;font-size:.87rem;font-weight:700;line-height:1.3;margin:0;color:#c7d1e6;}
+.crossing-instruments h3 {font-size:clamp(1.1rem,1.8vw,1.55rem);line-height:1.15;margin:0 0 9px;color:#f2f2f2;}
+.crossing-instruments h4 {font:inherit;font-size:.87rem;font-weight:700;line-height:1.3;margin:0;color:#d6d6d6;}
 #crossing-wheels {width:100%;border-collapse:collapse;}
-#crossing-wheels caption,.crossing-instruments .crossing-help {text-align:left;color:#c7cddb;font-size:.84rem;line-height:1.45;}
+#crossing-wheels caption,.crossing-instruments .crossing-help {text-align:left;color:#d1d1d1;font-size:.84rem;line-height:1.45;}
 #crossing-wheels :is(th,td) {text-align:right;border-bottom:1px solid #475a82;padding:5px 3px;font-size:.9rem;}
 #crossing-wheels th:first-child {text-align:left;}
 .crossing-instruments .crossing-help {margin:8px 0;}
 .crossing-pose {padding:4px 0 8px;}
-.crossing-pose p {color:#ecf0f7;font-size:.92rem;line-height:1.45;margin:3px 0 0;}
+.crossing-pose p {color:#f2f2f2;font-size:.92rem;line-height:1.45;margin:3px 0 0;}
 .crossing-ranges {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;}
 .crossing-ranges>div {min-width:0;padding:10px 12px;background:#1a305f;border-radius:5px;}
 .crossing-ranges :is(strong,span,small) {display:block;}
-.crossing-ranges strong {color:#f5f8ff;font-size:clamp(1.05rem,1.75vw,1.5rem);line-height:1.2;margin:.18rem 0;}
-.crossing-ranges span {color:#e0e5f0;font-size:.85rem;}.crossing-ranges small {color:#c2cbde;font-size:.76rem;line-height:1.35;margin-top:4px;}
+.crossing-ranges strong {color:#fafafa;font-size:clamp(1.05rem,1.75vw,1.5rem);line-height:1.2;margin:.18rem 0;}
+.crossing-ranges span {color:#e8e8e8;font-size:.85rem;}.crossing-ranges small {color:#d0d0d0;font-size:.76rem;line-height:1.35;margin-top:4px;}
 @media(max-width:650px) {.crossing-wheel-pose {grid-template-columns:minmax(0,1fr);}.crossing-ranges {grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:520px){.crossing-time label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}.crossing-switch button{flex:1;font-size:.85rem;}}
 

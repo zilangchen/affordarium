@@ -145,5 +145,19 @@
     "sourceSha256": "1c330106d5c8348fb12201ae33b53ab77d91578d8d00308346a32f4f7b86b2f9",
     "sha256": "db03dcc7e3e4d339c4cbe586fe151dbf38bf114c21401b2b6a585d65e7a5679e",
     "caption": "Our hand-soldered beacon receiver board. Cropped."
+  },
+  "real-car/car-top-6dec.jpg": {
+    "source": "3040_raw.MP4",
+    "frameSeconds": 47,
+    "note": "still frame cropped from the 1080p original video",
+    "sha256": "eaeb91ac9be6a86c34b4fa59bcd244678223955863f143a170858fcc9065f7f7",
+    "caption": "Real car from above during the 6 December wall lap (second release)."
+  },
+  "real-car/car-ramp-6dec.jpg": {
+    "source": "3034_raw.MP4",
+    "frameSeconds": 73,
+    "note": "still frame cropped from the 1080p original video",
+    "sha256": "94fcff75b428002c2a641d9cf2374b8e65064c8bee2e0fd3b3dcee549d6324b8",
+    "caption": "Real car on the ramp during the 6 December high-basket run."
   }
 }
