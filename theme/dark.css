@@ -345,6 +345,7 @@
 :root[data-theme="dark"] .decks-photo figcaption{color:#999999}
 :root[data-theme="dark"] .jaw-play{border:1px solid #474e5d;background:#141517;color:#d0d0d0}
 :root[data-theme="dark"] .jaw-play[aria-pressed="true"]{background:#011f5b;color:#f4f4f4;border-color:#c1d6fc}
+:root[data-theme="dark"] .tilt-bar output{color:#d0d0d0}
 /* vision.css */
 :root[data-theme="dark"] .vision-page{--ink:#d4d4d4;--blue:#bad1fb;--muted:#9f9f9f;--line:#2c3039;--field:#191b20;--amber:#281f01;--cyan:#2653be}
 :root[data-theme="dark"] .vision-bench{color:#d4d4d4;background:#121212;border:1px solid #22252c}
@@ -718,10 +719,10 @@
 /* site.css */
 :root[data-theme="dark"]{--site-page:#16171a;--site-text:#d4d4d4;--site-quiet:#a4a4a4;--site-rule:#2b2e35;--site-leaf:#a4c2ff;--paper:#16171a}
 :root[data-theme="dark"] body{background:var(--site-page);color:var(--site-text)}
-:root[data-theme="dark"] .robot-tabs{background:var(--site-page);border-bottom:1px solid var(--site-rule)}
+:root[data-theme="dark"] .robot-tabs{background:var(--site-page)}
 :root[data-theme="dark"] .robot-tabs a{color:var(--site-quiet)}
-:root[data-theme="dark"] .robot-tabs a:hover{border-color:#343943;color:var(--site-text)}
-:root[data-theme="dark"] .robot-tabs a[aria-current="page"]{background:#011f5b;color:#f4f4f4}
+:root[data-theme="dark"] .robot-tabs a:hover{background:rgba(1,31,91,0.07);color:#bed4fc}
+:root[data-theme="dark"] .robot-tabs a[aria-current="page"]{background:rgba(1,31,91,0.12);color:#bed4fc}
 :root[data-theme="dark"] .page-kicker{color:var(--site-leaf)}
 :root[data-theme="dark"] .page-kicker a{color:inherit}
 :root[data-theme="dark"] .page-head h1{color:var(--site-text)}
@@ -782,15 +783,19 @@
 :root[data-theme="dark"] .project-nav .nav-affil{border-left:1px solid #3e424b}
 :root[data-theme="dark"] .project-nav .nav-affil .affil-grasp{border-left:1px solid #2f3239}
 :root[data-theme="dark"]{--site-leaf:#f87969;--penn-red:#f87969}
-:root[data-theme="dark"] .page-actions a.dark-button,:root[data-theme="dark"] .page-head a.dark-button,:root[data-theme="dark"] .robot-tabs a[aria-current="page"]{background:var(--penn-blue)}
+:root[data-theme="dark"] .page-actions a.dark-button,:root[data-theme="dark"] .page-head a.dark-button{background:var(--penn-blue)}
 :root[data-theme="dark"] .home .kicker,:root[data-theme="dark"] .kicker{color:var(--penn-red)}
-:root[data-theme="dark"] .project-nav .main-links > a{border:1px solid #272b32;background:#121212;color:#d7d7d7}
-:root[data-theme="dark"] .project-nav .main-links > a:hover,:root[data-theme="dark"] .project-nav .main-links > a:focus-visible{background:#011f5b;border-color:#bed4fc;color:#ffffff}
-:root[data-theme="dark"] .project-nav .main-links > a[aria-current="page"]{background:#011f5b;border-color:#bed4fc;color:#ffffff}
+:root[data-theme="dark"] .project-nav .main-links > a{color:#d0d0d0}
+:root[data-theme="dark"] .project-nav .main-links > a:hover,:root[data-theme="dark"] .project-nav .main-links > a:focus-visible{background:rgba(1,31,91,0.07);color:#bed4fc}
+:root[data-theme="dark"] .project-nav .main-links > a[aria-current="page"]{background:rgba(1,31,91,0.12);color:#bed4fc}
 @media (min-width:901px){:root[data-theme="dark"] .project-nav .repo-link{border:1px solid #272b32}:root[data-theme="dark"] .project-nav .repo-link:hover{border-color:#bed4fc;background:#121212}}
 :root[data-theme="dark"] .project-nav .mobile-links summary{border:1px solid #272b32;background:#121212}
-@media (min-width:901px){:root[data-theme="dark"] .project-nav .main-links{border-top:1px solid #1e2126}}
 :root[data-theme="dark"] .theme-toggle{border:1px solid #343943;background:#141517;color:#d0d0d0}
 :root[data-theme="dark"] .theme-toggle:hover{border-color:#7383a3}
 :root[data-theme="dark"] .theme-toggle:focus-visible{outline:2px solid #7383a3}
 :root[data-theme="dark"] .home .film-chapters{border-block:0}
+:root[data-theme="dark"] .drive-card{border:1px solid var(--site-rule);background:#121212;color:inherit}
+:root[data-theme="dark"] .drive-card:hover,:root[data-theme="dark"] .drive-card:focus-visible{border-color:#bed4fc}
+:root[data-theme="dark"] .drive-card-text strong{color:var(--site-text)}
+:root[data-theme="dark"] .drive-card-text > span:not(.kicker):not(.drive-card-go){color:var(--site-quiet)}
+:root[data-theme="dark"] .drive-card-go{background:#011f5b;color:#ffffff}

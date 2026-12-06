@@ -8,9 +8,9 @@
   <title>Affordarium · A low-cost robot car with its own vision model, hand-built sensors and simulation-tested navigation</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=f722190a85cd"><link rel="stylesheet" href="home.css?v=8b192c233f97"><link rel="stylesheet" href="overview.css?v=a7ac52e464a0"><link rel="stylesheet" href="site.css?v=010e79dd50d7">
-  <script src="orbit.js?v=f746c9d0e352" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
-  <link rel="stylesheet" href="theme/dark.css?v=01a67ad9bb29">
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=f722190a85cd"><link rel="stylesheet" href="home.css?v=8b192c233f97"><link rel="stylesheet" href="overview.css?v=a7ac52e464a0"><link rel="stylesheet" href="site.css?v=306e5a4fbf0a">
+  <script src="orbit.js?v=9b3b365af7f2" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
+  <link rel="stylesheet" href="theme/dark.css?v=1337851dafc9">
 </head>
 <body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -33,7 +33,7 @@
   <aside class="reading-nav">
     <div class="reading-label">On this page</div>
     <nav aria-label="Reading progress" id="chapter-rail">
-      <a href="#overview" aria-current="location">Overview</a><a href="#robot">The robot</a><a href="#abilities">What it can do</a><a href="#tasks">Seven tasks</a><a href="#summary">Project film</a><a href="#latest">Latest progress</a><a href="#qa">Questions</a><a href="#team">Team and contact</a>
+      <a href="#overview" aria-current="location">Overview</a><a href="#robot">The robot</a><a href="#drive">Drive the car</a><a href="#summary">Project film</a><a href="#abilities">What it can do</a><a href="#tasks">Seven tasks</a><a href="#latest">Latest progress</a><a href="#qa">Questions</a><a href="#team">Team and contact</a>
     </nav>
     <p class="rail-docs"><a href="robot.html">Meet the robot →</a><a href="simulation.html">Simulation results →</a><a href="docs.html">Build guide →</a></p>
   </aside>
@@ -62,7 +62,7 @@
       <div id="gripper" class="model-strip" role="group" aria-label="Choose a 3D model"><button data-model="vehicle" aria-pressed="true">Vehicle assembly</button><button data-model="Jaws" aria-pressed="false">Jaws</button><button data-model="Gripper_body" aria-pressed="false">Gripper body</button><button data-model="Servo_rack" aria-pressed="false">Servo rack</button></div>
       <div class="model-pair">
         <div class="model-3d">
-      <div class="orbit-shell" id="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=fddf6849a018">
+      <div class="orbit-shell" id="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=0fa8079319bc">
         <img class="orbit-poster" src="vehicle-v5/assembly.jpg?v=05150198bebd" alt="The v5 robot with its installed jaws, camera, black acrylic decks and two-tone mecanum wheels." width="1920" height="1080" loading="lazy">
         <canvas id="orbit" hidden tabindex="0" aria-label="3D model. Drag to rotate. Shift-drag or use two fingers to pan. Pinch or use plus and minus to zoom. Arrow keys rotate, Shift and arrow keys pan, Home resets."></canvas>
         <button type="button" id="orbit-retry" class="orbit-start" hidden>Retry 3D</button>
@@ -85,6 +85,19 @@
         <div><dt>Sensing</dt><dd>Gripper camera, 6 range sensors, 2 Vive receivers</dd></div>
       </dl>
       <div class="film-links"><a id="model-original" href="vehicle-v5/assembly.zip" download>Native SolidWorks assembly ↓</a><a id="model-download" href="vehicle-v5/assembly.glb" download>Browser mesh ↓</a><a id="model-record" href="vehicle-v5/record.json">Model record ↗</a><a href="fabrication.html#gripper">Gripper STEP files ↗</a><a href="robot.html">More about the robot →</a></div>
+    </section>
+    <section id="drive" class="chapter drive-chapter" aria-labelledby="drive-title">
+      <a class="drive-card" href="simulation.html#live"><img src="media/sim-live/poster.jpg?v=fc7a87e6daa3" width="1400" height="820" alt="The live simulator: the car on the field holding a cube, with its gripper camera, range sensors and field map beside it" loading="lazy"><span class="drive-card-text"><span class="kicker">Try it</span><strong id="drive-title">Drive the car yourself</strong><span>The simulator we tested with, running in your browser. Drive R6 around the field, lower the gripper over a cube and lift it.</span><span class="drive-card-go">Open the simulator <span aria-hidden="true">→</span></span></span></a>
+    </section>
+    <section id="summary" class="film-chapter" aria-labelledby="film-title">
+      <div class="chapter-line"><h2 id="film-title">Project film</h2><span>1 minute</span></div>
+      <figure class="project-movie"><div class="movie-frame"><video id="summary-video" tabindex="0" controls playsinline preload="metadata" width="1280" height="720" poster="media/r6-story.jpg?v=a25312aa8485" aria-label="Project film with Q&A"><source src="media/r6-story.mp4?v=32b4061d5fea" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/r6-story.vtt?v=151c5f698ec0"><track kind="captions" srclang="zh" label="中文" src="media/r6-story.zh.vtt?v=a0a336463614"><track kind="chapters" srclang="en" label="Chapters" src="media/r6-story.chapters.vtt?v=7d01e3559d49"><a href="media/r6-story.mp4?v=32b4061d5fea">Download the MP4</a></video><button class="film-play" type="button" aria-label="Play the project film" hidden><span aria-hidden="true"></span></button></div><figcaption><span>1:00 · narrated · real car on 6 December and the simulator</span><span><a href="media/r6-story.mp4?v=32b4061d5fea" download>Download film</a> · <a href="evidence/story.json">Film sources</a></span></figcaption><p id="summary-status" role="status" class="film-status"></p></figure>
+      <div class="film-chapters" aria-label="Jump to a film chapter"><a href="media/r6-story.mp4?v=32b4061d5fea#t=0" data-film-time="0"><span class="timecode">0:00</span>Meet R6</a>
+<a href="media/r6-story.mp4?v=32b4061d5fea#t=8" data-film-time="8"><span class="timecode">0:08</span>Around obstacles with range sensors</a>
+<a href="media/r6-story.mp4?v=32b4061d5fea#t=15" data-film-time="15"><span class="timecode">0:15</span>Finding cubes with our own model</a>
+<a href="media/r6-story.mp4?v=32b4061d5fea#t=25" data-film-time="25"><span class="timecode">0:25</span>Boards we soldered</a>
+<a href="media/r6-story.mp4?v=32b4061d5fea#t=32" data-film-time="32"><span class="timecode">0:32</span>Hundreds of runs in simulation</a>
+<a href="media/r6-story.mp4?v=32b4061d5fea#t=44" data-film-time="44"><span class="timecode">0:44</span>Scoring on the real field</a></div>
     </section>
     <section id="abilities" class="chapter" aria-labelledby="abilities-title">
       <div class="kicker">Functions</div><div class="section-heading"><h2 id="abilities-title">What it can do</h2></div>
@@ -115,16 +128,6 @@
       </table>
       <a class="section-action" href="simulation.html">Watch every task <span aria-hidden="true">→</span></a>
       <a class="section-action" href="real-car.html">Watch the real car <span aria-hidden="true">→</span></a>
-    </section>
-    <section id="summary" class="film-chapter" aria-labelledby="film-title">
-      <div class="chapter-line"><h2 id="film-title">Project film</h2><span>1 minute</span></div>
-      <figure class="project-movie"><div class="movie-frame"><video id="summary-video" tabindex="0" controls playsinline preload="metadata" width="1280" height="720" poster="media/r6-story.jpg?v=a25312aa8485" aria-label="Project film with Q&A"><source src="media/r6-story.mp4?v=32b4061d5fea" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/r6-story.vtt?v=151c5f698ec0"><track kind="captions" srclang="zh" label="中文" src="media/r6-story.zh.vtt?v=a0a336463614"><track kind="chapters" srclang="en" label="Chapters" src="media/r6-story.chapters.vtt?v=7d01e3559d49"><a href="media/r6-story.mp4?v=32b4061d5fea">Download the MP4</a></video><button class="film-play" type="button" aria-label="Play the project film" hidden><span aria-hidden="true"></span></button></div><figcaption><span>1:00 · narrated · real car on 6 December and the simulator</span><span><a href="media/r6-story.mp4?v=32b4061d5fea" download>Download film</a> · <a href="evidence/story.json">Film sources</a></span></figcaption><p id="summary-status" role="status" class="film-status"></p></figure>
-      <div class="film-chapters" aria-label="Jump to a film chapter"><a href="media/r6-story.mp4?v=32b4061d5fea#t=0" data-film-time="0"><span class="timecode">0:00</span>Meet R6</a>
-<a href="media/r6-story.mp4?v=32b4061d5fea#t=8" data-film-time="8"><span class="timecode">0:08</span>Around obstacles with range sensors</a>
-<a href="media/r6-story.mp4?v=32b4061d5fea#t=15" data-film-time="15"><span class="timecode">0:15</span>Finding cubes with our own model</a>
-<a href="media/r6-story.mp4?v=32b4061d5fea#t=25" data-film-time="25"><span class="timecode">0:25</span>Boards we soldered</a>
-<a href="media/r6-story.mp4?v=32b4061d5fea#t=32" data-film-time="32"><span class="timecode">0:32</span>Hundreds of runs in simulation</a>
-<a href="media/r6-story.mp4?v=32b4061d5fea#t=44" data-film-time="44"><span class="timecode">0:44</span>Scoring on the real field</a></div>
     </section>
     <section id="latest" class="chapter" aria-labelledby="latest-title">
       <div class="kicker">Build journal</div><div class="section-heading"><h2 id="latest-title">Latest progress</h2></div>

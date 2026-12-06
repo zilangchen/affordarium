@@ -35,6 +35,21 @@
     return out;
   }
   document.addEventListener("r6-jaws", event => { jawAngle = Number(event.detail) || 0; schedule(); });
+  // The gripper body, jaws, jaw servos and camera tip together about the MG996R shaft: a sideways axis
+  // 83 mm ahead of the wheel centre and 58.5 mm above the floor (CAD frame: y up, forward is -z).
+  let tiltAngle = 0;
+  const tiltPivot = [-0.0165, -0.083], tiltParts = /^(Gripper_body|Jaws-1@|MG90D-|MG90D_horn|Camera-1@|996R_Hron)/;
+  function tiltMatrix(base, shift, angle) {
+    const c=Math.cos(angle), s=Math.sin(angle), py=tiltPivot[0]+shift[1], pz=tiltPivot[1]+shift[2];
+    // Rotation about the sideways axis through (py, pz); a positive angle lifts the jaws.
+    const r=[1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,py-c*py+s*pz,pz-s*py-c*pz,1];
+    const out=new Array(16);
+    for(let col=0;col<4;col++) for(let row=0;row<4;row++) {
+      let v=0; for(let k=0;k<4;k++) v+=r[k*4+row]*base[col*4+k]; out[col*4+row]=v;
+    }
+    return out;
+  }
+  document.addEventListener("r6-tilt", event => { tiltAngle = Number(event.detail) || 0; schedule(); });
   const uniforms = {};
   const vertex = `#version 300 es
   precision highp float;
@@ -201,6 +216,7 @@
         }
         const result={id:i,name:node.name,matrix,primitives,low,high};
         if(/^Jaws-1@/.test(node.name)) result.jaw=splitJaws(node,matrix);
+        if(tiltParts.test(node.name)) result.tiltBase=[matrix[12],matrix[13],matrix[14]];
         return result;
       });
       const center=min.map((v,k)=>(v+max[k])/2), span=Math.hypot(...max.map((v,k)=>v-min[k]));
@@ -278,6 +294,10 @@
         const pivot=[jawPivots[side][0]+shift[0],jawPivots[side][1]+shift[2]];
         return {matrix:jawMatrix(node.matrix,pivot,angle),parts:node.jaw[side]};
       }) : [{matrix:node.matrix,parts:node.primitives}];
+      if(node.tiltBase && tiltAngle) {
+        const shift=[0,1,2].map(k=>node.matrix[12+k]-node.tiltBase[k]);
+        for(const pass of passes) pass.matrix=tiltMatrix(pass.matrix,shift,tiltAngle);
+      }
       for(const pass of passes) {
       gl.uniformMatrix4fv(uniforms.model,false,pass.matrix);
       for(const part of pass.parts) {

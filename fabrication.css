@@ -200,3 +200,4 @@
 .jaw-bar { border-top:0; padding-top:8px; }
 .jaw-play { flex:none; min-height:32px; padding:0 13px; border:1px solid #9da5b7; border-radius:999px; background:#f7f8fb; font:inherit; font-size:.82rem; font-weight:700; color:#2a2a2a; cursor:pointer; }
 .jaw-play[aria-pressed="true"] { background:#011f5b; color:#f4f4f4; border-color:#0d2048; }
+.tilt-bar output { flex:none; min-width:3.2em; font:600 .8rem/1 var(--site-mono, monospace); color:#2a2a2a; text-align:right; }

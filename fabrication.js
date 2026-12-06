@@ -7,7 +7,7 @@
   const historical = params.get("cad")==="v4" || (!params.has("cad") &&
     (params.has("part") || location.hash==="#v4-workbench"));
   const revision = historical ? "v4" : "v5";
-  const meshURL = historical ? "media/r6-v4-color.glb" : "vehicle-v5/assembly.glb?v=fddf6849a018";
+  const meshURL = historical ? "media/r6-v4-color.glb" : "vehicle-v5/assembly.glb?v=0fa8079319bc";
   const archiveURL = historical ? "fabrication/robot-model-v4.zip" : "vehicle-v5/assembly.zip";
   const index = JSON.parse(byId(historical ? "fab-record" : "fab-record-v5").textContent);
   document.body.dataset.cadRevision=revision;
@@ -292,6 +292,33 @@
     const step=now=>{
       const t=((now-start)/2600)%1, value=Math.round(50-50*Math.cos(t*2*Math.PI));
       slider.value=String(value);send(value);
+      timer=requestAnimationFrame(step);
+    };
+    timer=requestAnimationFrame(step);
+  });
+})();
+
+// Gripper tilt: the MG996R tips the gripper, jaws and camera together. -30° reaches the floor, 90° folds it up for driving.
+(() => {
+  const slider=document.getElementById("fab-tilt"), play=document.getElementById("fab-tilt-play"), out=document.getElementById("fab-tilt-value");
+  if(!slider) return;
+  let timer=null;
+  const send=deg=>{
+    document.dispatchEvent(new CustomEvent("r6-tilt",{detail:deg*Math.PI/180}));
+    const text=(deg>0?"+":"")+deg+"°"; if(out) out.textContent=text; slider.setAttribute("aria-valuetext",text);
+  };
+  const stop=()=>{ if(timer){cancelAnimationFrame(timer);timer=null;} play.setAttribute("aria-pressed","false"); };
+  slider.addEventListener("input",()=>{ stop(); send(Number(slider.value)); });
+  play.addEventListener("click",()=>{
+    if(timer){stop();return;}
+    play.setAttribute("aria-pressed","true");
+    // Look ahead, lower to the floor, lift to carry, fold up, back to level: 6 s per loop.
+    const keys=[[0,0],[.15,-25],[.35,-25],[.55,30],[.7,90],[.85,90],[1,0]];
+    const start=performance.now();
+    const step=now=>{
+      const t=((now-start)/6000)%1; let deg=0;
+      for(let i=1;i<keys.length;i++) if(t<=keys[i][0]){const [t0,a]=keys[i-1],[t1,b]=keys[i],u=(t-t0)/(t1-t0),e=u*u*(3-2*u);deg=Math.round(a+(b-a)*e);break;}
+      slider.value=String(deg);send(deg);
       timer=requestAnimationFrame(step);
     };
     timer=requestAnimationFrame(step);
