@@ -7,8 +7,8 @@
   <title>Affordarium · A low-cost robot car with its own vision model, hand-built sensors and simulation-tested navigation</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=e2a8c6d1db8c"><link rel="stylesheet" href="site.css?v=dacd916648c3">
-  <script src="orbit.js?v=81fbbe34857c" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=72d7d4833965"><link rel="stylesheet" href="home.css?v=1be6276a9726"><link rel="stylesheet" href="overview.css?v=e2a8c6d1db8c"><link rel="stylesheet" href="site.css?v=0773f75722da">
+  <script src="orbit.js?v=14f372c5fb0e" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
     <section id="robot" class="chapter" aria-labelledby="cad-title">
       <div class="kicker">The robot</div><div class="section-heading"><h2 id="cad-title">R6 in 3D</h2></div>
       <div id="gripper" class="model-strip" role="group" aria-label="Choose a 3D model"><button data-model="vehicle" aria-pressed="true">Vehicle assembly</button><button data-model="Jaws" aria-pressed="false">Jaws</button><button data-model="Gripper_body" aria-pressed="false">Gripper body</button><button data-model="Servo_rack" aria-pressed="false">Servo rack</button></div>
-      <div class="orbit-shell" id="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb">
+      <div class="orbit-shell" id="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=4f4f41967d9c">
         <img class="orbit-poster" src="vehicle-v5/assembly.jpg" alt="The v5 robot with its installed jaws, camera, black acrylic decks and two-tone mecanum wheels." width="1920" height="1080" loading="lazy">
         <canvas id="orbit" hidden tabindex="0" aria-label="3D model. Drag to rotate. Shift-drag or use two fingers to pan. Pinch or use plus and minus to zoom. Arrow keys rotate, Shift and arrow keys pan, Home resets."></canvas>
         <button type="button" id="orbit-retry" class="orbit-start" hidden>Retry 3D</button>
@@ -66,11 +66,12 @@
         <p id="orbit-status" class="orbit-status" role="status"></p>
       </div>
       <div class="model-note"><p id="model-description">V5 assembly · installed gripper and camera</p></div>
-      <details class="finish-photos" id="finish-photos"><summary>Compare with photos of the real robot <span>Two field photographs · Nov 29</span></summary>
+      <details class="finish-photos" id="finish-photos"><summary>Compare with photos of the real robot <span>Two photos of the finished car</span></summary>
         <div class="finish-comparison">
-          <figure><a href="media/photos/field-corner.jpg"><img src="media/photos/field-corner.jpg" alt="Field-side view of the black decks, dark rollers, silver wheel plates and pale Top Hat." loading="lazy"></a><figcaption>Field-side view · wheel plates, rollers and Top Hat</figcaption></figure>
-          <figure><a href="media/photos/camera-front.jpg"><img src="media/photos/camera-front.jpg" alt="Front of the real chassis with a dark sensor bracket and silver deck posts." loading="lazy"></a><figcaption>Front view · sensor supports and deck posts</figcaption></figure>
-        </div><p class="finish-source">The v5 assembly contains 267 visible CAD instances, including six range sensors and the gray ground reference beneath the wheels. Each chassis deck is cut from 1/8 in (3.175 mm) black acrylic. The photographs guide the visible finishes. <a href="vehicle-v5/record.json">V5 CAD and finish record ↗</a></p>
+          <figure><a href="media/photos/gallery/decks-three-quarter.jpg"><img src="media/photos/gallery/decks-three-quarter.jpg" width="1600" height="1200" alt="The finished car on the field from above at an angle: black acrylic decks, the lit Top Hat, the taped Vive boards and the gripper." loading="lazy"></a><figcaption>From above · decks, Top Hat and Vive boards</figcaption></figure>
+          <figure><a href="media/photos/gallery/gripper-open-front.jpg"><img src="media/photos/gallery/gripper-open-front.jpg" width="1600" height="1200" alt="The finished car from the front with its jaws open and the camera board between them." loading="lazy"></a><figcaption>From the front · open jaws and camera board</figcaption></figure>
+        </div>
+<p class="finish-source">The v5 assembly contains 267 visible CAD instances, including six range sensors and the gray ground reference beneath the wheels. Each chassis deck is cut from 1/8 in (3.175 mm) black acrylic. The photographs guide the visible finishes. <a href="vehicle-v5/record.json">V5 CAD and finish record ↗</a></p>
       </details>
       <dl class="fact-row">
         <div><dt>Size</dt><dd>25 × 21 cm, 27 cm tall</dd></div>

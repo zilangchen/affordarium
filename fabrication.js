@@ -7,7 +7,7 @@
   const historical = params.get("cad")==="v4" || (!params.has("cad") &&
     (params.has("part") || location.hash==="#v4-workbench"));
   const revision = historical ? "v4" : "v5";
-  const meshURL = historical ? "media/r6-v4-color.glb" : "vehicle-v5/assembly.glb";
+  const meshURL = historical ? "media/r6-v4-color.glb" : "vehicle-v5/assembly.glb?v=4f4f41967d9c";
   const archiveURL = historical ? "fabrication/robot-model-v4.zip" : "vehicle-v5/assembly.zip";
   const index = JSON.parse(byId(historical ? "fab-record" : "fab-record-v5").textContent);
   document.body.dataset.cadRevision=revision;
@@ -275,4 +275,25 @@
     for(let element=target;element;element=element.parentElement) if(element.tagName==="DETAILS") element.open=true;
   }
   addEventListener("hashchange",reveal);reveal();
+})();
+
+// Jaws: a slider and a short open-and-close loop. The viewer turns each jaw about its servo shaft.
+(() => {
+  const slider=document.getElementById("fab-jaws"), play=document.getElementById("fab-jaws-play");
+  if(!slider) return;
+  const MAX=0.5;
+  let timer=null;
+  const send=value=>document.dispatchEvent(new CustomEvent("r6-jaws",{detail:MAX*value/100}));
+  slider.addEventListener("input",()=>{ if(timer){cancelAnimationFrame(timer);timer=null;play.setAttribute("aria-pressed","false");} send(Number(slider.value)); });
+  play.addEventListener("click",()=>{
+    if(timer){cancelAnimationFrame(timer);timer=null;play.setAttribute("aria-pressed","false");return;}
+    play.setAttribute("aria-pressed","true");
+    const start=performance.now();
+    const step=now=>{
+      const t=((now-start)/2600)%1, value=Math.round(50-50*Math.cos(t*2*Math.PI));
+      slider.value=String(value);send(value);
+      timer=requestAnimationFrame(step);
+    };
+    timer=requestAnimationFrame(step);
+  });
 })();

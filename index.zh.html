@@ -8,8 +8,8 @@
 <title>Affordarium · 低成本自主小车：自训视觉模型、自焊传感器、仿真迭代的导航</title>
 <link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="overview.css?v=e2a8c6d1db8c" rel="stylesheet"/><link href="site.css?v=dacd916648c3" rel="stylesheet"/>
-<script defer="" src="orbit.js?v=81fbbe34857c"></script><script defer="" src="overview.js?v=d1062ff23f1c"></script>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=72d7d4833965" rel="stylesheet"/><link href="home.css?v=1be6276a9726" rel="stylesheet"/><link href="overview.css?v=e2a8c6d1db8c" rel="stylesheet"/><link href="site.css?v=0773f75722da" rel="stylesheet"/>
+<script defer="" src="orbit.js?v=14f372c5fb0e"></script><script defer="" src="overview.js?v=d1062ff23f1c"></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -57,7 +57,7 @@
 <section aria-labelledby="cad-title" class="chapter" id="robot">
 <div class="kicker">机器人</div><div class="section-heading"><h2 id="cad-title">R6 三维模型</h2></div>
 <div aria-label="选择三维模型" class="model-strip" id="gripper" role="group"><button aria-pressed="true" data-model="vehicle">整车装配</button><button aria-pressed="false" data-model="Jaws">夹指</button><button aria-pressed="false" data-model="Gripper_body">夹爪本体</button><button aria-pressed="false" data-model="Servo_rack">舵机架</button></div>
-<div class="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb" id="orbit-shell">
+<div class="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=4f4f41967d9c" id="orbit-shell">
 <img alt="v5 机器人：装好的夹指、相机、黑色亚克力层板和双色麦克纳姆轮。" class="orbit-poster" height="1080" loading="lazy" src="vehicle-v5/assembly.jpg" width="1920"/>
 <canvas aria-label="三维模型。拖动旋转，Shift 拖动或双指平移，捏合或加减号缩放。方向键旋转，Shift 加方向键平移，Home 复位。" hidden="" id="orbit" tabindex="0"></canvas>
 <button class="orbit-start" hidden="" id="orbit-retry" type="button">重新加载三维</button>
@@ -65,11 +65,12 @@
 <p class="orbit-status" id="orbit-status" role="status"></p>
 </div>
 <div class="model-note"><p id="model-description">V5 装配 · 已装夹爪和相机</p></div>
-<details class="finish-photos" id="finish-photos"><summary>和实车照片对比 <span>两张场地照片 · 11 月 29 日</span></summary>
+<details class="finish-photos" id="finish-photos"><summary>和实车照片对照 <span>成车的两张照片</span></summary>
 <div class="finish-comparison">
-<figure><a href="media/photos/field-corner.jpg"><img alt="场边视角：黑色层板、深色滚子、银色麦轮轮毂和浅色 Top Hat。" loading="lazy" src="media/photos/field-corner.jpg"/></a><figcaption>场边视角 · 麦轮、滚子和 Top Hat</figcaption></figure>
-<figure><a href="media/photos/camera-front.jpg"><img alt="实车底盘正面，深色传感器支架和银色层板立柱。" loading="lazy" src="media/photos/camera-front.jpg"/></a><figcaption>正面视角 · 传感器支架和层板立柱</figcaption></figure>
-</div><p class="finish-source">v5 装配体包含 267 个可见 CAD 实例，包括六个测距传感器和轮子下方的灰色地面参考。每层底盘都用 1/8 英寸（3.175 毫米）黑色亚克力切割。外观颜色参照实拍照片。<a href="vehicle-v5/record.json">V5 CAD 和外观记录 ↗</a></p>
+<figure><a href="media/photos/gallery/decks-three-quarter.jpg"><img alt="成车在场地上的斜俯视：黑色亚克力板、亮着的 Top Hat、贴着胶带的 Vive 接收板和夹爪。" height="1200" loading="lazy" src="media/photos/gallery/decks-three-quarter.jpg" width="1600"/></a><figcaption>俯视 · 车板、Top Hat 和 Vive 接收板</figcaption></figure>
+<figure><a href="media/photos/gallery/gripper-open-front.jpg"><img alt="成车正面，夹爪张开，相机板在两爪之间。" height="1200" loading="lazy" src="media/photos/gallery/gripper-open-front.jpg" width="1600"/></a><figcaption>正面 · 张开的夹爪和相机板</figcaption></figure>
+</div>
+<p class="finish-source">v5 装配体包含 267 个可见 CAD 实例，包括六个测距传感器和轮子下方的灰色地面参考。每层底盘都用 1/8 英寸（3.175 毫米）黑色亚克力切割。外观颜色参照实拍照片。<a href="vehicle-v5/record.json">V5 CAD 和外观记录 ↗</a></p>
 </details>
 <dl class="fact-row">
 <div><dt>尺寸</dt><dd>25 × 21 厘米，高 27 厘米</dd></div>

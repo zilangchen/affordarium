@@ -115,5 +115,11 @@
     "assembly.glb": "1f41317200f3f4cc489dda1d3abc851ef63d447913752a723a08f2837ac9de82",
     "assembly.jpg": "a1599ddb7dfb729b06d80005381257046b15a6eecca9447a3a6f289a239b1ae6",
     "assembly.zip": "4cfbefbb397932d4111a52c26f06c232d969265b8bb99171e1a05d0da177a48f"
+  },
+  "colourPass": {
+    "date": "2026-12-06",
+    "note": "Surface colours matched to photos of the finished car: brass and aluminium standoffs, aluminium couplings and wheel hubs, blue GPIO expansion board, black controller and driver boards with metal module shields, red Top Hat antenna, smoky MG90D cases, taped Vive boards and a perfboard beacon receiver. Geometry unchanged.",
+    "glbSha256": "4f4f41967d9cfde19c0eb159913215287e0e0f2188d5b72187b6472d8b6b0e15",
+    "poster": "assembly.jpg rendered from the browser viewer after the colour pass"
   }
 }

@@ -197,3 +197,6 @@
   .gripper-facts{grid-template-columns:1fr;}
   .fab-decks{grid-template-columns:1fr;}
 }
+.jaw-bar { border-top:0; padding-top:8px; }
+.jaw-play { flex:none; min-height:32px; padding:0 13px; border:1px solid #9fb5a6; border-radius:999px; background:#fbfbf7; font:inherit; font-size:.82rem; font-weight:700; color:#183d31; cursor:pointer; }
+.jaw-play[aria-pressed="true"] { background:#183d31; color:#f7f7f1; border-color:#183d31; }

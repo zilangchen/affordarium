@@ -216,3 +216,5 @@ details.more > p {margin-top:8px;}
 @media(min-width:1400px){.project-nav .nav-affil{display:flex;}.affil-bar{display:none;}.project-nav .main-links{gap:clamp(11px,1.15vw,22px);}.project-nav .bar-inner{min-height:78px;}.project-nav .search-open{min-width:0;}.project-nav .search-open .search-label,.project-nav .search-open kbd{display:none;}.project-nav .search-open{padding:0 9px;min-height:34px;}}
 @media(min-width:1760px){.project-nav .search-open{min-width:150px;padding:0 9px 0 11px;}.project-nav .search-open .search-label,.project-nav .search-open kbd{display:inline;}}
 .project-nav .main-links a,.project-nav .repo-link{white-space:nowrap;}
+/* Phones: keep the small mono labels at a readable 11px or more. */
+@media(max-width:520px){.fact-row dt,.task-num,.model-when,thead th,.chapter-line span,small.source-kind,small.team-source{font-size:11px !important;}}
