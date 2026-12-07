@@ -15,3 +15,7 @@ All runs: firmware 7e4e12b2 (p7ar2h), simulator 63k0yi 3805ec01, layout random-w
 | match-blue-s1.mp4 | Full match, 662 Hz beacon (video at 2x) | blue / 1 | 180 s | 1 low + 2 high | notch and rail-push only (allowed) |
 
 Sweep pass rates on this layout with Vive: lap 8/8, points 8/8, low goal 8/8, high goal 8/8, beacon read 8/8, beacon to goal 12/12, three cubes 2/8 all three in (the rest 1–2 of 3 by the 95 s limit), full match 6/6 scored (0–1 low, 1–2 high).
+
+## Re-rendered with the website car (7 December 2026)
+
+Seven films above were re-rendered with the same firmware, simulator, layout and seeds; only the car's look changed (the website GLB with the Penn shield and red lens recess, simulator 63k0yi cde3ab63 `assets/car_v6`, physics unchanged). Results now: points 18.2 s (same), lap 52.4 s (was 53.2), low goal 15.4 s (same), high goal 21.1 s (same), beacon read 8.8 s (same), beacon to goal 25 Hz 21.0 s (was 20.9), 662 Hz 41.6 s with one allowed rail push and one light scrape (was 39.3 s). Runs with the camera in the loop are not bit-for-bit repeatable, so small timing differences appear.

@@ -8,7 +8,7 @@
       "fps": 30,
       "durationSeconds": 60,
       "posterSeconds": 2.4,
-      "edited": "2026-12-06",
+      "edited": "2026-12-07",
       "chapters": [
         {
           "id": "meet",
@@ -104,17 +104,11 @@
         },
         {
           "start": 32,
-          "end": 38,
-          "source": "simulation-results/iterations/2026-12-05-showcase-7e4e12b2/cubes-blue-s1.mp4",
-          "from": 4,
-          "speed": 2
-        },
-        {
-          "start": 38,
           "end": 44,
-          "source": "simulation-results/iterations/2026-12-05-showcase-7e4e12b2/highgoal-blue-s0.mp4",
-          "from": 4,
-          "speed": 2
+          "source": "simulation-results/films/story/sim-cubes-12s.mp4",
+          "from": 0,
+          "speed": 1,
+          "note": "clean follow camera, three-cubes run (firmware 7e4e12b2, blue seed 1, 44–56 s of the run), car with the website model (Penn shield); replaced 7 Dec 2026"
         },
         {
           "start": 44,
@@ -471,7 +465,7 @@
     "narrationOnly": true
   },
   "files": {
-    "r6-story.mp4": "32b4061d5feaf396139457577960904e8655a21916baa92ea8f0c12b4be5f7b5",
+    "r6-story.mp4": "7bcd701a1195e38f9b7a23631a31ea66ac66b1a52dd243067657e2b91796384b",
     "r6-story.jpg": "a25312aa84857f9c4a5df0878b0287338b573426cc511ccabcd7402c4bb1868a",
     "r6-story.vtt": "151c5f698ec01650ccec3beab4b0ac1113c00c3b4928ec410e1c1164dff76c9d",
     "r6-story.chapters.vtt": "7d01e3559d495bc4e02ca80a43396ac99610bf11242ec9aa6a037a7914b36af0"
