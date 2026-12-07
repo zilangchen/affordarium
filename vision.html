@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+  <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Look through the robot’s gripper camera. Inspect real field exposures, compare detector boxes, and trace how a pixel becomes a position on the course.">
   <meta name="theme-color" content="#edeef2">
@@ -18,7 +18,7 @@
   <script defer src="vision.js?v=1d5773048f42"></script>
 <link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
   <link rel="stylesheet" href="site.css?v=306e5a4fbf0a">
-  <link rel="stylesheet" href="theme/dark.css?v=b1576af44e06">
+  <link rel="stylesheet" href="theme/dark.css?v=93371bfb6d9a">
 </head>
 <body class="vision-page rail-fixed has-subbar">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +35,7 @@
     <a href="index.html">Overview</a><a href="robot.html" aria-current="page">Robot</a><a href="simulation.html">Simulation results</a><a href="real-car.html">Real car</a><a href="development.html">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
-<script defer src="navigation.js?v=6d0dbeb39f45"></script>
+<script defer src="navigation.js?v=b82343b14619"></script>
 <nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html">R6 at a glance</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html" aria-current="page">Machine vision</a><a href="field.html">Navigation system</a></div></nav>
 <aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#models">Detector versions</a><a href="#lift-check">Lift check photos</a><a href="#explorer">Camera view</a><a href="#records">Photos and data</a><a href="#espdet">Earlier stage</a></nav></aside>
 <div class="rail-mobile"><details><summary>Detector versions</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>

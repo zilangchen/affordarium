@@ -10,7 +10,7 @@
 <link data-lang="en" href="field.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="field.zh.html" hreflang="zh-CN" rel="alternate"/>
 <link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/>
-<script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
 <link href="styles.css?v=f722190a85cd" rel="stylesheet"/>
 <link href="home.css?v=8b192c233f97" rel="stylesheet"/>
 <link href="field.css?v=c80340880d8e" rel="stylesheet"/>
@@ -19,7 +19,7 @@
 <script defer="" src="field-ramp.js?v=dc4c889fd769"></script>
 <link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
 <link href="site.css?v=306e5a4fbf0a" rel="stylesheet"/>
-<link href="theme/dark.css?v=b1576af44e06" rel="stylesheet"/>
+<link href="theme/dark.css?v=93371bfb6d9a" rel="stylesheet"/>
 </head>
 <body class="atlas rail-fixed has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -36,7 +36,7 @@
 <a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="real-car.zh.html">实车运行</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
-<script defer="" src="navigation.js?v=6d0dbeb39f45"></script>
+<script defer="" src="navigation.js?v=b82343b14619"></script>
 <nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a aria-current="page" href="field.zh.html">导航系统</a></div></nav>
 <aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#decide">往哪走</a><a href="#now">在哪里</a><a href="#survey">Vive 标定</a><a href="#ramp-crossings">过坡道</a><a href="#tof">测距记录</a><a href="#history">开发历史</a></nav></aside>
 <div class="rail-mobile"><details><summary>往哪走</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
@@ -56,7 +56,7 @@
 <li><a href="simulation.zh.html#tasks"><img alt="实车沿着外墙跑一圈。" height="720" loading="lazy" src="media/real-car/2026-12/wall-lap.jpg" width="1280"/><h3>每项任务一套流程</h3><p>沿墙一圈贴着外墙走，离墙保持在 8 厘米左右以内。投篮任务先对准篮口，再把方块推进去。找方块任务用夹爪相机在场地上扫一遍。</p></a></li>
 <li><a href="#tof"><img alt="实车经过墙边当作障碍摆放的箱子。" height="720" loading="lazy" src="media/photos/real-car/past-obstacle.jpg" width="1280"/><h3>绕开障碍</h3><p>贴墙的桶当作墙多了一个弯，留几厘米绕过去。挡路的散方块可以轻轻推开。坡道护栏一律不碰。</p></a></li>
 <li><a href="real-car.zh.html"><img alt="实车在场地上找方块。" height="720" loading="lazy" src="media/real-car/2026-12/cube-hunt.jpg" width="1280"/><h3>卡住的时候</h3><p>轮子在转车却不动，就不再硬推，先退开再换一条路。丢了 Vive 也不会结束这一趟，车接着靠轮子和墙走。</p></a></li>
-<li><a href="simulation.zh.html#release"><img alt="在比赛场地上仿真的一整场比赛。" height="900" loading="lazy" src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s1.jpg" width="1600"/><h3>先在仿真里试</h3><p>每次改动都在仿真里跑几百局，仿真场地按我们自己测的测距数据搭建。一版要上车，必须 300 局里每项任务都不比上一版差。</p></a></li>
+<li><a href="simulation.zh.html#release"><img alt="在比赛场地上仿真的一整场比赛。" height="900" loading="lazy" src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg?v=43f687edc63b" width="1600"/><h3>先在仿真里试</h3><p>每次改动都在仿真里跑几百局，仿真场地按我们自己测的测距数据搭建。一版要上车，必须 300 局里每项任务都不比上一版差。</p></a></li>
 </ul>
 </section>
 <section aria-labelledby="now-title" class="container atlas-section localize-now" id="now">

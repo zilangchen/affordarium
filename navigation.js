@@ -146,15 +146,13 @@ revealTarget();
   });
 })();
 
-// Day / night switch at the top right. The choice is remembered; without one the page follows the system setting.
+// Day / night switch at the top right. Pages open in day mode; a night choice is remembered.
 (() => {
   const bar = document.querySelector(".project-nav .bar-inner");
   if (!bar || bar.querySelector(".theme-toggle")) return;
   const root = document.documentElement;
   const zh = (root.lang || "").startsWith("zh");
   const KEY = "affordarium-theme";
-  const stored = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
-  const system = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
   const button = document.createElement("button");
   button.type = "button";
   button.className = "theme-toggle";
@@ -179,7 +177,6 @@ revealTarget();
     try { localStorage.setItem(KEY, next); } catch (e) { /* private window: still switch for this page */ }
     apply(next);
   });
-  if (system && system.addEventListener) system.addEventListener("change", e => { if (!stored()) apply(e.matches ? "dark" : "light"); });
   const lang = bar.querySelector(".lang-switch");
   bar.insertBefore(button, lang || null);
   sync();

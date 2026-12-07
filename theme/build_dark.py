@@ -55,7 +55,8 @@ def from_oklab(L, a, b):
 
 
 # light-theme lightness -> dark-theme lightness (OKLCH L), piecewise linear
-CURVE = [(0.0, 0.95), (0.2, 0.90), (0.3, 0.85), (0.45, 0.70), (0.6, 0.55), (0.8, 0.34), (0.9, 0.255), (0.95, 0.215), (1.0, 0.18)]
+# Headings (darkest ink) become the brightest text and body copy a step dimmer, so the hierarchy reads as in day mode.
+CURVE = [(0.0, 0.98), (0.3, 0.955), (0.4, 0.86), (0.5, 0.76), (0.6, 0.62), (0.8, 0.36), (0.9, 0.255), (0.95, 0.215), (1.0, 0.18)]
 
 
 def curve(L):
@@ -86,6 +87,17 @@ def flip(r, g, b):
     return tuple(round(gam(c)) for c in rgb)
 
 
+def accent(r, g, b, L2=0.50):
+    L, a, bb = to_oklab(r, g, b)
+    k = 1.0
+    for _ in range(30):
+        rgb = from_oklab(L2, a * k, bb * k)
+        if all(-1e-4 <= c <= 1 + 1e-4 for c in rgb):
+            break
+        k *= 0.9
+    return tuple(round(gam(c)) for c in rgb)
+
+
 def fmt(rgb, alpha=None):
     if alpha is None or alpha >= 1:
         return "#%02x%02x%02x" % rgb
@@ -105,6 +117,9 @@ def map_value(v, prop=""):
         if prop in TEXT_PROPS and L > 0.72:
             return fmt(tuple(round(c) for c in rgb), alpha)
         if prop.startswith("background") and L < 0.36:
+            lab = to_oklab(*rgb)
+            if math.hypot(lab[1], lab[2]) > 0.06:  # Penn blue / red fills (buttons, markers, active tabs): lift so they stand out on dark
+                return fmt(accent(*rgb), alpha)
             return fmt(tuple(round(c) for c in rgb), alpha)
         if prop.startswith("--") and KEEP_VARS.search(prop):
             return fmt(tuple(round(c) for c in rgb), alpha)
@@ -213,6 +228,13 @@ HAND = """
 :root[data-theme="dark"] .r6-mark,:root[data-theme="dark"] img[src*="grasp-wordmark"]{filter:brightness(0) invert(1);}
 """
 
+TAIL = """
+/* Hand-kept, last: the current page tab gets a clear blue tint at night. */
+:root[data-theme="dark"] .project-nav .main-links > a[aria-current="page"],:root[data-theme="dark"] .robot-tabs a[aria-current="page"]{background:rgba(110,150,240,.24);color:#ffffff;}
+:root[data-theme="dark"]{--penn-blue:#3d62a3;}
+:root[data-theme="dark"] .project-nav .main-links > a:hover,:root[data-theme="dark"] .robot-tabs a:hover{background:rgba(110,150,240,.13);color:#ffffff;}
+"""
+
 
 def main():
     for name in SHEETS:  # first pass: learn the light-theme custom properties
@@ -229,6 +251,7 @@ def main():
         if got:
             parts.append("/* %s */" % name)
             parts.extend(got)
+    parts.append(TAIL.strip())
     out = ROOT / "theme" / "dark.css"
     out.write_text("\n".join(parts) + "\n")
     print("wrote", out.relative_to(ROOT), out.stat().st_size, "bytes")
