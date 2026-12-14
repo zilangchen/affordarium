@@ -4,6 +4,9 @@
 
 Affordarium documents a Penn Engineering team's R6 mecanum robot. The project site pairs its field simulator and embedded camera with robot photographs, mechanical drawings and measurements taken on the competition field.
 
+- [Watch the 24-second climb](real-car.html#high-run) and [see the team’s checkoff and competition results](real-car.html#checkoff)
+- [Try the last-delivery decision](index.html#decision) with five positions and four time limits
+- [Check the field footage and test sources](evidence/competition.md) · [Browse the V12.4 code map](library.html#competition-sources)
 - [Watch the project film](https://zilangchen.github.io/affordarium/#summary)
 - [Explore, explode and download the v5 assembly and its individual parts](https://zilangchen.github.io/affordarium/fabrication.html#assembly)
 - [Identify the installed electronics and trace the two I²C buses](https://zilangchen.github.io/affordarium/electronics.html#i2c)
@@ -23,7 +26,7 @@ From the root of this website repository, start a static server.
 python3 serve_preview.py . --port 8000
 ```
 
-Open [the local site](http://127.0.0.1:8000/) in a WebGL 2 browser. The videos, browser models, final assembly downloads and data exhibits are bundled with the site. Pinned links into the team's development repository require team access.
+Open [the local site](http://127.0.0.1:8000/) in a WebGL 2 browser. Open [the Chinese edition](http://127.0.0.1:8000/index.zh.html) from the same server. The videos, browser models, final assembly downloads and data exhibits are bundled with the site. Pinned links into the team's development repository require team access.
 
 ## License
 

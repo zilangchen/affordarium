@@ -18,7 +18,7 @@
 <script defer="" src="field.js?v=170bc828b9ba"></script>
 <script defer="" src="field-ramp.js?v=dc4c889fd769"></script>
 <link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=306e5a4fbf0a" rel="stylesheet"/>
+<link href="site.css?v=72338bcc733d" rel="stylesheet"/>
 <link href="theme/dark.css?v=93371bfb6d9a" rel="stylesheet"/>
 </head>
 <body class="atlas rail-fixed has-subbar">
@@ -38,7 +38,7 @@
 </div></header>
 <script defer="" src="navigation.js?v=b82343b14619"></script>
 <nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a aria-current="page" href="field.zh.html">导航系统</a></div></nav>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#decide">往哪走</a><a href="#now">在哪里</a><a href="#survey">Vive 标定</a><a href="#ramp-crossings">过坡道</a><a href="#tof">测距记录</a><a href="#history">开发历史</a></nav></aside>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#decide">往哪走</a><a href="#now">在哪里</a><a href="#competition-fit">比赛场地标定</a><a href="#survey">Vive 标定</a><a href="#ramp-crossings">过坡道</a><a href="#tof">测距记录</a><a href="#history">开发历史</a></nav></aside>
 <div class="rail-mobile"><details><summary>往哪走</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
 <header class="container page-head" id="top">
@@ -50,29 +50,38 @@
 <p class="container" hidden="" id="atlas-error" role="alert"></p>
 <noscript><p class="container">交互测量需要 JavaScript。原始场地文件和记录链接在下面。</p></noscript>
 <section aria-labelledby="decide-title" class="container atlas-section nav-decide" id="decide">
-<div class="section-head"><div><h2 id="decide-title">小车怎么决定往哪走</h2><p class="measurement-date">第二版 · 12 月 6 日</p></div>
-<p>每项任务都有自己的一套简短流程，由几个公用动作拼成：开到某处、沿墙走、找方块、夹起来、放进篮子。开车时测距传感器一直盯着前路有没有东西挡着。</p></div>
+<div class="section-head"><div><h2 id="decide-title">小车怎么决定往哪走</h2><p class="measurement-date">整场比赛策略 · V12.4</p></div>
+<p>只剩 40 秒、高篮值五分时，R6 仍可能选低篮。它估算开到坡脚、爬坡和投篮需要的时间，再留三秒余量。<a href="index.zh.html#decision">换五个起点试试</a>。</p></div>
 <ul class="ability-grid four">
 <li><a href="simulation.zh.html#tasks"><img alt="实车沿着外墙跑一圈。" height="720" loading="lazy" src="media/real-car/2026-12/wall-lap.jpg" width="1280"/><h3>每项任务一套流程</h3><p>沿墙一圈贴着外墙走，离墙保持在 8 厘米左右以内。投篮任务先对准篮口，再把方块推进去。找方块任务用夹爪相机在场地上扫一遍。</p></a></li>
-<li><a href="#tof"><img alt="实车经过墙边当作障碍摆放的箱子。" height="720" loading="lazy" src="media/photos/real-car/past-obstacle.jpg" width="1280"/><h3>绕开障碍</h3><p>贴墙的桶当作墙多了一个弯，留几厘米绕过去。挡路的散方块可以轻轻推开。坡道护栏一律不碰。</p></a></li>
-<li><a href="real-car.zh.html"><img alt="实车在场地上找方块。" height="720" loading="lazy" src="media/real-car/2026-12/cube-hunt.jpg" width="1280"/><h3>卡住的时候</h3><p>轮子在转车却不动，就不再硬推，先退开再换一条路。丢了 Vive 也不会结束这一趟，车接着靠轮子和墙走。</p></a></li>
-<li><a href="simulation.zh.html#release"><img alt="在比赛场地上仿真的一整场比赛。" height="900" loading="lazy" src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg?v=43f687edc63b" width="1600"/><h3>先在仿真里试</h3><p>每次改动都在仿真里跑几百局，仿真场地按我们自己测的测距数据搭建。一版要上车，必须 300 局里每项任务都不比上一版差。</p></a></li>
+<li><a href="#tof"><img alt="实车经过墙边当作障碍摆放的箱子。" height="720" loading="lazy" src="media/photos/real-car/past-obstacle.jpg" width="1280"/><h3>绕开障碍</h3><p>贴墙的桶旁边通常有空间让车横移。但在场地中央，对手和散落的方块可能同时堵住两侧。</p></a></li>
+<li><a href="real-car.zh.html"><img alt="实车在场地上找方块。" height="720" loading="lazy" src="media/real-car/2026-12/cube-hunt.jpg" width="1280"/><h3>卡住的时候</h3><p>坡口被堵后，如果高篮仍然有效，而且再试一次后还来得及投低篮，R6 可以重试。两次爬坡失败后，自动模式就不再尝试高篮。</p></a></li>
+<li><a href="simulation.zh.html#release"><img alt="在比赛场地上仿真的一整场比赛。" height="900" loading="lazy" src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg?v=43f687edc63b" width="1600"/><h3>先在仿真里试</h3><p>我们让早期版本的主控在相同的仿真场地上对照运行。300 局对照在验收前完成，上面的比赛决策来自另一组 V12.4 测试。</p></a></li>
 </ul>
 </section>
 <section aria-labelledby="now-title" class="container atlas-section localize-now" id="now">
-<div class="section-head"><div><h2 id="now-title">小车怎么知道自己在哪</h2><p class="measurement-date">12 月 5 日 · 上车固件</p></div>
-<p>小车自己维护一个位置估计，并让各个传感器互相核对。测距传感器看到的墙最可信，其次是轮子计数，Vive 排最后。Vive 断掉时，小车靠轮子和墙接着走，不会停下。</p></div>
+<div class="section-head"><div><h2 id="now-title">小车怎么知道自己在哪</h2><p class="measurement-date">轮子行程、墙距与 Vive · V12.4</p></div>
+<p>小车先根据轮子转过的距离预测位置和朝向。两个侧面传感器看到同一面直墙时，就能修正离墙距离和车身夹角。接下来的 300 毫秒内，主控保留这次修正，其他方向仍可用 Vive 校正。</p></div>
 <ul class="ability-grid">
-<li><a href="#tof"><img alt="小车停在场地一角的木墙旁边。" height="1920" loading="lazy" src="media/photos/field-corner.jpg" width="1440"/><h3>墙</h3><p>两个侧面传感器在行驶 15 cm 的过程中都读到同一面外墙时，小车用这面墙修正位置和朝向。</p></a></li>
+<li><a href="#tof"><img alt="小车停在场地一角的木墙旁边。" height="1920" loading="lazy" src="media/photos/field-corner.jpg" width="1440"/><h3>墙</h3><p>即使暂时接收不到基站扫光，直墙也能当作参照。两个距离读数能帮助区分车身横移和转向。</p></a></li>
 <li><a href="electronics.zh.html#drive"><img alt="四个电机和麦克纳姆轮摆在工作台上。" height="1440" loading="lazy" src="media/photos/drive-bench.jpg" width="1920"/><h3>轮子计数</h3><p>在两次读墙之间，小车靠数轮子转了多少。自由行驶时它和 Vive 相差不到 1%；推东西时轮子打滑就会漂。</p></a></li>
 <li><a href="#survey"><img alt="场地上的小车，左边立着 Vive 基站。" height="900" loading="lazy" src="media/photos/gallery/car-on-field.jpg" width="1200"/><h3>Vive 只作核对</h3><p>实车上 Vive 大约三分之二的时间有位置，行驶中常常断掉，最长约一秒。只有它和轮子、墙一致了一段时间之后，小车才更相信它。</p></a></li>
 </ul>
 <details class="more"><summary>实车上学到的</summary>
-<ul class="plain-list"><li>旁边没东西时，后面两个侧面传感器会在 17–25 cm 读到地板。除非同侧另一个传感器也同意，否则小车不用这种读数。</li><li>前向传感器在约 35 cm 以外就看不到端墙。</li><li>Vive 在 1 m、2 s 内都和小车自己的估计相差 4 cm 以内，才会被更信任；一旦不一致立刻降回去。</li><li>下面的 Vive 标定仍然决定 Vive 读数怎么对到场地上。</li></ul>
+<ul class="plain-list"><li>旁边没东西时，后面两个侧面传感器会在 17–25 cm 读到地板。除非同侧另一个传感器也同意，否则小车不用这种读数。</li><li>前向传感器在约 35 cm 以外就看不到端墙。</li><li>如果 Vive 位置突跳，和轮子行程对不上，主控会等到连续读数一致后再采用。</li><li>下面的 11 月记录保留当时的标定。比赛固件使用 12 月重新拟合的参数。</li></ul>
 </details>
 </section>
+<section aria-labelledby="competition-fit-title" class="container atlas-section" id="competition-fit">
+<div class="section-head"><div><h2 id="competition-fit-title">车头到底在哪儿？</h2><p class="measurement-date">12 月 13 日 · Vive 静态复核</p></div>
+<p>抵墙时，夹爪比底盘先碰到墙。把伸出的这 20 毫米算进去，场地中心的最大误差就落在了 50 毫米容差以内。</p></div>
+<ul class="plain-list">
+<li><strong>16 个标定位姿。</strong>在 3.600 × 1.450 米场地的四个角，各测四个朝向。场地中心的另外四个朝向只用于检验。</li>
+<li><strong>51.6 毫米 → 42.4 毫米。</strong>对同一批读数，把车头接触点的估计偏距从 100 毫米改为 120 毫米。两次的最大误差都计入了接收器拟合残差。</li>
+<li>这四次复核只覆盖静止在中心的小车，另两个验证位置未采到数据。车辆行驶时的情况，可以看<a href="#ramp-crossings">早期坡道记录中的定位空缺</a>。</li>
+</ul>
+</section>
 <section aria-labelledby="field-title" class="container atlas-section" id="survey">
-<div class="section-head"><div><h2 id="field-title">Vive 标定</h2><p class="measurement-date"><time datetime="2026-11-28">2026 年 11 月 28 日</time> · 静止实测标定</p></div>
+<div class="section-head"><div><h2 id="field-title">11 月 Vive 场地测量</h2><p class="measurement-date"><time datetime="2026-11-28">2026 年 11 月 28 日</time> · 静止实测标定</p></div>
 <p>我们把车停在量好的位置：四个角、中心和两个贴胶带的点。用 16 个位置拟合 Vive 定位，另外 6 个用来检验。最大误差不到 5 厘米。</p></div>
 <div class="atlas-controls">
 <label>测量点<select id="station"></select></label>

@@ -17,7 +17,7 @@
   <script defer src="field.js?v=170bc828b9ba"></script>
   <script defer src="field-ramp.js?v=dc4c889fd769"></script>
 <link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
-  <link rel="stylesheet" href="site.css?v=306e5a4fbf0a">
+  <link rel="stylesheet" href="site.css?v=72338bcc733d">
   <link rel="stylesheet" href="theme/dark.css?v=93371bfb6d9a">
 </head>
 <body class="atlas rail-fixed has-subbar">
@@ -37,7 +37,7 @@
 </div></header>
 <script defer src="navigation.js?v=b82343b14619"></script>
 <nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html">R6 at a glance</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html" aria-current="page">Navigation system</a></div></nav>
-<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#decide">Where to go</a><a href="#now">Where it is</a><a href="#survey">Vive calibration</a><a href="#ramp-crossings">Across the ramp</a><a href="#tof">Range recordings</a><a href="#history">Development history</a></nav></aside>
+<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#decide">Where to go</a><a href="#now">Where it is</a><a href="#competition-fit">Competition fit</a><a href="#survey">Vive calibration</a><a href="#ramp-crossings">Across the ramp</a><a href="#tof">Range recordings</a><a href="#history">Development history</a></nav></aside>
 <div class="rail-mobile"><details><summary>Where to go</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 
   <main id="main">
@@ -51,31 +51,41 @@
     <noscript><p class="container">JavaScript displays the interactive measurements. The original field files and recordings are linked below.</p></noscript>
 
     <section id="decide" class="container atlas-section nav-decide" aria-labelledby="decide-title">
-      <div class="section-head"><div><h2 id="decide-title">How the car decides where to go</h2><p class="measurement-date">Second release · 6 December</p></div>
-        <p>Each task has its own short plan, built from a few shared moves: drive to a spot, follow a wall, look for a cube, pick it up and drop it in a basket. The range sensors watch for anything in the way while it drives.</p></div>
+      <div class="section-head"><div><h2 id="decide-title">How the car decides where to go</h2><p class="measurement-date">Match strategy · V12.4</p></div>
+        <p>With 40 seconds left and the high basket worth five points, R6 may still choose low. It estimates the drive to the ramp, adds the time to climb and score, and keeps three seconds in reserve. <a href="index.html#decision">Try five starting positions</a>.</p></div>
       <ul class="ability-grid four">
         <li><a href="simulation.html#tasks"><img src="media/real-car/2026-12/wall-lap.jpg" width="1280" height="720" alt="The real car following the outer wall during a lap." loading="lazy"><h3>One plan per task</h3><p>The wall lap follows the outer wall, staying within about 8 cm of it. The basket runs line up with the basket opening and push the cube in. The cube hunt sweeps the field with the gripper camera.</p></a></li>
-        <li><a href="#tof"><img src="media/photos/real-car/past-obstacle.jpg" width="1280" height="720" alt="The real car passing a box set out as an obstacle beside the wall." loading="lazy"><h3>Around obstacles</h3><p>A pail against the wall is treated as a new bend in the wall and passed with a few centimetres to spare. A loose cube may be nudged aside. The ramp rails are never touched.</p></a></li>
-        <li><a href="real-car.html"><img src="media/real-car/2026-12/cube-hunt.jpg" width="1280" height="720" alt="The real car searching the field for a cube." loading="lazy"><h3>When it gets stuck</h3><p>If the wheels turn but the car does not move, it stops pushing, backs off and tries another way. Losing Vive never ends a run: the car carries on with wheels and walls.</p></a></li>
-        <li><a href="simulation.html#release"><img src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg?v=43f687edc63b" width="1600" height="900" alt="A simulated full match on the course field." loading="lazy"><h3>Tested in simulation</h3><p>Every change ran hundreds of times in a copy of the field built from our own range sensor data. A release goes on the car only if no task gets worse over 300 runs.</p></a></li>
+        <li><a href="#tof"><img src="media/photos/real-car/past-obstacle.jpg" width="1280" height="720" alt="The real car passing a box set out as an obstacle beside the wall." loading="lazy"><h3>Around obstacles</h3><p>A pail against the wall leaves space for a sidestep. In midfield, an opponent and a loose cube can block both exits at once.</p></a></li>
+        <li><a href="real-car.html"><img src="media/real-car/2026-12/cube-hunt.jpg" width="1280" height="720" alt="The real car searching the field for a cube." loading="lazy"><h3>When it gets stuck</h3><p>After a blocked ramp entry, R6 may retry if the high basket is still live and there is time for a low attempt afterward. Two failed climbs end automatic high attempts.</p></a></li>
+        <li><a href="simulation.html#release"><img src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg?v=43f687edc63b" width="1600" height="900" alt="A simulated full match on the course field." loading="lazy"><h3>Tested in simulation</h3><p>We compared earlier controllers on the same simulated fields. The 300-run comparisons predate checkoff. The competition decisions above come from separate V12.4 tests.</p></a></li>
       </ul>
     </section>
 
         <section id="now" class="container atlas-section localize-now" aria-labelledby="now-title">
-      <div class="section-head"><div><h2 id="now-title">How the car knows where it is</h2><p class="measurement-date">5 December · On-car firmware</p></div>
-        <p>The car keeps its own estimate of where it is and checks each sensor against the others. Walls seen by the range sensors count most, wheel counts next, Vive last. When Vive drops out, the car keeps driving on wheels and walls instead of stopping.</p></div>
+      <div class="section-head"><div><h2 id="now-title">How the car knows where it is</h2><p class="measurement-date">Wheel travel, walls and Vive · V12.4</p></div>
+        <p>Wheel turns predict the next position and heading. Two sensors facing the same straight wall can correct the distance and angle to it. For 300 ms, Vive can still correct the other coordinates while the car holds on to that wall measurement.</p></div>
       <ul class="ability-grid">
-        <li><a href="#tof"><img src="media/photos/field-corner.jpg" width="1440" height="1920" alt="The car beside the wooden wall at a corner of the field." loading="lazy"><h3>Walls</h3><p>When two side sensors read the same outer wall over 15 cm of driving, the car corrects its position and heading from that wall.</p></a></li>
+        <li><a href="#tof"><img src="media/photos/field-corner.jpg" width="1440" height="1920" alt="The car beside the wooden wall at a corner of the field." loading="lazy"><h3>Walls</h3><p>A straight wall gives the car a reference even when a lighthouse sweep goes missing. Two ranges help distinguish a sideways drift from a turn.</p></a></li>
         <li><a href="electronics.html#drive"><img src="media/photos/drive-bench.jpg" width="1920" height="1440" alt="The four motors and mecanum wheels laid out on a bench." loading="lazy"><h3>Wheel counts</h3><p>Between wall readings the car counts wheel turns. On free driving this matched Vive within 1%. It drifts when a wheel slips while pushing.</p></a></li>
         <li><a href="#survey"><img src="media/photos/gallery/car-on-field.jpg" width="1200" height="900" alt="The car on the course field, with a Vive base station on its stand at the left." loading="lazy"><h3>Vive, as a check</h3><p>On the real car Vive gave a position on about two thirds of updates and often dropped out for up to a second while driving. The car trusts it more only after it agrees with wheels and walls for a while.</p></a></li>
       </ul>
       <details class="more"><summary>What we learned on the real car</summary>
-        <ul class="plain-list"><li>With nothing beside them, the two rear side sensors see the floor at 17–25 cm. The car ignores such a reading unless the other sensor on that side agrees.</li><li>The forward sensors stop seeing an end wall beyond about 35 cm.</li><li>Vive is trusted more after it stays within 4 cm of the car’s own estimate for 1 m and 2 s, and drops back as soon as it disagrees.</li><li>The Vive calibration below still sets how Vive readings map onto the field.</li></ul>
+        <ul class="plain-list"><li>With nothing beside them, the two rear side sensors see the floor at 17–25 cm. The car ignores such a reading unless the other sensor on that side agrees.</li><li>The forward sensors stop seeing an end wall beyond about 35 cm.</li><li>If a sudden Vive jump contradicts wheel travel, the controller waits for consistent fixes before accepting it.</li><li>The November recordings below use their original calibration. The competition firmware carries a separate December fit.</li></ul>
       </details>
     </section>
 
+    <section id="competition-fit" class="container atlas-section" aria-labelledby="competition-fit-title">
+      <div class="section-head"><div><h2 id="competition-fit-title">Where does the front of R6 start?</h2><p class="measurement-date">13 December · Stationary Vive checks</p></div>
+        <p>The gripper touched the wall before the chassis. Accounting for those extra 20 mm moved the worst center check inside our 50 mm tolerance.</p></div>
+      <ul class="plain-list">
+        <li><strong>16 calibration poses.</strong> We turned R6 to four headings at each corner of the 3.600 × 1.450 m field. Four more headings at the center were reserved for checking the fit.</li>
+        <li><strong>51.6 mm → 42.4 mm.</strong> With the same readings, we changed the assumed front contact offset from 100 to 120 mm. Both worst-case errors include the receiver residual.</li>
+        <li>These four checks cover a stationary car at the center. We missed two additional test locations. For a moving car, <a href="#ramp-crossings">see the gaps in an earlier ramp recording</a>.</li>
+      </ul>
+    </section>
+
     <section id="survey" class="container atlas-section" aria-labelledby="field-title">
-      <div class="section-head"><div><h2 id="field-title">Vive calibration</h2><p class="measurement-date"><time datetime="2026-11-28">28 November 2026</time> · Measured stationary calibration</p></div>
+      <div class="section-head"><div><h2 id="field-title">November Vive survey</h2><p class="measurement-date"><time datetime="2026-11-28">28 November 2026</time> · Measured stationary calibration</p></div>
         <p>We parked the robot at measured spots: the four corners, the center and two taped points. Sixteen spots set up the Vive position fit and six more checked it. The worst error was under 5 cm.</p></div>
       <div class="atlas-controls">
         <label>Survey station<select id="station"></select></label>

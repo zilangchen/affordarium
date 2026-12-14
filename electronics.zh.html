@@ -16,7 +16,7 @@
 <link href="electronics.css?v=e98d9f3107cd" rel="stylesheet"/>
 <script defer="" src="electronics.js?v=9e9c7761a8c3"></script>
 <link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=306e5a4fbf0a" rel="stylesheet"/>
+<link href="site.css?v=72338bcc733d" rel="stylesheet"/>
 <link href="theme/dark.css?v=93371bfb6d9a" rel="stylesheet"/>
 </head>
 <body class="electronics-page rail-fixed has-subbar">
@@ -55,7 +55,7 @@
 </header>
 <section aria-labelledby="boards-title" class="wrap board-section" id="boards">
 <h2 id="boards-title">两块 <span class="chip-model">ESP32-S3</span> 板</h2>
-<p class="section-intro">相机板负责找方块。主控板读其他传感器、驱动轮子、决定去哪。两块板通过一条共用的<a href="#i2c">数据线（I²C）</a>通信。</p>
+<p class="section-intro">早期测试中，相机看一次约需 1.2 秒。这段时间里主控要更新约 120 次轮速。我们让另一块板单独运行检测模型，通过 <a href="#i2c">I²C</a> 把检测框传回主控。</p>
 <div class="board-pair">
 <article aria-labelledby="controller-title" class="board" id="controller">
 <h3 id="controller-title">运动控制器</h3>
@@ -91,7 +91,7 @@
 <details class="fold" id="camera-specs">
 <summary>相机原理图、帧格式和照片</summary>
 <div class="fold-body">
-<p>相机板有 8 MB 闪存和 8 MB PSRAM。检测器处理一张 240 × 240 的 RGB565 图像，并给两项测量都打上帧编号。在停车练习时，手机可以直接向相机请求 JPEG 预览，预览接受 600 毫秒以内的图像。目标框的时长上限是 250 毫秒。</p>
+<p>相机板有 8 MB 闪存和 8 MB PSRAM。比赛版主控发出 23 字节的请求，标明拍摄编号和夹爪姿态。回传数据每页 32 字节，主控核对两项信息后才采用结果。<a href="vision.zh.html#competition-vision">为什么姿态很重要</a>？下方原理图和 11 月固件链接记录的是早期配置。</p>
 <p>团队在 2026 年 11 月 29 日拍下了装好的相机。<a href="media/electronics/camera.jpg">产品照片</a>和<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/course/concept-review/photos/README.md">元件记录 <small class="source-kind">团队源码</small></a>确认了 OV3660 标记。<a href="media/photos/sources.json">照片来源</a></p>
 <div class="resource-links">
 <a href="media/electronics/camera-schematic.pdf">相机板原理图（PDF）</a>
@@ -213,7 +213,7 @@
 <section aria-labelledby="hat-title" class="system sys-row" id="tophat">
 <div class="sys-text">
 <h2 id="hat-title">Top Hat</h2>
-<p class="system-intro">Top Hat 是装在车顶的课程裁判板。它报零时，小车停止行驶。</p>
+<p class="system-intro">比赛时，车顶的 Top Hat 会报告剩余体力值（SP）。读到有效的零值，车就停下。读数失败时，剩余体力值未知。<a href="real-car.zh.html#competition">看赛场上的情况</a>。</p>
 </div>
 <div class="sys-media">
 <figure class="guide-figure">
@@ -243,14 +243,14 @@
 <section aria-labelledby="localization-title" class="system sys-row diagram-row" id="localization">
 <div class="sys-text">
 <h2 id="localization-title"><span id="vive">Vive 定位</span></h2>
-<p class="system-intro">车顶两个 Vive 接收器接收场边基站扫过来的光，由此得到小车的位置和朝向。</p>
+<p class="system-intro">车顶两个接收器记录 Vive 基站光束扫过的时刻。V12.4 用轮子行程和墙距核对算出的位姿。<a href="field.zh.html#competition-fit">看比赛场地标定</a>。</p>
 <p>每个接收器都是我们手焊的小板。光传感器接住扫过来的光，放大芯片把这点微弱的闪光变成干净的脉冲，主控据此计时。</p>
 </div>
 <div class="sys-media">
 <figure class="guide-figure"><a href="media/photos/gallery/vive-receiver.jpg"><img alt="手焊在洞洞板上的 Vive 接收器：左下角是小小的光传感器，中间是八脚放大芯片，周围几个电阻。" height="1000" loading="lazy" src="media/photos/gallery/vive-receiver.jpg" width="1500"/></a><figcaption>两块接收板之一 · 光传感器在左下角</figcaption></figure>
 </div>
 <details class="fold" id="vive-specs">
-<summary>接收器接线、pilot 模式和场地标定</summary>
+<summary>11 月的接收器接线、自主模式与标定</summary>
 <div class="fold-body">
 <figure class="guide-figure survey-art"><div class="survey-pair">
 <a aria-label="查看 22 个静止测量位姿" href="field.zh.html#survey"><img alt="四个角用于拟合。在 3.60 × 1.45 米的场地上，中心、H1 和 H2 提供留出位姿。" height="232" loading="lazy" src="hardware-guide/vive-field.svg" width="400"/></a>
@@ -289,7 +289,7 @@
 <section aria-labelledby="beacon-title" class="system sys-row" id="beacon">
 <div class="sys-text">
 <h2 id="beacon-title">红外信标</h2>
-<p class="system-intro">信标以 25 Hz 或 662 Hz 闪红外光，表示哪个篮子算分。我们手焊的接收器能分辨这两种频率。</p>
+<p class="system-intro">我们手焊的接收器能分辨 25 Hz（低篮）和 662 Hz（高篮）。信标指向的篮子值五分，另一个值一分。<a href="index.zh.html#decision">还剩 40 秒，你会爬坡吗？</a></p>
 </div>
 <div class="sys-media">
 <figure class="guide-figure">
@@ -321,9 +321,10 @@
 <div class="wrap soft-grid">
 <h2 id="software-title">固件</h2>
 <div>
-<p class="system-intro">运动控制器和夹爪相机各有一个 PlatformIO 工程，在各自目录里编译。</p>
+<p class="system-intro">比赛版主控在核心 1 上以 100 Hz 运行控制循环。每轮先把运动指令换成四个轮子的目标转速，再用各自的编码器反馈修正。核心 0 负责看门狗和 Top Hat 通信。</p>
+<p>V12.4 主控用 PlatformIO 构建，运行 Sophie V3 的相机工程用 ESP-IDF 5.5.2。<a href="docs.zh.html#competition-build">追踪一条指令如何从手机传到车轮</a>。</p>
 <details class="fold" id="firmware-specs">
-<summary>编译命令、配置和上电调试</summary>
+<summary>11 月的构建命令 · 两块板都用 PlatformIO</summary>
 <div class="fold-body">
 <div class="firmware-row">
 <div><h3>运动控制器</h3><p><code>firmware/controller/</code></p></div>

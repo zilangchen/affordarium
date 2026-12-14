@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="electronics.css?v=e98d9f3107cd">
   <script src="electronics.js?v=9e9c7761a8c3" defer></script>
 <link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
-  <link rel="stylesheet" href="site.css?v=306e5a4fbf0a">
+  <link rel="stylesheet" href="site.css?v=72338bcc733d">
   <link rel="stylesheet" href="theme/dark.css?v=93371bfb6d9a">
 </head>
 <body class="electronics-page rail-fixed has-subbar">
@@ -56,7 +56,7 @@
 
     <section id="boards" class="wrap board-section" aria-labelledby="boards-title">
       <h2 id="boards-title">Two <span class="chip-model">ESP32-S3</span> boards</h2>
-      <p class="section-intro">The camera board finds cubes. The main board reads the other sensors, drives the wheels and decides where to go. The two talk over a shared <a href="#i2c">data wire (I²C)</a>.</p>
+      <p class="section-intro">A camera check took about 1.2 seconds in early tests. In that time the controller has about 120 wheel updates to make. A separate board runs the detector and sends the boxes back over <a href="#i2c">I²C</a>.</p>
       <div class="board-pair">
         <article id="controller" class="board" aria-labelledby="controller-title">
           <h3 id="controller-title">Motion controller</h3>
@@ -92,7 +92,7 @@
           <details class="fold" id="camera-specs">
             <summary>Camera schematic, frame format and photograph</summary>
             <div class="fold-body">
-              <p>The camera board has 8 MB of flash and 8 MB of PSRAM. Its detector processes a 240 × 240 RGB565 exposure and tags both measurements with the frame identity. In parked practice, a phone can request a JPEG preview directly from the camera. The preview accepts pictures up to 600 ms old. Target boxes have a 250 ms age limit.</p>
+              <p>The camera board has 8 MB of flash and 8 MB of PSRAM. The competition controller sends a 23-byte request identifying the shot and the gripper pose. It checks both before using the 32-byte reply pages. <a href="vision.html#competition-vision">See why the pose matters</a>. The schematic and November firmware references below document the earlier setup.</p>
               <p>The team photographed the mounted camera on 29 November 2026. The <a href="media/electronics/camera.jpg">product photograph</a> and <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/course/concept-review/photos/README.md">component record <small class="source-kind">Team source</small></a> identify the OV3660 marking. <a href="media/photos/sources.json">Photograph source</a></p>
               <div class="resource-links">
                 <a href="media/electronics/camera-schematic.pdf">Camera board schematic (PDF)</a>
@@ -218,7 +218,7 @@
       <section id="tophat" class="system sys-row" aria-labelledby="hat-title">
         <div class="sys-text">
           <h2 id="hat-title">Top Hat</h2>
-          <p class="system-intro">The Top Hat is the course referee’s board on top of the car. When it reports zero, the car stops driving.</p>
+          <p class="system-intro">In competition, the Top Hat reports remaining stamina points (SP). A valid zero stops the drive. A missed read leaves the balance unknown. <a href="real-car.html#competition">See what happened during play</a>.</p>
           
         </div>
         <div class="sys-media">
@@ -249,7 +249,7 @@
       <section id="localization" class="system sys-row diagram-row" aria-labelledby="localization-title">
         <div class="sys-text">
           <h2 id="localization-title"><span id="vive">Vive localization</span></h2>
-          <p class="system-intro">Two Vive receivers on top pick up light sweeps from base stations beside the field. That gives the car its position and which way it faces.</p>
+          <p class="system-intro">Two receivers time the sweeps of light from the Vive base stations. In V12.4 the car checks this pose against wheel travel and the walls. <a href="field.html#competition-fit">See the competition calibration</a>.</p>
           <p>Each receiver is a small board we soldered by hand. A light sensor catches the sweep, and an amplifier chip turns that faint flash into a clean pulse the controller can time.</p>
           
         </div>
@@ -257,7 +257,7 @@
           <figure class="guide-figure"><a href="media/photos/gallery/vive-receiver.jpg"><img src="media/photos/gallery/vive-receiver.jpg" width="1500" height="1000" loading="lazy" alt="A hand-soldered Vive receiver on perfboard: the small light sensor at the bottom left and an eight-pin amplifier chip in the middle, with a few resistors around it."></a><figcaption>One of the two receiver boards · light sensor at the bottom left</figcaption></figure>
         </div>
         <details class="fold" id="vive-specs">
-          <summary>Receiver wiring, pilot modes and field calibration</summary>
+          <summary>November receiver wiring, pilot modes and calibration</summary>
           <div class="fold-body">
             <figure class="guide-figure survey-art"><div class="survey-pair">
             <a href="field.html#survey" aria-label="Explore the twenty-two stationary survey poses"><img src="hardware-guide/vive-field.svg" alt="Four corners provided the fit. The centre, H1 and H2 supplied the held-out poses on the 3.60 by 1.45 metre field." width="400" height="232" loading="lazy"></a>
@@ -296,7 +296,7 @@
       <section id="beacon" class="system sys-row" aria-labelledby="beacon-title">
         <div class="sys-text">
           <h2 id="beacon-title">IR beacon</h2>
-          <p class="system-intro">The beacon blinks infrared light at 25 Hz or 662 Hz to say which basket counts. A receiver we soldered by hand tells the two apart.</p>
+          <p class="system-intro">Our hand-soldered receiver distinguishes 25 Hz for the low basket from 662 Hz for the high basket. A cube scores five points in the indicated basket and one point in the other. <a href="index.html#decision">Would you still climb with 40 seconds left?</a></p>
           
         </div>
         <div class="sys-media">
@@ -330,9 +330,10 @@
       <div class="wrap soft-grid">
         <h2 id="software-title">Firmware</h2>
         <div>
-          <p class="system-intro">The motion controller and gripper camera each have a PlatformIO project. Build each target from its own directory.</p>
+          <p class="system-intro">The competition controller runs a 100 Hz control loop on core 1. Each cycle turns the requested motion into four wheel speeds, then corrects each one using its encoder. Core 0 handles the watchdog and Top Hat.</p>
+          <p>V12.4 uses PlatformIO for the controller and ESP-IDF 5.5.2 for the Sophie V3 camera project. <a href="docs.html#competition-build">Follow a command from the phone to the wheels</a>.</p>
           <details class="fold" id="firmware-specs">
-            <summary>Build commands, configurations and bring-up</summary>
+            <summary>November build commands · both boards on PlatformIO</summary>
             <div class="fold-body">
               <div class="firmware-row">
                 <div><h3>Motion controller</h3><p><code>firmware/controller/</code></p></div>

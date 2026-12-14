@@ -6,7 +6,7 @@
 <link data-lang="zh" href="library.zh.html" hreflang="zh-CN" rel="alternate"/>
 <link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="library.css?v=15ed63f44c8b" rel="stylesheet"/>
 <script defer="" src="data/repository.js?v=ec7886514274"></script><script defer="" src="data/simulation.js?v=c7f1e8ad229a"></script><script defer="" src="library.js?v=c172ad110f5b"></script><link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=306e5a4fbf0a" rel="stylesheet"/>
+<link href="site.css?v=72338bcc733d" rel="stylesheet"/>
 <link href="theme/dark.css?v=93371bfb6d9a" rel="stylesheet"/>
 </head>
 <body class="library-page rail-fixed"><a class="skip-link" href="#main">跳到正文</a><div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></div></div>
@@ -23,9 +23,18 @@
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=b82343b14619"></script>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#tasks">常见问题</a><a href="#directories">目录地图</a><a href="#source">搜索文件</a><a href="#simulation">早期仿真</a></nav></aside>
-<div class="rail-mobile"><details><summary>常见问题</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
-<main class="wrap" id="main"><header class="page-head" id="top"><p class="page-kicker">项目资料</p><h1>资料库</h1><p class="page-lead">找原始文件、测量数据或操作方法。可以从问题入手，也可以搜索全部文件。</p></header>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#competition-sources">比赛版源码</a><a href="#tasks">常见问题</a><a href="#directories">目录地图</a><a href="#source">搜索文件</a><a href="#simulation">早期仿真</a></nav></aside>
+<div class="rail-mobile"><details><summary>比赛版源码</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
+<main class="wrap" id="main"><header class="page-head" id="top"><p class="page-kicker">项目资料</p><h1>资料库</h1><p class="page-lead">按子系统查找比赛版代码，查看场地测量，或搜索早期工程快照。</p></header>
+<section class="directory-map" id="competition-sources"><h2>V12.4 源码索引</h2>
+<p>第一列链接指向团队仓库的 695ec449 版本，需要访问权限。旁边的示例可直接查看。下方可搜索的文件列表来自早期版本 17367570。</p>
+<dl>
+<div><dt><a href="https://github.com/zilangchen/MEAM5100-final/blob/695ec44916127d062bd5f13c87da17a328e51ba3/firmware/controller/web/match-run.mjs">操作页 ↗</a></dt><dd>比赛页选择起步时是否预装方块，然后发送任务。<a href="docs.zh.html#competition-build">追踪这条指令</a>。</dd></div>
+<div><dt><a href="https://github.com/zilangchen/MEAM5100-final/blob/695ec44916127d062bd5f13c87da17a328e51ba3/firmware/camera_sophie/project/main/pico_runtime.cpp">相机 ↗</a></dt><dd>Sophie V3 检查地面和抬起的夹爪。<a href="vision.zh.html#competition-vision">比较两种视角</a>。</dd></div>
+<div><dt><a href="https://github.com/zilangchen/MEAM5100-final/blob/695ec44916127d062bd5f13c87da17a328e51ba3/firmware/controller/src/r6_pilot_drive.cpp">定位 ↗</a></dt><dd>主控结合轮子行程、墙距和 Vive 估计位姿。<a href="field.zh.html#competition-fit">查看场地标定</a>。</dd></div>
+<div><dt><a href="https://github.com/zilangchen/MEAM5100-final/blob/695ec44916127d062bd5f13c87da17a328e51ba3/firmware/controller/include/r6_match.h">策略 ↗</a></dt><dd>调度器选择下一个动作。<a href="index.zh.html#decision">试试最后一次送块的 20 组测试</a>。</dd></div>
+<div><dt><a href="https://github.com/zilangchen/MEAM5100-final/blob/695ec44916127d062bd5f13c87da17a328e51ba3/firmware/controller/src/r6_pilot_goal.cpp">投放 ↗</a></dt><dd>投放程序负责对准、上坡和最后一推。<a href="real-car.zh.html#high-run">看实车投放</a>。</dd></div>
+</dl></section>
 <section aria-label="按任务查找" class="shelves" id="tasks">
 <article><h2>哪些零件装上了车？</h2><a data-scope="final" href="#source">下载 v5 装配体和已装夹爪</a><a href="fabrication.zh.html#assembly">旋转、拆开或单独查看已装零件</a><a href="vehicle-v5/record.json">V5 几何、照片和外观</a><a download="" href="evidence/bom.csv">元件和采购记录</a></article>
 <article><h2>怎么让它跑起来？</h2><a href="docs.zh.html#source">准备一份干净的检出</a><a href="docs.zh.html#firmware">编译主控和相机固件</a><a href="docs.zh.html#bringup">识别端口，启动两块板</a><a href="electronics.zh.html">电气和软件接口</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/guides/r6-pilot-tasks.md#the-match-tab">Pilot 比赛控制和开局恢复 ↗</a></article>

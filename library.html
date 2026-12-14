@@ -5,7 +5,7 @@
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="library.zh.html">
   <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=f722190a85cd"><link rel="stylesheet" href="home.css?v=8b192c233f97"><link rel="stylesheet" href="library.css?v=15ed63f44c8b">
 <script src="data/repository.js?v=ec7886514274" defer></script><script src="data/simulation.js?v=c7f1e8ad229a" defer></script><script src="library.js?v=c172ad110f5b" defer></script><link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
-  <link rel="stylesheet" href="site.css?v=306e5a4fbf0a">
+  <link rel="stylesheet" href="site.css?v=72338bcc733d">
   <link rel="stylesheet" href="theme/dark.css?v=93371bfb6d9a">
 </head>
 <body class="library-page rail-fixed"><a class="skip-link" href="#main">Skip to content</a><div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory, University of Pennsylvania"></a></div></div>
@@ -22,10 +22,19 @@
   </nav></details></div>
 </div></header>
 <script defer src="navigation.js?v=b82343b14619"></script>
-<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#tasks">Common questions</a><a href="#directories">Directory map</a><a href="#source">Search the files</a><a href="#simulation">Earlier simulation</a></nav></aside>
-<div class="rail-mobile"><details><summary>Common questions</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
+<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#competition-sources">Competition sources</a><a href="#tasks">Common questions</a><a href="#directories">Directory map</a><a href="#source">Search the files</a><a href="#simulation">Earlier simulation</a></nav></aside>
+<div class="rail-mobile"><details><summary>Competition sources</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 
-<main id="main" class="wrap"><header class="page-head" id="top"><p class="page-kicker">Project resources</p><h1>Source library</h1><p class="page-lead">Find an original file, a measurement or a how-to. Start from a question, or search every file.</p></header>
+<main id="main" class="wrap"><header class="page-head" id="top"><p class="page-kicker">Project resources</p><h1>Source library</h1><p class="page-lead">Follow the competition code by subsystem, find a field measurement or search our earlier engineering snapshot.</p></header>
+<section class="directory-map" id="competition-sources"><h2>V12.4 source map</h2>
+<p>The links in the first column open revision 695ec449 in the team repository and require access. The examples beside them are public. The searchable file list below covers an earlier revision, 17367570.</p>
+<dl>
+<div><dt><a href="https://github.com/zilangchen/MEAM5100-final/blob/695ec44916127d062bd5f13c87da17a328e51ba3/firmware/controller/web/match-run.mjs">Operator ↗</a></dt><dd>The Match page selects a starting load and sends the task. <a href="docs.html#competition-build">Follow the command</a>.</dd></div>
+<div><dt><a href="https://github.com/zilangchen/MEAM5100-final/blob/695ec44916127d062bd5f13c87da17a328e51ba3/firmware/camera_sophie/project/main/pico_runtime.cpp">Camera ↗</a></dt><dd>Sophie V3 checks the floor and the raised jaws. <a href="vision.html#competition-vision">Compare the two views</a>.</dd></div>
+<div><dt><a href="https://github.com/zilangchen/MEAM5100-final/blob/695ec44916127d062bd5f13c87da17a328e51ba3/firmware/controller/src/r6_pilot_drive.cpp">Position ↗</a></dt><dd>Wheel travel, wall distance and Vive contribute to one estimate. <a href="field.html#competition-fit">Check the field fit</a>.</dd></div>
+<div><dt><a href="https://github.com/zilangchen/MEAM5100-final/blob/695ec44916127d062bd5f13c87da17a328e51ba3/firmware/controller/include/r6_match.h">Strategy ↗</a></dt><dd>The scheduler picks the next action. <a href="index.html#decision">Try its 20 last-delivery tests</a>.</dd></div>
+<div><dt><a href="https://github.com/zilangchen/MEAM5100-final/blob/695ec44916127d062bd5f13c87da17a328e51ba3/firmware/controller/src/r6_pilot_goal.cpp">Delivery ↗</a></dt><dd>The delivery routine handles alignment, the ramp and the final push. <a href="real-car.html#high-run">Watch a real delivery</a>.</dd></div>
+</dl></section>
 <section id="tasks" class="shelves" aria-label="Find by task">
 <article><h2>Which parts went on the robot?</h2><a href="#source" data-scope="final">Download the v5 assembly and installed gripper</a><a href="fabrication.html#assembly">Rotate, explode or isolate the installed parts</a><a href="vehicle-v5/record.json">V5 geometry, photographs and finishes</a><a href="evidence/bom.csv" download>Components and procurement record</a></article>
 <article><h2>How do I get it running?</h2><a href="docs.html#source">Set up a clean checkout</a><a href="docs.html#firmware">Build the controller and camera</a><a href="docs.html#bringup">Identify ports and bring up both boards</a><a href="electronics.html">Electrical and software interfaces</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/guides/r6-pilot-tasks.md#the-match-tab">Pilot match controls and opening recovery ↗</a></article>

@@ -18,8 +18,9 @@
 <script defer="" src="vision/gallery-data.js?v=f3aa4bb1ae05"></script>
 <script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
 <script defer="" src="development.js?v=22fdebf4826d"></script>
-<link href="site.css?v=306e5a4fbf0a" rel="stylesheet"/>
+<link href="site.css?v=72338bcc733d" rel="stylesheet"/>
 <link href="theme/dark.css?v=93371bfb6d9a" rel="stylesheet"/>
+<link href="finals.css?v=cf5f86d75a50" rel="stylesheet"/>
 </head>
 <body class="development">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -38,22 +39,34 @@
 </div></header>
 <script defer="" src="navigation.js?v=b82343b14619"></script>
 <div class="rail-layout">
-<aside aria-label="开发日志章节" class="rail-nav"><div class="rail-label">日志目录</div><nav id="chapter-rail"><a href="#first-field-autonomy">首次场地自主运行</a><a href="#nav-rewrite">一项一项任务来</a><a href="#corner-pail">墙角的长桶</a><a href="#logs-vs-sim">实车日志对照仿真</a><a href="#gripper-stow">把夹爪收起来</a><a href="#wheel-clearance">轮子间隙</a><a href="#i2c-timing">I²C 时序</a><a href="#board-startup">板子启动</a><a href="#wheel-wiring">轮子接线</a><a href="#camera-handedness">哪边是左？</a><a href="#drive-timeout">夹指合上之后</a><a href="#timeline">工程时间线</a></nav></aside>
+<aside aria-label="开发日志章节" class="rail-nav"><div class="rail-label">日志目录</div><nav id="chapter-rail"><a href="#traffic">比赛周</a><a href="#first-field-autonomy">首次场地自主运行</a><a href="#nav-rewrite">一项一项任务来</a><a href="#corner-pail">墙角的长桶</a><a href="#logs-vs-sim">实车日志对照仿真</a><a href="#gripper-stow">把夹爪收起来</a><a href="#wheel-clearance">轮子间隙</a><a href="#i2c-timing">I²C 时序</a><a href="#board-startup">板子启动</a><a href="#wheel-wiring">轮子接线</a><a href="#camera-handedness">哪边是左？</a><a href="#drive-timeout">夹指合上之后</a><a href="#timeline">工程时间线</a></nav></aside>
 <div class="rail-mobile"><details><summary>日志目录</summary><nav aria-label="日志章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main class="rail-main" id="main">
 <header class="page-head" id="build-journal">
 <p class="page-kicker">2026 年 11–12 月</p><h1>开发日志</h1>
-<p class="page-lead">12 月 4 日，小车第一次在真场地上自己完成任务。这里记的是一路上遇到的问题，最新的在前。</p>
+<p class="page-lead">R6 在空场上能自己走。加上其他车之后，情况就变了。我们从比赛周讲起。</p>
 </header>
 <div class="journal-layout">
 <div class="journal-pages">
+<article class="lead-story" id="traffic">
+<p class="date-line">12 月 10–13 日 · 验收与比赛</p>
+<h2>当场地上挤满了车</h2>
+<div class="lead-copy">
+<p>周四的沿墙验收，我们拿到了全部 10 分。R6 能横移绕过障碍，再回到墙边。到了分组赛，停车找块的工夫，原本能通过的空隙就可能被堵住。有时两边都没地方走。</p>
+<p>手动驾驶能帮我们暂时穿过车流，但可用时间撑不了整场。小车得分清两种情况。方块丢了，就回去找。方块仍在爪里、只是路被堵了，就还有机会换条路。</p>
+<p>到了 V12 系列，我们让小车确认夹牢后抬高夹爪运输，路上再看一次，还更新了场地标定。V12.4 改的是手机操作页。状态流断开后由操作手主动重连，练习记录等停车后再同步。</p>
+<p class="journal-lesson"><strong>如果再来一次</strong>，我们会把电源线固定在车轮够不到的位置，开场前确认 TopHat 已重置、体力值可读，再让几辆车争抢同一批方块，排练如何穿过中场。</p>
+<p><a href="real-car.zh.html#competition">最终三场比赛</a> · <a href="simulation.zh.html#traffic-test">多车仿真漏掉了什么</a> · <a href="docs.zh.html#competition-build">最终软件</a></p>
+</div>
+<figure class="sweep-note finals-photo"><img alt="最终版 R6 底盘，可以看到轮上的滚子、前夹爪和接线。" height="1280" loading="lazy" src="media/finals/r6.jpg" width="960"/><figcaption>12 月 13 日的 R6。电源线束紧邻车轮内侧。</figcaption></figure>
+</article>
 <article aria-labelledby="field-story-title" class="lead-story" id="first-field-autonomy">
 <p class="date-line">12 月 4–5 日 · 第一次在场地上自主运行</p>
 <h2 id="field-story-title">车自己开起来了，然后我们冻结了它跑的版本。</h2>
 <div class="lead-copy">
 <p>12 月 4 日晚上，车第一次在真实场地上自主运行任务，从手机的比赛页启动。一小时里，它报告完成了一次沿墙一圈、三次读信标和两次高篮。低篮和找三块没有完成。</p>
 <details class="more"><summary>更多细节</summary><p>在那之前，换了新主控板之后，每次在地上跑主控都会在几秒内重启，而把轮子架空跑同样的任务却没事。我们换了电池，用单独的充电宝给主控供电，也查了舵机。最后发现是右后轮蹭到一个测距传感器支架，和 11 月那次是同一类接触。</p></details>
-<p>12 月 5 日美东时间下午 4 点，团队把上车固件冻结在 <code>7e4e12b2</code>。在此之前团队做完的东西都合了进去；之后只合入回退修复和实车上发现的故障修复。交付前的一小批仿真里，整场比赛有 Vive 的 20 局和没 Vive 的 20 局全部得分，沿墙一圈 40 局全部完成。</p>
+<p>12 月 5 日美东时间下午 4 点，团队把上车固件冻结在 <code>7e4e12b2</code>。团队在此之前完成的工作都包含在其中。这是 12 月初的基准版本，比赛周我们又继续开发。交接前的小批量仿真中，有 Vive 和无 Vive 各 20 场完整比赛，场场都有得分，沿墙 40 次全部跑完。</p>
 <p class="journal-lesson"><strong>我们学到的</strong> 11 月的教训又一次应验：轮子附近改了任何东西，都要在断开驱动的情况下把每个轮子转满一圈。架空测轮子没问题，不代表落地也没问题。</p>
 </div>
 <figure class="sweep-note">

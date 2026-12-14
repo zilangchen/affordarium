@@ -303,3 +303,8 @@ details.more > p {margin-top:8px;}
 .drive-card-go {align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:#011f5b;color:#fff;font-weight:650;}
 @media(max-width:760px){.drive-card{grid-template-columns:1fr;}}
 section.chapter.drive-chapter {border-top:0;margin-top:0;}
+/* Keep language, search, appearance and menu reachable on a 320px phone. */
+@media(max-width:345px) {
+  .project-nav .brand .r6-mark {display:none}
+  .project-nav .mobile-links summary {padding-inline:7px}
+}

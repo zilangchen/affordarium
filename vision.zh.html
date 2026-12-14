@@ -18,7 +18,7 @@
 <script defer="" src="vision-method/study-data.js?v=f427f2209b0c"></script>
 <script defer="" src="vision.js?v=1d5773048f42"></script>
 <link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=306e5a4fbf0a" rel="stylesheet"/>
+<link href="site.css?v=72338bcc733d" rel="stylesheet"/>
 <link href="theme/dark.css?v=93371bfb6d9a" rel="stylesheet"/>
 </head>
 <body class="vision-page rail-fixed has-subbar">
@@ -38,7 +38,7 @@
 </div></header>
 <script defer="" src="navigation.js?v=b82343b14619"></script>
 <nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a aria-current="page" href="vision.zh.html">机器视觉</a><a href="field.zh.html">导航系统</a></div></nav>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#models">识别模型版本</a><a href="#lift-check">抬爪验夹照片</a><a href="#explorer">相机视角</a><a href="#records">照片和数据</a><a href="#espdet">早期阶段</a></nav></aside>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#models">识别模型版本</a><a href="#competition-vision">两个视角</a><a href="#lift-check">抬爪验夹照片</a><a href="#explorer">相机视角</a><a href="#records">照片和数据</a><a href="#espdet">早期阶段</a></nav></aside>
 <div class="rail-mobile"><details><summary>识别模型版本</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
 <header class="container page-head" id="top">
@@ -48,7 +48,7 @@
 </header>
 <section aria-labelledby="models-title" class="container vision-section models-section" id="models">
 <div class="page-kicker">识别模型版本</div>
-<div class="section-heading"><h2 id="models-title">方块识别是怎么一步步变好的</h2><p>两周里换了四个版本，每一版都修掉上一版的毛病。现在车上用的是 Sophie V3。</p></div>
+<div class="section-heading"><h2 id="models-title">方块识别是怎么一步步变好的</h2><p>在 34 张地面测试照里，SeanV2 全部找对了，但换成 10 张夹住方块的照片，它只认出一张。比赛时我们选了两种视角都能识别的 Sophie V3。</p></div>
 <ol class="model-steps">
 <li><p class="model-when">11 月下旬</p><h3>颜色规则</h3><p>数图里亮白色的像素。</p><p class="model-result">测试照片对了 <strong>11/15</strong>。会把白色信标当成方块。</p></li>
 <li><p class="model-when">11 月 28 日 – 12 月 1 日</p><h3>ESPDet-Pico</h3><p>乐鑫（Espressif）的小型神经网络，用我们方块的照片重新训练，再压缩到能放进相机板。</p><p class="model-result">测试照片对了 <strong>15/15</strong>，没有误框。</p></li>
@@ -64,7 +64,7 @@
 <tr><th scope="row">空爪被误判为夹着</th><td>0 / 8</td><td>0 / 8</td></tr>
 <tr><th scope="row">距离和尺量相差 5 厘米以内</th><td>5 / 6</td><td><strong>6 / 6</strong></td></tr>
 </tbody></table>
-<p class="table-note">带来的变化：小车现在每次抬起都会用摄像头确认，再开去篮子，不会再拿着空爪子跑过整个场地。</p>
+<p class="table-note">这些数字来自电脑上的照片回放。实车能否完成取送，还取决于合爪位置和运输途中能否夹稳方块。</p>
 </div>
 <figure class="team-frame" id="team-frame">
 <img alt="我们三个在实验室里笑着看向夹爪相机，其中一人捧着笔记本电脑。" height="240" loading="lazy" src="media/vision/lift-check/team.png?v=3da035bef2a1" width="240"/>
@@ -82,6 +82,16 @@
 <p>Sophie V3 是相机板（ESP32-S3）上一个 502 kB 的 INT8 文件。主控板每次请求都附上夹爪姿势：地面找块或抬起确认。框和人工框重叠至少 70% 才算框得准。尺量照片上的相对距离误差，Sophie V3 是 3.9%，SeanV2 是 6.0%。SeanV2 也叫 Pico B2。双类姿势模型是两者之间的过渡版本。</p>
 <p>更早的几步：形状模板把颜色规则提高到测试照片 13/15。11 月 28 日第一版 ESPDet-Pico 是 14/15，11 月 30 日那版是 15/15。下面几节详细讲 ESPDet-Pico 这一阶段。</p>
 </details>
+</section>
+<section aria-labelledby="competition-vision-title" class="container vision-section" id="competition-vision">
+<div class="page-kicker">Sophie V3 · 比赛固件</div>
+<div class="section-heading"><h2 id="competition-vision-title">方块跟着夹爪抬起来了吗？</h2><p>网络输入的第一行标明当前视角。地面图上的检测框能引导小车靠近，要确认夹取成功，还得在抬爪后重拍一张。</p></div>
+<ol class="model-steps">
+<li><h3>找方块</h3><p>在 240 × 240 的图上，如果检测框居中、高 60 像素，方块中心就在车头前方约 412 毫米。这个换算关系来自 46 张静态照片。</p></li>
+<li><h3>靠近合爪</h3><p>方块越靠越近，边缘逐渐移出画面。合爪前最后几厘米，车靠轮子转过的距离判断。</p></li>
+<li><h3>抬爪复核</h3><p>夹住的方块在画面中至少要有 120 像素宽，下沿要到第 232 行或更低。常规夹取时，连续两次看清空爪才判定失败。没收到回复时，结果仍然未知。</p></li>
+<li><h3>途中再看</h3><p>确认夹住后，R6 可以把方块举得更高。途中复核时，夹爪先回到同一拍摄角度。如果确认掉块，车就重新找块。</p></li>
+</ol>
 </section>
 <section aria-labelledby="lift-title" class="container vision-section" id="lift-check">
 <div class="page-kicker">我们自己的数据</div>
@@ -143,7 +153,7 @@
 <section class="container vision-section" id="records">
 <div class="section-heading"><h2 id="records-title">照片和数据</h2><p>这里可以查看和下载 113 张夹爪摄像头照片。更多带标注的数据在团队仓库里。</p></div>
 <details class="compact-fold"><summary>查看 48 条坐标记录</summary><div class="record-inspector"><label>白天图像<select id="record-exposure"></select></label><p id="record-summary"></p><pre aria-live="polite" id="record-boxes"></pre></div></details>
-<div class="record-links"><a download="" href="vision/evidence/field-atlas.json">下载图像索引和预测</a><a download="" href="vision/evidence/pico-dec01-models.zip">下载 12 月模型</a><a href="development.zh.html#build-journal">阅读开发日志</a></div>
+<div class="record-links"><a download="" href="vision/evidence/field-atlas.json">下载图像索引和预测</a><a download="" href="vision/evidence/pico-dec01-models.zip">下载 12 月 1 日的 Pico 模型</a><a href="development.zh.html#build-journal">阅读开发日志</a></div>
 <details class="compact-fold"><summary>固定版本的团队源码</summary><p>这些工程记录需要团队仓库权限。场地图像、规则对比和方向记录已合进 <a href="https://github.com/zilangchen/MEAM5100-final/tree/17367570f9bbf8c13e4087664d6e4c57f5897ded/docs/evidence/camera">12 月 1 日主分支快照</a>。模型实验在下面单独固定版本。</p><ul><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/da81ae0eb8a26b3ac66f4e87c666b3df22d28785/docs/reports/r6-white-cube-field-detector.md">12 月场地图像、标签和规则回放</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/0a017094918f073bf18401c31a1072d66a56e065/docs/integration/evidence/r6-pico-evening-20261201/README.md">12 月 Pico 训练、权重和留出开发回放</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/d7c74f21fe9e717d46027c1731fcb819800be293/docs/integration/evidence/r6-pico-combined-20261130/README.md">11 月 30 日两个模型对比</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/49a755ce95da6709c7948b1df7fded89e140844f/docs/evidence/camera/r6-field-interop/orientation.md">车的左右测量和相机方向</a></li><li><a href="https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/tools/sim/mujoco3d/cad/fit_camera_cad.py">按 v5 CAD 安装位置拟合镜头</a></li></ul></details>
 </section>
 <div class="earlier-stage" id="espdet">

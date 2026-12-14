@@ -7,8 +7,8 @@
       "chapterTrack": "r6-story.chapters.vtt",
       "fps": 30,
       "durationSeconds": 60,
-      "posterSeconds": 2.4,
-      "edited": "2026-12-07",
+      "posterSeconds": 3.3,
+      "edited": "2026-12-14",
       "chapters": [
         {
           "id": "meet",
@@ -16,7 +16,7 @@
           "startSeconds": 0,
           "endSeconds": 8,
           "sourceIds": [
-            "realCar"
+            "highBasketDec13"
           ]
         },
         {
@@ -60,26 +60,29 @@
           "id": "high-basket",
           "title": "Scoring on the real field",
           "startSeconds": 44,
-          "endSeconds": 57,
+          "endSeconds": 54,
           "sourceIds": [
             "realCar"
           ]
         },
         {
           "id": "team",
-          "title": "Team",
-          "startSeconds": 57,
+          "title": "Results and team",
+          "startSeconds": 54,
           "endSeconds": 60,
-          "sourceIds": []
+          "sourceIds": [
+            "teamResults"
+          ]
         }
       ],
       "cuts": [
         {
           "start": 0,
           "end": 8,
-          "source": "media/real-car/2026-12/pickup.mp4",
-          "from": 0,
-          "speed": 1
+          "source": "highBasketDec13",
+          "from": 3.8,
+          "speed": 2,
+          "note": "A continuous 16 s shot. After portrait rotation, a 2156 × 2016 crop at (2, 844) fills the 770 × 720 panel beside the title."
         },
         {
           "start": 8,
@@ -119,15 +122,16 @@
         },
         {
           "start": 48,
-          "end": 57,
+          "end": 54,
           "source": "media/real-car/2026-12/high-basket.mp4",
           "from": 74,
-          "speed": 1
+          "speed": 1.5
         },
         {
-          "start": 57,
+          "start": 54,
           "end": 60,
-          "source": "end card"
+          "source": "Team results and credits",
+          "note": "Captions translate the on-screen results. There is no additional narration."
         }
       ],
       "narration": {
@@ -169,9 +173,12 @@
         ]
       },
       "previous": {
-        "edited": "2026-12-04",
-        "note": "The first film (workshop, chassis, encoders, Vive survey, camera rule, simulated pickup) is in the git history of media/r6-story.mp4."
-      }
+        "edited": "2026-12-07",
+        "revision": "38385ff28a25914cfb530a7b9c6d4cfc74b46081",
+        "sha256": "7bcd701a1195e38f9b7a23631a31ea66ac66b1a52dd243067657e2b91796384b",
+        "note": "The 7 December edition supplies the original narration, the 8–57 s footage and the team mark. The 4 December film is also in the history of media/r6-story.mp4."
+      },
+      "chineseCaptions": "r6-story.zh.vtt"
     },
     "diagnostic": {
       "file": "r6-host-pickup.mp4",
@@ -459,15 +466,30 @@
     "showcase": {
       "build": "7e4e12b2",
       "readme": "simulation-results/iterations/2026-12-05-showcase-7e4e12b2/README.md"
+    },
+    "highBasketDec13": {
+      "recorded": "2026-12-13",
+      "source": "Team footage, IMG_1984.MOV",
+      "sha256": "935ef8ed6c462f6a266ed40c1dac49090fc99d036d5ea56f1ea32201b60dc898",
+      "related": "real-car.html#high-run",
+      "publicClip": "media/finals/high.mp4",
+      "note": "The clip shows the approach, climb and push through the rail. No match number, score, control mode or firmware version is inferred from the clip."
+    },
+    "teamResults": {
+      "source": "Team records for the checkoff and the final competition",
+      "checkoff": "real-car.html#checkoff",
+      "finals": "real-car.html#competition"
     }
   },
   "audio": {
-    "narrationOnly": true
+    "narrationOnly": true,
+    "source": "Original English Heart narration, copied without re-encoding. The new field footage is silent."
   },
   "files": {
-    "r6-story.mp4": "7bcd701a1195e38f9b7a23631a31ea66ac66b1a52dd243067657e2b91796384b",
-    "r6-story.jpg": "a25312aa84857f9c4a5df0878b0287338b573426cc511ccabcd7402c4bb1868a",
-    "r6-story.vtt": "151c5f698ec01650ccec3beab4b0ac1113c00c3b4928ec410e1c1164dff76c9d",
-    "r6-story.chapters.vtt": "7d01e3559d495bc4e02ca80a43396ac99610bf11242ec9aa6a037a7914b36af0"
+    "r6-story.mp4": "7dc1f5e3b8848532fbd0d57038caa277daacf83954f868fe56e831cab16871b3",
+    "r6-story.jpg": "310fc4b8b327b49324a2152f9b7f57fb082669aa32088957e7073c672d8e25a7",
+    "r6-story.vtt": "7884a7748e902a06539e0a5b5d5d74eba937efddc92bd585fa37b75ad85d7066",
+    "r6-story.chapters.vtt": "5a3ee8160a11f070fc598f3d96445c9ecb0b05a85b63a8e119af7ef752829ed8",
+    "r6-story.zh.vtt": "325c8afd8b737b058f75562ff3322ab72df992d4fff9c0554c2878be8d0f7373"
   }
 }

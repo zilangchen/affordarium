@@ -9,7 +9,7 @@
   <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=f722190a85cd"><link rel="stylesheet" href="home.css?v=8b192c233f97"><link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><link rel="stylesheet" href="docs.css?v=1226eca5b9dc">
   <script src="page-rail.js?v=0266c5fe1bcc" defer></script>
   <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
-  <link rel="stylesheet" href="site.css?v=306e5a4fbf0a">
+  <link rel="stylesheet" href="site.css?v=72338bcc733d">
   <link rel="stylesheet" href="theme/dark.css?v=93371bfb6d9a">
 </head>
 <body class="docs-page">
@@ -30,16 +30,34 @@
 <script defer src="navigation.js?v=b82343b14619"></script>
 
 <div class="rail-layout">
-  <aside class="rail-nav" aria-label="Guide contents"><div class="rail-label">In this guide</div><nav id="chapter-rail"><a href="#december-build">Run the seven tasks</a><a href="#field-workflows">Field, simulation and vision</a><a href="#source">Get the source</a><a href="#simulation">Run the first replay</a><a href="#assembly">Assemble and check wiring</a><a href="#firmware">Build both boards</a><a href="#bringup">Bring up the robot</a><a href="#calibration">Calibrate the installation</a><a href="#capture">Capture and replay data</a><a href="#troubleshooting">Troubleshoot</a><a href="#versions">Versions and originals</a></nav></aside>
+  <aside class="rail-nav" aria-label="Guide contents"><div class="rail-label">In this guide</div><nav id="chapter-rail"><a href="#competition-build">Competition software</a><a href="#december-build">5 December tasks</a><a href="#field-workflows">Field, simulation and vision</a><a href="#source">Get the source</a><a href="#simulation">Run the first replay</a><a href="#assembly">Assemble and check wiring</a><a href="#firmware">Build both boards</a><a href="#bringup">Bring up the robot</a><a href="#calibration">Calibrate the installation</a><a href="#capture">Capture and replay data</a><a href="#troubleshooting">Troubleshoot</a><a href="#versions">Versions and originals</a></nav></aside>
   <div class="rail-mobile"><details><summary>In this guide</summary><nav aria-label="Guide chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
   <main id="main" class="rail-main docs-content">
       <div class="docs-intro page-head"><p class="page-kicker">Operator and developer guide</p><h1>Documentation</h1>
-        <p class="page-lead">How to build both boards, run the seven tasks on the car, and replay a run on a laptop. Commands run from the repository root.</p>
-        <div class="doc-shortcuts"><a href="#december-build">Run the frozen build</a><a href="#manual-log">Replay a field log</a><a href="#score-a-run">Score a MuJoCo run</a><a href="#camera-batch">Check a camera sample</a><a href="#firmware">Build the boards</a></div>
+        <p class="page-lead">Follow one delivery through the competition software, then explore the earlier builds, field logs and simulations. Commands run from the repository root for the version named in each section.</p>
+        <div class="doc-shortcuts"><a href="#competition-build">Trace a delivery</a><a href="#december-build">5 December controls</a><a href="#manual-log">Replay a field log</a><a href="#score-a-run">Score a MuJoCo run</a><a href="#camera-batch">Check a camera sample</a><a href="#firmware">Build the boards</a></div>
       </div>
 
-      <section class="chapter" id="december-build"><h2>Run the seven tasks on the frozen build</h2>
-        <p>On 5 December the team froze the on-car controller firmware at <code>7e4e12b2</code>. The camera board keeps its earlier image. After the freeze, only fixes for regressions or for faults found on the car go in, so record the exact build before every field session.</p>
+      <section class="chapter" id="competition-build">
+        <h2>V12.4 on the competition car</h2>
+        <p>The controller booted revision 695ec449, build 0f6cad9e. The gripper camera kept Sophie V3 from V12.3. The last change was in the phone interface. Navigation and camera software stayed the same.</p>
+        <ol>
+          <li><strong>Start.</strong> For a manual kickoff the Match page defaults to one preloaded cube. The driver can select empty jaws. Even with a preload, the car asks the camera to <a href="vision.html#competition-vision">check the grip</a>.</li>
+          <li><strong>Choose.</strong> In automatic play a fresh 662 Hz signal favors the high basket. The scheduler checks remaining time, travel to the ramp and previous failures. <a href="index.html#decision">Try the last delivery</a>.</li>
+          <li><strong>Drive.</strong> The navigation task requests a speed and turn rate. Every 10 ms the controller checks whether motion is allowed, computes four wheel targets and corrects them from encoder feedback. <a href="electronics.html#drive">See the drive electronics</a>.</li>
+          <li><strong>Finish.</strong> The controller records a release. Confirming a score takes a view of the basket or the match record. <a href="real-car.html#high-run">Watch the high basket</a>.</li>
+        </ol>
+        <details class="doc-extra"><summary>Why V12.4 changed the phone connection</summary>
+          <p>Incoming packets cost stamina points. Auto and Match use a single stream for status updates. If it closes, the operator reconnects. Sync practice records with the car parked. Manual driving still sends commands while a button is held.</p>
+          <p>In a 6.5-second browser test with the stream refused, the earlier idle Auto page made 13 status reads and two retries. V12.4 made zero of each. The test measured requests. We did not measure points saved during a match.</p>
+          <p>Autonomous tasks can continue without a phone by default. Requiring a phone heartbeat is optional. A manual drive command expires after one second without renewal. STOP or a valid zero stamina reading in competition mode overrides motion.</p>
+        </details>
+        <details class="doc-extra"><summary>Which build instructions apply?</summary><p>The competition controller uses PlatformIO with the r6_car target. The Sophie V3 camera uses ESP-IDF 5.5.2. In the earlier November tutorial below, both boards use PlatformIO. The course source export omits network settings and the calibration stored on the boards.</p></details>
+        <p class="doc-links"><a href="library.html#competition-sources">Competition source map</a><a href="real-car.html#checkoff">10 December checkoff</a><a href="real-car.html#competition">Read the match record</a></p>
+      </section>
+
+      <section class="chapter" id="december-build"><h2>Seven tasks on the 5 December build</h2>
+        <p>The following controls and timeouts describe the 5 December practice build, 7e4e12b2. Later versions changed the phone connection, match strategy and field calibration.</p>
         <p><strong class="doc-label">Start a task</strong> Open the <strong>自主任务</strong> tab. Each card has its own <strong>开始任务</strong> button. Keep the page in the foreground: the car stops 1.6 s after the last heartbeat, and leaving the tab sends STOP. If Vive has no fix 1.3 s after the start, the car uses the typed <strong>起步位置</strong> (<code>x,y,degrees</code>) and drives on wheel speeds and ranges at half speed.</p>
         <div class="doc-table"><table><thead><tr><th>Course task</th><th>Card · command</th><th>Ends by itself when</th></tr></thead><tbody>
           <tr><th>1 · Three Vive points</th><td>三个 Vive 目标点 · <code>points</code></td><td>All three reached, or 30 s spent on each</td></tr>
@@ -117,11 +135,11 @@ pio --version</code></pre>
           <li>Trace the sensor bus from controller SDA/SCL GPIO8/9 to the six ToF sensors, MCP23017 and Camera2. The camera board uses GPIO47/48 for SDA/SCL. Top Hat has its own 40 kHz bus on controller GPIO5/6. Check the gripper-root camera harness throughout the jaw and pitch travel.</li>
         </ol>
         <p><strong class="doc-label">Check before motor power</strong> Compare the label on each wheel, XSHUT lead and USB port against the electrical guide. The installed controller targets the MCP at <code>0x27</code>. A different board strap changes the address to build for.</p>
-        <p><strong class="doc-label">If a drawing differs</strong> Compare it with the <a href="robot.html#model">installed positions in v5</a>. The earlier 1/8 in MDF chassis and older gripper designs have dated entries in <a href="fabrication.html#history">Design history</a>.</p>
+        <p><strong class="doc-label">If a drawing differs</strong> Compare it with the <a href="fabrication.html#assembly">installed positions in v5</a>. The earlier 1/8 in MDF chassis and older gripper designs have dated entries in <a href="fabrication.html#history">Design history</a>.</p>
         <p class="doc-links"><a href="vehicle-v5/record.json">V5 assembly and finish record</a><a href="electronics.html">Wiring and board overview</a><a href="evidence/bom.csv" download>Parts list</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/electrical/competition-mcp-rev6.md">R6 connector and pin tables</a></p>
       </section>
 
-      <section class="chapter" id="firmware"><h2>Build both boards</h2>
+      <section class="chapter" id="firmware"><h2>Archived build · 29 November</h2>
         <p><strong class="doc-label">What you need</strong> PlatformIO Core with its <code>pio</code> command on PATH and the Espressif32 6.5.0 toolchain specified by the project. An offline machine needs the SDK and tool packages cached already. The team’s direct-build environments use the installation configuration supplied with each board.</p>
         <pre><code>pio --version
 python3 -B tools/build/prepare_competition_platformio.py check-cache --revision 6
@@ -179,13 +197,13 @@ pio device monitor --port "$R6_CONTROLLER_PORT" --baud 115200</code></pre>
         <p class="doc-links"><a href="vision.html">Original field camera frames</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-field-run-capture.md">Field capture, recovery and replay</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tests/python/test_nav_field.py">Offline import fixture</a></p>
       </section>
 
-      <section class="chapter" id="troubleshooting"><h2>Troubleshoot</h2>
+      <section class="chapter" id="troubleshooting"><h2>Troubleshoot the archived build</h2>
         <p>Start with the exact failing stage and keep the serial log, source revision or run manifest with it.</p>
         <div class="doc-table"><table><thead><tr><th>Symptom</th><th>Check next</th></tr></thead><tbody>
           <tr><th>The simulator will not start</th><td>Check <code>python3 --version</code>, <code>clang++ --version</code>, the repository root and a fresh output path. A compiler diagnostic occurs before any camera exposure is produced. <a href="#simulation">Simulation</a></td></tr>
           <tr><th>A board build fails</th><td>Check the PlatformIO environment, 6.5.0 SDK cache and board capacity. Keep the first compiler or tool-package error. <a href="#firmware">Firmware builds</a></td></tr>
           <tr><th>Upload cannot find or sync a board</th><td>Disconnect the other board, identify the returning port, use a data cable and check power. The controller uses CH343. Confirm the 16 MB / 8 MB board identity before retrying. <a href="#bringup">Bring-up</a></td></tr>
-          <tr><th>Camera pairs but the phone shows no image</th><td>Read the current camera address, <code>lastDecoded</code> and diagnostics while parked. Repeated <code>503 preview_unavailable</code> can trigger the single-JPEG fallback. Preserve the status and boot identity. <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-gripper-camera.md">Camera diagnostics</a></td></tr>
+          <tr><th>Camera pairs but the phone shows no image</th><td>Read the current camera address, <code>lastDecoded</code> and diagnostics while parked. In the November build, repeated <code>503 preview_unavailable</code> responses could trigger single JPEG requests. V12.4 waits for an explicit reconnect. Preserve the status and boot identity. <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-gripper-camera.md">Camera diagnostics</a></td></tr>
           <tr><th>Drive controls remain unavailable</th><td>Inspect <code>driveAllowed</code>, <code>reason</code>, SP, current feedback and the saved calibration source. The operator must meet the vehicle’s permit and ARM conditions. <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-pilot-tasks.md">Pilot task controls</a></td></tr>
           <tr><th>An old run or CRC appears</th><td>Compare <code>boot/run</code> to the phone, confirm it is frozen, then retry the same collector. Preserve incomplete and aborted records with their reported status. <a href="#capture">Data recovery</a></td></tr>
         </tbody></table></div>
