@@ -1,10 +1,7 @@
 {
-  "sourceRepository": "zilangchen/MEAM5100-final",
   "sourceCommit": "b9568291e0a06f85b37dcecabf734186098e3075",
   "sourceCommitDateUTC": "2026-11-30T10:11:49Z",
   "captureDateLocal": "2026-11-30",
-  "sourcePullRequest": 108,
-  "sourceStatusAtCapture": "open draft",
   "category": "MuJoCo static scene sample after settling; simulated pixels",
   "scope": "Stationary robot and one known cube placement. Both cameras snapshot the same simulation state. The pilot, an autonomous grasp, and a physical car run are outside this recording.",
   "geometry": "rev3 chassis and wheels; simulator meshes derived from Servo_rack.step, Gripper_body.step, and the two solids of Jaws.step. The pitch axle and camera mount are estimated in scene coordinates.",

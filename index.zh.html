@@ -10,10 +10,9 @@
 <link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
 <link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="overview.css?v=aaac89c32a31" rel="stylesheet"/><link href="site.css?v=72338bcc733d" rel="stylesheet"/>
-<script defer="" src="orbit.js?v=cccf305d66f2"></script><script defer="" src="overview.js?v=d1062ff23f1c"></script><script defer="" src="model-sliders.js?v=3ca59acdaf34"></script>
+<script defer="" src="orbit.js?v=cccf305d66f2"></script><script defer="" src="overview.js?v=939e1b8c7ba7"></script><script defer="" src="model-sliders.js?v=3ca59acdaf34"></script>
 <link href="theme/dark.css?v=93371bfb6d9a" rel="stylesheet"/>
-<link href="finals.css?v=cf5f86d75a50" rel="stylesheet"/>
-<script defer="" src="finals.js?v=31dbc61949b1"></script>
+<link href="finals.css?v=8cb9fb9c5c3b" rel="stylesheet"/>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -34,7 +33,7 @@
 <aside class="reading-nav">
 <div class="reading-label">本页目录</div>
 <nav aria-label="阅读进度" id="chapter-rail">
-<a aria-current="location" href="#overview">概览</a><a href="#robot">机器人</a><a href="#decision">最后一块</a><a href="#drive">自己开小车</a><a href="#summary">项目短片</a><a href="#abilities">它能做什么</a><a href="#tasks">七项任务一览</a><a href="#latest">最新进展</a><a href="#qa">常见问题</a><a href="#team">团队和联系方式</a>
+<a aria-current="location" href="#overview">概览</a><a href="#robot">机器人</a><a href="#summary">项目短片</a><a href="#drive">自己开小车</a><a href="#abilities">它能做什么</a><a href="#tasks">七项任务一览</a><a href="#latest">最新进展</a><a href="#qa">常见问题</a><a href="#team">项目成员</a>
 </nav>
 <p class="rail-docs"><a href="robot.zh.html">认识机器人 →</a><a href="simulation.zh.html">仿真结果 →</a><a href="docs.zh.html">搭建指南 →</a></p>
 </aside>
@@ -50,11 +49,11 @@
 <p class="course-name">MEAM 5100 · R6</p>
 <h1 id="name">Affordarium</h1>
 <p class="hero-lead">我们做的 R6 能自己找到泡沫方块，夹住它，带上坡道，再推进篮筐。</p>
-<p class="byline">Zilang Chen <span>·</span> Xi Chen <span>·</span> Hengrun Zhao</p>
+<p class="byline">Zilang Chen <span></span> Xi Chen <span></span> Hengrun Zhao</p>
 <div class="intro-actions">
 <a class="dark-button" href="real-car.zh.html#high-run">看实车上坡 · 24 秒</a>
-<a class="quiet-link" href="#robot">操作三维模型</a>
 <a class="quiet-link" href="#summary" id="watch-film">项目短片 · 1 分钟</a>
+<a class="quiet-link" href="simulation.zh.html#live">自己开小车</a>
 </div>
 </div>
 <a class="final-portrait" href="media/finals/r6.jpg"><img alt="比赛日的 R6，前方夹爪张开，车身装有四个麦克纳姆轮和白色 TopHat 顶盖。" fetchpriority="high" height="1280" src="media/finals/r6.jpg" width="960"/></a>
@@ -98,43 +97,6 @@
 </dl>
 <div class="film-links"><a download="" href="vehicle-v5/assembly.zip" id="model-original">SolidWorks 原生装配 ↓</a><a download="" href="vehicle-v5/assembly.glb" id="model-download">网页三维模型 ↓</a><a href="vehicle-v5/record.json" id="model-record">模型记录 ↗</a><a href="fabrication.zh.html#gripper">夹爪 STEP 文件 ↗</a><a href="robot.zh.html">机器人详细介绍 →</a></div>
 </section>
-<section aria-labelledby="choice-heading" class="chapter" id="decision">
-<div class="kicker">V12.4 · 比赛策略</div>
-<div class="section-heading"><h2 id="choice-heading">还来得及上坡吗？</h2>
-<p>R6 已经夹住了最后一块。信标指示高篮值 5 分，低篮只值 1 分。还剩 40 秒，试着把小车从 1 号位换到 3 号位，看看它会怎么选。</p></div>
-<div class="choice-lab">
-<div>
-<div class="pitch-frame">
-<div aria-label="在 3.60 × 1.45 米的场地上选择起点" class="choice-field" role="group">
-<div class="ramp-deck"><span>坡道</span><b>高篮</b><span>坡道</span></div>
-<button aria-label="1 号位，坐标 0.115、0.750 米" aria-pressed="true" class="pose" data-budget="35966" data-choices="LHHH" data-pos="0.115, 0.750" style="left:3.194%;top:48.276%" type="button">1</button>
-<button aria-label="2 号位，坐标 1.230、0.550 米" aria-pressed="false" class="pose" data-budget="43527" data-choices="LLHH" data-pos="1.230, 0.550" style="left:34.167%;top:62.069%" type="button">2</button>
-<button aria-label="3 号位，坐标 1.800、0.200 米" aria-pressed="false" class="pose" data-budget="50216" data-choices="LLLH" data-pos="1.800, 0.200" style="left:50.000%;top:86.207%" type="button">3</button>
-<button aria-label="4 号位，坐标 2.370、0.550 米" aria-pressed="false" class="pose" data-budget="43560" data-choices="LLHH" data-pos="2.370, 0.550" style="left:65.833%;top:62.069%" type="button">4</button>
-<button aria-label="5 号位，坐标 3.485、0.750 米" aria-pressed="false" class="pose" data-budget="35955" data-choices="LHHH" data-pos="3.485, 0.750" style="left:96.806%;top:48.276%" type="button">5</button>
-</div>
-</div>
-<div aria-label="剩余秒数" class="clock-picks" role="group"><span>剩余时间</span>
-<button aria-pressed="false" data-left="35" type="button">35 秒</button>
-<button aria-pressed="true" data-left="40" type="button">40 秒</button>
-<button aria-pressed="false" data-left="45" type="button">45 秒</button>
-<button aria-pressed="false" data-left="55" type="button">55 秒</button></div>
-</div>
-<div aria-atomic="true" class="choice-readout" role="status">
-<p id="start-pose">1 · (0.115, 0.750) m · 662 Hz</p>
-<h3 id="call">爬坡，投高篮</h3>
-<div aria-hidden="true" class="budget-meter"><span></span><i></i></div>
-<div class="meter-label"><span>可用时间</span><span>预计用时</span></div>
-<p id="margin">投高篮预计需要 35.966 秒。做决定时还剩 39.940 秒，余量 3.974 秒。</p>
-</div>
-</div>
-<details class="more"><summary>这些数字是怎么来的？</summary>
-<p>控制器把开到坡脚、爬坡和投篮的时间加在一起，再留一点余量。测试开始 60 毫秒后，小车做出第一次选择。在 3 号位，篮筐看似近在眼前，开到坡脚却要绕更远的路。</p>
-<p>这里展示 V12.4（695ec449）在电脑上做的 20 组测试。每组都从已夹住一块、刚读到 662 Hz 信标开始，图中标出起点。测试只能说明程序的选择，无法判断比赛进球时用的是哪种控制模式。</p>
-<a download="" href="evidence/last-delivery.csv">下载全部 20 组决策记录（CSV）</a>
-</details>
-</section>
-<section aria-labelledby="drive-title" class="chapter drive-chapter" id="drive"><a class="drive-card" href="simulation.zh.html#live"><img alt="实时仿真画面：小车夹着方块停在场地上，旁边是夹爪相机、测距读数和场地小地图" height="820" loading="lazy" src="media/sim-live/poster.jpg?v=fc7a87e6daa3" width="1400"/><span class="drive-card-text"><span class="kicker">试一试</span><strong id="drive-title">自己开小车</strong><span>就是我们做测试用的那套仿真，直接在浏览器里运行。开着 R6 在场地上跑，把夹爪放到方块上方再抬起来。</span><span class="drive-card-go">打开仿真 <span aria-hidden="true">→</span></span></span></a></section>
 <section aria-labelledby="film-title" class="film-chapter" id="summary">
 <div class="chapter-line"><h2 id="film-title">项目短片</h2><span>1 分钟</span></div>
 <figure class="project-movie"><div class="movie-frame"><video aria-label="带问答的项目短片" controls="" height="720" id="summary-video" playsinline="" poster="media/r6-story.jpg?v=310fc4b8b327" preload="metadata" tabindex="0" width="1280"><source src="media/r6-story.mp4?v=7dc1f5e3b884" type="video/mp4"/><track kind="captions" label="English" src="media/r6-story.vtt?v=7884a7748e90" srclang="en"/><track kind="captions" label="中文" src="media/r6-story.zh.vtt?v=325c8afd8b73" srclang="zh"/><track kind="chapters" label="Chapters" src="media/r6-story.chapters.vtt?v=5a3ee8160a11" srclang="en"/><a href="media/r6-story.mp4?v=7dc1f5e3b884">下载 MP4</a></video><button aria-label="播放项目短片" class="film-play" hidden="" type="button"><span aria-hidden="true"></span></button></div><figcaption><span>1 分钟 · 英文旁白 · 12 月 6 日与 13 日实拍及仿真</span><span><a download="" href="media/r6-story.mp4?v=7dc1f5e3b884">下载短片</a> · <a href="evidence/story.json">素材来源</a></span></figcaption><p class="film-status" id="summary-status" role="status"></p></figure>
@@ -145,8 +107,9 @@
 <a data-film-time="32" href="media/r6-story.mp4?v=7dc1f5e3b884#t=32"><span class="timecode">0:32</span>仿真里跑几百局</a>
 <a data-film-time="44" href="media/r6-story.mp4?v=7dc1f5e3b884#t=44"><span class="timecode">0:44</span>实车投进高篮</a>
 <a data-film-time="54" href="media/r6-story.mp4?v=7dc1f5e3b884#t=54"><span class="timecode">0:54</span>赛果与团队</a></div>
-<p class="film-scope">短片中提到的批量仿真对应<a href="simulation.zh.html#release">12 月初的控制器</a>。想看 V12.4 如何选篮，可以试试<a href="#decision">最后一块的 20 组决策</a>。</p>
+<p class="film-scope">片中的批量测试使用了<a href="simulation.zh.html#release">12 月上旬的控制器</a>。</p>
 </section>
+<section aria-labelledby="drive-title" class="chapter drive-chapter" id="drive"><a class="drive-card" href="simulation.zh.html#live"><img alt="实时仿真画面：小车夹着方块停在场地上，旁边是夹爪相机、测距读数和场地小地图" height="820" loading="lazy" src="media/sim-live/poster.jpg?v=fc7a87e6daa3" width="1400"/><span class="drive-card-text"><span class="kicker">试一试</span><strong id="drive-title">自己开小车</strong><span>就是我们做测试用的那套仿真，直接在浏览器里运行。开着 R6 在场地上跑，把夹爪放到方块上方再抬起来。</span><span class="drive-card-go">打开仿真 <span aria-hidden="true">→</span></span></span></a></section>
 <section aria-labelledby="abilities-title" class="chapter" id="abilities">
 <div class="kicker">功能</div><div class="section-heading"><h2 id="abilities-title">它能做什么</h2></div>
 <ul class="ability-grid">
@@ -197,12 +160,12 @@
 <details><summary>为什么叫 R6？</summary><div class="qa-answer"><p>R6 是 revision 6 的缩写，即小车硬件布局的第六版。前几版测距传感器的摆法不同：R4 有六个，车头一低一高；R5 有七个，其中一个跟着夹爪动。R6 是六个固定的测距传感器，加上夹爪里的相机。</p></div></details></div>
 </section>
 <section aria-labelledby="team-title" class="chapter" id="team">
-<div class="kicker">团队</div><div class="section-heading"><h2 id="team-title">团队和联系方式</h2></div>
+<div class="kicker">团队</div><div class="section-heading"><h2 id="team-title">项目成员</h2></div>
 <ul class="team-list"><li><strong>Zilang Chen</strong></li><li><strong>Xi Chen</strong></li><li><strong>Hengrun Zhao</strong></li></ul>
-<p class="team-note">宾夕法尼亚大学 MEAM 5100，2026 年秋季。关于小车或这个网站的问题，请发邮件到 <a href="mailto:zilang@engineering.upenn.edu">zilang@engineering.upenn.edu</a>。代码和记录在 <a href="https://github.com/zilangchen/affordarium">GitHub</a> 上。</p>
+<p class="team-note">宾夕法尼亚大学 MEAM 5100，2026 年秋季。<a href="https://github.com/zilangchen/affordarium">公开仓库</a>收录了网站、交互模型和部分测试数据。欢迎通过 <a href="https://github.com/zilangchen/affordarium/issues">GitHub Issues</a> 提问。</p>
 <p class="team-note">许可证：代码用 <a href="https://github.com/zilangchen/affordarium/blob/main/LICENSE">MIT</a>；照片、视频、文字和 CAD 用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，使用时请署名 Zilang Chen、Xi Chen 和 Hengrun Zhao。标志、识别模型文件（来自 ESPDet，AGPL-3.0）和第三方材料不在此列，详见 <a href="https://github.com/zilangchen/affordarium#license">README</a>。</p>
 </section>
 </main>
 </div>
-<footer class="home-footer"><div class="wrap"><b>Affordarium · 宾夕法尼亚大学工程学院</b><span>Zilang Chen、Xi Chen 和 Hengrun Zhao</span><a href="mailto:zilang@engineering.upenn.edu">zilang@engineering.upenn.edu</a><a href="docs.zh.html">文档 ↗</a></div></footer>
+<footer class="home-footer"><div class="wrap"><b>Affordarium · 宾夕法尼亚大学工程学院</b><span>Zilang Chen、Xi Chen 和 Hengrun Zhao</span><a href="https://github.com/zilangchen/affordarium/issues">GitHub Issues</a><a href="docs.zh.html">文档 ↗</a></div></footer>
 <script defer="" src="i18n/live.zh.js?v=dec61040bcb4"></script></body></html>

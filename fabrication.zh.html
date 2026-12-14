@@ -107,7 +107,7 @@
 <div class="gripper-downloads"><article><h3>夹爪本体</h3><p>103 × 42 × 21 mm</p><a data-model="Gripper_body" href="?model=Gripper_body#assembly">三维查看</a> <a download="" href="fabrication/gripper-latest/Gripper_body.step">STEP</a></article>
 <article><h3>夹指</h3><p>两件 · 96 × 87 × 35 mm</p><a data-model="Jaws" href="?model=Jaws#assembly">三维查看</a> <a download="" href="fabrication/gripper-latest/Jaws.step">STEP</a></article>
 <article><h3>舵机架</h3><p>59 × 28 × 116 mm</p><a data-model="Servo_rack" href="?model=Servo_rack#assembly">三维查看</a> <a download="" href="fabrication/gripper-latest/Servo_rack.step">STEP</a></article></div>
-<details class="more"><summary>尺寸说明和源文件</summary><p>尺寸是每个显示网格沿 X × Y × Z 的外包框。<a download="" href="evidence/gripper.json">网格尺寸</a> · <a href="https://github.com/zilangchen/MEAM5100-final/tree/6b32170b27955b439d02a9a0aaf1d61005ce1c79/hardware/mechanical/Robot%20Model/Gripper">夹爪源文件</a></p></details>
+<details class="more"><summary>尺寸说明和源文件</summary><p>尺寸取各展示网格沿 X × Y × Z 方向的外包框。<a download="" href="evidence/gripper.json">网格测量数据</a></p></details>
 </section>
 <section aria-labelledby="vehicle-title" class="container fab-decks" id="decks">
 <figure class="decks-photo"><a href="media/photos/gallery/decks-three-quarter.jpg"><img alt="从斜上方看场地上的小车，能看到叠起来的三层黑色亚克力板。" height="1200" loading="lazy" src="media/photos/gallery/decks-three-quarter.jpg" width="1600"/></a><figcaption>做好的小车上的三层板 · 12 月 2 日</figcaption></figure>
@@ -137,7 +137,7 @@
 <li><details id="package-v4"><summary><span>整车 v4.0</span><small>原始包内容 · c27d9c6</small></summary>
 <p>完整整车上传在 v3 基础上加了一个 TOF200C 和三个支架文件。它的 9 个 SolidWorks 装配体、38 个原生零件和 11 个 STEP 交换文件都按原样编入索引。</p>
 <p>打包在一起的 <code>Gripper.SLDASM</code>, <code>Gripper_System.step</code> 及其配套指尖，是随这个包保存的机构。较新的夹爪本体、夹指和舵机架在下一个提交里作为单独文件加入。</p>
-<p class="formats"><a download="" href="fabrication/cad/Mecanum%20Robot%20Assembly.SLDASM">顶层 SLDASM</a><a download="" href="fabrication/v4-inventory.json">清单和校验和</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/95">合并的 CAD 上传</a></p>
+<p class="formats"><a download="" href="fabrication/cad/Mecanum%20Robot%20Assembly.SLDASM">顶层 SLDASM</a><a download="" href="fabrication/v4-inventory.json">清单和校验和</a></p>
 <details class="history-sub" id="parts"><summary>原生零件预览和指定材料</summary>
 <p>base1、base2 和 base3 在 SolidWorks 原始材料字段里写的是松木（松木）。这是保存的 CAD 元数据。实际底盘层板，团队确认早期版本是 1/8 英寸 MDF，最终版本是 1/8 英寸黑色亚克力。前方测距支架、相机底座和打包的指尖在 CAD 里没有指定材料。</p>
 <div aria-label="保存的 v4 零件视图" class="native-parts">
@@ -160,7 +160,7 @@
 <figure><a href="media/photos/gripper.jpg"><img alt="11 月 23 日台架版本，夹指张开。" loading="lazy" src="media/photos/gripper.jpg"/></a><figcaption>11 月 23 日版本上的夹指。</figcaption></figure></div>
 </details></li>
 <li><details id="vehicle-v3"><summary><span>整车装配 v3.0</span><small>11 月 14 日 · 早期整车存档</small></summary>
-<p>上一版整车 ZIP 和 v4 一起保存在仓库里。</p><p class="formats"><a href="https://github.com/zilangchen/MEAM5100-final/blob/efe08d8de47e971c5a76ba5fd1e4b892b33374a1/hardware/mechanical/Robot%20Model/Finalproject%20model%20version3.0.zip">原始 v3 压缩包</a></p>
+<p>v3 早于本站展示的两版整车装配。可查看 <a href="fabrication.zh.html?cad=v4#assembly">v4</a> 或<a href="fabrication.zh.html?cad=v5#assembly">参赛版</a>。</p>
 </details></li>
 <li><details id="gripper-rev4"><summary><span>直驱 MDF 夹爪 · rev 4</span><small>11 月 10 日 · 设计评审和历史切割文件</small></summary>
 <p>rev 4 夹爪把每个夹指直接装在 SG90 舵盘上。它的文档是一份待评审的方案，制造发布还没定。排版图和材料属于这一版。后来的三件式夹爪在上面有自己的源文件。</p>
@@ -177,9 +177,9 @@
 <tr><th scope="row">P14R 夹指板 右</th><td>1</td><td class="formats"><a download="" href="fabrication/gripper/P14R_jaw_plate_R.dxf">DXF</a> <a download="" href="fabrication/gripper/P14R_jaw_plate_R.step">STEP</a></td></tr>
 <tr><th scope="row">P16 夹指挡板</th><td>2</td><td class="formats"><a download="" href="fabrication/gripper/P16_jaw_fence.dxf">DXF</a> <a download="" href="fabrication/gripper/P16_jaw_fence.step">STEP</a></td></tr>
 <tr><th scope="row">P18 限位板</th><td>1</td><td class="formats"><a download="" href="fabrication/gripper/P18_backstop.dxf">DXF</a> <a download="" href="fabrication/gripper/P18_backstop.step">STEP</a></td></tr></tbody></table></details>
-<p>工作间笔记要求先切内部再切外轮廓，在顶面做标记，并在设定舵机零位前先干装检查舵盘孔和夹指行程。</p><p><a href="https://github.com/zilangchen/MEAM5100-final/blob/1980c428aa4e5b4e623c2ff85cc6c0351cd14cfa/hardware/mechanical/gripper/README.md">Rev 4 设计和装配说明</a></p>
+<p>工作间笔记要求先切内部再切外轮廓，在顶面做标记，并在设定舵机零位前先干装检查舵盘孔和夹指行程。</p>
 </details></li>
-<li><details id="gripper-rev3"><summary><span>开槽连杆夹爪 · rev 3</span><small>11 月 5 日 · 早期夹指连杆</small></summary><p>rev 3 的夹指用开槽连杆和橡皮筋。之后的设计版本记录了团队在台架上观察到这个连杆不可靠。</p><p><a href="https://github.com/zilangchen/MEAM5100-final/blob/3e43948f0f5e6207785e3d14334db35e3d16cbf8/hardware/mechanical/gripper/README.md">Rev 3 设计记录</a></p></details></li>
+<li><details id="gripper-rev3"><summary><span>开槽连杆夹爪 · rev 3</span><small>11 月 5 日 · 早期夹指连杆</small></summary><p>rev 3 的夹指用开槽连杆和橡皮筋。之后的设计版本记录了团队在台架上观察到这个连杆不可靠。</p></details></li>
 <li><details id="drawings"><summary><span>Lab 4.2.2 底盘</span><small>11 月 3 日存档 · 九张参考切割图</small></summary>
 <p>Lab 4.2.2 草稿为早期底盘、控制器和传感器布局提供了九张以毫米为单位的 1:1 图纸。排版要求名义 3.175 毫米 MDF，并用一块 120 × 60 毫米的 P09 试片检查比例和配合。整车 v4 上传提供了后来版本的原生层板几何。</p>
 <div class="cut-gallery"><article class="cut-piece"><div class="profile"><img alt="P01 切割轮廓" loading="lazy" src="fabrication/chassis/P01-preview.svg"/></div><h3>P01 · 下层板</h3><p>150 × 180 毫米 · 每套 1 件</p><p class="formats"><a download="" href="fabrication/chassis/P01.svg">SVG</a> <a download="" href="fabrication/chassis/P01.dxf">DXF</a> <a download="" href="fabrication/chassis/P01.dwg">DWG</a></p></article>
@@ -190,7 +190,7 @@
 <article class="cut-piece"><div class="profile"><img alt="P06 切割轮廓" loading="lazy" src="fabrication/chassis/P06-preview.svg"/></div><h3>P06 · 红外底座</h3><p>50 × 10.5 毫米 · 每套 1 件</p><p class="formats"><a download="" href="fabrication/chassis/P06.svg">SVG</a> <a download="" href="fabrication/chassis/P06.dxf">DXF</a> <a download="" href="fabrication/chassis/P06.dwg">DWG</a></p></article>
 <article class="cut-piece"><div class="profile"><img alt="P07 切割轮廓" loading="lazy" src="fabrication/chassis/P07-preview.svg"/></div><h3>P07 · 红外竖直支架</h3><p>30 × 40 毫米 · 每套 1 件</p><p class="formats"><a download="" href="fabrication/chassis/P07.svg">SVG</a> <a download="" href="fabrication/chassis/P07.dxf">DXF</a> <a download="" href="fabrication/chassis/P07.dwg">DWG</a></p></article>
 <article class="cut-piece"><div class="profile"><img alt="P08 切割轮廓" loading="lazy" src="fabrication/chassis/P08-preview.svg"/></div><h3>P08 · 预留层板</h3><p>150 × 180 毫米 · 可选 1 件</p><p class="formats"><a download="" href="fabrication/chassis/P08.svg">SVG</a> <a download="" href="fabrication/chassis/P08.dxf">DXF</a> <a download="" href="fabrication/chassis/P08.dwg">DWG</a></p></article>
-<article class="cut-piece"><div class="profile"><img alt="P09 切割轮廓" loading="lazy" src="fabrication/chassis/P09-preview.svg"/></div><h3>P09 · 孔和接口试片</h3><p>120 × 60 毫米 · 每套 1 件</p><p class="formats"><a download="" href="fabrication/chassis/P09.svg">SVG</a> <a download="" href="fabrication/chassis/P09.dxf">DXF</a> <a download="" href="fabrication/chassis/P09.dwg">DWG</a></p></article></div><p class="formats"><a download="" href="fabrication/chassis/chassis-dimensions.pdf">Lab 4 带尺寸图纸</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/127c74e4f30a1d809ce14114c895243a4c42821f/archive/lab4/mechanical/fabrication/README.md">Lab 4.2.2 制作说明</a></p>
+<article class="cut-piece"><div class="profile"><img alt="P09 切割轮廓" loading="lazy" src="fabrication/chassis/P09-preview.svg"/></div><h3>P09 · 孔和接口试片</h3><p>120 × 60 毫米 · 每套 1 件</p><p class="formats"><a download="" href="fabrication/chassis/P09.svg">SVG</a> <a download="" href="fabrication/chassis/P09.dxf">DXF</a> <a download="" href="fabrication/chassis/P09.dwg">DWG</a></p></article></div><p class="formats"><a download="" href="fabrication/chassis/chassis-dimensions.pdf">实验四底盘尺寸图</a></p>
 </details></li>
 </ol>
 </details>

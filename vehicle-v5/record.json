@@ -55,23 +55,23 @@
   "photographs": {
     "field-corner.jpg": {
       "sha256": "93b07c5c7e34add3bc128e36c6c140fc3907729570b254c750b8ab649d87b67f",
-      "source": "IMG_1596.HEIC",
-      "captureLocal": "2026:11:29 14:47:23"
+      "source": "Team photograph",
+      "captureDate": "2026-11-29"
     },
     "camera-front.jpg": {
       "sha256": "14dd4cda88b404a41641ae5c5942ff9a10a020a9bcb5ecfb82317dbc4b5e55d5",
-      "source": "IMG_1599.HEIC",
-      "captureLocal": "2026:11:29 16:46:47"
+      "source": "Team photograph",
+      "captureDate": "2026-11-29"
     },
     "field-layout.jpg": {
       "sha256": "b088835b8f8f13df4f5a7aa9ce6a9f4efcf9c5dd33f1e07f4a844062826ace92",
-      "source": "IMG_1580.HEIC",
-      "captureLocal": "2026:11:28 17:06:08"
+      "source": "Team photograph",
+      "captureDate": "2026-11-28"
     },
     "field-phone.jpg": {
       "sha256": "10b164d5c130c5135c151c07ae0d6575c139633ea22bd1fb4ca78ca8f2235f4e",
-      "source": "IMG_1577.HEIC",
-      "captureLocal": "2026:11:28 16:28:00"
+      "source": "Team photograph",
+      "captureDate": "2026-11-28"
     }
   },
   "appearance": {

@@ -243,23 +243,23 @@
   "sources": {
     "fieldFootage": {
       "originalSHA256": {
-        "2503_raw.MP4": "3f92ec59dab8a858fa311815eb9317b75dd1ef3e7694050c8303a824cc3841a1",
-        "IMG_1597.MOV": "117b88040aec7c470dd8fc96c976be7f0560e0f0595a42c046539ac6cf99b180",
-        "IMG_1248.MOV": "8e207da6150180bb51e6a743415f4aed49cfac19547ca2488f1fba0f325c0082"
+        "field-view": "3f92ec59dab8a858fa311815eb9317b75dd1ef3e7694050c8303a824cc3841a1",
+        "camera-front": "117b88040aec7c470dd8fc96c976be7f0560e0f0595a42c046539ac6cf99b180",
+        "bench-side": "8e207da6150180bb51e6a743415f4aed49cfac19547ca2488f1fba0f325c0082"
       },
       "windows": [
         [
-          "2503_raw.MP4",
+          "field-view",
           13.5,
           19.5
         ],
         [
-          "IMG_1248.MOV",
+          "bench-side",
           6,
           10
         ],
         [
-          "IMG_1597.MOV",
+          "camera-front",
           0.35,
           4.35
         ]
@@ -469,7 +469,7 @@
     },
     "highBasketDec13": {
       "recorded": "2026-12-13",
-      "source": "Team footage, IMG_1984.MOV",
+      "source": "Team footage, side view of high basket",
       "sha256": "935ef8ed6c462f6a266ed40c1dac49090fc99d036d5ea56f1ea32201b60dc898",
       "related": "real-car.html#high-run",
       "publicClip": "media/finals/high.mp4",

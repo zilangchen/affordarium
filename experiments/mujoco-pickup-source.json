@@ -1,9 +1,5 @@
 {
-  "sourceRepository": "zilangchen/MEAM5100-final",
   "sourceCommit": "0783d3ac1b899f58a1da6a418d54415fd2a20c55",
-  "sourcePullRequest": 108,
-  "sourceStatusAtCapture": "open draft",
-  "sourceUrl": "https://github.com/zilangchen/MEAM5100-final/tree/0783d3ac1b899f58a1da6a418d54415fd2a20c55/tools/sim/mujoco3d",
   "scope": "Scripted MuJoCo mechanism demonstration. The script knows the cube placement. It commands the Python wheel-drive model directly. No navigation pilot or camera detector guides these actions.",
   "geometry": "Rev3 chassis, wheels and paddle. The fixed servo rack, tilting gripper body and the two jaw solids come from three rev4 STEP designs. The pitch axis and camera mounting position are estimated.",
   "scene": {
@@ -140,5 +136,7 @@
       "mujoco-pickup.json": "fa0b831c1a3d61b5db0f9d02271ccb44665357ca2a087a20c94745e12400dd30"
     }
   },
-  "reproduce": "python -I -B record_mujoco_pickup.py --simulator /path/to/MEAM5100-final/tools/sim/mujoco3d --output /path/to/new-directory"
+  "reproduce": "python -I -B record_mujoco_pickup.py --simulator /path/to/engineering/tools/sim/mujoco3d --output /path/to/new-directory",
+  "publicScriptSha256": "eb6347b548156b6487a75f5e466b92241d7aedcc535b8146f13c1a7844b96570",
+  "publicScriptNote": "The public copy omits internal repository links. Original recorder digests describe the recording run."
 }

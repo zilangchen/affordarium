@@ -226,9 +226,7 @@ def record(simulator, output):
         runner = Runner(sim, "pick")
         result, pose_hash, camera_hash = capture(sim, runner, work, render_gripper_camera, TOF_NAMES)
         source = {
-            "sourceRepository": "zilangchen/MEAM5100-final", "sourceCommit": REVISION,
-            "sourcePullRequest": 108, "sourceStatusAtCapture": "open draft",
-            "sourceUrl": f"https://github.com/zilangchen/MEAM5100-final/tree/{REVISION}/tools/sim/mujoco3d",
+            "sourceCommit": REVISION,
             "scope": "Scripted MuJoCo mechanism demonstration. The script knows the cube placement. It commands the Python wheel-drive model directly. No navigation pilot or camera detector guides these actions.",
             "geometry": "Rev3 chassis, wheels and paddle. The fixed servo rack, tilting gripper body and the two jaw solids come from three rev4 STEP designs. The pitch axis and camera mounting position are estimated.",
             "scene": {"carInitialXYMYawRad": [0.30, 0.52, 0], "cubeInitialXYMYawRad": [[0.75, 0.52, 0.3], [1.10, 0.30, 1.0], [2.70, 0.45, 0.2]], "subject": "cube0", "entry": "Sim() and Runner(sim, 'pick') from r6sim/scripts.py"},
@@ -263,7 +261,7 @@ def record(simulator, output):
                              "nativeCameraRgb24SequenceSha256": camera_hash,
                              "scriptSha256": sha256(Path(__file__)),
                              "sha256": {name: sha256(work / name) for name in names[:-1]}},
-            "reproduce": "python -I -B record_mujoco_pickup.py --simulator /path/to/MEAM5100-final/tools/sim/mujoco3d --output /path/to/new-directory",
+            "reproduce": "python -I -B record_mujoco_pickup.py --simulator /path/to/engineering/tools/sim/mujoco3d --output /path/to/new-directory",
         }
         write_json(work / names[-1], source)
         for name in names:

@@ -8,8 +8,9 @@
 
   function snapshotRow([path,bytes]) {
     const item=document.createElement("li"),link=document.createElement("a"),size=document.createElement("span");
-    link.textContent=path.endsWith("/Finalproject model version4.0.zip") ? path+" · historical v4 assembly" : path;
-    link.href=data.sourceRoot+"/"+path.split("/").map(encodeURIComponent).join("/");
+    link.textContent=path;
+    link.href=path.split("/").map(encodeURIComponent).join("/");
+    link.download=path.split("/").pop();
     size.className="file-size";size.textContent=bytes<1024?bytes+" B":bytes<1024**2?(bytes/1024).toFixed(1)+" KiB":(bytes/1024**2).toFixed(1)+" MiB";
     item.append(link,size);
     return item;
@@ -22,7 +23,7 @@
     const results=bundled ? downloads.filter(item=>{
       const link=item.querySelector("a");
       return matches(item.dataset.path+" "+link.textContent+" "+link.getAttribute("href"));
-    }) : data.files.filter(([path])=>(!scope.value||path.startsWith(scope.value+"/"))&&matches(path));
+    }) : data.files.filter(([path,bytes,group])=>(!scope.value||group===scope.value)&&matches(path));
     const visible=results.slice(0,limit);
     list.replaceChildren(...(bundled ? visible : visible.map(snapshotRow)));
     more.hidden=limit>=results.length;

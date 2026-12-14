@@ -74,9 +74,9 @@
               <div class="resource-links">
                 <a href="https://github.com/vcc-gnd/YD-ESP32-S3/blob/b4ac4d60d1845a554bbbc7c97806ccb97cf08941/5-public-YD-ESP32-S3-Hardware%20info/YD-ESP32-S3-SCH-V1.4.pdf">Manufacturer schematic v1.4</a>
                 <a href="https://github.com/vcc-gnd/YD-ESP32-S3/blob/b4ac4d60d1845a554bbbc7c97806ccb97cf08941/5-public-YD-ESP32-S3-Hardware%20info/ESP32-S3-size-pcb-ad.PcbDoc">Altium board outline</a>
-                <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/config/pins_final.h">R6 pin map <small class="source-kind">Team source</small></a>
-                <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/src/final_main.cpp">Controller application <small class="source-kind">Team source</small></a>
-                <a href="https://github.com/zilangchen/MEAM5100-final/tree/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller">Controller firmware <small class="source-kind">Team source</small></a>
+
+
+
               </div>
             </div>
           </details>
@@ -93,15 +93,15 @@
             <summary>Camera schematic, frame format and photograph</summary>
             <div class="fold-body">
               <p>The camera board has 8 MB of flash and 8 MB of PSRAM. The competition controller sends a 23-byte request identifying the shot and the gripper pose. It checks both before using the 32-byte reply pages. <a href="vision.html#competition-vision">See why the pose matters</a>. The schematic and November firmware references below document the earlier setup.</p>
-              <p>The team photographed the mounted camera on 29 November 2026. The <a href="media/electronics/camera.jpg">product photograph</a> and <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/course/concept-review/photos/README.md">component record <small class="source-kind">Team source</small></a> identify the OV3660 marking. <a href="media/photos/sources.json">Photograph source</a></p>
+              <p>The team photographed the mounted camera on 29 November 2026. The <a href="media/electronics/camera.jpg">product photograph</a> and component record identify the OV3660 marking. <a href="media/photos/sources.json">Photograph source</a></p>
               <div class="resource-links">
                 <a href="media/electronics/camera-schematic.pdf">Camera board schematic (PDF)</a>
-                <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/components/camera/schematic.pdf">Schematic source <small class="source-kind">Team source</small></a>
-                <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/camera/include/camera_config.h">Camera pin map <small class="source-kind">Team source</small></a>
-                <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/camera/src/camera_core.cpp">Target detector <small class="source-kind">Team source</small></a>
-                <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/camera/include/camera_preview_core.h#L13-L17">Preview timing <small class="source-kind">Team source</small></a>
-                <a href="https://github.com/zilangchen/MEAM5100-final/tree/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/camera">Camera firmware <small class="source-kind">Team source</small></a>
-                <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/shared/camera_grip_wire.h">Frame packet format <small class="source-kind">Team source</small></a>
+
+
+
+
+
+
               </div>
             </div>
           </details>
@@ -155,7 +155,6 @@
             <div><dt>Sensor bus · 100 kHz</dt><dd>Controller GPIO8 (SDA) and GPIO9 (SCL) connect to the camera at <code>0x52</code>, six VL53L0X units at <code>0x30–0x35</code> and the MCP23017 at <code>0x27</code> on this car. The camera end uses GPIO47 (SDA) and GPIO48 (SCL).</dd></div>
             <div><dt>Referee bus · 40 kHz</dt><dd>Controller GPIO5 (SDA) and GPIO6 (SCL) go to the Top Hat at <code>0x28</code>. The course battery powers this board separately. The grounds are connected.</dd></div>
           </dl>
-          <p class="source-line"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/electrical/competition-mcp-rev6.md">R6 wiring table <span lang="zh-Hans">接线表</span> <small class="source-kind">Team source</small></a></p>
           <p class="resource-links"><a href="development.html#i2c-timing">Read the shared-bus timing case</a></p>
         </div>
       </details>
@@ -175,7 +174,7 @@
         <details class="fold" id="range-specs">
               <summary>VL53L0X installation and recorded traces</summary>
               <div class="fold-body">
-                <p>Each VL53L0X has its own XSHUT line on the expander so the controller can assign six addresses at startup. The saved <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/mechanical/Robot%20Model/Finalproject%20model%20version4.0.zip">v4 CAD assembly <small class="source-kind">Team source</small></a> shows three ToF modules and suppresses the gripper. The parked 29 November sweep records all six electrical channels on the car.</p>
+                <p>Each VL53L0X has its own XSHUT line on the expander so the controller can assign six addresses at startup. The saved v4 CAD assembly shows three ToF modules and suppresses the gripper. The parked 29 November sweep records all six electrical channels on the car.</p>
                 <div class="resource-links"><a href="field.html#tof">Explore the six recorded traces</a><a href="development.html#wheel-clearance">The left-rear mount and wheel clearance</a></div>
               </div>
             </details>
@@ -207,10 +206,10 @@
                     <tr><th scope="row">Rear right</th><td>A</td><td>4</td></tr>
                   </tbody>
                 </table>
-                <div class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/bom.csv">Robot parts list <small class="source-kind">Team source</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/electrical/competition-mcp-rev6.md">Wheel wiring and feedback <small class="source-kind">Team source</small></a></div>
+
                 <aside class="component-references" aria-label="Motor and driver product references">
-                  <figure class="reference-thumb"><a href="media/electronics/drive.jpg"><img src="media/electronics/drive.jpg" alt="D24A product reference with labeled control headers." loading="lazy" width="78" height="72"></a><figcaption>D24A vendor reference<br><a href="media/electronics/drive.jpg">Pinout</a> · <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/components/d24a/specifications.jpg">Driver specifications <small class="source-kind">Team source</small></a></figcaption></figure>
-                  <figure class="reference-thumb"><a href="media/electronics/motor.jpg"><img src="media/electronics/motor.jpg" alt="MG513 supplier dimension drawing." loading="lazy" width="78" height="72"></a><figcaption>MG513 supplier reference<br><a href="media/electronics/motor.jpg">Dimensions</a> · <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/components/mg513/encoder-specifications.jpg">Encoder specifications <small class="source-kind">Team source</small></a></figcaption></figure>
+                  <figure class="reference-thumb"><a href="media/electronics/drive.jpg"><img src="media/electronics/drive.jpg" alt="D24A product reference with labeled control headers." loading="lazy" width="78" height="72"></a><figcaption>D24A vendor reference<br><a href="media/electronics/drive.jpg">Pinout</a></figcaption></figure>
+                  <figure class="reference-thumb"><a href="media/electronics/motor.jpg"><img src="media/electronics/motor.jpg" alt="MG513 supplier dimension drawing." loading="lazy" width="78" height="72"></a><figcaption>MG513 supplier reference<br><a href="media/electronics/motor.jpg">Dimensions</a></figcaption></figure>
                 </aside>
               </div>
             </details>
@@ -219,7 +218,7 @@
         <div class="sys-text">
           <h2 id="hat-title">Top Hat</h2>
           <p class="system-intro">In competition, the Top Hat reports remaining stamina points (SP). A valid zero stops the drive. A missed read leaves the balance unknown. <a href="real-car.html#competition">See what happened during play</a>.</p>
-          
+
         </div>
         <div class="sys-media">
           <figure class="guide-figure">
@@ -235,14 +234,14 @@
             <p>J1 carries SDA, SCL and ground. The removable board also connects to the course whisker switch. The wiring guide identifies the separate power supply and I²C bus.</p>
             <figure class="reference-thumb"><a href="media/electronics/tophat.png"><img src="media/electronics/tophat.png" alt="Course reference photograph labeling the Top Hat J1 bus connections." loading="lazy" width="78" height="72"></a><figcaption>Course PCB reference<br><a href="media/electronics/tophat.png">Top Hat J1 pinout</a></figcaption></figure>
             <div class="resource-links">
-              <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/components/tophat/pcb-dimensions.png">PCB dimension drawing <small class="source-kind">Team source</small></a>
-              <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/components/tophat/whisker-switch.jpg">Whisker switch reference <small class="source-kind">Team source</small></a>
-              <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/src/final_match.cpp#L191-L269">R6 reporting and SP driver <small class="source-kind">Team source</small></a>
-              <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/config/pins_final.h">Configured bus pins <small class="source-kind">Team source</small></a>
-              <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/estimate-sp-debug.md">Practice and match SP settings <small class="source-kind">Team source</small></a>
-              <a href="https://canvas.upenn.edu/courses/1925898/files/169186894?wrap=1">Course I²C master example (Canvas)</a>
+
+
+
+
+
+              <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/i2c.html">ESP32-S3 I²C reference</a>
             </div>
-            <p class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/69899b0340e2a4e9a9c9cde55b75bb321636fc9e/docs/guides/r6-pilot-tasks.md#the-match-tab">Pilot match-panel behavior <small class="source-kind">Team source</small></a></p>
+
           </div>
         </details>
       </section>
@@ -251,7 +250,7 @@
           <h2 id="localization-title"><span id="vive">Vive localization</span></h2>
           <p class="system-intro">Two receivers time the sweeps of light from the Vive base stations. In V12.4 the car checks this pose against wheel travel and the walls. <a href="field.html#competition-fit">See the competition calibration</a>.</p>
           <p>Each receiver is a small board we soldered by hand. A light sensor catches the sweep, and an amplifier chip turns that faint flash into a clean pulse the controller can time.</p>
-          
+
         </div>
         <div class="sys-media">
           <figure class="guide-figure"><a href="media/photos/gallery/vive-receiver.jpg"><img src="media/photos/gallery/vive-receiver.jpg" width="1500" height="1000" loading="lazy" alt="A hand-soldered Vive receiver on perfboard: the small light sensor at the bottom left and an eight-pin amplifier chip in the middle, with a few resistors around it."></a><figcaption>One of the two receiver boards · light sensor at the bottom left</figcaption></figure>
@@ -269,17 +268,10 @@
             <details class="pilot-settings" id="pilot-modes"><summary>Pilot behavior and test scope · 30 November</summary>
               <p>The <span lang="zh-Hans">自主任务</span> tab starts a task from its card and accepts point targets on the map. By default the car stops after 1.6 seconds without a phone heartbeat. An optional mode lets a task continue with the phone off under the car’s own time, fault and match-SP limits. Automatic restart after a recoverable sensor-bus interruption still requires the open task page. The guide records host and board-test results. Vehicle trials of these modes remain pending.</p>
               <p>The 30 November firmware adds a separate recovery for the opening task. If a reset preserves RTC memory during the opening’s 30-second window, the controller can recover the command and replan after regaining Vive and start permission. STOP, expiry and the movement check can cancel recovery. A sensor-bus interruption still requires the task page for a restart. A host test ran the firmware through a simulated reset. Recovery after a voltage drop on R6 remains unmeasured.</p>
-              <p class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/e8bc6876ae98df71b3ed37977626076066d6a7d4/docs/guides/r6-pilot-tasks.md#L48-L52">Opening reset behavior at e8bc687 <small class="source-kind">Team source</small></a><a href="https://github.com/zilangchen/MEAM5100-final/pull/111">Tests and change record <small class="source-kind">Team source</small></a></p>
+
               <p>The pilot can estimate speed using three encoders. The current car configuration requires four, and a missing wheel signal stops the drive.</p>
             </details>
-            <div class="resource-links">
-              <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/competition-vive-field.md">Field calibration guide <small class="source-kind">Team source</small></a>
-              <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/electrical/competition-mcp-rev6.md">Receiver signal wiring <small class="source-kind">Team source</small></a>
-              <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/design/vive-robust-decoding.md">Pulse decoding <small class="source-kind">Team source</small></a>
-              <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/design/r6-navigation-architecture.md">Navigation sensor architecture <small class="source-kind">Team source</small></a>
-              <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/src/r6_pilot_drive.cpp">Pilot drive code <small class="source-kind">Team source</small></a>
-              <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-pilot-tasks.md">Navigation modes <small class="source-kind">Team source</small></a>
-            </div>
+
             <aside class="field-record" id="vive-calibration">
               <h3>On-car field calibration</h3>
               <p>On 28 November 2026 the team recorded 22 stationary poses on the 3.60 × 1.45 m field. Six poses were held out from the fit.</p>
@@ -288,7 +280,7 @@
                 <div><dt>Maximum reported heading error</dt><dd>2.1°</dd></div>
                 <div><dt>Fitted receiver spacing</dt><dd>232.7 mm</dd></div>
               </dl>
-              <div class="resource-links"><a href="field.html#survey">Explore all 22 poses</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit/README.md">Field record <small class="source-kind">Team source</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit/vive-fit-1795917232292.json">Saved fit and errors <small class="source-kind">Team source</small></a></div>
+              <div class="resource-links"><a href="field.html#survey">Explore all 22 poses</a></div>
             </aside>
           </div>
         </details>
@@ -296,8 +288,8 @@
       <section id="beacon" class="system sys-row" aria-labelledby="beacon-title">
         <div class="sys-text">
           <h2 id="beacon-title">IR beacon</h2>
-          <p class="system-intro">Our hand-soldered receiver distinguishes 25 Hz for the low basket from 662 Hz for the high basket. A cube scores five points in the indicated basket and one point in the other. <a href="index.html#decision">Would you still climb with 40 seconds left?</a></p>
-          
+          <p class="system-intro">Our hand-soldered receiver distinguishes 25 Hz for the low basket from 662 Hz for the high basket. A cube scores five points in the indicated basket and one point in the other. <a href="field.html#decision">Would you still climb with 40 seconds left?</a></p>
+
         </div>
         <div class="sys-media">
           <figure class="guide-figure">
@@ -314,12 +306,12 @@
           </figure>
             <h3>From light to a digital pulse</h3>
             <p>The R6 parts list specifies an LTR-4206E phototransistor and TLV272 conditioning circuit based on the team’s Lab 2 receiver. R6 calls for 3.3 V digital logic at GPIO18. The integration guide lists a check of the output level and polarity at that pin.</p>
-            <div class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/bom.csv">Receiver components <small class="source-kind">Team source</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/design/perception.md">R6 input and field checks <small class="source-kind">Team source</small></a></div>
+
             <p>The soldered Lab 4.2 receiver used 3.3 V rails. Its phone display classified a 40.0 ms pulse period as 25 Hz and a 1.51 ms period as 662 Hz. Those readings came from the earlier vehicle. The R6 wiring table assigns the receiver output to GPIO18.</p>
-            <p class="resource-links"><a href="https://github.com/zilangchen/meam5100-lab4-mobility/blob/2dffa34e9c4a43d13a541d21afb6ed302151f1fa/report/report.en.md#L59-L78">Lab 4.2 measured periods and checkoff <small class="source-kind">Team source</small></a><a href="hardware-guide/sources.json">Photograph and circuit sources</a></p>
+            <p class="resource-links"><a href="hardware-guide/sources.json">Photograph and circuit sources</a></p>
             <h3>From pulse to tone</h3>
             <p>The input interrupt timestamps rising edges. The decoder looks for four fresh, consistent observations before reporting the 25 Hz or 662 Hz band. Ambiguous and missing signals retain their own states.</p>
-            <div class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/src/beacon_hardware.cpp">GPIO capture <small class="source-kind">Team source</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/src/beacon.cpp">Frequency classifier <small class="source-kind">Team source</small></a></div>
+
             <p class="resource-links"><a href="#beacon-lab">Lab 2 prototype and bench measurements</a></p>
           </div>
         </details>
@@ -338,15 +330,15 @@
               <div class="firmware-row">
                 <div><h3>Motion controller</h3><p><code>firmware/controller/</code></p></div>
                 <pre aria-label="Build the R6 motion controller"><code>pio run -e r6_car</code></pre>
-                <div class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/platformio.ini">PlatformIO target <small class="source-kind">Team source</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/config/final.competition.r6.car.h">Vehicle configuration <small class="source-kind">Team source</small></a></div>
+
               </div>
               <div class="firmware-row">
                 <div><h3>Gripper camera</h3><p><code>firmware/camera/</code></p></div>
                 <pre aria-label="Build the R6 gripper camera"><code>pio run -e r6_car_camera</code></pre>
-                <div class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/camera/platformio.ini">PlatformIO target <small class="source-kind">Team source</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/camera/include/camera_preview.car.h">Camera configuration <small class="source-kind">Team source</small></a></div>
+
               </div>
-              <p class="source-line"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tools/build/competition_platformio/rev6.md">Full build instructions <small class="source-kind">Team source</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/getting-started/bringup.md">First power-up guide <small class="source-kind">Team source</small></a><a href="vision.html">Camera measurements and detection</a></p>
-              <p class="source-access">Links marked “Team source” open the access-controlled engineering repository. The camera schematic, photographs and field recordings are available here.</p>
+              <p class="source-line"><a href="vision.html">Camera measurements and detection</a></p>
+
             </div>
           </details>
         </div>

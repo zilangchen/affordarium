@@ -73,9 +73,6 @@
 <div class="resource-links">
 <a href="https://github.com/vcc-gnd/YD-ESP32-S3/blob/b4ac4d60d1845a554bbbc7c97806ccb97cf08941/5-public-YD-ESP32-S3-Hardware%20info/YD-ESP32-S3-SCH-V1.4.pdf">厂家原理图 v1.4</a>
 <a href="https://github.com/vcc-gnd/YD-ESP32-S3/blob/b4ac4d60d1845a554bbbc7c97806ccb97cf08941/5-public-YD-ESP32-S3-Hardware%20info/ESP32-S3-size-pcb-ad.PcbDoc">Altium 板框</a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/config/pins_final.h">R6 引脚图 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/src/final_main.cpp">主控应用程序 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/tree/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller">主控固件 <small class="source-kind">团队源码</small></a>
 </div>
 </div>
 </details>
@@ -92,16 +89,8 @@
 <summary>相机原理图、帧格式和照片</summary>
 <div class="fold-body">
 <p>相机板有 8 MB 闪存和 8 MB PSRAM。比赛版主控发出 23 字节的请求，标明拍摄编号和夹爪姿态。回传数据每页 32 字节，主控核对两项信息后才采用结果。<a href="vision.zh.html#competition-vision">为什么姿态很重要</a>？下方原理图和 11 月固件链接记录的是早期配置。</p>
-<p>团队在 2026 年 11 月 29 日拍下了装好的相机。<a href="media/electronics/camera.jpg">产品照片</a>和<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/course/concept-review/photos/README.md">元件记录 <small class="source-kind">团队源码</small></a>确认了 OV3660 标记。<a href="media/photos/sources.json">照片来源</a></p>
-<div class="resource-links">
-<a href="media/electronics/camera-schematic.pdf">相机板原理图（PDF）</a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/components/camera/schematic.pdf">原理图源文件 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/camera/include/camera_config.h">相机引脚图 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/camera/src/camera_core.cpp">目标检测器 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/camera/include/camera_preview_core.h#L13-L17">预览时序 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/tree/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/camera">相机固件 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/shared/camera_grip_wire.h">帧数据包格式 <small class="source-kind">团队源码</small></a>
-</div>
+<p>团队在 2026 年 11 月 29 日拍下了装车后的相机。<a href="media/electronics/camera.jpg">产品照片</a>和器件记录都能确认 OV3660 标识。<a href="media/photos/sources.json">照片来源</a></p>
+<div class="resource-links"><a href="media/electronics/camera-schematic.pdf">相机板原理图（PDF）</a></div>
 </div>
 </details>
 </article>
@@ -151,7 +140,6 @@
 <div><dt>传感器总线 · 100 kHz</dt><dd>控制器 GPIO8（SDA）和 GPIO9（SCL）连接相机，地址 <code>0x52</code>，六个 VL53L0X，地址 <code>0x30–0x35</code> ，以及 MCP23017，地址 <code>0x27</code> （本车）。相机一端用 GPIO47（SDA）和 GPIO48（SCL）。</dd></div>
 <div><dt>裁判总线 · 40 kHz</dt><dd>控制器 GPIO5（SDA）和 GPIO6（SCL）接到 Top Hat，地址 <code>0x28</code>。这块板由课程电池单独供电，地线相连。</dd></div>
 </dl>
-<p class="source-line"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/electrical/competition-mcp-rev6.md">R6 接线表 <small class="source-kind">团队源码</small></a></p>
 <p class="resource-links"><a href="development.zh.html#i2c-timing">阅读共享总线时序的案例</a></p>
 </div>
 </details>
@@ -170,7 +158,7 @@
 <details class="fold" id="range-specs">
 <summary>VL53L0X 安装和记录曲线</summary>
 <div class="fold-body">
-<p>每个 VL53L0X 在扩展芯片上有自己的 XSHUT 线，控制器启动时可以分配六个地址。保存的 <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/mechanical/Robot%20Model/Finalproject%20model%20version4.0.zip">v4 CAD 装配体 <small class="source-kind">团队源码</small></a>里有三个 ToF 模块，并隐藏了夹爪。11 月 29 日的静止扫测记录了车上全部六个电气通道。</p>
+<p>每颗 VL53L0X 都有独立的 XSHUT 线接到扩展芯片，控制器可在启动时分别分配六个地址。保存的 v4 CAD 装配中可见三个 ToF 模块，夹爪被压缩。11 月 29 日的驻车扫描记录了实车全部六路电信号。</p>
 <div class="resource-links"><a href="field.zh.html#tof">查看六路记录曲线</a><a href="development.zh.html#wheel-clearance">左后支架和轮子间隙</a></div>
 </div>
 </details>
@@ -202,10 +190,9 @@
 <tr><th scope="row">右后</th><td>A</td><td>4</td></tr>
 </tbody>
 </table>
-<div class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/bom.csv">整车零件清单 <small class="source-kind">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/electrical/competition-mcp-rev6.md">轮子接线和反馈 <small class="source-kind">团队源码</small></a></div>
 <aside aria-label="电机和驱动板产品资料" class="component-references">
-<figure class="reference-thumb"><a href="media/electronics/drive.jpg"><img alt="D24A 产品资料，标出了各控制排针。" height="72" loading="lazy" src="media/electronics/drive.jpg" width="78"/></a><figcaption>D24A 厂家资料<br/><a href="media/electronics/drive.jpg">引脚图</a> · <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/components/d24a/specifications.jpg">驱动规格 <small class="source-kind">团队源码</small></a></figcaption></figure>
-<figure class="reference-thumb"><a href="media/electronics/motor.jpg"><img alt="MG513 供应商尺寸图。" height="72" loading="lazy" src="media/electronics/motor.jpg" width="78"/></a><figcaption>MG513 供应商资料<br/><a href="media/electronics/motor.jpg">尺寸</a> · <a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/components/mg513/encoder-specifications.jpg">编码器规格 <small class="source-kind">团队源码</small></a></figcaption></figure>
+<figure class="reference-thumb"><a href="media/electronics/drive.jpg"><img alt="D24A 产品资料，标出了各控制排针。" height="72" loading="lazy" src="media/electronics/drive.jpg" width="78"/></a><figcaption>D24A 厂商资料<br/><a href="media/electronics/drive.jpg">引脚图</a></figcaption></figure>
+<figure class="reference-thumb"><a href="media/electronics/motor.jpg"><img alt="MG513 供应商尺寸图。" height="72" loading="lazy" src="media/electronics/motor.jpg" width="78"/></a><figcaption>MG513 厂商资料<br/><a href="media/electronics/motor.jpg">尺寸图</a></figcaption></figure>
 </aside>
 </div>
 </details>
@@ -228,15 +215,7 @@
 <p>练习时手动和自主驾驶都默认关闭 SP 停车规则，驾驶者可以在控制页里打开。pilot 的比赛面板进入时打开这条规则，退出时恢复练习设置。</p>
 <p>J1 上是 SDA、SCL 和地线。这块可拆的板还连接课程的触须开关。接线指南标出了独立电源和 I²C 总线。</p>
 <figure class="reference-thumb"><a href="media/electronics/tophat.png"><img alt="课程参考照片，标出了 Top Hat J1 的总线连接。" height="72" loading="lazy" src="media/electronics/tophat.png" width="78"/></a><figcaption>课程 PCB 资料<br/><a href="media/electronics/tophat.png">Top Hat J1 引脚</a></figcaption></figure>
-<div class="resource-links">
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/components/tophat/pcb-dimensions.png">PCB 尺寸图 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/components/tophat/whisker-switch.jpg">触须开关资料 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/src/final_match.cpp#L191-L269">R6 上报和 SP 驱动 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/config/pins_final.h">配置的总线引脚 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/estimate-sp-debug.md">练习和比赛的 SP 设置 <small class="source-kind">团队源码</small></a>
-<a href="https://canvas.upenn.edu/courses/1925898/files/169186894?wrap=1">课程 I²C 主机示例（Canvas）</a>
-</div>
-<p class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/69899b0340e2a4e9a9c9cde55b75bb321636fc9e/docs/guides/r6-pilot-tasks.md#the-match-tab">Pilot 比赛面板的行为 <small class="source-kind">团队源码</small></a></p>
+<div class="resource-links"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/i2c.html">ESP32-S3 I²C 参考文档</a></div>
 </div>
 </details>
 </section>
@@ -262,17 +241,8 @@
 <details class="pilot-settings" id="pilot-modes"><summary>Pilot 行为和测试范围 · 11 月 30 日</summary>
 <p><span lang="zh-Hans">自主任务</span>标签页从任务卡片启动任务，并接受地图上的点目标。默认手机心跳中断 1.6 秒后车会停下。有一个可选模式让任务在手机关闭时继续运行，受车自己的时间、故障和比赛 SP 限制。传感器总线可恢复的中断后自动重启，仍需要任务页开着。指南记录了主机和板上测试结果，这些模式还没有上车试过。</p>
 <p>11 月 30 日的固件给开局任务加了单独的恢复。如果复位时开局 30 秒窗口内的 RTC 内存还在，控制器可以在重新拿到 Vive 和启动许可后恢复指令并重新规划。STOP、超时和移动检查都可以取消恢复。传感器总线中断仍需要任务页来重启。主机测试让固件经历了一次模拟复位，R6 掉电后的恢复还没有实测。</p>
-<p class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/e8bc6876ae98df71b3ed37977626076066d6a7d4/docs/guides/r6-pilot-tasks.md#L48-L52">e8bc687 的开局复位行为 <small class="source-kind">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/pull/111">测试和修改记录 <small class="source-kind">团队源码</small></a></p>
 <p>pilot 可以用三个编码器估计速度。当前车上配置要求四个，缺一个轮子信号就会停止驱动。</p>
 </details>
-<div class="resource-links">
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/competition-vive-field.md">场地标定指南 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/electrical/competition-mcp-rev6.md">接收器信号接线 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/design/vive-robust-decoding.md">脉冲解码 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/design/r6-navigation-architecture.md">导航传感器架构 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/src/r6_pilot_drive.cpp">Pilot 驱动代码 <small class="source-kind">团队源码</small></a>
-<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-pilot-tasks.md">导航模式 <small class="source-kind">团队源码</small></a>
-</div>
 <aside class="field-record" id="vive-calibration">
 <h3>车上场地标定</h3>
 <p>2026 年 11 月 28 日团队在 3.60 × 1.45 米场地上记录了 22 个静止位姿，其中六个不参与拟合。</p>
@@ -281,7 +251,7 @@
 <div><dt>报告的最大朝向误差</dt><dd>2.1°</dd></div>
 <div><dt>拟合的接收器间距</dt><dd>232.7 毫米</dd></div>
 </dl>
-<div class="resource-links"><a href="field.zh.html#survey">查看全部 22 个位姿</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit/README.md">场地记录 <small class="source-kind">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit/vive-fit-1795917232292.json">保存的拟合和误差 <small class="source-kind">团队源码</small></a></div>
+<div class="resource-links"><a href="field.zh.html#survey">查看全部 22 个位姿</a></div>
 </aside>
 </div>
 </details>
@@ -289,7 +259,7 @@
 <section aria-labelledby="beacon-title" class="system sys-row" id="beacon">
 <div class="sys-text">
 <h2 id="beacon-title">红外信标</h2>
-<p class="system-intro">我们手焊的接收器能分辨 25 Hz（低篮）和 662 Hz（高篮）。信标指向的篮子值五分，另一个值一分。<a href="index.zh.html#decision">还剩 40 秒，你会爬坡吗？</a></p>
+<p class="system-intro">我们手工焊接的接收器能区分低篮的 25 Hz 和高篮的 662 Hz 信号。方块投入信号指定的篮筐得 5 分，投入另一个篮筐得 1 分。<a href="field.zh.html#decision">只剩 40 秒，你还会上坡吗？</a></p>
 </div>
 <div class="sys-media">
 <figure class="guide-figure">
@@ -306,12 +276,10 @@
 </figure>
 <h3>从光到数字脉冲</h3>
 <p>R6 零件清单按团队 Lab 2 接收器指定了 LTR-4206E 光电三极管和 TLV272 调理电路。R6 要求在 GPIO18 上是 3.3 V 数字逻辑，集成指南列出了在这个引脚检查输出电平和极性。</p>
-<div class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/bom.csv">接收器元件 <small class="source-kind">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/design/perception.md">R6 输入和场地检查 <small class="source-kind">团队源码</small></a></div>
 <p>焊好的 Lab 4.2 接收器用 3.3 V 电源。它的手机界面把 40.0 毫秒的脉冲周期判为 25 Hz，1.51 毫秒判为 662 Hz。这些读数来自早期的车。R6 接线表把接收器输出分配到 GPIO18。</p>
-<p class="resource-links"><a href="https://github.com/zilangchen/meam5100-lab4-mobility/blob/2dffa34e9c4a43d13a541d21afb6ed302151f1fa/report/report.en.md#L59-L78">Lab 4.2 实测周期和验收 <small class="source-kind">团队源码</small></a><a href="hardware-guide/sources.json">照片和电路来源</a></p>
+<p class="resource-links"><a href="hardware-guide/sources.json">照片与电路资料来源</a></p>
 <h3>从脉冲到频率</h3>
 <p>输入中断给上升沿打时间戳。解码器要连续看到四次新的、一致的观测才报告 25 Hz 或 662 Hz。不确定和没有信号各有自己的状态。</p>
-<div class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/src/beacon_hardware.cpp">GPIO 捕获 <small class="source-kind">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/src/beacon.cpp">频率分类 <small class="source-kind">团队源码</small></a></div>
 <p class="resource-links"><a href="#beacon-lab">Lab 2 原型和台架测量</a></p>
 </div>
 </details>
@@ -329,15 +297,12 @@
 <div class="firmware-row">
 <div><h3>运动控制器</h3><p><code>firmware/controller/</code></p></div>
 <pre aria-label="Build the R6 motion controller"><code>pio run -e r6_car</code></pre>
-<div class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/platformio.ini">PlatformIO 目标 <small class="source-kind">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/config/final.competition.r6.car.h">整车配置 <small class="source-kind">团队源码</small></a></div>
 </div>
 <div class="firmware-row">
 <div><h3>夹爪相机</h3><p><code>firmware/camera/</code></p></div>
 <pre aria-label="Build the R6 gripper camera"><code>pio run -e r6_car_camera</code></pre>
-<div class="resource-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/camera/platformio.ini">PlatformIO 目标 <small class="source-kind">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/camera/include/camera_preview.car.h">相机配置 <small class="source-kind">团队源码</small></a></div>
 </div>
-<p class="source-line"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/tools/build/competition_platformio/rev6.md">完整编译说明 <small class="source-kind">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/getting-started/bringup.md">第一次上电指南 <small class="source-kind">团队源码</small></a><a href="vision.zh.html">相机测量和检测</a></p>
-<p class="source-access">标着“团队源码”的链接打开有权限控制的工程仓库。相机原理图、照片和场地记录在这里都能看到。</p>
+<p class="source-line"><a href="vision.zh.html">相机测量与检测</a></p>
 </div>
 </details>
 </div>

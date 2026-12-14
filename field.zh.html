@@ -15,11 +15,13 @@
 <link href="home.css?v=8b192c233f97" rel="stylesheet"/>
 <link href="field.css?v=c80340880d8e" rel="stylesheet"/>
 <script defer="" src="data/field-atlas.js?v=f3c891bab72d"></script>
-<script defer="" src="field.js?v=170bc828b9ba"></script>
+<script defer="" src="field.js?v=12d5517ccdbb"></script>
 <script defer="" src="field-ramp.js?v=dc4c889fd769"></script>
 <link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
 <link href="site.css?v=72338bcc733d" rel="stylesheet"/>
 <link href="theme/dark.css?v=93371bfb6d9a" rel="stylesheet"/>
+<link href="finals.css?v=8cb9fb9c5c3b" rel="stylesheet"/>
+<script defer="" src="finals.js?v=31dbc61949b1"></script>
 </head>
 <body class="atlas rail-fixed has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -38,7 +40,7 @@
 </div></header>
 <script defer="" src="navigation.js?v=b82343b14619"></script>
 <nav aria-label="机器人系统" class="robot-tabs"><div class="wrap"><a href="robot.zh.html">R6 一览</a><a href="fabrication.zh.html">设计与制作</a><a href="electronics.zh.html">电子与控制</a><a href="vision.zh.html">机器视觉</a><a aria-current="page" href="field.zh.html">导航系统</a></div></nav>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#decide">往哪走</a><a href="#now">在哪里</a><a href="#competition-fit">比赛场地标定</a><a href="#survey">Vive 标定</a><a href="#ramp-crossings">过坡道</a><a href="#tof">测距记录</a><a href="#history">开发历史</a></nav></aside>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#decide">往哪走</a><a href="#decision">最后一块</a><a href="#now">在哪里</a><a href="#competition-fit">比赛场地标定</a><a href="#survey">Vive 标定</a><a href="#ramp-crossings">过坡道</a><a href="#tof">测距记录</a><a href="#history">开发历史</a></nav></aside>
 <div class="rail-mobile"><details><summary>往哪走</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
 <header class="container page-head" id="top">
@@ -51,13 +53,48 @@
 <noscript><p class="container">交互测量需要 JavaScript。原始场地文件和记录链接在下面。</p></noscript>
 <section aria-labelledby="decide-title" class="container atlas-section nav-decide" id="decide">
 <div class="section-head"><div><h2 id="decide-title">小车怎么决定往哪走</h2><p class="measurement-date">整场比赛策略 · V12.4</p></div>
-<p>只剩 40 秒、高篮值五分时，R6 仍可能选低篮。它估算开到坡脚、爬坡和投篮需要的时间，再留三秒余量。<a href="index.zh.html#decision">换五个起点试试</a>。</p></div>
+<p>即使高篮值 5 分，还剩 40 秒时，R6 也可能选低篮。它先估算开到坡道需要多久，再加上爬坡和投放的时间，还要留出 3 秒余量。<a href="#decision">换五个起点试试</a>。</p></div>
 <ul class="ability-grid four">
 <li><a href="simulation.zh.html#tasks"><img alt="实车沿着外墙跑一圈。" height="720" loading="lazy" src="media/real-car/2026-12/wall-lap.jpg" width="1280"/><h3>每项任务一套流程</h3><p>沿墙一圈贴着外墙走，离墙保持在 8 厘米左右以内。投篮任务先对准篮口，再把方块推进去。找方块任务用夹爪相机在场地上扫一遍。</p></a></li>
 <li><a href="#tof"><img alt="实车经过墙边当作障碍摆放的箱子。" height="720" loading="lazy" src="media/photos/real-car/past-obstacle.jpg" width="1280"/><h3>绕开障碍</h3><p>贴墙的桶旁边通常有空间让车横移。但在场地中央，对手和散落的方块可能同时堵住两侧。</p></a></li>
 <li><a href="real-car.zh.html"><img alt="实车在场地上找方块。" height="720" loading="lazy" src="media/real-car/2026-12/cube-hunt.jpg" width="1280"/><h3>卡住的时候</h3><p>坡口被堵后，如果高篮仍然有效，而且再试一次后还来得及投低篮，R6 可以重试。两次爬坡失败后，自动模式就不再尝试高篮。</p></a></li>
 <li><a href="simulation.zh.html#release"><img alt="在比赛场地上仿真的一整场比赛。" height="900" loading="lazy" src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg?v=43f687edc63b" width="1600"/><h3>先在仿真里试</h3><p>我们让早期版本的主控在相同的仿真场地上对照运行。300 局对照在验收前完成，上面的比赛决策来自另一组 V12.4 测试。</p></a></li>
 </ul>
+</section>
+<section aria-labelledby="choice-heading" class="container atlas-section" id="decision">
+<div class="section-head"><h2 id="choice-heading">还来得及上坡吗？</h2>
+<p>R6 已经夹住了最后一块。信标指示高篮值 5 分，低篮只值 1 分。还剩 40 秒，试着把小车从 1 号位换到 3 号位，看看它会怎么选。</p></div>
+<div class="choice-lab">
+<div>
+<div class="pitch-frame">
+<div aria-label="在 3.60 × 1.45 米的场地上选择起点" class="choice-field" role="group">
+<div class="ramp-deck"><span>坡道</span><b>高篮</b><span>坡道</span></div>
+<button aria-label="1 号位，坐标 0.115、0.750 米" aria-pressed="true" class="pose" data-budget="35966" data-choices="LHHH" data-pos="0.115, 0.750" style="left:3.194%;top:48.276%" type="button">1</button>
+<button aria-label="2 号位，坐标 1.230、0.550 米" aria-pressed="false" class="pose" data-budget="43527" data-choices="LLHH" data-pos="1.230, 0.550" style="left:34.167%;top:62.069%" type="button">2</button>
+<button aria-label="3 号位，坐标 1.800、0.200 米" aria-pressed="false" class="pose" data-budget="50216" data-choices="LLLH" data-pos="1.800, 0.200" style="left:50.000%;top:86.207%" type="button">3</button>
+<button aria-label="4 号位，坐标 2.370、0.550 米" aria-pressed="false" class="pose" data-budget="43560" data-choices="LLHH" data-pos="2.370, 0.550" style="left:65.833%;top:62.069%" type="button">4</button>
+<button aria-label="5 号位，坐标 3.485、0.750 米" aria-pressed="false" class="pose" data-budget="35955" data-choices="LHHH" data-pos="3.485, 0.750" style="left:96.806%;top:48.276%" type="button">5</button>
+</div>
+</div>
+<div aria-label="剩余秒数" class="clock-picks" role="group"><span>剩余时间</span>
+<button aria-pressed="false" data-left="35" type="button">35 秒</button>
+<button aria-pressed="true" data-left="40" type="button">40 秒</button>
+<button aria-pressed="false" data-left="45" type="button">45 秒</button>
+<button aria-pressed="false" data-left="55" type="button">55 秒</button></div>
+</div>
+<div aria-atomic="true" class="choice-readout" role="status">
+<p id="start-pose">1 · (0.115, 0.750) m · 662 Hz</p>
+<h3 id="call">爬坡，投高篮</h3>
+<div aria-hidden="true" class="budget-meter"><span></span><i></i></div>
+<div class="meter-label"><span>可用时间</span><span>预计用时</span></div>
+<p id="margin">投高篮预计需要 35.966 秒。做决定时还剩 39.940 秒，余量 3.974 秒。</p>
+</div>
+</div>
+<details class="more"><summary>这些数字是怎么来的？</summary>
+<p>控制器把开到坡脚、爬坡和投篮的时间加在一起，再留一点余量。测试开始 60 毫秒后，小车做出第一次选择。在 3 号位，篮筐看似近在眼前，开到坡脚却要绕更远的路。</p>
+<p>这里展示 V12.4（695ec449）在电脑上做的 20 组测试。每组都从已夹住一块、刚读到 662 Hz 信标开始，图中标出起点。测试只能说明程序的选择，无法判断比赛进球时用的是哪种控制模式。</p>
+<a download="" href="evidence/last-delivery.csv">下载全部 20 组决策记录（CSV）</a>
+</details>
 </section>
 <section aria-labelledby="now-title" class="container atlas-section localize-now" id="now">
 <div class="section-head"><div><h2 id="now-title">小车怎么知道自己在哪</h2><p class="measurement-date">轮子行程、墙距与 Vive · V12.4</p></div>
@@ -111,7 +148,7 @@
 <canvas aria-label="沿坡道和高台的纵向高度剖面。" id="ramp-profile">实测坡道剖面。</canvas>
 </div>
 <div class="survey-records"><h3>测量记录</h3><p id="survey-total"></p><details class="more"><summary>更多细节</summary><p>俯视轮廓和篮子使用和车上界面共用的尺寸文件。测量坐标以红方端右角为原点，x 正方向指向蓝方端，y 正方向朝左。在车目前的手机界面上，<span lang="zh-Hans">自主任务</span>标签页可以接收地图目标，Vive 数据采集在<span lang="zh-Hans">标定</span>标签页。</p></details>
-<div class="record-links"><a download="" href="data/vive-stationary.json">下载静止 Vive 测量</a><a href="experiments/field-layout.json">实测场地尺寸</a><a href="https://github.com/zilangchen/MEAM5100-final/tree/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit">原始测量和保存的拟合 <small>（团队源码）</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/web/vive-fit.mjs">标定实现 <small>（团队源码）</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-pilot-tasks.md">车上地图和目标控件 <small>（团队源码）</small></a></div>
+<div class="record-links"><a download="" href="data/vive-stationary.json">下载静止 Vive 测量</a><a href="experiments/field-layout.json">实测场地尺寸</a></div>
 </div>
 </section>
 <section aria-labelledby="crossing-title" class="container atlas-section" id="ramp-crossings">
@@ -159,7 +196,7 @@
 <div class="time-controls"><button id="range-play" type="button">播放曲线</button><label for="range-cursor">采样</label><input id="range-cursor" min="0" step="1" type="range" value="0"/><output for="range-cursor" id="sample-time"></output></div>
 <div class="trace-details"><div><h3 id="range-name">传感器读数</h3><dl class="readings" id="range-readings"></dl></div>
 <div><h3>怎么看这条曲线</h3><p id="capture-summary"></p><details class="more"><summary>更多细节</summary><p>每个传感器序号只出现一次。空缺表示漏掉的序号或无效回波。阴影区间是人工标注的挡板位置。挡板拿开后的背景距离没有测量。</p><p>这些曲线保留了采集固件记录的状态。源时间相对于第一个控制器快照，传感器读数可能比这个快照早几毫秒。</p></details>
-<div class="record-links"><a download="" href="data/tof-bench.json">下载六条台架曲线</a><a href="https://github.com/zilangchen/MEAM5100-final/tree/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return" id="capture-download">原始采集 <small>（团队源码）</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return/windows.json">标注的时间窗 <small>（团队源码）</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return/README.md">测量和回放报告 <small>（团队源码）</small></a></div>
+<div class="record-links"><a download="" href="data/tof-bench.json">下载六条台架曲线</a><a download="" href="data/tof-bench.json" id="capture-download">下载本通道数据（JSON）</a></div>
 </div>
 </div>
 </div></section>

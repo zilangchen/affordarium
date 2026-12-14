@@ -14,11 +14,13 @@
   <link rel="stylesheet" href="home.css?v=8b192c233f97">
   <link rel="stylesheet" href="field.css?v=c80340880d8e">
   <script defer src="data/field-atlas.js?v=f3c891bab72d"></script>
-  <script defer src="field.js?v=170bc828b9ba"></script>
+  <script defer src="field.js?v=12d5517ccdbb"></script>
   <script defer src="field-ramp.js?v=dc4c889fd769"></script>
 <link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
   <link rel="stylesheet" href="site.css?v=72338bcc733d">
   <link rel="stylesheet" href="theme/dark.css?v=93371bfb6d9a">
+  <link rel="stylesheet" href="finals.css?v=8cb9fb9c5c3b">
+  <script defer src="finals.js?v=31dbc61949b1"></script>
 </head>
 <body class="atlas rail-fixed has-subbar">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -37,7 +39,7 @@
 </div></header>
 <script defer src="navigation.js?v=b82343b14619"></script>
 <nav class="robot-tabs" aria-label="Robot systems"><div class="wrap"><a href="robot.html">R6 at a glance</a><a href="fabrication.html">Design and fabrication</a><a href="electronics.html">Electronics and control</a><a href="vision.html">Machine vision</a><a href="field.html" aria-current="page">Navigation system</a></div></nav>
-<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#decide">Where to go</a><a href="#now">Where it is</a><a href="#competition-fit">Competition fit</a><a href="#survey">Vive calibration</a><a href="#ramp-crossings">Across the ramp</a><a href="#tof">Range recordings</a><a href="#history">Development history</a></nav></aside>
+<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#decide">Where to go</a><a href="#decision">Last delivery</a><a href="#now">Where it is</a><a href="#competition-fit">Competition fit</a><a href="#survey">Vive calibration</a><a href="#ramp-crossings">Across the ramp</a><a href="#tof">Range recordings</a><a href="#history">Development history</a></nav></aside>
 <div class="rail-mobile"><details><summary>Where to go</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 
   <main id="main">
@@ -52,7 +54,7 @@
 
     <section id="decide" class="container atlas-section nav-decide" aria-labelledby="decide-title">
       <div class="section-head"><div><h2 id="decide-title">How the car decides where to go</h2><p class="measurement-date">Match strategy · V12.4</p></div>
-        <p>With 40 seconds left and the high basket worth five points, R6 may still choose low. It estimates the drive to the ramp, adds the time to climb and score, and keeps three seconds in reserve. <a href="index.html#decision">Try five starting positions</a>.</p></div>
+        <p>With 40 seconds left and the high basket worth five points, R6 may still choose low. It estimates the drive to the ramp, adds the time to climb and score, and keeps three seconds in reserve. <a href="#decision">Try five starting positions</a>.</p></div>
       <ul class="ability-grid four">
         <li><a href="simulation.html#tasks"><img src="media/real-car/2026-12/wall-lap.jpg" width="1280" height="720" alt="The real car following the outer wall during a lap." loading="lazy"><h3>One plan per task</h3><p>The wall lap follows the outer wall, staying within about 8 cm of it. The basket runs line up with the basket opening and push the cube in. The cube hunt sweeps the field with the gripper camera.</p></a></li>
         <li><a href="#tof"><img src="media/photos/real-car/past-obstacle.jpg" width="1280" height="720" alt="The real car passing a box set out as an obstacle beside the wall." loading="lazy"><h3>Around obstacles</h3><p>A pail against the wall leaves space for a sidestep. In midfield, an opponent and a loose cube can block both exits at once.</p></a></li>
@@ -61,7 +63,44 @@
       </ul>
     </section>
 
-        <section id="now" class="container atlas-section localize-now" aria-labelledby="now-title">
+    <section class="container atlas-section" id="decision" aria-labelledby="choice-heading">
+
+      <div class="section-head"><h2 id="choice-heading">Is there time to climb?</h2>
+      <p>R6 has one cube. The beacon says the high basket is worth five points, the low one just one. With 40 seconds left, try moving from point 1 to point 3.</p></div>
+      <div class="choice-lab">
+        <div>
+          <div class="pitch-frame">
+            <div class="choice-field" role="group" aria-label="Starting positions on the 3.60 by 1.45 metre field">
+              <div class="ramp-deck"><span>Ramp</span><b>High basket</b><span>Ramp</span></div>
+              <button type="button" class="pose" style="left:3.194%;top:48.276%" data-budget="35966" data-choices="LHHH" data-pos="0.115, 0.750" aria-label="Position 1, 0.115, 0.750 m" aria-pressed="true">1</button>
+<button type="button" class="pose" style="left:34.167%;top:62.069%" data-budget="43527" data-choices="LLHH" data-pos="1.230, 0.550" aria-label="Position 2, 1.230, 0.550 m" aria-pressed="false">2</button>
+<button type="button" class="pose" style="left:50.000%;top:86.207%" data-budget="50216" data-choices="LLLH" data-pos="1.800, 0.200" aria-label="Position 3, 1.800, 0.200 m" aria-pressed="false">3</button>
+<button type="button" class="pose" style="left:65.833%;top:62.069%" data-budget="43560" data-choices="LLHH" data-pos="2.370, 0.550" aria-label="Position 4, 2.370, 0.550 m" aria-pressed="false">4</button>
+<button type="button" class="pose" style="left:96.806%;top:48.276%" data-budget="35955" data-choices="LHHH" data-pos="3.485, 0.750" aria-label="Position 5, 3.485, 0.750 m" aria-pressed="false">5</button>
+
+            </div>
+          </div>
+          <div class="clock-picks" role="group" aria-label="Seconds remaining"><span>Time left</span>
+          <button type="button" aria-pressed="false" data-left="35">35 s</button>
+          <button type="button" aria-pressed="true" data-left="40">40 s</button>
+          <button type="button" aria-pressed="false" data-left="45">45 s</button>
+          <button type="button" aria-pressed="false" data-left="55">55 s</button></div>
+        </div>
+        <div class="choice-readout" role="status" aria-atomic="true">
+          <p id="start-pose">1 · (0.115, 0.750) m · 662 Hz</p>
+          <h3 id="call">Climb to the high basket</h3>
+          <div class="budget-meter" aria-hidden="true"><span></span><i></i></div>
+          <div class="meter-label"><span>Time available</span><span>Time needed</span></div>
+          <p id="margin">R6 budgets 35.966 s for the high basket. At the decision it has 39.940 s left, with 3.974 s to spare.</p>
+        </div>
+      </div>
+      <details class="more"><summary>Where the numbers come from</summary>
+        <p>The controller adds the trip to the ramp, the climb and delivery, and a safety margin. The first choice comes 60 ms after the test starts. At point 3 the trip to the ramp is longer, even though the basket looks close on the map.</p>
+        <p>These are the first actions in 20 computer tests of V12.4 (695ec449), with a loaded car and a fresh 662 Hz reading. The diagram is schematic. The tests cannot tell us which control mode scored in a match.</p>
+        <a href="evidence/last-delivery.csv" download>Download all 20 decisions (CSV)</a>
+      </details>
+    </section>
+    <section id="now" class="container atlas-section localize-now" aria-labelledby="now-title">
       <div class="section-head"><div><h2 id="now-title">How the car knows where it is</h2><p class="measurement-date">Wheel travel, walls and Vive · V12.4</p></div>
         <p>Wheel turns predict the next position and heading. Two sensors facing the same straight wall can correct the distance and angle to it. For 300 ms, Vive can still correct the other coordinates while the car holds on to that wall measurement.</p></div>
       <ul class="ability-grid">
@@ -115,7 +154,7 @@
         <canvas id="ramp-profile" aria-label="Longitudinal elevation profile through the ramp and its level deck.">Measured ramp profile.</canvas>
       </div>
       <div class="survey-records"><h3>Survey records</h3><p id="survey-total"></p><details class="more"><summary>More detail</summary><p>The overhead outline and baskets use the dimensional file shared with the vehicle display. Survey coordinates start at the red end’s right corner, with positive x toward the blue end and positive y to the left. On the robot’s current phone interface, the <span lang="zh-Hans">自主任务</span> tab accepts map targets. Vive data collection is on the <span lang="zh-Hans">标定</span> tab.</p></details>
-          <div class="record-links"><a href="data/vive-stationary.json" download>Download the stationary Vive measurements</a><a href="experiments/field-layout.json">Measured field dimensions</a><a href="https://github.com/zilangchen/MEAM5100-final/tree/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit">Original survey and saved fit <small>(team source)</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/firmware/controller/web/vive-fit.mjs">Calibration implementation <small>(team source)</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-pilot-tasks.md">Vehicle map and target controls <small>(team source)</small></a></div>
+          <div class="record-links"><a href="data/vive-stationary.json" download>Download the stationary Vive measurements</a><a href="experiments/field-layout.json">Measured field dimensions</a></div>
       </div>
     </section>
 
@@ -165,7 +204,7 @@
       <div class="time-controls"><button id="range-play" type="button">Play trace</button><label for="range-cursor">Sample</label><input id="range-cursor" type="range" min="0" step="1" value="0"><output id="sample-time" for="range-cursor"></output></div>
       <div class="trace-details"><div><h3 id="range-name">Sensor observation</h3><dl class="readings" id="range-readings"></dl></div>
         <div><h3>Reading this trace</h3><p id="capture-summary"></p><details class="more"><summary>More detail</summary><p>Each sensor sequence appears once. Gaps mark missed sequences or invalid returns. Shaded intervals are manually assigned board positions. The background distance after removal was unmeasured.</p><p>These traces retain the collection firmware’s recorded status. Source time is relative to the first controller snapshot. A sensor reading can predate that snapshot by a few milliseconds.</p></details>
-          <div class="record-links"><a href="data/tof-bench.json" download>Download the six bench traces</a><a id="capture-download" href="https://github.com/zilangchen/MEAM5100-final/tree/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return">Original capture <small>(team source)</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return/windows.json">Annotated time windows <small>(team source)</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return/README.md">Measurement and replay report <small>(team source)</small></a></div>
+          <div class="record-links"><a href="data/tof-bench.json" download>Download the six bench traces</a><a id="capture-download" href="data/tof-bench.json" download>Download this channel (JSON)</a></div>
         </div>
       </div>
     </div></section>

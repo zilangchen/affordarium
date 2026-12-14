@@ -9,10 +9,10 @@
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
   <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=f722190a85cd"><link rel="stylesheet" href="home.css?v=8b192c233f97"><link rel="stylesheet" href="overview.css?v=aaac89c32a31"><link rel="stylesheet" href="site.css?v=72338bcc733d">
-  <script src="orbit.js?v=cccf305d66f2" defer></script><script src="overview.js?v=d1062ff23f1c" defer></script><script src="model-sliders.js?v=3ca59acdaf34" defer></script>
+  <script src="orbit.js?v=cccf305d66f2" defer></script><script src="overview.js?v=939e1b8c7ba7" defer></script><script src="model-sliders.js?v=3ca59acdaf34" defer></script>
   <link rel="stylesheet" href="theme/dark.css?v=93371bfb6d9a">
-  <link rel="stylesheet" href="finals.css?v=cf5f86d75a50">
-  <script defer src="finals.js?v=31dbc61949b1"></script>
+  <link rel="stylesheet" href="finals.css?v=8cb9fb9c5c3b">
+
 </head>
 <body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +35,7 @@
   <aside class="reading-nav">
     <div class="reading-label">On this page</div>
     <nav aria-label="Reading progress" id="chapter-rail">
-      <a href="#overview" aria-current="location">Overview</a><a href="#robot">The robot</a><a href="#decision">Last delivery</a><a href="#drive">Drive the car</a><a href="#summary">Project film</a><a href="#abilities">What it can do</a><a href="#tasks">Seven tasks</a><a href="#latest">Latest progress</a><a href="#qa">Questions</a><a href="#team">Team and contact</a>
+      <a href="#overview" aria-current="location">Overview</a><a href="#robot">The robot</a><a href="#summary">Project film</a><a href="#drive">Drive the car</a><a href="#abilities">What it can do</a><a href="#tasks">Seven tasks</a><a href="#latest">Latest progress</a><a href="#qa">Questions</a><a href="#team">The team</a>
     </nav>
     <p class="rail-docs"><a href="robot.html">Meet the robot →</a><a href="simulation.html">Simulation results →</a><a href="docs.html">Build guide →</a></p>
   </aside>
@@ -51,11 +51,11 @@
           <p class="course-name">MEAM 5100 · R6</p>
           <h1 id="name">Affordarium</h1>
           <p class="hero-lead">R6 finds foam cubes, lifts them and drives up the ramp to score on its own.</p>
-          <p class="byline">Zilang Chen <span>·</span> Xi Chen <span>·</span> Hengrun Zhao</p>
+          <p class="byline">Zilang Chen <span></span> Xi Chen <span></span> Hengrun Zhao</p>
           <div class="intro-actions">
             <a class="dark-button" href="real-car.html#high-run">Watch the climb · 24 s</a>
-            <a class="quiet-link" href="#robot">Explore in 3D</a>
             <a class="quiet-link" id="watch-film" href="#summary">Project film · 1 min</a>
+            <a class="quiet-link" href="simulation.html#live">Drive the car</a>
           </div>
         </div>
         <a class="final-portrait" href="media/finals/r6.jpg"><img src="media/finals/r6.jpg" width="960" height="1280" fetchpriority="high" alt="R6 on competition day with its open gripper, four mecanum wheels and white TopHat cover."></a>
@@ -99,46 +99,6 @@
       </dl>
       <div class="film-links"><a id="model-original" href="vehicle-v5/assembly.zip" download>Native SolidWorks assembly ↓</a><a id="model-download" href="vehicle-v5/assembly.glb" download>Browser mesh ↓</a><a id="model-record" href="vehicle-v5/record.json">Model record ↗</a><a href="fabrication.html#gripper">Gripper STEP files ↗</a><a href="robot.html">More about the robot →</a></div>
     </section>
-    <section class="chapter" id="decision" aria-labelledby="choice-heading">
-      <div class="kicker">V12.4 · Match strategy</div>
-      <div class="section-heading"><h2 id="choice-heading">Is there time to climb?</h2>
-      <p>R6 has one cube. The beacon says the high basket is worth five points, the low one just one. With 40 seconds left, try moving from point 1 to point 3.</p></div>
-      <div class="choice-lab">
-        <div>
-          <div class="pitch-frame">
-            <div class="choice-field" role="group" aria-label="Starting positions on the 3.60 by 1.45 metre field">
-              <div class="ramp-deck"><span>Ramp</span><b>High basket</b><span>Ramp</span></div>
-              <button type="button" class="pose" style="left:3.194%;top:48.276%" data-budget="35966" data-choices="LHHH" data-pos="0.115, 0.750" aria-label="Position 1, 0.115, 0.750 m" aria-pressed="true">1</button>
-<button type="button" class="pose" style="left:34.167%;top:62.069%" data-budget="43527" data-choices="LLHH" data-pos="1.230, 0.550" aria-label="Position 2, 1.230, 0.550 m" aria-pressed="false">2</button>
-<button type="button" class="pose" style="left:50.000%;top:86.207%" data-budget="50216" data-choices="LLLH" data-pos="1.800, 0.200" aria-label="Position 3, 1.800, 0.200 m" aria-pressed="false">3</button>
-<button type="button" class="pose" style="left:65.833%;top:62.069%" data-budget="43560" data-choices="LLHH" data-pos="2.370, 0.550" aria-label="Position 4, 2.370, 0.550 m" aria-pressed="false">4</button>
-<button type="button" class="pose" style="left:96.806%;top:48.276%" data-budget="35955" data-choices="LHHH" data-pos="3.485, 0.750" aria-label="Position 5, 3.485, 0.750 m" aria-pressed="false">5</button>
-
-            </div>
-          </div>
-          <div class="clock-picks" role="group" aria-label="Seconds remaining"><span>Time left</span>
-          <button type="button" aria-pressed="false" data-left="35">35 s</button>
-          <button type="button" aria-pressed="true" data-left="40">40 s</button>
-          <button type="button" aria-pressed="false" data-left="45">45 s</button>
-          <button type="button" aria-pressed="false" data-left="55">55 s</button></div>
-        </div>
-        <div class="choice-readout" role="status" aria-atomic="true">
-          <p id="start-pose">1 · (0.115, 0.750) m · 662 Hz</p>
-          <h3 id="call">Climb to the high basket</h3>
-          <div class="budget-meter" aria-hidden="true"><span></span><i></i></div>
-          <div class="meter-label"><span>Time available</span><span>Time needed</span></div>
-          <p id="margin">R6 budgets 35.966 s for the high basket. At the decision it has 39.940 s left, with 3.974 s to spare.</p>
-        </div>
-      </div>
-      <details class="more"><summary>Where the numbers come from</summary>
-        <p>The controller adds the trip to the ramp, the climb and delivery, and a safety margin. The first choice comes 60 ms after the test starts. At point 3 the trip to the ramp is longer, even though the basket looks close on the map.</p>
-        <p>These are the first actions in 20 computer tests of V12.4 (695ec449), with a loaded car and a fresh 662 Hz reading. The diagram is schematic. The tests cannot tell us which control mode scored in a match.</p>
-        <a href="evidence/last-delivery.csv" download>Download all 20 decisions (CSV)</a>
-      </details>
-    </section>
-    <section id="drive" class="chapter drive-chapter" aria-labelledby="drive-title">
-      <a class="drive-card" href="simulation.html#live"><img src="media/sim-live/poster.jpg?v=fc7a87e6daa3" width="1400" height="820" alt="The live simulator: the car on the field holding a cube, with its gripper camera, range sensors and field map beside it" loading="lazy"><span class="drive-card-text"><span class="kicker">Try it</span><strong id="drive-title">Drive the car yourself</strong><span>The simulator we tested with, running in your browser. Drive R6 around the field, lower the gripper over a cube and lift it.</span><span class="drive-card-go">Open the simulator <span aria-hidden="true">→</span></span></span></a>
-    </section>
     <section id="summary" class="film-chapter" aria-labelledby="film-title">
       <div class="chapter-line"><h2 id="film-title">Project film</h2><span>1 minute</span></div>
       <figure class="project-movie"><div class="movie-frame"><video id="summary-video" tabindex="0" controls playsinline preload="metadata" width="1280" height="720" poster="media/r6-story.jpg?v=310fc4b8b327" aria-label="Project film with Q&A"><source src="media/r6-story.mp4?v=7dc1f5e3b884" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/r6-story.vtt?v=7884a7748e90"><track kind="captions" srclang="zh" label="中文" src="media/r6-story.zh.vtt?v=325c8afd8b73"><track kind="chapters" srclang="en" label="Chapters" src="media/r6-story.chapters.vtt?v=5a3ee8160a11"><a href="media/r6-story.mp4?v=7dc1f5e3b884">Download the MP4</a></video><button class="film-play" type="button" aria-label="Play the project film" hidden><span aria-hidden="true"></span></button></div><figcaption><span>1:00 · English narration · 6 and 13 December footage plus simulation</span><span><a href="media/r6-story.mp4?v=7dc1f5e3b884" download>Download film</a> · <a href="evidence/story.json">Film sources</a></span></figcaption><p id="summary-status" role="status" class="film-status"></p></figure>
@@ -149,7 +109,10 @@
 <a href="media/r6-story.mp4?v=7dc1f5e3b884#t=32" data-film-time="32"><span class="timecode">0:32</span>Hundreds of runs in simulation</a>
 <a href="media/r6-story.mp4?v=7dc1f5e3b884#t=44" data-film-time="44"><span class="timecode">0:44</span>Scoring on the real field</a>
 <a href="media/r6-story.mp4?v=7dc1f5e3b884#t=54" data-film-time="54"><span class="timecode">0:54</span>Results and team</a></div>
-      <p class="film-scope">The film’s batch tests cover <a href="simulation.html#release">early December controllers</a>. For V12.4, try the <a href="#decision">20 last-delivery decisions</a>.</p>
+      <p class="film-scope">The film’s batch tests cover <a href="simulation.html#release">early December controllers</a>.</p>
+    </section>
+    <section id="drive" class="chapter drive-chapter" aria-labelledby="drive-title">
+      <a class="drive-card" href="simulation.html#live"><img src="media/sim-live/poster.jpg?v=fc7a87e6daa3" width="1400" height="820" alt="The live simulator: the car on the field holding a cube, with its gripper camera, range sensors and field map beside it" loading="lazy"><span class="drive-card-text"><span class="kicker">Try it</span><strong id="drive-title">Drive the car yourself</strong><span>The simulator we tested with, running in your browser. Drive R6 around the field, lower the gripper over a cube and lift it.</span><span class="drive-card-go">Open the simulator <span aria-hidden="true">→</span></span></span></a>
     </section>
     <section id="abilities" class="chapter" aria-labelledby="abilities-title">
       <div class="kicker">Functions</div><div class="section-heading"><h2 id="abilities-title">What it can do</h2></div>
@@ -201,12 +164,12 @@
 <details><summary>Why is it called R6?</summary><div class="qa-answer"><p>R6 stands for revision 6. It is the sixth version of the car’s hardware layout. Earlier versions placed the range sensors differently: R4 had six, with a low and a high one at the front, and R5 had seven, one of them moving with the gripper. R6 has six fixed range sensors and the camera in the gripper.</p></div></details></div>
           </section>
     <section id="team" class="chapter" aria-labelledby="team-title">
-      <div class="kicker">Team</div><div class="section-heading"><h2 id="team-title">Team and contact</h2></div>
+      <div class="kicker">Team</div><div class="section-heading"><h2 id="team-title">The team</h2></div>
       <ul class="team-list"><li><strong>Zilang Chen</strong></li><li><strong>Xi Chen</strong></li><li><strong>Hengrun Zhao</strong></li></ul>
-      <p class="team-note">MEAM 5100, University of Pennsylvania, fall 2026. Questions about the robot or this site: <a href="mailto:zilang@engineering.upenn.edu">zilang@engineering.upenn.edu</a>. The code and records are on <a href="https://github.com/zilangchen/affordarium">GitHub</a>.</p>
+      <p class="team-note">MEAM 5100, University of Pennsylvania, fall 2026. The <a href="https://github.com/zilangchen/affordarium">public repository</a> contains this site, the interactive models and selected data. For questions, open a <a href="https://github.com/zilangchen/affordarium/issues">GitHub issue</a>.</p>
       <p class="team-note">License: code under <a href="https://github.com/zilangchen/affordarium/blob/main/LICENSE">MIT</a>; photos, videos, text and CAD under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit Zilang Chen, Xi Chen and Hengrun Zhao. Logos, the detector model files (AGPL-3.0, from ESPDet) and third-party material are excluded; see the <a href="https://github.com/zilangchen/affordarium#license">README</a>.</p>
     </section>
   </main>
 </div>
-<footer class="home-footer"><div class="wrap"><b>Affordarium · Penn Engineering</b><span>Zilang Chen, Xi Chen &amp; Hengrun Zhao</span><a href="mailto:zilang@engineering.upenn.edu">zilang@engineering.upenn.edu</a><a href="docs.html">Documentation ↗</a></div></footer>
+<footer class="home-footer"><div class="wrap"><b>Affordarium · Penn Engineering</b><span>Zilang Chen, Xi Chen &amp; Hengrun Zhao</span><a href="https://github.com/zilangchen/affordarium/issues">GitHub Issues</a><a href="docs.html">Documentation ↗</a></div></footer>
 </body></html>

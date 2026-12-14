@@ -1,5 +1,11 @@
 (() => {
   "use strict";
+  // Preserve links shared before the final delivery exhibit moved to the field guide.
+  if (location.hash === "#decision") {
+    const page = document.documentElement.lang.startsWith("zh") ? "field.zh.html" : "field.html";
+    location.replace(page + location.search + "#decision");
+    return;
+  }
   const rail = document.querySelector("#chapter-rail");
   const links = [...rail.querySelectorAll("a")];
   const sections = links.map(link => document.querySelector(link.hash));
