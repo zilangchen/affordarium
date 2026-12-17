@@ -18,8 +18,9 @@
 <script defer="" src="vision/gallery-data.js?v=f3aa4bb1ae05"></script>
 <script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
 <script defer="" src="development.js?v=22fdebf4826d"></script>
-<link href="site.css?v=306e5a4fbf0a" rel="stylesheet"/>
+<link href="site.css?v=72338bcc733d" rel="stylesheet"/>
 <link href="theme/dark.css?v=93371bfb6d9a" rel="stylesheet"/>
+<link href="finals.css?v=8cb9fb9c5c3b" rel="stylesheet"/>
 </head>
 <body class="development">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -38,22 +39,34 @@
 </div></header>
 <script defer="" src="navigation.js?v=b82343b14619"></script>
 <div class="rail-layout">
-<aside aria-label="开发日志章节" class="rail-nav"><div class="rail-label">日志目录</div><nav id="chapter-rail"><a href="#first-field-autonomy">首次场地自主运行</a><a href="#nav-rewrite">一项一项任务来</a><a href="#corner-pail">墙角的长桶</a><a href="#logs-vs-sim">实车日志对照仿真</a><a href="#gripper-stow">把夹爪收起来</a><a href="#wheel-clearance">轮子间隙</a><a href="#i2c-timing">I²C 时序</a><a href="#board-startup">板子启动</a><a href="#wheel-wiring">轮子接线</a><a href="#camera-handedness">哪边是左？</a><a href="#drive-timeout">夹指合上之后</a><a href="#timeline">工程时间线</a></nav></aside>
+<aside aria-label="开发日志章节" class="rail-nav"><div class="rail-label">日志目录</div><nav id="chapter-rail"><a href="#traffic">比赛周</a><a href="#first-field-autonomy">首次场地自主运行</a><a href="#nav-rewrite">一项一项任务来</a><a href="#corner-pail">墙角的长桶</a><a href="#logs-vs-sim">实车日志对照仿真</a><a href="#gripper-stow">把夹爪收起来</a><a href="#wheel-clearance">轮子间隙</a><a href="#i2c-timing">I²C 时序</a><a href="#board-startup">板子启动</a><a href="#wheel-wiring">轮子接线</a><a href="#camera-handedness">哪边是左？</a><a href="#drive-timeout">夹指合上之后</a><a href="#timeline">工程时间线</a></nav></aside>
 <div class="rail-mobile"><details><summary>日志目录</summary><nav aria-label="日志章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main class="rail-main" id="main">
 <header class="page-head" id="build-journal">
 <p class="page-kicker">2026 年 11–12 月</p><h1>开发日志</h1>
-<p class="page-lead">12 月 4 日，小车第一次在真场地上自己完成任务。这里记的是一路上遇到的问题，最新的在前。</p>
+<p class="page-lead">R6 在空场上能自己走。加上其他车之后，情况就变了。我们从比赛周讲起。</p>
 </header>
 <div class="journal-layout">
 <div class="journal-pages">
+<article class="lead-story" id="traffic">
+<p class="date-line">12 月 10–13 日 · 验收与比赛</p>
+<h2>当场地上挤满了车</h2>
+<div class="lead-copy">
+<p>周四的沿墙验收，我们拿到了全部 10 分。R6 能横移绕过障碍，再回到墙边。到了分组赛，停车找块的工夫，原本能通过的空隙就可能被堵住。有时两边都没地方走。</p>
+<p>手动驾驶能帮我们暂时穿过车流，但可用时间撑不了整场。小车得分清两种情况。方块丢了，就回去找。方块仍在爪里、只是路被堵了，就还有机会换条路。</p>
+<p>到了 V12 系列，我们让小车确认夹牢后抬高夹爪运输，路上再看一次，还更新了场地标定。V12.4 改的是手机操作页。状态流断开后由操作手主动重连，练习记录等停车后再同步。</p>
+<p class="journal-lesson"><strong>如果再来一次</strong>，我们会把电源线固定在车轮够不到的位置，开场前确认 TopHat 已重置、体力值可读，再让几辆车争抢同一批方块，排练如何穿过中场。</p>
+<p><a href="real-car.zh.html#competition">最终三场比赛</a> · <a href="simulation.zh.html#traffic-test">多车仿真漏掉了什么</a> · <a href="docs.zh.html#competition-build">最终软件</a></p>
+</div>
+<figure class="sweep-note finals-photo"><img alt="最终版 R6 底盘，可以看到轮上的滚子、前夹爪和接线。" height="1280" loading="lazy" src="media/finals/r6.jpg" width="960"/><figcaption>12 月 13 日的 R6。电源线束紧邻车轮内侧。</figcaption></figure>
+</article>
 <article aria-labelledby="field-story-title" class="lead-story" id="first-field-autonomy">
 <p class="date-line">12 月 4–5 日 · 第一次在场地上自主运行</p>
 <h2 id="field-story-title">车自己开起来了，然后我们冻结了它跑的版本。</h2>
 <div class="lead-copy">
 <p>12 月 4 日晚上，车第一次在真实场地上自主运行任务，从手机的比赛页启动。一小时里，它报告完成了一次沿墙一圈、三次读信标和两次高篮。低篮和找三块没有完成。</p>
 <details class="more"><summary>更多细节</summary><p>在那之前，换了新主控板之后，每次在地上跑主控都会在几秒内重启，而把轮子架空跑同样的任务却没事。我们换了电池，用单独的充电宝给主控供电，也查了舵机。最后发现是右后轮蹭到一个测距传感器支架，和 11 月那次是同一类接触。</p></details>
-<p>12 月 5 日美东时间下午 4 点，团队把上车固件冻结在 <code>7e4e12b2</code>。在此之前团队做完的东西都合了进去；之后只合入回退修复和实车上发现的故障修复。交付前的一小批仿真里，整场比赛有 Vive 的 20 局和没 Vive 的 20 局全部得分，沿墙一圈 40 局全部完成。</p>
+<p>12 月 5 日美东时间下午 4 点，团队把上车固件冻结在 <code>7e4e12b2</code>。团队在此之前完成的工作都包含在其中。这是 12 月初的基准版本，比赛周我们又继续开发。交接前的小批量仿真中，有 Vive 和无 Vive 各 20 场完整比赛，场场都有得分，沿墙 40 次全部跑完。</p>
 <p class="journal-lesson"><strong>我们学到的</strong> 11 月的教训又一次应验：轮子附近改了任何东西，都要在断开驱动的情况下把每个轮子转满一圈。架空测轮子没问题，不代表落地也没问题。</p>
 </div>
 <figure class="sweep-note">
@@ -72,7 +85,7 @@
 <div class="detail-copy"><p>到 12 月初，仿真里的车经常不肯起步或者半路停下。禁区、制动距离证明、Vive 新鲜度检查，每一层都有理由说“不”，叠在一起就把车钉在原地。</p>
 <p>12 月 4 日我们把它们全拿掉，给每项任务单独设计导航。Vive 只做引导，从不拦车；附近有什么由测距和轮子判断。任务只在完成或按 STOP 时结束。碰撞和推挤只计数，不作为停车理由。直道用全速的 75%，转弯 50%，最低 25%。</p>
 <p class="journal-lesson"><strong>我们学到的</strong> 先让车动起来，看视频，再修视频里看到的问题。说不清自己防的是哪种真实故障的检查，不应该放在驱动路径上。</p>
-<div class="entry-links"><a href="https://github.com/zilangchen/MEAM5100-final/blob/7e4e12b2c2d090a162da2e45b6cb9069ce986734/docs/guides/r6-pilot-tasks.md">冻结版的任务规则 · 团队源码</a><a href="simulation.zh.html#task-lap">看沿墙一圈</a></div></div>
+<div class="entry-links"><a href="simulation.zh.html#task-lap">看沿墙绕场</a></div></div>
 </details>
 <details class="journal-story" id="corner-pail">
 <summary><span>12 月 5 日 · 场地布局</span><strong>墙角的长桶挡住了沿墙。</strong></summary>
@@ -108,7 +121,7 @@
 <tbody><tr><th scope="row">约 400 毫米</th><td>388</td><td>460</td></tr><tr><th scope="row">约 600 毫米</th><td>537</td><td>671</td></tr></tbody>
 </table>
 <p>日志保存了左侧原始、替换和最终三种安装的读数。轮子碰撞和主控重启来自团队的回忆，复位的电气原因没有测量。</p>
-<div class="entry-links"><a href="field.zh.html#tof">查看实测扫测</a><a href="https://github.com/zilangchen/MEAM5100-final/tree/69899b0340e2a4e9a9c9cde55b75bb321636fc9e/results/2026-11-29_r6_tof_return/history">早期安装记录 <small class="team-source">团队源码</small></a></div>
+<div class="entry-links"><a href="field.zh.html#tof">查看实测扫描数据</a></div>
 </figure>
 </article>
 <details class="journal-story" id="i2c-timing">
@@ -117,7 +130,7 @@
 <p>我们注意到其他设备用总线时，相机的回复会被耽误。六个 ToF、一个 I/O 扩展芯片和夹爪相机都要轮流用总线。我们能在软件里复现的一部分是相机的接收计数，控制器每半秒给裁判的报告都需要它。在那次回放里，旧的调度只按时送出了 64 个报告窗口中的 47 个。</p>
 <p>我们把传感器和相机的工作错开，并在每个窗口边界前留出最后 8 毫秒给计数。Top Hat 用自己的总线。同样的回放随后送出了全部 64 个报告，包括 13 个真正的零计数。这测的是半秒计数器，行驶中车上的图像送达仍需要单独记录曝光和到达时间。</p>
 <p class="journal-lesson"><strong>我们学到的</strong> 计数为零说明的是无线；错过截止时间说明的是软件。记录哪一次传输错过了窗口，才让我们分清两者。</p>
-<div class="entry-links"><a href="electronics.zh.html#boards">查看两条总线</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/72">调度和 64 窗口回放 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/commit/67d0abe7a3d8a75474a82aeaa03168405910b41e">每个窗口的诊断 <small class="team-source">团队源码</small></a></div>
+<div class="entry-links"><a href="electronics.zh.html#boards">追踪两路总线</a></div>
 </div>
 </details>
 <details class="journal-story" id="board-startup">
@@ -127,7 +140,7 @@
 <p>我们在软件夹具里分别让相机先启动、控制器先启动来跑两块板的程序。后一种测试里夹具必须看到最初的 NACK。两种顺序都要自主完成配对，并拿到同一个相机身份和它当前的启动编号。另一个测试只重启控制器，检查相机保持原来的启动编号。</p>
 <p>11 月 26 日，实车控制器烧录后的回读给出了另一条具体线索：启动约 12 秒后输出被关闭，记录的第一个故障是左前 ToF 驱动超时。这条记录指出了失败的启动步骤，电气原因仍未查明。</p>
 <p class="journal-lesson"><strong>我们学到的</strong> 记录每块板的启动身份，就知道到底是哪块板重启了。保留第一个启动故障，下一个人拿到的就比“车没起来”具体得多。</p>
-<div class="entry-links"><a href="electronics.zh.html#boards">查看连接的电路板</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/69899b0340e2a4e9a9c9cde55b75bb321636fc9e/tests/python/r6_wired_pair_cases.py">测试台上的两种启动顺序 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/commit/4d1ea9ed5d7c089f3dc62d2ad5cf0aa291e7b2e8">11 月 26 日控制器回读 <small class="team-source">团队源码</small></a></div>
+<div class="entry-links"><a href="electronics.zh.html#boards">查看相连的电路板</a></div>
 </div>
 </details>
 <details class="journal-story" id="wheel-wiring">
@@ -137,7 +150,7 @@
 <p>每个六线 D24A 插头带一个电机和它的编码器，但方向指令走的是扩展芯片上单独的线。旧的引脚表把左前和右后的方向位分给了对方的轮子。11 月 28 日我们改正了固件映射，使它和实际线束一致：左前轮用 C 口和扩展引脚 PA6/PA7，右后用 A 口和 PA0/PA1。</p>
 <p>扩展芯片的地址是另一个值得在板上核对的细节。没焊的焊盘的逻辑电平取决于转接板上的上下拉电阻。11 月 24 日，控制器在这台车上回读到的地址是 <code>0x27</code> 。</p>
 <p class="journal-lesson"><strong>我们学到的</strong> 轮子的名字要在线束两端都对得上。查接线或焊点时，把插座字母一路跟到方向引脚，比调电机增益更适合作为起点。</p>
-<div class="entry-links"><a href="electronics.zh.html#history">团队台架照片</a><a href="electronics.zh.html#drive">电机和编码器插座</a><a href="https://github.com/zilangchen/MEAM5100-final/commit/67ef1beb5c3dba4efa997af392b9af23b38005a6">已装接线的修正 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/69899b0340e2a4e9a9c9cde55b75bb321636fc9e/hardware/electrical/competition-mcp-rev6.md">扩展芯片跳线 <small class="team-source">团队源码</small></a></div>
+<div class="entry-links"><a href="electronics.zh.html#history">团队台架照片</a><a href="electronics.zh.html#drive">电机和编码器插座</a></div>
 </div>
 </details>
 <details class="journal-story" id="camera-handedness">
@@ -145,16 +158,15 @@
 <div class="detail-copy"><p>我们按车的视角标记左边，重新检查图像。四张早期照片里可靠的左右标签是反的。11 月 30 日那批里，14 个可靠的左右标签全部和相机实际方向一致。</p>
 <p>把第 19176 张图像的人工框送进导航代码，得到的目标在前方 406 毫米、右侧 31 毫米；卷尺量的是前方 330 毫米、左侧 35 毫米。原来的相机规则在这张图上返回零个候选。用来比较坐标的输入框是人工画的。</p>
 <p class="journal-lesson"><strong>我们学到的</strong> 把一张图像从卷尺一路跟到收到的目标。记下车的左右约定和前向距离的起点。同一个框，两种距离公式相差约 53 毫米。</p>
-<div class="entry-links"><a href="vision.zh.html#camera-fit">对比标定后的几何</a><a href="docs.zh.html#camera-batch">重做停车检查</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/49a755ce95da6709c7948b1df7fded89e140844f/docs/evidence/camera/r6-field-interop/orientation.md">方向记录 · 团队源码</a></div></div>
+<div class="entry-links"><a href="vision.zh.html#camera-fit">对比标定后的几何</a><a href="docs.zh.html#camera-batch">重做停车检查</a></div></div>
 </details>
 <details class="journal-story" id="drive-timeout"><summary><span>11 月 30 日 · 驾驶者报告和软件回归</span><strong>夹指动过之后，两种不同的回复。</strong></summary>
-<div class="detail-copy"><p>夹爪回中之后，一次状态读取等了整整一秒然后超时，而新的零速驾驶指令仍在 50–130 毫秒内收到回复。把旧的读取当成最新信息，让手机停掉了一个其实响应正常的控制会话。</p><p class="journal-lesson"><strong>我们学到的</strong> 两路请求和各自的时间戳都要记录。软件修复会检查是否已经确认过更新的驾驶指令。还需要在实车上重复一次来验证场地上的行为。</p><div class="entry-links"><a href="https://github.com/zilangchen/MEAM5100-final/pull/126">报告的时序和回归 · 团队源码</a><a href="electronics.zh.html#drive">驱动电子</a></div></div>
+<div class="detail-copy"><p>夹爪回中之后，一次状态读取等了整整一秒然后超时，而新的零速驾驶指令仍在 50–130 毫秒内收到回复。把旧的读取当成最新信息，让手机停掉了一个其实响应正常的控制会话。</p><p class="journal-lesson"><strong>我们学到的</strong> 两路请求和各自的时间戳都要记录。软件修复会检查是否已经确认过更新的驾驶指令。还需要在实车上重复一次来验证场地上的行为。</p><div class="entry-links"><a href="electronics.zh.html#drive">驱动电路</a></div></div>
 </details>
 <figure class="journal-dates"><figcaption><strong>11 月 3–30 日</strong> 每个点代表一个有提交记录的费城日期，这 28 天里有 21 天。没有标记的日期也可能有工作间的工作。这些记录不包含个人工时。</figcaption>
 <ol aria-label="2026 年 11 月有无提交记录的日期" class="journal-calendar"><li aria-label="2026-11-03 · 7 次提交" class="active" title="2026-11-03 · 7 次提交"><span>3</span></li><li aria-label="2026-11-04 · 9 次提交" class="active" title="2026-11-04 · 9 次提交"><span>4</span></li><li aria-label="2026-11-05 · 2 次提交" class="active" title="2026-11-05 · 2 次提交"><span>5</span></li><li aria-label="2026-11-06 · 0 次提交" title="2026-11-06 · 0 次提交"><span>6</span></li><li aria-label="2026-11-07 · 0 次提交" title="2026-11-07 · 0 次提交"><span>7</span></li><li aria-label="2026-11-08 · 0 次提交" title="2026-11-08 · 0 次提交"><span>8</span></li><li aria-label="2026-11-09 · 15 次提交" class="active" title="2026-11-09 · 15 次提交"><span>9</span></li><li aria-label="2026-11-10 · 5 次提交" class="active" title="2026-11-10 · 5 次提交"><span>10</span></li><li aria-label="2026-11-11 · 17 次提交" class="active" title="2026-11-11 · 17 次提交"><span>11</span></li><li aria-label="2026-11-12 · 4 次提交" class="active" title="2026-11-12 · 4 次提交"><span>12</span></li><li aria-label="2026-11-13 · 1 次提交" class="active" title="2026-11-13 · 1 次提交"><span>13</span></li><li aria-label="2026-11-14 · 6 次提交" class="active" title="2026-11-14 · 6 次提交"><span>14</span></li><li aria-label="2026-11-15 · 0 次提交" title="2026-11-15 · 0 次提交"><span>15</span></li><li aria-label="2026-11-16 · 18 次提交" class="active" title="2026-11-16 · 18 次提交"><span>16</span></li><li aria-label="2026-11-17 · 6 次提交" class="active" title="2026-11-17 · 6 次提交"><span>17</span></li><li aria-label="2026-11-18 · 0 次提交" title="2026-11-18 · 0 次提交"><span>18</span></li><li aria-label="2026-11-19 · 0 次提交" title="2026-11-19 · 0 次提交"><span>19</span></li><li aria-label="2026-11-20 · 20 次提交" class="active" title="2026-11-20 · 20 次提交"><span>20</span></li><li aria-label="2026-11-21 · 25 次提交" class="active" title="2026-11-21 · 25 次提交"><span>21</span></li><li aria-label="2026-11-22 · 35 次提交" class="active" title="2026-11-22 · 35 次提交"><span>22</span></li><li aria-label="2026-11-23 · 16 次提交" class="active" title="2026-11-23 · 16 次提交"><span>23</span></li><li aria-label="2026-11-24 · 38 次提交" class="active" title="2026-11-24 · 38 次提交"><span>24</span></li><li aria-label="2026-11-25 · 69 次提交" class="active" title="2026-11-25 · 69 次提交"><span>25</span></li><li aria-label="2026-11-26 · 54 次提交" class="active" title="2026-11-26 · 54 次提交"><span>26</span></li><li aria-label="2026-11-27 · 0 次提交" title="2026-11-27 · 0 次提交"><span>27</span></li><li aria-label="2026-11-28 · 27 次提交" class="active" title="2026-11-28 · 27 次提交"><span>28</span></li><li aria-label="2026-11-29 · 60 次提交" class="active" title="2026-11-29 · 60 次提交"><span>29</span></li><li aria-label="2026-11-30 · 28 次提交" class="active" title="2026-11-30 · 28 次提交"><span>30</span></li></ol>
 <p>11 月 28 日，最终 Vive 测量在 22 个静止位姿上的 110 个样本，第一个和最后一个相隔 12 分 47 秒。第二天九段计时的 ToF 记录一共采了 7 分 58 秒的测距数据。</p>
-<div class="entry-links"><a href="evidence/build-journal.json">日期和记录时段</a><a href="field.zh.html#survey">查看场地测量</a><a href="https://github.com/zilangchen/MEAM5100-final/commits/69899b0340e2a4e9a9c9cde55b75bb321636fc9e/">仓库历史 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit/final-vive-evidence-1795917255450.json">原始时间戳 <small class="team-source">团队源码</small></a></div>
-<p class="journal-access">标着“团队源码”的链接打开有权限控制的工程仓库。场地图表、相机图像和日期汇总在本站都能看到。</p>
+<div class="entry-links"><a href="evidence/build-journal.json">日期和记录时段</a><a href="field.zh.html#survey">查看场地测量</a></div>
 </figure>
 </div>
 </div>
@@ -181,7 +193,7 @@
 <p>项目从一个 Lab 4 驱动控制器、四个麦克纳姆轮和一块 D24A 电机板起步。每个六针插头同时带着电机线和同一个轮子编码器的反馈，换一个插头两者一起变。</p>
 <h3>一次只查一个通道</h3><p>团队把前、后、左、右各轮位置对应到 D24A 上带字母的插座。11 月 20 日的修改把电机和编码器映射一起调整，并为四路连接加了回归测试。</p>
 <p class="check"><strong>在车上</strong> 照片记录的是台架接线。线束挪动之后，仍要检查轮子方向、编码器符号和带载速度。</p>
-<div class="entry-links"><a href="electronics.zh.html#drive">轮子接线</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/1">Lab 4 导入 · PR 1 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/commit/4f3f170007cd75d57227e4cc5992a08600d68e7a">插座重映射和测试 <small class="team-source">团队源码</small></a></div>
+<div class="entry-links"><a href="electronics.zh.html#drive">车轮接线</a></div>
 </div>
 <figure class="exhibit">
 <img alt="团队工作台上四个单独的麦克纳姆轮和电机线，旁边是驱动板。" class="history-photo" height="445" loading="lazy" src="media/photos/drive-bench.jpg" width="760"/>
@@ -198,13 +210,13 @@
 <p>YD-ESP32-S3 运动控制器驱动整车，第二块 ESP32S3-CAM 板随夹爪转动。控制器需要能分辨收到的是哪一次相机观测，以及它是否新鲜。</p>
 <h3>识别板子和图像</h3><p>六个测距传感器启动时的地址都是 <code>0x29</code>。控制器用扩展芯片的 XSHUT 线逐个唤醒它们，分配六个地址。相机的 I²C 回复带有图像编号和夹爪区域的测量。课程的 Top Hat 用另一条较慢的总线。11 月 26 日的停车手机流程导出了 16 张不同的图像，每张都有 JPEG 和对应的 RGB565 像素。</p>
 <p class="check"><strong>在车上</strong> 这次采集确认了停车时的相机通路。行驶中实测的帧时长分布，以及和独立测量的方块距离对比，都还没做。</p>
-<div class="entry-links"><a href="electronics.zh.html#boards">电路板和接线</a><a href="https://github.com/zilangchen/MEAM5100-final/pull/51">R6 传感器布局 · PR 51 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/pull/63">Top Hat 拆分 · PR 63 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/pull/72">有线集成 · PR 72 <small class="team-source">团队源码</small></a><a download="" href="vision/evidence/pilot-frames.csv">14 条公开的 11 月 26 日记录</a></div>
+<div class="entry-links"><a href="electronics.zh.html#boards">电路板和接线</a><a download="" href="vision/evidence/pilot-frames.csv">14 条公开的 11 月 26 日记录</a></div>
 </div>
 <figure class="exhibit wiring-exhibit">
 <div class="wiring-root"><small>运动控制器</small><strong>YD-ESP32-S3</strong></div>
 <div class="bus-line"><small>GPIO8 / 9 · 100 kHz</small><strong>传感器总线</strong><ul><li>相机 <code>0x52</code></li><li>六个 VL53L0X <code>0x30–0x35</code></li><li>MCP23017 <code>0x27</code></li></ul></div>
 <div class="bus-line"><small>GPIO5 / 6 · 40 kHz</small><strong>裁判总线</strong><ul><li>课程 Top Hat <code>0x28</code></li></ul></div>
-<figcaption>记录下来的 R6 配置的总线图。相机在它自己的板上用 GPIO47 和 GPIO48。<a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/hardware/electrical/competition-mcp-rev6.md">当前接线表 <small class="team-source">团队源码</small></a></figcaption>
+<figcaption>图中是 R6 录制数据时的总线配置。相机使用自身电路板上的 GPIO47 和 GPIO48。</figcaption>
 </figure>
 </div>
 </details>
@@ -217,7 +229,7 @@
 <h3>让每个检测器回放同样的像素</h3><p>按最低框重叠 0.70 IoU 计，夹爪区域规则在 11 月 26 日 14 张方块图像里匹配 0 张，全帧规则匹配 12 张。第一个 INT8 模型匹配了两个保留摆放的全部四张图像。在 P16，两次预测都贴着图像边缘，所以距离检查没有采用。</p>
 <p>11 月 28 日两个 INT8 模型都匹配了全部 27 块审核过的方块。较新的主模型用其中 24 张训练过。那天每张图像里都有方块。</p>
 <p class="check"><strong>后来</strong> 我们加了空场摆放和卷尺量过的方块，再在同样的像素上比较模型。相机板上的推理时间仍需要上场测量。<a href="vision.zh.html#model-check">查看 12 月的对比</a>。</p>
-<div class="entry-links"><a href="vision.zh.html#explorer">查看公开的相机采集</a><a download="" href="vision/evidence/paired-exposures.csv">配对预测</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/315cf7bbeb3144f218d01bc56aefb52ac57ccba2/docs/integration/r6-pico-progress-report.md">模型和划分记录 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/pull/81">检测器工作 · PR 81 <small class="team-source">团队源码</small></a></div>
+<div class="entry-links"><a href="vision.zh.html#explorer">查看公开的相机采集</a><a download="" href="vision/evidence/paired-exposures.csv">配对预测</a></div>
 </div>
 <figure class="exhibit camera-exhibit">
 <div class="original-pixels"><div class="image-square">
@@ -238,7 +250,7 @@
 <p>两个 Vive 接收器报告扫描时刻。为了把它们换算成车身位置和朝向，团队把收起夹爪的车靠着已知墙面摆在实测的 3.60 × 1.45 米场地上。</p>
 <h3>用墙角拟合，留出中间</h3><p>每个墙角四个朝向，共 16 个拟合位姿。团队留出中心的四个朝向和两个卷尺量出的位置。每个位姿五帧。拟合组最大位置误差 1.6 厘米，留出组 4.9 厘米，限值 5 厘米。所有位姿的最大朝向误差 2.1°。</p>
 <p class="check"><strong>下一步测量</strong> 用独立的位置参考跟踪行驶中的车。这 110 个存档读数都来自静止位姿。</p>
-<div class="entry-links"><a href="field.zh.html#survey">打开场地和全部 22 个位姿</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit/final-vive-evidence-1795917255450.json">原始测量 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit/vive-fit-1795917232292.json">保存的拟合 <small class="team-source">团队源码</small></a></div>
+<div class="entry-links"><a href="field.zh.html#survey">查看场地和全部 22 个位姿</a></div>
 </div>
 <figure class="exhibit survey-exhibit">
 <h3>留出位置误差</h3><p class="plot-explainer">每个位姿在中心和两个接收器中的最大误差。点一根柱子查看朝向结果。</p>
@@ -258,7 +270,7 @@
 <h3>对比报告距离和回光强度</h3><p>第一版规则把弱读数和远读数一起丢掉。修改后的固件保留远处的有效表面，并在近距离读数回光太弱时发出 <code>NoTarget</code> 。在三份拟合用的记录里，远处或板子已拿走的时间窗中的近距离读数从 131 个降到 0。回放保留了 1,039 个真实近板读数中的 1,036 个。</p>
 <p>三个真实的 300 毫米时间窗读数被丢掉，仍计入统计。另一次检查里，右后通道在板子拿走后保留了全部 14 个读数，为 370–383 毫米，那里的背景距离从没量过。</p>
 <p class="check"><strong>下一步测量</strong> 让深色和倾斜的障碍物扫过每一束光，并独立测量背景。这条规则是在早期固件的采集上回放的。</p>
-<div class="entry-links"><a href="field.zh.html#tof">查看六条记录曲线</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/results/2026-11-29_r6_tof_return/README.md">时间窗计数和例外 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/results/2026-11-29_r6_tof_return/check-field.json.gz">独立场地采集 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/pull/94">规则修改 · PR 94 <small class="team-source">团队源码</small></a></div>
+<div class="entry-links"><a href="field.zh.html#tof">查看六条实测曲线</a></div>
 </div>
 <figure class="exhibit return-exhibit">
 <label class="select-tool" for="return-case">回放一个真实传感器读数<select disabled="" id="return-case"><option value="removed">板子已拿走 · 左前</option><option value="rejected">300 毫米板 · 左侧前</option><option value="far">600 毫米板 · 左前</option><option value="background">背景未知 · 右后</option></select></label>
@@ -279,7 +291,7 @@
 <h3>去掉一个输入，看响应</h3><p>在坡道上，只要两侧传感器和预测的墙距一致，pilot 就可以沿外墙继续走。在一次轮子打滑 15% 的主机沿墙里，它没有碰撞，但在看到端墙之前沿墙方向的位置最多漂了 0.46 米。</p>
 <p>测距总线可恢复的中断后车会停下。控制器允许启动时，自主任务页（<span lang="zh-Hans">自主任务</span>）可以重试，限 20 秒内，每次手动启动最多三次。手动 STOP 会取消待重试。</p>
 <p class="check"><strong>在车上</strong> 还需要一次有人看着的总线中断和一次记录下来的行驶中 Vive 掉线，来检验恢复流程。</p>
-<div class="entry-links"><a href="electronics.zh.html#software">控制器软件</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/guides/r6-pilot-tasks.md">整车任务指南 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/pull/102">沿墙兜底 · PR 102 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/pull/103">总线恢复 · PR 103 <small class="team-source">团队源码</small></a></div>
+<div class="entry-links"><a href="electronics.zh.html#software">控制器软件</a></div>
 </div>
 <figure class="exhibit response-exhibit">
 <label class="select-tool" for="fault-case">查看一种故障响应<select disabled="" id="fault-case"><option value="wall">外墙边丢了 Vive</option><option value="edge">敞开边缘附近丢了 Vive</option><option value="bus">测距总线中断</option><option value="encoder">一个轮子编码器没了反馈</option></select></label>
@@ -299,7 +311,7 @@
 <h3>给裁判一个独立视角</h3><p>在居中仿真里，裁判在 5.110 秒记录到夹住，最高抬起 25.4 毫米。6.2 秒时控制器以 <code>PayloadUnconfirmed</code>停下。另一次回放对比了一块夹住的方块和一块在最后一张图像前 100 微秒滑落的方块，直到做出判断，两者的相机和测距输入都一样。</p>
 <p>比赛面板启动 pilot 时关闭手机心跳。开局锁定和三分钟 STOP 由手机计时。后来的控制器版本可以在复位后恢复开局任务，前提是保存的指令和新的 Vive 位姿通过检查。面板对无线的开销还需要在车上测量。<a href="docs.zh.html#navigation-updates">阅读 11 月 30 日的导航修改</a>。</p>
 <p class="check"><strong>下次实测要拍的</strong> 从侧面拍一次完整的接近、合爪、抬起和松开，方块和夹爪都要在画面里。把这次运行和它的手机日志、相机图像配在一起，夹住和松开就能分别核对。</p>
-<div class="entry-links"><a href="library.zh.html#simulation">拖动查看仿真夹取</a><a download="" href="simulation/referee.csv">裁判记录</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7c49d29035361f1779d95f764d9d93dff86b72c8/docs/reports/r6_pickup_load_evidence.md">夹住和滑落对比 <small class="team-source">团队源码</small></a><a href="https://github.com/zilangchen/MEAM5100-final/pull/105">比赛面板 · PR 105 <small class="team-source">团队源码</small></a><a href="robot.zh.html#history">团队场地记录</a></div>
+<div class="entry-links"><a href="library.zh.html#simulation">拖动查看仿真夹取</a><a download="" href="simulation/referee.csv">裁判记录</a><a href="robot.zh.html#history">团队场地记录</a></div>
 </div>
 <figure class="exhibit evidence-pair">
 <div class="two-views">
@@ -318,7 +330,7 @@
 <p>第一晚的自主运行给了我们完整的逐拍日志：轮速、六路测距、Vive 和车自己的位置估计。低篮那趟最清楚：车带着方块大约 11 秒到达东端墙，和仿真的 13.6 秒接近，之后一直在墙边调整，直到被手动停下。</p>
 <h3>对照日志和仿真</h3><p>仿真在端墙边没有丢 Vive，它的侧后测距也从没看到地板。这两种效应现在都是仿真里的可选模型，压力测试布局用地板回波模型。冻结版 <code>7e4e12b2</code> 包含了这些运行带出来的修复。</p>
 <p class="check"><strong>下次实测要拍的</strong> 在冻结版上把七项任务各跑一次，每趟都用<strong>导出本趟</strong>导出，并拍下篮子，这样落块可以和日志对照。</p>
-<div class="entry-links"><a href="real-car.zh.html">实车结果</a><a href="simulation.zh.html#tasks">七项任务的仿真</a><a href="docs.zh.html#december-build">冻结版指南</a><a href="https://github.com/zilangchen/MEAM5100-final/blob/7e4e12b2c2d090a162da2e45b6cb9069ce986734/docs/guides/r6-pilot-tasks.md">任务规则 · 团队源码</a></div>
+<div class="entry-links"><a href="real-car.zh.html">实车结果</a><a href="simulation.zh.html#tasks">七项任务的仿真</a><a href="docs.zh.html#december-build">冻结版指南</a></div>
 </div>
 <figure class="exhibit">
 <img alt="俯视场地图：车自己估计的路线从西端到东端墙，有位姿处为实线，没有位姿处为虚线。" height="405" loading="lazy" src="simulation-results/on-car/2026-12-04/low-goal-path.svg" width="964"/>

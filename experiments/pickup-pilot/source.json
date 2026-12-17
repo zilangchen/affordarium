@@ -1,15 +1,11 @@
 {
   "experiment": "Autonomous Pico pickup, empty-field level 1, seed 1",
   "scope": "Software in the loop",
-  "repository": "zilangchen/MEAM5100-final",
   "firmware": "828e8057ae45b053cfad5112878eb9518c12114b",
   "simulatorBase": "81897697a5ac8652c666323cbacbaf89d826b891",
   "simulatorPatched": "21aa7ca3f7c4210ed151af735b3f437c187294eb",
   "evidenceCommit": "e522c1729a169a69c4f5292fb0cde14ad9ed0619",
   "evidencePath": "results/sim-loop/2026-12-01-828e805/json/pickup_L1.json",
-  "scoreUrl": "https://github.com/zilangchen/MEAM5100-final/blob/e522c1729a169a69c4f5292fb0cde14ad9ed0619/results/sim-loop/2026-12-01-828e805/json/pickup_L1.json",
-  "simulatorUrl": "https://github.com/zilangchen/MEAM5100-final/tree/81897697a5ac8652c666323cbacbaf89d826b891/tools/sim/mujoco3d",
-  "patchUrl": "https://github.com/zilangchen/MEAM5100-final/blob/e522c1729a169a69c4f5292fb0cde14ad9ed0619/results/sim-loop/sim-patches/0001-camera-noise-per-run-and-whole-build-files.patch",
   "scoredInputs": {
     "scoreCellSha256": "eed32839d46c2cf3cf54f84537c034784be1f847f7b76e8060e4d82438c7f272",
     "patchSha256": "f92c55ee55b103239f9d6cf09300c40a4dd027e048d7f4d5a0f0b894535e9ae9",
@@ -25,7 +21,7 @@
     "modelGitBlobOfZip": "94e42fd2da317f2524bc1014b251eb7fde423306",
     "onnxSha256": "dc16fa37b2c066629ae1d8e1347fe2e4467e25abd55093d0e1e5558b15b08cf6",
     "policySha256": "a435fafceecd7bb4811abe56326c997b336d77e9774f8efc84955b21d0842c65",
-    "input": "Simulated mirrored 240 \u00d7 240 grip_cam exposure including upstream sensor noise, before the detector's RGB565 round trip and 224 px input resize.",
+    "input": "Simulated mirrored 240 × 240 grip_cam exposure including upstream sensor noise, before the detector's RGB565 round trip and 224 px input resize.",
     "periodMs": 250,
     "latencyMs": 250,
     "clockScope": "Simulation parameters. The classifier runs on the host CPU.",
@@ -42,7 +38,7 @@
     "lastPhysicsT": 15.36,
     "audio": false,
     "left": "Uninterpolated exposures held until the next shutter. Mint corners mark the top actual detection in that exposure. Its board packet reaches the controller later.",
-    "right": "Continuous observer view of the same model and physics state. Camera tracks car and cube, moving from a 24\u00b0 to 15\u00b0 downward view. Only observer luminance is adjusted. The gauge projects the distance between the lowest vertex of the actual cube mesh and the floor.",
+    "right": "Continuous observer view of the same model and physics state. Camera tracks car and cube, moving from a 24° to 15° downward view. Only observer luminance is adjusted. The gauge projects the distance between the lowest vertex of the actual cube mesh and the floor.",
     "tail": "After the last physics step, both pictures and all sensor values hold to the end. Media time advances; simulation time stays fixed."
   },
   "fieldDefinitions": {
@@ -98,5 +94,7 @@
     "cpu": "arm64",
     "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers"
   },
-  "reproduce": "From a developer clone containing the pinned objects and detector bundle, run python site/experiments/pickup-pilot/record_pickup.py --repository . --build build/pickup-pilot --output build/new-pickup. A build directory may supply the exact pinned score cell as pickup_L1.json and simulation patch as repro.patch. Both files are verified by SHA-256. Use --check-only for the independent score comparison."
+  "reproduce": "From a developer clone containing the pinned objects and detector bundle, run python site/experiments/pickup-pilot/record_pickup.py --repository . --build build/pickup-pilot --output build/new-pickup. A build directory may supply the exact pinned score cell as pickup_L1.json and simulation patch as repro.patch. Both files are verified by SHA-256. Use --check-only for the independent score comparison.",
+  "publicScriptSha256": "cd9cbf0f459f4a522da230c47ed90184faaa66fce64b52a6401f71a21a0de784",
+  "publicScriptNote": "The public copy omits internal repository links. Original recorder digests describe the recording run."
 }

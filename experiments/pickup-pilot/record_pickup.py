@@ -39,7 +39,6 @@ SCORE_SHA = "eed32839d46c2cf3cf54f84537c034784be1f847f7b76e8060e4d82438c7f272"
 SIM_DIR = "tools/sim/mujoco3d"
 FPS = 25
 SIDE = 720
-BASE = "https://github.com/zilangchen/MEAM5100-final"
 WORK_FILES = ("pickup.mp4", "poster.jpg", "telemetry.json", "source.json")
 
 
@@ -516,15 +515,11 @@ def record(batch, expected, build, stage, output):
     receipt = {
         "experiment": "Autonomous Pico pickup, empty-field level 1, seed 1",
         "scope": "Software in the loop",
-        "repository": "zilangchen/MEAM5100-final",
         "firmware": FIRMWARE,
         "simulatorBase": SIM,
         "simulatorPatched": FIXED_SIM,
         "evidenceCommit": SCORE,
         "evidencePath": SCORE_PATH,
-        "scoreUrl": f"{BASE}/blob/{SCORE}/{SCORE_PATH}",
-        "simulatorUrl": f"{BASE}/tree/{SIM}/{SIM_DIR}",
-        "patchUrl": f"{BASE}/blob/{SCORE}/{PATCH_PATH}",
         "scoredInputs": {
             "scoreCellSha256": SCORE_SHA,
             "patchSha256": PATCH_SHA,

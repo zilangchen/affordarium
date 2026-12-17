@@ -9,24 +9,24 @@
   "photos": {
     "field-corner.jpg": {
       "path": "docs/media/photos/field-corner.jpg",
-      "source": "IMG_1596.HEIC",
-      "capturedLocal": "2026:11:29 14:47:23",
+      "source": "Team photograph",
+      "captureDate": "2026-11-29",
       "sourceSha256": "eb5a2a4b8fdc61c2af479fc49ffd387a85a58e250c505c96d1b1213707f161fb",
       "sha256": "93b07c5c7e34add3bc128e36c6c140fc3907729570b254c750b8ab649d87b67f",
       "caption": "The vehicle beside a wooden field boundary."
     },
     "camera-front.jpg": {
       "path": "docs/media/photos/camera-front.jpg",
-      "source": "IMG_1599.HEIC",
-      "capturedLocal": "2026:11:29 16:46:47",
+      "source": "Team photograph",
+      "captureDate": "2026-11-29",
       "sourceSha256": "8c2886134162ec8b175b85e335ce735b79065d9220c7afec093b6f6a1c52db56",
       "sha256": "14dd4cda88b404a41641ae5c5942ff9a10a020a9bcb5ecfb82317dbc4b5e55d5",
       "caption": "The camera board mounted at the front of the vehicle."
     },
     "field-layout.jpg": {
       "path": "docs/media/photos/field-layout.jpg",
-      "source": "IMG_1580.HEIC",
-      "capturedLocal": "2026:11:28 17:06:08",
+      "source": "Team photograph",
+      "captureDate": "2026-11-28",
       "sourceSha256": "333f68ff855e369b3e9b753a8fb51cd57a776a1c5976e4d4d16b646bf0e5edcb",
       "sha256": "b088835b8f8f13df4f5a7aa9ce6a9f4efcf9c5dd33f1e07f4a844062826ace92",
       "caption": "The vehicle and a loose cube inside the marked field."

@@ -274,7 +274,9 @@
     el("range-name").textContent = channels[role] + " observation";
     el("capture-summary").textContent = trace.rows.length + " distinct sensor sequences appear in this channel’s " + trace.snapshots + " controller snapshots.";
     const link = el("capture-download");
-    link.href = "https://github.com/zilangchen/MEAM5100-final/blob/24aeeac096b6bb1a4088a77cf6e83806f2a1abd7/results/2026-11-29_r6_tof_return/" + trace.capture + ".json.gz";
+    if (link.href.startsWith("blob:")) URL.revokeObjectURL(link.href);
+    link.href = URL.createObjectURL(new Blob([JSON.stringify({role, ...trace})], {type:"application/json"}));
+    link.download = "tof-" + role + ".json";
     resetWindow();
   }
 

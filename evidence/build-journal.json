@@ -123,101 +123,86 @@
       }
     ]
   },
-  "viveSourceDirectory": "results/2026-11-28_r6_vive_field_fit",
   "viveSessions": [
     {
-      "source": "vive-survey-1795910565111.json",
       "role": "earlier survey",
       "poses": 20,
       "samples": 100,
-      "start": "2026-11-28T18:52:29.794-05:00",
-      "end": "2026-11-28T19:02:02.638-05:00",
-      "milliseconds": 572844
+      "milliseconds": 572844,
+      "date": "2026-11-28"
     },
     {
-      "source": "final-vive-evidence-1795917255450.json",
       "role": "signed final survey",
       "poses": 22,
       "samples": 110,
-      "start": "2026-11-28T20:40:51.272-05:00",
-      "end": "2026-11-28T20:53:38.700-05:00",
-      "milliseconds": 767428
+      "milliseconds": 767428,
+      "date": "2026-11-28"
     }
   ],
   "tofRecordings": {
-    "sourceDirectory": "results/2026-11-29_r6_tof_return",
     "windows": [
       {
         "source": "check-front.json.gz",
         "historical": false,
         "snapshots": 536,
-        "start": "2026-11-29T14:48:23.516-05:00",
-        "end": "2026-11-29T14:49:02.738-05:00",
-        "milliseconds": 39222
+        "milliseconds": 39222,
+        "date": "2026-11-29"
       },
       {
         "source": "history/left-short.json.gz",
         "historical": true,
         "snapshots": 301,
-        "start": "2026-11-29T14:55:09.431-05:00",
-        "end": "2026-11-29T14:55:32.301-05:00",
-        "milliseconds": 22870
+        "milliseconds": 22870,
+        "date": "2026-11-29"
       },
       {
         "source": "front.json.gz",
         "historical": false,
         "snapshots": 664,
-        "start": "2026-11-29T15:35:37.804-05:00",
-        "end": "2026-11-29T15:36:32.591-05:00",
-        "milliseconds": 54787
+        "milliseconds": 54787,
+        "date": "2026-11-29"
       },
       {
         "source": "history/left-original.json.gz",
         "historical": true,
         "snapshots": 735,
-        "start": "2026-11-29T15:44:03.233-05:00",
-        "end": "2026-11-29T15:45:07.747-05:00",
-        "milliseconds": 64514
+        "milliseconds": 64514,
+        "date": "2026-11-29"
       },
       {
         "source": "right.json.gz",
         "historical": false,
         "snapshots": 786,
-        "start": "2026-11-29T15:45:47.302-05:00",
-        "end": "2026-11-29T15:46:55.742-05:00",
-        "milliseconds": 68440
+        "milliseconds": 68440,
+        "date": "2026-11-29"
       },
       {
         "source": "check-field.json.gz",
         "historical": false,
         "snapshots": 594,
-        "start": "2026-11-29T15:54:46.499-05:00",
-        "end": "2026-11-29T15:55:36.440-05:00",
-        "milliseconds": 49941
+        "milliseconds": 49941,
+        "date": "2026-11-29"
       },
       {
         "source": "history/left-replacement.json.gz",
         "historical": true,
         "snapshots": 772,
-        "start": "2026-11-29T16:13:07.241-05:00",
-        "end": "2026-11-29T16:14:08.210-05:00",
-        "milliseconds": 60969
+        "milliseconds": 60969,
+        "date": "2026-11-29"
       },
       {
         "source": "check-left.json.gz",
         "historical": false,
         "snapshots": 544,
-        "start": "2026-11-29T16:20:07.051-05:00",
-        "end": "2026-11-29T16:20:56.635-05:00",
-        "milliseconds": 49584
+        "milliseconds": 49584,
+        "date": "2026-11-29"
       },
       {
         "source": "left.json.gz",
         "historical": false,
         "snapshots": 995,
-        "start": "2026-11-29T16:28:11.294-05:00",
-        "end": "2026-11-29T16:29:19.354-05:00",
-        "milliseconds": 68060
+        "milliseconds": 68060,
+        "date": "2026-11-29"
       }
     ],
     "totalMilliseconds": 478387,

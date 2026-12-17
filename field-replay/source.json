@@ -22,14 +22,6 @@
   "calibrationFileSha256": "9312d196b2c43b67c62288d3fbc0d28b627cb953dd2fb94469a7a284fa5023e4",
   "publicJsonBytes": 398338,
   "publicJsonSha256": "8f8c13af4eb050aa07d801283e41cbc8917ed66fd919033c090850eeb3199112",
-  "teamArchive": "https://github.com/zilangchen/MEAM5100-final/tree/81897697a5ac8652c666323cbacbaf89d826b891/results/2026-11-30_r6_manual_drive_2",
-  "teamFieldCalibration": "https://github.com/zilangchen/MEAM5100-final/tree/81897697a5ac8652c666323cbacbaf89d826b891/results/2026-11-28_r6_vive_field_fit",
-  "controllerPoseSerializer": "https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/firmware/controller/src/final_nav_capture_json.inc#L52-L61",
-  "manualWheelSnapshot": "https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/firmware/controller/src/final_nav_capture.inc#L576-L592",
-  "wheelDataSources": "https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/firmware/controller/src/final_nav_recorder.cpp#L247-L258",
-  "wheelSerializer": "https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/firmware/controller/src/final_nav_capture_json.inc#L69-L74",
-  "vehicleRangeRoles": "https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/firmware/controller/include/final_tof_layout.h#L15-L20",
-  "vehicleRangeStatuses": "https://github.com/zilangchen/MEAM5100-final/blob/81897697a5ac8652c666323cbacbaf89d826b891/firmware/controller/include/final_sensors.h#L15",
   "controlValidity": "All ticks checked against bit 7, poseValid, Vive reason and presence of three finite coordinates.",
   "onboardTransitionsElapsedMsAndValid": [
     [
@@ -71,5 +63,15 @@
   "quantization": "1 mm and 0.1 deg for positions, 0.001 rev/s for encoder speeds. Body commands and per-wheel targets retain their recorded values.",
   "downloadCoverage": "Every control tick and every asynchronous ToF event in this run. Null onboard pose represents a false poseValid. Only status 3 has an available range in mm.",
   "reproduceFromProjectCheckout": "python3 -B tools/build/prepare_manual_field_replay.py",
-  "poster": "Index page with ?t=37&view=poster at 1280x720, paused at the original 37000 ms tick."
+  "poster": "Index page with ?t=37&view=poster at 1280x720, paused at the original 37000 ms tick.",
+  "engineeringInputs": [
+    "teamArchive",
+    "teamFieldCalibration",
+    "controllerPoseSerializer",
+    "manualWheelSnapshot",
+    "wheelDataSources",
+    "wheelSerializer",
+    "vehicleRangeRoles",
+    "vehicleRangeStatuses"
+  ]
 }

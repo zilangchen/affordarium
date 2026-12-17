@@ -4,11 +4,15 @@
 
 Affordarium documents a Penn Engineering team's R6 mecanum robot. The project site pairs its field simulator and embedded camera with robot photographs, mechanical drawings and measurements taken on the competition field.
 
+- [Watch the 24-second climb](real-car.html#high-run) and [see the team’s checkoff and competition results](real-car.html#checkoff)
+- [Check the field footage and test sources](evidence/competition.md) · [Explore V12.4 by subsystem](library.html#competition-sources)
 - [Watch the project film](https://zilangchen.github.io/affordarium/#summary)
+- [Drive the car in the browser](https://zilangchen.github.io/affordarium/simulation.html#live)
 - [Explore, explode and download the v5 assembly and its individual parts](https://zilangchen.github.io/affordarium/fabrication.html#assembly)
 - [Identify the installed electronics and trace the two I²C buses](https://zilangchen.github.io/affordarium/electronics.html#i2c)
 - [Play the MuJoCo pickup, full lap and beacon-selected basket delivery alongside the 840-trial results](https://zilangchen.github.io/affordarium/simulation.html)
 - [Follow the lap rewrite through its dated milestone films](https://zilangchen.github.io/affordarium/simulation.html#lap-iterations)
+- [Try the last-delivery decision](field.html#decision) with five positions and four time limits
 - [Compare two manual ramp crossings against wheel, range and Vive readings](https://zilangchen.github.io/affordarium/field.html#ramp-crossings)
 - [Replay the flat-ground mecanum strafe at full recording resolution](https://zilangchen.github.io/affordarium/field-replay/)
 - [Read the team's build journal](https://zilangchen.github.io/affordarium/development.html#build-journal)
@@ -23,7 +27,7 @@ From the root of this website repository, start a static server.
 python3 serve_preview.py . --port 8000
 ```
 
-Open [the local site](http://127.0.0.1:8000/) in a WebGL 2 browser. The videos, browser models, final assembly downloads and data exhibits are bundled with the site. Pinned links into the team's development repository require team access.
+Open [the local site](http://127.0.0.1:8000/) in a WebGL 2 browser. Open [the Chinese edition](http://127.0.0.1:8000/index.zh.html) from the same server. The videos, browser models, final assembly downloads and data exhibits are bundled with the site.
 
 ## License
 
@@ -37,6 +41,10 @@ Not covered by either license:
 - The cube detector files in `vision/evidence/` (weights, ONNX and ESP32-S3 model) were fine-tuned from Espressif's [ESPDet](https://github.com/espressif/esp-detection), which is published under the GNU AGPL-3.0 and built on Ultralytics YOLO. They are not under MIT or CC BY; treat them under AGPL-3.0.
 - Course materials and other third-party documents shown or linked here stay with their owners.
 
-## Contact
+## Public scope
 
-Zilang Chen · Xi Chen · Hengrun Zhao — [zilang@engineering.upenn.edu](mailto:zilang@engineering.upenn.edu)
+This repository contains the website, interactive exhibits, selected measurements and distributable design assets. The vehicle firmware, raw team records and course submission are maintained separately. The public [field guide](field.html), [test extracts](evidence/competition.md) and [file browser](library.html#source) work without team access.
+
+To refresh the file browser after adding or updating downloads, stage the public files and run `python3 data/build_public_index.py` in this checkout. The catalog includes selected file types from the tracked website files. Review new files and their metadata before publishing.
+
+Please use [GitHub Issues](https://github.com/zilangchen/affordarium/issues) for questions. Do not include device identifiers, network settings or personal details in a public report.

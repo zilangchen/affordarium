@@ -9,7 +9,7 @@ The team confirmed the as-built deck material and gripper selection on 30 Novemb
 | Gripper body | [Gripper_body.step](Gripper/Gripper_body.step) is the body used on the final vehicle. |
 | Servo rack | [Servo_rack.step](Gripper/Servo_rack.step) is the rack used on the final vehicle. |
 
-The v4 SolidWorks assembly saves the gripper suppressed. The three final gripper files form a separate [STEP upload](https://github.com/zilangchen/MEAM5100-final/commit/6b32170b27955b439d02a9a0aaf1d61005ce1c79). The browser displays their original geometry and coordinates independently. Installed part identity comes from the team. Their installed transforms are not supplied in that upload.
+The v4 SolidWorks assembly saves the gripper suppressed. The three final gripper files form a separate STEP upload (6b32170b). The browser displays their original geometry and coordinates independently. Installed part identity comes from the team. Their installed transforms are not supplied in that upload.
 
 ## Earlier iterations
 

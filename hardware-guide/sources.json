@@ -2,7 +2,7 @@
   "cropCoordinates": "Integer pixels from the upper left of the displayed source, in x, y, width, height order.",
   "assets": {
     "controller-bench.jpg": {
-      "source": "IMG_0921.HEIC",
+      "source": "Team photograph",
       "sourceImagePx": [
         4032,
         3024
@@ -19,7 +19,7 @@
       ],
       "outputSha256": "86183ed503534258f886edb40fd52ce854ed2980a239d3a0e2ae1720fb4dc3c8",
       "sourceSha256": "d503c35ba2316f72fdb59b40671aa226f30ec956d9a9d59a5a001a0293fc7ce5",
-      "capturedLocal": "2026-11-03T13:37:51",
+      "captureDate": "2026-11-03",
       "kind": "Team photograph before installation",
       "shown": "Loose ESP32-S3 core board above the four-motor bench. The shield carries the N16R8 marking."
     },
@@ -41,10 +41,10 @@
       ],
       "outputSha256": "1fb95bcb82238e7aabf24621504571fcce004a6867f536dd9724ecd5534076b1",
       "sourceSha256": "14dd4cda88b404a41641ae5c5942ff9a10a020a9bcb5ecfb82317dbc4b5e55d5",
-      "original": "IMG_1599.HEIC",
+      "original": "Team photograph",
       "originalSha256": "8c2886134162ec8b175b85e335ce735b79065d9220c7afec093b6f6a1c52db56",
       "originalRecord": "../media/photos/sources.json",
-      "capturedLocal": "2026-11-29T16:46:47",
+      "captureDate": "2026-11-29",
       "shown": "Installed camera on the forward assembly.",
       "kind": "Team photograph of the R6 installation"
     },
@@ -66,10 +66,10 @@
       ],
       "outputSha256": "bc89757d81a456772af452b3199e18b92c59e5b310d1050c61b964f16266babe",
       "sourceSha256": "14dd4cda88b404a41641ae5c5942ff9a10a020a9bcb5ecfb82317dbc4b5e55d5",
-      "original": "IMG_1599.HEIC",
+      "original": "Team photograph",
       "originalSha256": "8c2886134162ec8b175b85e335ce735b79065d9220c7afec093b6f6a1c52db56",
       "originalRecord": "../media/photos/sources.json",
-      "capturedLocal": "2026-11-29T16:46:47",
+      "captureDate": "2026-11-29",
       "shown": "Two forward-facing ToF modules below the camera.",
       "kind": "Team photograph of the R6 installation"
     },
@@ -91,15 +91,15 @@
       ],
       "outputSha256": "25c32818d35d27800d024eebc6a6dcb9a5dad6120da215e423a18054613be288",
       "sourceSha256": "70fa92344962c52db54d545ed2db7b69db3334278c3c0bb13c978ef3d8a7c880",
-      "original": "IMG_1152.HEIC",
+      "original": "Team photograph",
       "originalSha256": "c5ab2328eaa0b53a2cbd5185ffefe87e89f8963ff7ab34e6639aa13989b3a1bd",
       "originalRecord": "../media/photos/sources.json",
-      "capturedLocal": "2026-11-17T02:29:44",
+      "captureDate": "2026-11-17",
       "shown": "Lit referee ring on a development configuration.",
       "kind": "Team photograph during development"
     },
     "beacon-lab4-board.jpg": {
-      "source": "https://github.com/zilangchen/meam5100-lab4-mobility/blob/2dffa34e9c4a43d13a541d21afb6ed302151f1fa/report/figures/asbuilt-vehicle.jpg",
+      "source": "Engineering revision 2dffa34e9c4a",
       "sourceImagePx": [
         2880,
         3840
@@ -118,15 +118,15 @@
       "sourceSha256": "d311af9b4ee724d62b977f032a1fb25a86aa7dae764f6823178bb04d595ee03d",
       "reportDate": "2026-11-13",
       "kind": "Team photograph of the soldered receiver on the earlier Lab 4.2 vehicle",
-      "sourceReport": "https://github.com/zilangchen/meam5100-lab4-mobility/blob/2dffa34e9c4a43d13a541d21afb6ed302151f1fa/report/report.en.md#L12-L17"
+      "sourceReport": "Engineering revision 2dffa34e9c4a"
     },
     "beacon-lab4-circuit.pdf": {
       "kind": "Original single-page team circuit diagram for the Lab 4.2 receiver",
       "reportDate": "2026-11-13",
-      "source": "https://github.com/zilangchen/meam5100-lab4-mobility/blob/2dffa34e9c4a43d13a541d21afb6ed302151f1fa/report/figures/asbuilt-ir-en.pdf",
+      "source": "Engineering revision 2dffa34e9c4a",
       "sourceSha256": "17574dee16493c0253d1f53db380f4a3b7508024e4d4e7e017fa47f8580170b4",
       "outputSha256": "17574dee16493c0253d1f53db380f4a3b7508024e4d4e7e017fa47f8580170b4",
-      "resultSource": "https://github.com/zilangchen/meam5100-lab4-mobility/blob/2dffa34e9c4a43d13a541d21afb6ed302151f1fa/report/report.en.md#L59-L78"
+      "resultSource": "Engineering revision 2dffa34e9c4a"
     },
     "beacon-lab4-circuit.png": {
       "kind": "Raster preview of the team circuit diagram",
@@ -138,9 +138,9 @@
     "vive-field.svg": {
       "kind": "Diagram generated from the R6 stationary survey",
       "capturedDate": "2026-11-28",
-      "source": "https://github.com/zilangchen/MEAM5100-final/blob/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit/vive-fit-1795917232292.json",
+      "source": "Engineering revision edf4ff9225e3",
       "sourceSha256": "9312d196b2c43b67c62288d3fbc0d28b627cb953dd2fb94469a7a284fa5023e4",
-      "geometrySource": "https://github.com/zilangchen/MEAM5100-final/blob/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit/final-vive-evidence-1795917255450.json",
+      "geometrySource": "Engineering revision edf4ff9225e3",
       "geometrySha256": "347a4b7bd20131826052f602c9e469c7ac490523e2a97658650011eeb8ecc307",
       "method": "Place all 22 survey-group reference positions at field coordinates x and y. X increases rightward and Y upward. Square = fitted group, ring = held-out group. Repeated headings coincide.",
       "scope": "The symbols are reference positions of a stationary survey, with no time interpolation or moving track.",
@@ -149,9 +149,9 @@
     "vive-installation.svg": {
       "kind": "Diagram generated from the R6 stationary survey",
       "capturedDate": "2026-11-28",
-      "source": "https://github.com/zilangchen/MEAM5100-final/blob/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit/vive-fit-1795917232292.json",
+      "source": "Engineering revision edf4ff9225e3",
       "sourceSha256": "9312d196b2c43b67c62288d3fbc0d28b627cb953dd2fb94469a7a284fa5023e4",
-      "geometrySource": "https://github.com/zilangchen/MEAM5100-final/blob/edf4ff9225e3e5f438924ea4883a2ef062e60ef0/results/2026-11-28_r6_vive_field_fit/final-vive-evidence-1795917255450.json",
+      "geometrySource": "Engineering revision edf4ff9225e3",
       "geometrySha256": "347a4b7bd20131826052f602c9e469c7ac490523e2a97658650011eeb8ecc307",
       "method": "Scale the measured stowed rectangle from the final survey and project the two receiver offsets in the fitted body frame, +x forward and +y left.",
       "scope": "Outline is the recorded stowed footprint. Points and spacing are fitted estimates, not CAD or a photograph.",
@@ -171,10 +171,10 @@
     "connectionTree": {
       "kind": "HTML diagram of controller and bus connections",
       "revision": "e8bc6876ae98df71b3ed37977626076066d6a7d4",
-      "source": "https://github.com/zilangchen/MEAM5100-final/blob/e8bc6876ae98df71b3ed37977626076066d6a7d4/hardware/electrical/competition-mcp-rev6.md#L11-L78",
-      "cameraPins": "https://github.com/zilangchen/MEAM5100-final/blob/e8bc6876ae98df71b3ed37977626076066d6a7d4/firmware/camera/include/camera_config.h#L43-L45",
-      "pins": "https://github.com/zilangchen/MEAM5100-final/blob/e8bc6876ae98df71b3ed37977626076066d6a7d4/firmware/controller/config/pins_final.h#L11-L37",
-      "expanderReadback": "https://github.com/zilangchen/MEAM5100-final/blob/e8bc6876ae98df71b3ed37977626076066d6a7d4/docs/design/r6-camera-cube-calibration-plan.md#L151"
+      "source": "Engineering revision e8bc6876ae98",
+      "cameraPins": "Engineering revision e8bc6876ae98",
+      "pins": "Engineering revision e8bc6876ae98",
+      "expanderReadback": "Engineering revision e8bc6876ae98"
     }
   }
 }
