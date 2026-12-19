@@ -160,10 +160,19 @@ summary.band-head:hover strong,a.band-head:hover strong{text-decoration:underlin
 :root[data-theme="dark"] .section-page .band-earlier .band-head{border-top-color:var(--site-rule)}
 /* the night sheet gives every results block a top rule; chapters and bands draw their own */
 :root[data-theme="dark"] .section-page .results-section{border-top:0}
+/* Design's check P3: the keys line under the simulator was #505050 on the night page (2.2 to 1) */
+:root[data-theme="dark"] .section-page .sim-live-note{color:var(--quiet,#c7c7c7)}
 
 /* real car: the climb film as the lead's key visual */
 .lead-film{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
-.section-page .lead-visual .high-replay{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:24px;align-items:center;margin:0;padding:0;border:0;max-width:none}
+.section-page .lead-visual .high-replay{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:24px;align-items:start;margin:0;padding:0;border:0;max-width:none}
+.section-page .lead-visual .high-replay #climb{margin:0}
+/* Design's check P1: between 861 and 1399 px the notes beside the film keep a readable width */
+@media (min-width:861px) and (max-width:1399px){
+  .lead-film{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .section-page .lead-visual .high-replay{grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:20px}
+  .section-page .lead-visual .climb-copy > p{font-size:.9rem}
+}
 .section-page .lead-visual .high-replay video{width:100%;height:auto;border-radius:4px;display:block}
 .section-page .lead-visual .climb-copy{padding:0;min-width:0}
 .section-page .lead-visual .climb-copy h2{font-size:clamp(1.3rem,1.9vw,1.7rem);letter-spacing:-.04em;line-height:1.1;margin:0 0 8px}
@@ -205,8 +214,21 @@ summary.band-head:hover strong,a.band-head:hover strong{text-decoration:underlin
 .lead-film .lead-facts li{padding-right:18px;margin-right:18px}
 @media(max-width:860px){
   .lead-film,.lead-split{grid-template-columns:minmax(0,1fr)}
-  .section-page .lead-visual .high-replay{grid-template-columns:minmax(0,132px) minmax(0,1fr);gap:16px;align-items:start}
+  .section-page .lead-visual .high-replay{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;align-items:start}
+  .section-page .lead-visual .high-replay #climb{margin:0}
   .section-page .lead-visual .climb-copy > p{font-size:.9rem}
+}
+/* Lead's P1: on a phone the film is the main thing. Heading and paragraph, the film at the column width (capped),
+   the three time buttons as full rows, then the note and the links. No left column. */
+@media(max-width:600px){
+  .section-page .lead-visual .high-replay{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .section-page .lead-visual .climb-copy{display:contents}
+  .section-page .lead-visual .climb-copy h2{order:1}
+  .section-page .lead-visual .climb-copy > p:not(.film-note){order:2;max-width:none;margin:0 0 16px}
+  .section-page .lead-visual .high-replay #climb{order:3;align-self:flex-start;width:100%;max-width:300px;max-height:none;margin:0}
+  .section-page .lead-visual .run-seeks{order:4;margin:16px 0}
+  .section-page .lead-visual .film-note{order:5}
+  .section-page .lead-visual .film-links{order:6}
 }
 .back-link{margin:16px 0 0;font-size:.93rem}
 .back-link a{color:var(--pb);font-weight:650;text-underline-offset:4px}
@@ -265,8 +287,8 @@ summary.band-head:hover strong,a.band-head:hover strong{text-decoration:underlin
   .finder .file-search{order:1}
   .finder .directory-map{order:2;padding-top:30px}
 }
-/* Live-site fault found on the way: at phone widths the Vision and Navigation leads have no side margin. */
-@media (max-width:860px){ .section-page main > .container.page-head{padding-inline:16px;box-sizing:border-box} }
+/* Live-site fault found on the way: at phone widths the Vision and Navigation leads had no side margin.
+   The shell rule below gives every block of those pages the same margin as the other section pages. */
 
 /* ---- one shell (Design's build notes, section 2): on every section page the kicker, the heading, the lead line and
    the facts start at the same place and size, so the heading does not jump between tabs. */
@@ -275,11 +297,14 @@ summary.band-head:hover strong,a.band-head:hover strong{text-decoration:underlin
 .section-page .page-head.split,.section-page .lead-split{align-items:start}
 .section-page .page-head .page-kicker{margin-top:0}
 .section-page #robot.page-head.split{align-items:start}
-@media(max-width:1179px){.section-page > main.rail-main{width:min(100% - clamp(36px,8vw,140px),1120px);margin-inline:auto}}
+@media(max-width:1179px){.section-page > main.rail-main,.section-page > main > .container{width:min(100% - clamp(36px,8vw,140px),1120px);max-width:none;margin-inline:auto}
+  .section-page > main > .container{padding-inline:0}}
 /* the three facts share one row at every width above the phone; a label may take two lines */
 @media(min-width:701px){.section-page .lead-facts{flex-wrap:nowrap}.section-page .lead-facts li{min-width:0}
   .section-page .lead-film .lead-facts li{padding-right:14px;margin-right:14px}}
 .section-page > footer .results-wrap{width:auto;margin-inline:0}
+@media (max-width:1179px){.section-page > footer .results-wrap{margin-inline:clamp(18px,4vw,70px)}}
+.keep{white-space:nowrap}
 /* Chinese: a heading breaks after its punctuation, and the three facts stay on one row. */
 html:lang(zh) .ch-head h2{max-width:17em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 html:lang(zh) .lead-facts b{font-size:clamp(1.15rem,1.6vw,1.45rem)}

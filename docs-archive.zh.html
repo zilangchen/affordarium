@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>历史构建，11 月 29 日 · Affordarium</title>
+<meta content="团队当时怎样构建、启动、标定和测试 11 月 29 日的 R6 历史构建，作为记录保留在现行文档旁边。" name="description"/>
+<link data-lang="en" href="docs-archive.zh.html" hreflang="en" rel="alternate"/>
+<link data-lang="zh" href="docs-archive.zh.html" hreflang="zh-CN" rel="alternate"/>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><link href="docs.css?v=1226eca5b9dc" rel="stylesheet"/>
+<script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
+<script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<link href="site.css?v=8345f2e54aed" rel="stylesheet"/>
+<link href="sections.css?v=ddc00f91b469" rel="stylesheet"/>
+<link href="theme/dark.css?v=7af3f6597f3f" rel="stylesheet"/>
+</head>
+<body class="docs-page section-page rail-fixed has-subbar">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></div></div>
+<header class="sitebar project-nav"><div class="wrap bar-inner">
+<a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><img alt="" class="r6-mark" height="25" src="brand/r6-mark.svg" width="31"/>Affordarium</a>
+<span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span>
+<nav aria-label="项目导航" class="main-links">
+<a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="real-car.zh.html">结果</a><a href="development.zh.html">开发日志</a><a aria-current="page" href="docs.zh.html">资源</a>
+</nav>
+<a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
+<div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="docs-archive.zh.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="docs-archive.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
+<div class="mobile-links"><details><summary>菜单</summary><nav aria-label="手机端项目导航">
+<a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a class="sub" href="robot.zh.html">一览</a><a class="sub" href="fabrication.zh.html">机械</a><a class="sub" href="electronics.zh.html">电子</a><a class="sub" href="vision.zh.html">视觉</a><a class="sub" href="field.zh.html">导航</a><a href="real-car.zh.html">结果</a><a class="sub" href="real-car.zh.html">实车运行</a><a class="sub" href="simulation.zh.html">仿真</a><a class="sub" href="simulation.zh.html#live">试驾</a><a href="development.zh.html">开发日志</a><a aria-current="page" href="docs.zh.html">资源</a><a aria-current="page" class="sub" href="docs.zh.html">文档</a><a class="sub" href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+</nav></details></div>
+</div></header>
+<script defer="" src="navigation.js?v=7889c5ba0c22"></script>
+<script defer="" src="sections.js?v=0778f94bf125"></script>
+<nav aria-label="资源各页" class="robot-tabs group-tabs"><div class="wrap"><a aria-current="page" href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a></div></nav>
+<aside aria-label="指南目录" class="rail-nav"><div class="rail-label">本指南</div><nav id="chapter-rail"><a href="#firmware">编译两块板</a><a href="#bringup">上电调试</a><a href="#calibration">标定</a><a href="#troubleshooting">故障排查</a><a href="#simulation">主机回放</a></nav></aside>
+<div class="rail-mobile"><details><summary>编译两块板</summary><nav aria-label="指南章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
+<main class="rail-main docs-content" id="main">
+<div class="docs-intro page-head" id="top"><p class="page-kicker">资源 · 文档 · 存档</p><h1>历史构建，11 月 29 日</h1>
+<p class="page-lead">本页的车载和主机构建示例，说的是另一份工程代码。公开下载的内容包括网站和记录下来的输出，不包括主控源码和课程提交材料。</p><p class="back-link"><a href="docs.zh.html">← 文档</a></p>
+</div><section class="chapter" id="firmware"><div class="ch-head"><p class="ch-num">01 / 05</p><h2>编译两块板</h2></div>
+<p><strong class="doc-label">需要准备</strong> PlatformIO Core，PATH 上要有它的 <code>pio</code> 命令，以及项目指定的 Espressif32 6.5.0 工具链。离线的机器需要事先缓存好 SDK 和工具包。团队的直接编译环境使用每块板自带的安装配置。</p>
+<pre><code>pio --version
+python3 -B tools/build/prepare_competition_platformio.py check-cache --revision 6
+pio run -d firmware/controller -e r6_car
+pio run -d firmware/camera -e r6_car_camera</code></pre>
+<div class="doc-table"><table><thead><tr><th>电路板</th><th>PlatformIO 目标</th><th>预期的应用</th></tr></thead><tbody>
+<tr><th>主控 · ESP32-S3 N16R8</th><td><code>r6_car</code></td><td><code>firmware/controller/.pio/build/r6_car/firmware.bin</code></td></tr>
+<tr><th>Camera2 · ESP32-S3 N8R8</th><td><code>r6_car_camera</code></td><td><code>firmware/camera/.pio/build/r6_car_camera/firmware.bin</code></td></tr>
+</tbody></table></div>
+<p><strong class="doc-label">检查</strong> 两个目标都用 PlatformIO Core 6.2.0 和缓存的 6.5.0 平台从这个快照编译成功。每个目标都应看到 <code>SUCCESS</code> ，两个二进制文件在各自的项目目录里。这些只是编译检查，下一章讲接上板子后的观察。</p>
+<p><strong class="doc-label">如果缺依赖</strong> 读出 <code>check-cache</code> 指出的包，在操作者认可的 PlatformIO 环境里准备指定的 SDK。导出的公开源码包使用模板目标 <code>final_s3_competition_r6_operational</code> 和 <code>camera_s3_preview</code>。给另一台车生成带清单的包时，按文档里的打包流程做。</p>
+</section><section class="chapter" id="bringup"><div class="ch-head"><p class="ch-num">02 / 05</p><h2>上电调试</h2></div>
+<p><strong class="doc-label">需要准备</strong> 验证过的固件、能接触到实物、USB 数据线、确认过的板子端口、停住的车，以及第一次检查时断开电机和舵机电源。用主控的 CH343 USB 转串口和相机板自己的下载口，每次拔下一块板来分辨它们。</p>
+<pre><code>pio device list</code></pre>
+<p>把 <code>R6_CONTROLLER_PORT</code> 和 <code>R6_CAMERA_PORT</code> 在 shell 里设为确认过的两个端口路径。只有计划好要实际部署时才运行下面的命令，每次上传都会写入对应的板子。</p>
+<pre><code>pio run -d firmware/controller -e r6_car -t upload --upload-port "$R6_CONTROLLER_PORT"
+pio run -d firmware/camera -e r6_car_camera -t upload --upload-port "$R6_CAMERA_PORT"
+pio device monitor --port "$R6_CONTROLLER_PORT" --baud 115200</code></pre>
+<ol><li>主控启动后，从串口监视器读出 <code>FINAL PAGE http://&lt;address&gt;/</code> 。把手机连到同一个车载局域网，打开这个当前地址。</li>
+<li>在 <strong>标定</strong>里，确认 <code>competition_mcp</code> 和接线版本 <code>6</code>。检查 <code>cameraLink.responding</code>, <code>configMatch</code>, <code>paired</code>、当前的 <code>boot</code> ，以及已填入的相机 <code>ip</code>。停车时连上预览，确认收到一张新解码的图像。</li>
+<li>依次遮住六个 ToF，确认对应的角色和更新。分别辨认两路 Vive 输入，用手转每个轮子检查它自己的编码器。读数缺失时，查看下面返回的状态： <code>/api/state</code> 。</li></ol>
+<p><strong class="doc-label">如果页面或相机找不到</strong> 每次启动后重新读地址。先对比有线身份和配置，再查看手机的 HTTP 预览和最后解码的一帧。主控和相机的直接编译目标是一对。</p>
+</section><section class="chapter" id="calibration"><div class="ch-head"><p class="ch-num">03 / 05</p><h2>标定安装</h2></div>
+<p><strong class="doc-label">需要准备</strong> 一台停住并架起的底盘、机构行程内无遮挡、卷尺、对得上的板子身份和已知的场地布局。实时控件在手机的维护页上。</p>
+<ol><li>把四个轮子架空。打开<strong>标定 → R6 前部装盘与现场参数 → 进入本页维护</strong>。启用舵盘对齐前，确认间隙、接线和限流。装舵盘前，用水平俯仰和安装中心位置，停止输出并断开舵机电源。</li>
+<li>在 <code>commissioning</code>里，记录 <code>driveSource</code> 和 <code>paddleSource</code>. <code>minimum_reference</code> 表示继承的设置， <code>sealed_nvs</code> 表示已封存的车辆记录。在把草稿当成生效之前，按单通道、保存、封存、重启的顺序做完。</li>
+<li>打开<strong>标定 → Vive 采点与标定</strong>，确认 0 号接收器在 GPIO17、1 号在 GPIO20。测量在每个位姿取五个新读数。每个墙角采四个朝向用于拟合，再在中心采四个朝向、另外两个单独测量的位置用于独立检查。导出证据时带上接线和接收器身份。</li></ol>
+<p><strong class="doc-label">在笔记本上复现已有的检查</strong> 这条命令检查团队存档的 22 位姿证据，请用一个新的输出文件名。记录的结果是 <code>Independent check PASS</code>。不同的安装需要自己的测量。</p>
+<pre><code>python3 -B tools/capture/final_vive_calibration.py /path/to/final-vive-evidence.json --output checked-fit.json</code></pre>
+<p><strong class="doc-label">如果某个接收器或范围不通过</strong> 检查接收器顺序、高度、过期的轴，以及独立的中心和留出测量。重新采受影响的实际位姿。保存标定之前，保留导出的证据并查看报告的残差。</p>
+<p class="doc-links"><a href="field.zh.html#survey">查看实测位姿</a></p>
+</section><section class="chapter" id="troubleshooting"><div class="ch-head"><p class="ch-num">04 / 05</p><h2>排查历史版本的问题</h2></div>
+<p>从确切失败的那一步开始，并把串口日志、源码版本或运行清单一起保留。</p>
+<div class="doc-table"><table><thead><tr><th>现象</th><th>下一步检查</th></tr></thead><tbody>
+<tr><th>仿真器起不来</th><td>检查 <code>python3 --version</code>, <code>clang++ --version</code>、仓库根目录和一个新的输出路径。编译器报错发生在产生任何相机图像之前。 <a href="#simulation">仿真</a></td></tr>
+<tr><th>电路板编译失败</th><td>检查 PlatformIO 环境、6.5.0 SDK 缓存和板子容量，保留第一个编译器或工具包错误。<a href="#firmware">固件编译</a></td></tr>
+<tr><th>上传找不到板子或同步不上</th><td>拔下另一块板，确认重新出现的端口，用数据线并检查供电。主控用 CH343。重试前确认板子是 16 MB / 8 MB。<a href="#bringup">上电调试</a></td></tr>
+<tr><th>相机配对了但手机没有画面</th><td>停车时读当前相机地址、 <code>lastDecoded</code> 和诊断信息。11 月版本中，连续收到 <code>503 preview_unavailable</code> 响应可能触发单张 JPEG 请求。V12.4 会等待手动重连。保留状态和启动编号。 </td></tr>
+<tr><th>驾驶控件一直不可用</th><td>查看 <code>driveAllowed</code>, <code>reason</code>、SP、电流反馈和保存的标定来源。操作者必须满足车的许可和 ARM 条件。 </td></tr>
+<tr><th>出现旧的运行或 CRC</th><td>把 <code>boot/run</code> 和手机对照，确认已冻结，再用同一个收集器重试。不完整和中止的记录连同报告状态一起保留。 <a href="docs.zh.html#capture">数据恢复</a></td></tr>
+</tbody></table></div>
+</section><section class="chapter" id="simulation"><div class="ch-head"><p class="ch-num">05 / 05</p><h2>早期的居中主机回放</h2></div>
+<p><strong class="doc-label">需要准备</strong> Python 3.9 或更新版本和 C++14 编译器。运行器默认找 <code>clang++</code> 。需要时可以把 <code>CXX</code> 设为其他兼容的编译器。整个流程都在电脑上运行。</p>
+<pre><code>python3 -B tests/python/field_r6_camera_pickup.py --case center --frames --output build/r6-pickup</code></pre>
+<p><strong class="doc-label">检查</strong> 核对过的运行打印出 <code>center 0 PayloadUnconfirmed 25.4 mm</code> 以及 <code>build/r6-pickup/manifest.json</code>的路径。在 <code>center/</code>里，63 张 RGB565 图像覆盖 0–6200 毫秒。仿真方块离地抬高了 25.4 毫米。控制器以 <code>Stopped</code> 结束，负载为 <code>unknown</code>.</p>
+<p>可以在资料库里拖动查看同一个居中案例，或者把你自己的运行渲染成新的 MP4。渲染 MP4 需要装有 Pillow 的 Python 环境、PATH 上的 <code>ffmpeg</code> 程序和一个可读的 TrueType 字体。渲染器默认使用 macOS 的字体路径，其他系统请追加 <code>--font /path/to/font.ttf</code> 指定已安装的字体。</p>
+<pre><code>python3 -B tools/sim/field_sim/render_r6_pickup.py build/r6-pickup/center build/r6-pickup/center.mp4</code></pre>
+<p>用本地视频播放器打开 <code>center.mp4</code> 。核对过的导出有 63 帧，1080 × 640，时长 6.3 秒。</p>
+<p><strong class="doc-label">如果运行中途停下</strong> 输出目录已存在时，需要换一个新的 <code>--output</code> 路径。渲染时缺图，说明原始运行需要 <code>--frames</code>。CSV 和资料库播放器不需要 Pillow 或 FFmpeg。</p>
+<p class="doc-links"><a href="library.zh.html#simulation">交互回放居中抓取仿真</a></p>
+</section><div class="chapter pager-wrap"><nav aria-label="阅读顺序" class="pager"><a href="docs.zh.html" rel="prev"><span>← 上一页</span><strong>文档</strong><em>参赛版本、实验和网站</em></a><a href="library.zh.html" rel="next"><span>下一页 →</span><strong>资料库</strong><em>文件搜索和下载</em></a></nav></div>
+</main>
+<footer class="home-footer"><div class="wrap"><a href="index.zh.html">← 项目概览</a><a href="library.zh.html">工程资料库 →</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer>
+<script defer="" src="i18n/live.zh.js?v=dec61040bcb4"></script></body></html>

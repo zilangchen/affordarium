@@ -13,7 +13,8 @@
         "points-2026-12-04-level4 lap-2026-12-04-diagonal lap-2026-12-04-sidestep low-2026-12-05-corner high-2026-12-05-corner beacon-2026-12-04-read " +
         "beacon-2026-12-04-high beacon-2026-12-04-low cubes-2026-12-05-corner match-2026-12-05-corner"],
       ["real-car.html", "on-car on-car-heading", ""]
-    ]
+    ],
+    "docs.html": [["docs-archive.html", "firmware bringup calibration troubleshooting simulation"]]
   };
   /* Anchors that stay on the page under a new name. */
   var RENAMED = {
@@ -21,7 +22,8 @@
     "simulation.html": {"live-heading": "live", "earlier-heading": "earlier", "task-points-heading": "task-points", "task-lap-heading": "task-lap", "task-low-heading": "task-low",
       "task-high-heading": "task-high", "task-beacon-read-heading": "task-beacon-read", "task-beacon-goal-heading": "task-beacon-goal", "task-cubes-heading": "task-cubes", "match-heading": "match"},
     "real-car.html": {"films-heading": "films", "photos-heading": "photos", "first-runs-heading": "first-runs"},
-    "robot.html": {"parts-title": "parts", "qa-title": "qa"}
+    "robot.html": {"parts-title": "parts", "qa-title": "qa"},
+    "field.html": {"field-title": "survey", "crossing-title": "ramp-crossings", "range-title": "tof", "field-history-title": "history"}
   };
   function forward() {
     var id = decodeURIComponent(location.hash.slice(1));

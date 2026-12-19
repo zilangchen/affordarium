@@ -429,8 +429,8 @@
 :root[data-theme="dark"] .atlas-heading{background:var(--ice)}
 :root[data-theme="dark"] .section-head p,:root[data-theme="dark"] .survey-records p,:root[data-theme="dark"] .trace-details p,:root[data-theme="dark"] .profile-row p,:root[data-theme="dark"] .map-help,:root[data-theme="dark"] .method{color:var(--muted)}
 :root[data-theme="dark"] .section-head .measurement-date{color:#c7c7c7}
-:root[data-theme="dark"] .atlas select,:root[data-theme="dark"] .atlas button{color:var(--ink);background:var(--paper);border:1px solid var(--line)}
-:root[data-theme="dark"] .atlas button:hover{border-color:var(--blue)}
+:root[data-theme="dark"] .atlas :where(main) select,:root[data-theme="dark"] .atlas :where(main) button{color:var(--ink);background:var(--paper);border:1px solid var(--line)}
+:root[data-theme="dark"] .atlas :where(main) button:hover{border-color:var(--blue)}
 :root[data-theme="dark"] #floor-map{border:1px solid var(--line);background:#121212}
 :root[data-theme="dark"] .fit{background:#acd5ff}
 :root[data-theme="dark"] .diamond{background:#fa9386}

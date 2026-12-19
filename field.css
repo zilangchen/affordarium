@@ -14,13 +14,13 @@
 .section-head .measurement-date { color: #505050; font-weight: 700; font-size: .9rem; margin-top: 4px; }
 .atlas-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 9px 17px; margin: 23px 0 15px; }
 .atlas-controls label { display: grid; gap: 3px; font-size: .85rem; font-weight: 700; }
-.atlas select, .atlas button {
+.atlas :where(main) select, .atlas :where(main) button {   /* not the header's search and theme buttons */
   color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 5px;
   font: inherit; padding: 6px 9px; min-height: 39px;
 }
-.atlas select { max-width: 100%; }
-.atlas button { cursor: pointer; }
-.atlas button:hover { border-color: var(--blue); }
+.atlas :where(main) select { max-width: 100%; }
+.atlas :where(main) button { cursor: pointer; }
+.atlas :where(main) button:hover { border-color: var(--blue); }
 .map-columns { display: grid; grid-template-columns: minmax(0,2.25fr) minmax(230px,1fr); gap: clamp(18px,3vw,40px); align-items: start; }
 .map-wrapper, .pose-card { min-width: 0; }
 .atlas canvas { display: block; width: 100%; max-width: 100%; }
