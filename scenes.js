@@ -4,6 +4,9 @@
  */
 (() => {
   "use strict";
+  // Blocks that left this page keep their old addresses: the link is sent on to where the block lives now.
+  const moved = {"#decision":"field", "#latest":"development", "#qa":"robot"}[location.hash];
+  if (moved) { location.replace(moved+(/\.zh\.html$/.test(location.pathname) ? ".zh.html" : ".html")+location.search+location.hash); return; }
   const body = document.body, box = document.getElementById("stage-box"), canvas = document.getElementById("stage");
   if (!box || !canvas || !globalThis.R6Stage) return;
   const query = new URLSearchParams(location.search);
@@ -504,6 +507,40 @@
   playButton.addEventListener("click",() => { video.controls = true; playButton.hidden = true; video.play().catch(() => { playButton.hidden = false; }); });
   video.addEventListener("ended",() => { playButton.hidden = false; });
 
+  // ---- the project film: a player over the page, opened from scene 1, scene 5 and the old #summary address
+  const player = $("summary"), playerVideo = $("player-video"), playerButtons = [...player.querySelectorAll("[data-time]")];
+  let playerFrom = null;
+  function openPlayer(from) {
+    if (player.open || !player.showModal) return false;
+    playerFrom = from || null;
+    // Captions follow the page's language; the visitor can still switch them in the video's own menu.
+    const lang = document.documentElement.lang.startsWith("zh") ? "zh" : "en";
+    for (const track of playerVideo.textTracks) if (track.kind==="captions") track.mode = track.language===lang && lang==="zh" ? "showing" : "disabled";
+    if (playerVideo.preload==="none") playerVideo.preload = "metadata";
+    reel.pause(); video.pause();
+    player.showModal(); $("player-close").focus();
+    return true;
+  }
+  for (const id of ["watch-film","watch-film-2"]) $(id).addEventListener("click",e => { if (openPlayer(e.currentTarget)) e.preventDefault(); });
+  $("player-close").addEventListener("click",() => player.close());
+  player.addEventListener("click",e => { if (e.target===player) player.close(); });   // a click on the backdrop
+  player.addEventListener("close",() => {
+    playerVideo.pause();
+    if (location.hash==="#summary") history.replaceState(null,"",location.pathname+location.search);
+    if (playerFrom) playerFrom.focus({preventScroll:true});
+  });
+  for (const button of playerButtons) button.addEventListener("click",() => { playerVideo.currentTime = Number(button.dataset.time); playerVideo.play().catch(() => {}); });
+  playerVideo.addEventListener("timeupdate",() => {
+    let current = null; for (const button of playerButtons) if (Number(button.dataset.time)<=playerVideo.currentTime+.05) current = button;
+    for (const button of playerButtons) { if (button===current) button.setAttribute("aria-current","true"); else button.removeAttribute("aria-current"); }
+  });
+  /* Old addresses of this page: #summary was the film, #drive the simulator card. */
+  function land() {
+    if (location.hash==="#summary") openPlayer($("watch-film"));
+    else if (location.hash==="#drive") { $("sections").scrollIntoView(); $("drive").focus({preventScroll:true}); }
+  }
+  addEventListener("hashchange",land);
+
   // ---- which scene is on stage
   const panels = [...document.querySelectorAll("[data-scene]")].filter(el => el!==body);
   const rail = [...document.querySelectorAll("#scene-rail a")], sceneHash = rail.map(a => a.hash);
@@ -540,6 +577,7 @@
   stage.set({...carView(VIEWS.hero)});
   syncFloor();
   watch();
+  land();
   const status = $("stage-status");
   async function start() {
     if (query.has("still-only") || navigator.connection?.saveData) return;

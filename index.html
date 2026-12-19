@@ -57,6 +57,7 @@
     </section>
 
     <section class="ov-panel" id="delivery" data-scene="2" aria-labelledby="delivery-title">
+      <span class="ov-anchor" id="abilities"></span>
       <div class="ov-text">
         <p class="ov-kicker">02 · What it can do</p>
         <h2 id="delivery-title">One delivery, 24 seconds.</h2>
@@ -96,6 +97,7 @@
     </section>
 
     <section class="ov-panel" id="inside" data-scene="4" aria-labelledby="inside-title">
+      <span class="ov-anchor" id="robot"></span>
       <div class="ov-text">
         <p class="ov-kicker">04 · How it is designed</p>
         <h2 id="inside-title">Sense. Decide. Act.</h2>
@@ -193,11 +195,25 @@
       <li><a href="docs.html"><strong>Resources</strong><span>Guides, CAD files and data to build and test your own.</span><i aria-hidden="true">→</i></a></li>
     </ul>
     <div class="ov-features">
-      <a href="simulation.html#live"><strong>Drive R6 in your browser</strong><span>The simulator we tested with, running in your browser.</span></a>
+      <a href="simulation.html#live" id="drive"><strong>Drive R6 in your browser</strong><span>The simulator we tested with, running in your browser.</span></a>
       <a href="media/r6-story.mp4" id="watch-film-2"><strong>Watch the project film</strong><span>1 minute, English narration.</span></a>
     </div>
     <p class="ov-team" id="team">Zilang Chen, Xi Chen and Hengrun Zhao · MEAM 5100, University of Pennsylvania, fall 2026 · <a href="https://github.com/zilangchen/affordarium#license">Licence and credits</a> · <a href="https://github.com/zilangchen/affordarium/issues">Questions</a></p>
   </section>
+  <dialog class="ov-player" id="summary" aria-labelledby="player-title">
+    <div class="ov-player-head"><h2 id="player-title">Project film</h2><button type="button" class="ov-player-close" id="player-close">Close</button></div>
+    <video id="player-video" controls playsinline preload="none" width="1280" height="720" poster="media/r6-story.jpg"><source src="media/r6-story.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/r6-story.vtt"><track kind="captions" srclang="zh" label="中文" src="media/r6-story.zh.vtt"><track kind="chapters" srclang="en" label="Chapters" src="media/r6-story.chapters.vtt"></video>
+    <div class="ov-player-chapters" role="group" aria-label="Jump to a film chapter">
+      <button type="button" data-time="0"><span class="ov-mono">0:00</span>Meet R6</button>
+      <button type="button" data-time="8"><span class="ov-mono">0:08</span>Around obstacles with range sensors</button>
+      <button type="button" data-time="15"><span class="ov-mono">0:15</span>Finding cubes with our own model</button>
+      <button type="button" data-time="25"><span class="ov-mono">0:25</span>Boards we soldered</button>
+      <button type="button" data-time="32"><span class="ov-mono">0:32</span>Hundreds of runs in simulation</button>
+      <button type="button" data-time="44"><span class="ov-mono">0:44</span>Scoring on the real field</button>
+      <button type="button" data-time="54"><span class="ov-mono">0:54</span>Results and team</button>
+    </div>
+    <p class="ov-player-note">1:00 · English narration · 6 and 13 December footage plus simulation.</p>
+  </dialog>
 </main>
 <footer class="home-footer"><div class="wrap"><b>Affordarium · Penn Engineering</b><span>Zilang Chen, Xi Chen &amp; Hengrun Zhao</span><a href="https://github.com/zilangchen/affordarium/issues">GitHub Issues</a><a href="docs.html">Documentation ↗</a></div></footer>
 </body></html>
