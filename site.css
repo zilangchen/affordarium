@@ -231,6 +231,9 @@ details.more > p {margin-top:8px;}
 @media(min-width:901px){.project-nav .repo-link {display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid #cdd2dc;border-radius:999px;font-weight:600;text-decoration:none;transition:border-color .18s ease,background-color .18s ease;}
 .project-nav .repo-link:hover {border-color:#011f5b;background:#fff;}}
 .project-nav .mobile-links summary {display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border:1px solid #cdd2dc;border-radius:999px;background:#fff;font-weight:600;}
+/* Phone menu: the pages of a tab's second bar are listed under the tab. */
+.project-nav .mobile-links nav a.sub {min-height:32px;padding-left:30px;font-size:.9em;color:var(--site-quiet);}
+.project-nav .mobile-links nav a.sub[aria-current="page"] {color:#011f5b;font-weight:650;}
 @media(prefers-reduced-motion:reduce){.project-nav .main-links > a{transition:none;}}
 /* Two-row header on wide screens: name and logos on top, page buttons underneath. */
 @media(min-width:901px){

@@ -13,13 +13,13 @@
 <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
 <link href="styles.css?v=f722190a85cd" rel="stylesheet"/>
 <link href="home.css?v=8b192c233f97" rel="stylesheet"/>
-<link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><link href="development.css?v=68e738768b4e" rel="stylesheet"/>
+<link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><link href="development.css?v=0ed85f247702" rel="stylesheet"/>
 <script defer="" src="data/field-atlas.js?v=f3c891bab72d"></script>
 <script defer="" src="vision/gallery-data.js?v=f3aa4bb1ae05"></script>
 <script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
 <script defer="" src="development.js?v=22fdebf4826d"></script>
-<link href="site.css?v=72338bcc733d" rel="stylesheet"/>
-<link href="theme/dark.css?v=93371bfb6d9a" rel="stylesheet"/>
+<link href="site.css?v=8345f2e54aed" rel="stylesheet"/>
+<link href="theme/dark.css?v=da33c45f6205" rel="stylesheet"/>
 <link href="finals.css?v=8cb9fb9c5c3b" rel="stylesheet"/>
 </head>
 <body class="development">
@@ -29,15 +29,15 @@
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><img alt="" class="r6-mark" height="25" src="brand/r6-mark.svg" width="31"/>Affordarium</a>
 <span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span>
 <nav aria-label="项目导航" class="main-links">
-<a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真</a><a href="real-car.zh.html">实车运行</a><a aria-current="page" href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a>
+<a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="real-car.zh.html">结果</a><a aria-current="page" href="development.zh.html">开发日志</a><a href="docs.zh.html">资源</a>
 </nav>
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="development.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="development.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
-<div class="mobile-links"><a href="docs.zh.html">文档</a><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a href="simulation.zh.html">仿真结果</a><a href="real-car.zh.html">实车运行</a><a aria-current="page" href="development.zh.html">开发日志</a><a href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<div class="mobile-links"><details><summary>菜单</summary><nav aria-label="手机端项目导航">
+<a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a class="sub" href="robot.zh.html">一览</a><a class="sub" href="fabrication.zh.html">机械</a><a class="sub" href="electronics.zh.html">电子</a><a class="sub" href="vision.zh.html">视觉</a><a class="sub" href="field.zh.html">导航</a><a href="real-car.zh.html">结果</a><a class="sub" href="real-car.zh.html">实车运行</a><a class="sub" href="simulation.zh.html">仿真</a><a class="sub" href="simulation.zh.html#live">试驾</a><a aria-current="page" href="development.zh.html">开发日志</a><a href="docs.zh.html">资源</a><a class="sub" href="docs.zh.html">文档</a><a class="sub" href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
-<script defer="" src="navigation.js?v=b82343b14619"></script>
+<script defer="" src="navigation.js?v=7889c5ba0c22"></script>
 <div class="rail-layout">
 <aside aria-label="开发日志章节" class="rail-nav"><div class="rail-label">日志目录</div><nav id="chapter-rail"><a href="#traffic">比赛周</a><a href="#first-field-autonomy">首次场地自主运行</a><a href="#nav-rewrite">一项一项任务来</a><a href="#corner-pail">墙角的长桶</a><a href="#logs-vs-sim">实车日志对照仿真</a><a href="#gripper-stow">把夹爪收起来</a><a href="#wheel-clearance">轮子间隙</a><a href="#i2c-timing">I²C 时序</a><a href="#board-startup">板子启动</a><a href="#wheel-wiring">轮子接线</a><a href="#camera-handedness">哪边是左？</a><a href="#drive-timeout">夹指合上之后</a><a href="#timeline">工程时间线</a></nav></aside>
 <div class="rail-mobile"><details><summary>日志目录</summary><nav aria-label="日志章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
@@ -46,6 +46,16 @@
 <p class="page-kicker">2026 年 11–12 月</p><h1>开发日志</h1>
 <p class="page-lead">R6 在空场上能自己走。加上其他车之后，情况就变了。我们从比赛周讲起。</p>
 </header>
+<section aria-labelledby="latest-title" class="journal-latest" id="latest">
+<h2 class="page-kicker" id="latest-title">从这里开始</h2>
+<div class="journey-list">
+<a href="development.zh.html#traffic"><span class="journey-name">当场地上挤满了车</span><span>沿墙拿了满分，为什么到了中场还是会被堵住？</span><i aria-hidden="true">→</i></a>
+<a href="docs.zh.html#competition-build"><span class="journey-name">走进 V12.4</span><span>从夹爪相机到最后一次投篮，看比赛版程序如何工作。</span><i aria-hidden="true">→</i></a>
+<a href="development.zh.html#first-field-autonomy"><span class="journey-name">第一次在真场地上自己跑</span><span>12 月 4–5 日。首次实车自主运行与早期固件冻结。</span><i aria-hidden="true">→</i></a>
+<a href="development.zh.html#nav-rewrite"><span class="journey-name">一项一项任务来</span><span>我们重写了导航：每项任务有自己的走法，不再共用一套规则。</span><i aria-hidden="true">→</i></a>
+<a href="development.zh.html#logs-vs-sim"><span class="journey-name">真车日志对照仿真</span><span>车上自己记的日志显示仿真哪里太理想，我们把这些地方改了。</span><i aria-hidden="true">→</i></a>
+</div>
+</section>
 <div class="journal-layout">
 <div class="journal-pages">
 <article class="lead-story" id="traffic">

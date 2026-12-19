@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Stamp the shared header and the cache hashes into every English page.
+
+    python3 stamp_site.py                 the five-tab header with a second bar (the current design)
+    python3 stamp_site.py --tabs seven    the seven-tab header the site had before the redesign
+    python3 stamp_site.py --check         change nothing; exit 1 if a page is not as stamped
+
+The header is copied into each page by hand-free stamping, not built in the browser, so the pages
+work without script. After a run, rebuild the Chinese pages:  python3 i18n/build_zh.py
+"""
+import hashlib, os, re, sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+PAGES = re.search(r"^PAGES = \[(.*?)\]", open(os.path.join(ROOT, "i18n/build_zh.py"), encoding="utf8").read(), re.M).group(1)
+PAGES = re.findall(r'"([^"]+)"', PAGES)
+
+# Five tabs. Each has the pages of its second bar; a tab with none has no second bar.
+FIVE = [
+    ("Overview", "index.html", []),
+    ("Robot", "robot.html", [("At a glance", "robot.html"), ("Mechanical", "fabrication.html"), ("Electronics", "electronics.html"),
+                             ("Vision", "vision.html"), ("Navigation", "field.html")]),
+    ("Results", "real-car.html", [("Real car", "real-car.html"), ("Simulation", "simulation.html"), ("Drive it", "simulation.html#live")]),
+    ("Journal", "development.html", []),
+    ("Resources", "docs.html", [("Documentation", "docs.html"), ("Source library", "library.html")]),
+]
+# Pages that belong to a tab without being on its second bar.
+ALSO = {"simulation-studies.html": "simulation.html", "docs-archive.html": "docs.html"}
+
+# The header before the redesign.
+SEVEN = [("Overview", "index.html"), ("Robot", "robot.html"), ("Simulation", "simulation.html"), ("Real car", "real-car.html"),
+         ("Build journal", "development.html"), ("Documentation", "docs.html"), ("Source library", "library.html")]
+SEVEN_MOBILE = {"Simulation": "Simulation results"}
+SEVEN_ROBOT = [("R6 at a glance", "robot.html"), ("Design and fabrication", "fabrication.html"), ("Electronics and control", "electronics.html"),
+               ("Machine vision", "vision.html"), ("Navigation system", "field.html")]
+GITHUB = '<a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>'
+
+# Files whose address always carries a hash of their content, besides every address that already has one.
+ALWAYS = {"stage.js", "scenes.js", "scenes.css", "scenes-night.css", "theme/dark.css"}
+
+
+def link(label, href, current, cls=""):
+    return '<a%s href="%s"%s>%s</a>' % (' class="%s"' % cls if cls else "", href, ' aria-current="page"' if current else "", label)
+
+
+def five(page):
+    home = ALSO.get(page, page)
+    tab = next(name for name, href, kids in FIVE if href == home or any(h == home for _, h in kids))
+    main = "".join(link(name, href, name == tab) for name, href, _ in FIVE)
+    mobile = "".join(link(name, href, name == tab) + "".join(link(k, h, h == home, "sub") for k, h in kids) for name, href, kids in FIVE)
+    kids = next(kids for name, _, kids in FIVE if name == tab)
+    bar = ('<nav class="robot-tabs group-tabs" aria-label="%s pages"><div class="wrap">%s</div></nav>'
+           % (tab, "".join(link(k, h, h == home) for k, h in kids))) if kids else ""
+    return main, "<details><summary>Menu</summary><nav aria-label=\"Mobile project navigation\">\n    %s%s\n  </nav></details>" % (mobile, GITHUB), bar
+
+
+def seven(page):
+    robot = [h for _, h in SEVEN_ROBOT]
+    tab = "robot.html" if page in robot else ALSO.get(page, page)
+    main = "".join(link(name, href, href == tab) for name, href in SEVEN)
+    mobile = "".join(link(SEVEN_MOBILE.get(name, name), href, href == tab) for name, href in SEVEN)
+    bar = ('<nav class="robot-tabs" aria-label="Robot systems"><div class="wrap">%s</div></nav>'
+           % "".join(link(k, h, h == page) for k, h in SEVEN_ROBOT)) if page in robot else ""
+    return main, "%s<details><summary>Menu</summary><nav aria-label=\"Mobile project navigation\">\n    %s%s\n  </nav></details>" % (
+        link("Docs", "docs.html", page == "docs.html"), mobile, GITHUB), bar
+
+
+def header(text, page, tabs):
+    main, mobile, bar = (five if tabs == "five" else seven)(page)
+    text, n = re.subn(r'(<nav class="main-links" aria-label="Project navigation">\n    ).*?(\n  </nav>)', lambda m: m.group(1) + main + m.group(2), text, count=1, flags=re.S)
+    text, m = re.subn(r'(<div class="mobile-links">).*?(</div>\n</div></header>)', lambda m: m.group(1) + mobile + m.group(2), text, count=1, flags=re.S)
+    if n != 1 or m != 1:
+        raise SystemExit("%s: the header was not found" % page)
+    # The second bar keeps its line if the page has one; a page that gains one gets it right under the header.
+    old = re.search(r'^<nav class="robot-tabs[^\n]*</nav>\n', text, re.M)
+    if old:
+        text = text[:old.start()] + (bar + "\n" if bar else "") + text[old.end():]
+    elif bar:
+        text, k = re.subn(r'(<script defer src="navigation\.js[^"]*"></script>\n)', lambda m: m.group(1) + bar + "\n", text, count=1)
+        if k != 1:
+            raise SystemExit("%s: no place for the second bar" % page)
+    return text
+
+
+_hashes = {}
+def digest(path):
+    if path not in _hashes:
+        with open(os.path.join(ROOT, path), "rb") as f:
+            _hashes[path] = hashlib.sha256(f.read()).hexdigest()[:12]
+    return _hashes[path]
+
+
+def hashes(text):
+    def one(m):
+        path = m.group(2)
+        if not (m.group(3) or path in ALWAYS) or not os.path.isfile(os.path.join(ROOT, path)):
+            return m.group(0)
+        return '%s="%s?v=%s"' % (m.group(1), path, digest(path))
+    return re.sub(r'\b(src|href|poster)="([^"?#:]+)(\?v=[0-9a-f]+)?"', one, text)
+
+
+def main():
+    args = sys.argv[1:]
+    tabs = args[args.index("--tabs") + 1] if "--tabs" in args else "five"
+    if tabs not in ("five", "seven"):
+        raise SystemExit("--tabs takes five or seven")
+    check, stale = "--check" in args, []
+    for name in PAGES:
+        path = os.path.join(ROOT, name + ".html")
+        before = open(path, encoding="utf8").read()
+        after = hashes(header(before, name + ".html", tabs))
+        if after != before:
+            stale.append(name + ".html")
+            if not check:
+                with open(path, "w", encoding="utf8") as f:
+                    f.write(after)
+    if check:
+        if stale:
+            print("not as stamped: " + " ".join(stale)); sys.exit(1)
+        print("all %d pages are as stamped (%s tabs)" % (len(PAGES), tabs))
+    else:
+        print("stamped %d of %d pages (%s tabs)" % (len(stale), len(PAGES), tabs))
+
+
+if __name__ == "__main__":
+    main()

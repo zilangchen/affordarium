@@ -12,6 +12,12 @@ for (const menu of document.querySelectorAll(".project-nav details")) {
   });
 }
 
+// The second bar scrolls sideways on a phone: start with the current page's label in view.
+{
+  const here = document.querySelector('.robot-tabs a[aria-current="page"]'), strip = here && here.parentElement;
+  if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = here.offsetLeft - (strip.clientWidth - here.offsetWidth) / 2;
+}
+
 // Keep the reader's place when switching language: same page, same query and anchor.
 for (const link of document.querySelectorAll(".lang-switch a[data-lang]")) {
   link.addEventListener("click", event => {

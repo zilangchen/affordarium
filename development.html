@@ -12,13 +12,13 @@
   <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
   <link rel="stylesheet" href="styles.css?v=f722190a85cd">
   <link rel="stylesheet" href="home.css?v=8b192c233f97">
-  <link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><link rel="stylesheet" href="development.css?v=68e738768b4e">
+  <link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><link rel="stylesheet" href="development.css?v=0ed85f247702">
   <script defer src="data/field-atlas.js?v=f3c891bab72d"></script>
   <script defer src="vision/gallery-data.js?v=f3aa4bb1ae05"></script>
   <script defer src="page-rail.js?v=0266c5fe1bcc"></script>
   <script defer src="development.js?v=22fdebf4826d"></script>
-  <link rel="stylesheet" href="site.css?v=72338bcc733d">
-  <link rel="stylesheet" href="theme/dark.css?v=93371bfb6d9a">
+  <link rel="stylesheet" href="site.css?v=8345f2e54aed">
+  <link rel="stylesheet" href="theme/dark.css?v=da33c45f6205">
   <link rel="stylesheet" href="finals.css?v=8cb9fb9c5c3b">
 </head>
 <body class="development">
@@ -28,15 +28,15 @@
   <a class="brand" href="index.html" aria-label="Affordarium project home"><img class="r6-mark" src="brand/r6-mark.svg" width="31" height="25" alt="">Affordarium</a>
   <span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory, University of Pennsylvania"></a></span>
   <nav class="main-links" aria-label="Project navigation">
-    <a href="index.html">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation</a><a href="real-car.html">Real car</a><a href="development.html" aria-current="page">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a>
+    <a href="index.html">Overview</a><a href="robot.html">Robot</a><a href="real-car.html">Results</a><a href="development.html" aria-current="page">Journal</a><a href="docs.html">Resources</a>
   </nav>
   <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
   <div class="lang-switch" role="group" aria-label="Language" data-lang-current="en"><a data-lang="en" hreflang="en" lang="en" translate="no" href="development.html" aria-current="true">EN</a><a data-lang="zh" hreflang="zh-CN" lang="zh-CN" translate="no" href="development.zh.html">中文</a></div>
-  <div class="mobile-links"><a href="docs.html">Docs</a><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
-    <a href="index.html">Overview</a><a href="robot.html">Robot</a><a href="simulation.html">Simulation results</a><a href="real-car.html">Real car</a><a href="development.html" aria-current="page">Build journal</a><a href="docs.html">Documentation</a><a href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+  <div class="mobile-links"><details><summary>Menu</summary><nav aria-label="Mobile project navigation">
+    <a href="index.html">Overview</a><a href="robot.html">Robot</a><a class="sub" href="robot.html">At a glance</a><a class="sub" href="fabrication.html">Mechanical</a><a class="sub" href="electronics.html">Electronics</a><a class="sub" href="vision.html">Vision</a><a class="sub" href="field.html">Navigation</a><a href="real-car.html">Results</a><a class="sub" href="real-car.html">Real car</a><a class="sub" href="simulation.html">Simulation</a><a class="sub" href="simulation.html#live">Drive it</a><a href="development.html" aria-current="page">Journal</a><a href="docs.html">Resources</a><a class="sub" href="docs.html">Documentation</a><a class="sub" href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
-<script defer src="navigation.js?v=b82343b14619"></script>
+<script defer src="navigation.js?v=7889c5ba0c22"></script>
 
 
 <div class="rail-layout">
@@ -47,6 +47,16 @@
       <p class="page-kicker">November–December 2026</p><h1>Build journal</h1>
       <p class="page-lead">R6 could navigate an empty field. Then we put other cars on it. Here is what we learned, starting with competition week.</p>
     </header>
+    <section id="latest" class="journal-latest" aria-labelledby="latest-title">
+      <h2 class="page-kicker" id="latest-title">Start here</h2>
+      <div class="journey-list">
+        <a href="development.html#traffic"><span class="journey-name">When the field got crowded</span><span>Why a perfect wall lap did not prepare us for midfield traffic.</span><i aria-hidden="true">→</i></a>
+        <a href="docs.html#competition-build"><span class="journey-name">Inside V12.4</span><span>From the gripper camera to the last delivery, follow the competition build.</span><i aria-hidden="true">→</i></a>
+        <a href="development.html#first-field-autonomy"><span class="journey-name">First runs on the real field</span><span>4–5 December. The first autonomous runs and an early firmware freeze.</span><i aria-hidden="true">→</i></a>
+        <a href="development.html#nav-rewrite"><span class="journey-name">One task at a time</span><span>We rewrote navigation so each task has its own plan instead of one shared set of rules.</span><i aria-hidden="true">→</i></a>
+        <a href="development.html#logs-vs-sim"><span class="journey-name">Real logs against the simulator</span><span>The car’s own logs showed where the simulator was too kind, and we fixed it.</span><i aria-hidden="true">→</i></a>
+      </div>
+    </section>
     <div class="journal-layout">
 
       <div class="journal-pages">

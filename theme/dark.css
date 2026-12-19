@@ -189,6 +189,11 @@
 :root[data-theme="dark"] .entry-pager{border-top:1px solid var(--rule)}
 :root[data-theme="dark"] .entry-pager output,:root[data-theme="dark"] .tool-note{color:var(--muted)}
 @media (max-width:700px){:root[data-theme="dark"] .journal-side a[aria-current="location"]{border-bottom-color:#b2cafb}}
+:root[data-theme="dark"] .journal-latest h2.page-kicker{color:var(--site-leaf)}
+:root[data-theme="dark"] .journal-latest .journey-list{border-top:1px solid var(--rule)}
+:root[data-theme="dark"] .journal-latest .journey-list a{border-bottom:1px solid var(--rule)}
+:root[data-theme="dark"] .journal-latest .journey-list a:hover{background:#191b20}
+:root[data-theme="dark"] .journal-latest .journey-list a span:nth-child(2){color:var(--quiet)}
 /* docs.css */
 :root[data-theme="dark"] .docs-page{--text:#f1f1f1;--quiet:#c7c7c7;--rule:#2d3035;--blue:#e9f1ff;color:var(--text)}
 :root[data-theme="dark"] .docs-page .brand,:root[data-theme="dark"] .docs-page .repo-link{color:var(--text)}
@@ -913,6 +918,8 @@
 :root[data-theme="dark"] .project-nav .main-links > a[aria-current="page"]{background:rgba(61,98,163,0.12);color:#eaf2fe}
 @media (min-width:901px){:root[data-theme="dark"] .project-nav .repo-link{border:1px solid #292c34}:root[data-theme="dark"] .project-nav .repo-link:hover{border-color:#eaf2fe;background:#121212}}
 :root[data-theme="dark"] .project-nav .mobile-links summary{border:1px solid #292c34;background:#121212}
+:root[data-theme="dark"] .project-nav .mobile-links nav a.sub{color:var(--site-quiet)}
+:root[data-theme="dark"] .project-nav .mobile-links nav a.sub[aria-current="page"]{color:#eaf2fe}
 :root[data-theme="dark"] .theme-toggle{border:1px solid #393e49;background:#141517;color:#f0f0f0}
 :root[data-theme="dark"] .theme-toggle:hover{border-color:#8f9fc0}
 :root[data-theme="dark"] .theme-toggle:focus-visible{outline:2px solid #8f9fc0}
