@@ -1,43 +1,48 @@
 /* R6 stage: a scriptable WebGL 2 view of the project's flat-node CAD export.
  *
- * It draws the same GLB files as orbit.js with the same lighting, and adds what a guided page needs:
- * a camera that can be read, set and tweened, named part groups with anchors that follow the model,
- * ghosting of everything but one group, picking, and a transparent canvas so the page shows through.
+ * It draws the same GLB files as orbit.js with the same lighting, on a transparent canvas, and adds what a
+ * guided page needs: values that ease to a target from wherever they are, the car placed on a ground plane
+ * measured in field metres, named part groups with anchors that follow the model, ghosting and picking.
  *
  *   const stage = R6Stage.create(canvas, {groups: {wheels: {match: /^motor assembly_/}}});
- *   await stage.load("vehicle-v5/assembly.glb");
- *   stage.set({yaw: 2.36, explode: .4});          // at once
- *   stage.to({zoom: 2, target: "camera"}, 600);   // eased
- *   stage.anchor("camera");                       // {x, y, hidden} in CSS pixels of the canvas
+ *   await stage.load("vehicle-v5/assembly-lite.glb");
+ *   stage.set({yaw: 3.9, size: .55});                 // at once
+ *   stage.to({pitch: Math.PI/2, size: 4}, 700);       // eased; a later call retargets, nothing queues
+ *   stage.anchor("camera");                           // {x, y, covered} in CSS pixels of the canvas
+ *   stage.ground();                                   // CSS matrix that lays an SVG on the floor under the car
  *
- * Coordinates are the CAD frame in metres: y is up and the car faces -z.
+ * Values: yaw, pitch (radians), size (metres across the short side of the canvas), tx ty tz (the world point at
+ * the centre), shiftX shiftY (fractions of the half canvas), explode (0..1), jaws, tilt (radians), and the car's
+ * place on the field: fx fy (metres, field frame) and heading (radians, anticlockwise from field +x).
+ * World frame: X is field x, Z is minus field y, Y is up; the floor is where the wheels touch.
  */
 (() => {
   "use strict";
   const IDENTITY = [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
-  const HOME = {yaw:2.36, pitch:.44, zoom:1.22, shiftX:0, shiftY:0};
+  const FLOOR = -0.0745;                           // wheel contact height in the CAD frame, metres
   // The two jaws share one CAD node. Each half turns about its MG90D shaft; the gripper tips about the MG996R shaft.
   const JAW_PIVOTS = {left:[-0.034,-0.099], right:[0.049,-0.099]}, JAW_SPLIT_X = 0.0075;
   const TILT_PIVOT = [-0.0165,-0.083], TILT_PARTS = /^(Gripper_body|Jaws-1@|MG90D-|MG90D_horn|Camera-1@|996R_Hron)/;
+  const DEFAULTS = {yaw:2.36, pitch:.44, size:.6, tx:0, ty:.1, tz:0, shiftX:0, shiftY:0, explode:0, jaws:0, tilt:0, fx:0, fy:0, heading:Math.PI/2};
 
   const VERTEX = `#version 300 es
   precision highp float;
   layout(location=0) in vec3 position;
   layout(location=1) in vec3 normal;
-  uniform mat4 model;
+  uniform mat4 model, world;
   uniform vec3 center, rightAxis, upAxis, eyeAxis;
   uniform vec2 halfSize, shift;
   uniform float depth;
   out vec3 n;
   void main() {
-    vec3 point = (model * vec4(position,1.)).xyz - center;
+    vec3 point = (world * model * vec4(position,1.)).xyz - center;
     gl_Position = vec4(dot(point,rightAxis)/halfSize.x + shift.x, dot(point,upAxis)/halfSize.y + shift.y, -dot(point,eyeAxis)/depth, 1.);
-    n = mat3(model)*normal;
+    n = mat3(model)*normal;                       // lighting stays in the car's own frame, as in orbit.js
   }`;
   const FRAGMENT = `#version 300 es
   precision highp float;
   in vec3 n;
-  uniform vec3 eyeAxis, baseColor, ghostColor;
+  uniform vec3 eyeLocal, baseColor, ghostColor;
   uniform float metallic, roughness, ghost;
   uniform int mode;
   uniform vec2 pickId;
@@ -51,30 +56,35 @@
       return;
     }
     vec3 normal = normalize(n);
-    if (dot(normal,eyeAxis) < 0.) normal = -normal;
+    if (dot(normal,eyeLocal) < 0.) normal = -normal;
     vec3 light = normalize(vec3(-.33,.92,-.56));
     float diffuse = max(0.,dot(normal,light));
     float fill = max(0.,dot(normal,normalize(vec3(.71,.21,.67))));
     float sky = normal.y*.5+.5;
-    float shine = pow(max(0.,dot(normal,normalize(light+eyeAxis))),mix(100.,9.,roughness));
-    float rim = pow(1.-max(0.,dot(normal,eyeAxis)),3.);
+    float shine = pow(max(0.,dot(normal,normalize(light+eyeLocal))),mix(100.,9.,roughness));
+    float rim = pow(1.-max(0.,dot(normal,eyeLocal)),3.);
     vec3 body = baseColor*(.21+.24*sky+.53*diffuse+.14*fill)*(1.-.54*metallic);
     vec3 reflectance = mix(vec3(.04),baseColor,metallic);
     vec3 lit = toSRGB(body + reflectance*(shine*mix(.90,.24,roughness)+metallic*(.08+.22*sky+.18*rim)));
     if (mode == 1) {
-      // Ghosted parts keep their shading as a pale tone and let the page show through.
+      // Ghosted parts keep a trace of their shading as a pale tone and let the page show through.
       float tone = dot(lit, vec3(.3,.59,.11));
-      vec3 pale = mix(ghostColor, vec3(tone), .22);
-      float alpha = mix(1., .34, ghost);
+      vec3 pale = mix(ghostColor, vec3(tone), .2);
+      float alpha = mix(1., .42, ghost);
       color = vec4(mix(lit, pale, ghost)*alpha, alpha);
       return;
     }
     color = vec4(lit,1.);
   }`;
 
-  const ease = u => u*u*(3-2*u);
+  const EASE = {
+    standard: u => u<.5 ? 4*u*u*u : 1-Math.pow(-2*u+2,3)/2,      // cubic-bezier(.65,0,.35,1)
+    out: u => 1-Math.pow(1-u,3),
+    linear: u => u,
+  };
   const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 
   function multiply(r, base) {
     const out = new Array(16);
@@ -89,11 +99,12 @@
     const groupSpecs = options.groups || {};
     let gl, program, scene = null, pickTarget = null, pending = null, disposed = false;
     const uniforms = {};
-    const view = {...HOME, target:null};          // target: world point [x,y,z]; null follows the model centre
-    const pose = {explode:0, jaws:0, tilt:0};
-    let focusGroup = null, ghostAmount = 0, ghostGoal = 0;
-    let tween = null, posed = null, occlusionAt = 0, lastAnchors = new Map();
-    const stats = {frames:0, drawMs:0, lastDrawMs:0, fetchMs:0, parseMs:0, bytes:0, triangles:0, nodes:0, drawCalls:0};
+    const v = {...DEFAULTS, ...(options.start||{})};          // every animatable value
+    const tracks = new Map();                                 // key -> {from, to, start, ms, ease}
+    let turnRate = 0, lastFrame = 0;
+    let focusIds = null, ghostAmount = 0, ghostGoal = 0, posed = null;
+    const covered = new Map();
+    const stats = {frames:0, lastDrawMs:0, fetchMs:0, buildMs:0, bytes:0, triangles:0, nodes:0, drawCalls:0};
     const listeners = new Set();
 
     function shader(type, source) {
@@ -111,8 +122,8 @@
       gl.linkProgram(program);
       for (const s of shaders) gl.deleteShader(s);
       if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
-      for (const name of ["model","center","eyeAxis","rightAxis","upAxis","halfSize","shift","depth","baseColor","ghostColor",
-          "metallic","roughness","ghost","mode","pickId"]) uniforms[name] = gl.getUniformLocation(program,name);
+      for (const name of ["model","world","center","eyeAxis","eyeLocal","rightAxis","upAxis","halfSize","shift","depth","baseColor",
+          "ghostColor","metallic","roughness","ghost","mode","pickId"]) uniforms[name] = gl.getUniformLocation(program,name);
       gl.enable(gl.DEPTH_TEST);
     }
     function readGlb(bytes) {
@@ -124,23 +135,24 @@
       const start = 20+jsonLength;
       return {doc, bin:new Uint8Array(bytes,start+8,header.getUint32(start,true))};
     }
-    const KINDS = {5120:Int8Array, 5121:Uint8Array, 5122:Int16Array, 5123:Uint16Array, 5125:Uint32Array, 5126:Float32Array};
+    const WIDTH = {5120:1, 5121:1, 5122:2, 5123:2, 5125:4, 5126:4};
+    const GETTER = {5120:"getInt8", 5121:"getUint8", 5122:"getInt16", 5123:"getUint16", 5125:"getUint32", 5126:"getFloat32"};
     function upload({doc,bin}) {
       const buffers=[], vaos=[], geometries=[];
       const indexViews = new Set(doc.meshes.flatMap(mesh => mesh.primitives.map(p => doc.accessors[p.indices].bufferView)));
       gl.bindVertexArray(null);
-      for (const [i,v] of doc.bufferViews.entries()) {
+      for (const [i,view] of doc.bufferViews.entries()) {
         const target = indexViews.has(i) ? gl.ELEMENT_ARRAY_BUFFER : gl.ARRAY_BUFFER, buffer = gl.createBuffer();
         buffers.push(buffer); gl.bindBuffer(target,buffer);
-        gl.bufferData(target, bin.subarray(v.byteOffset||0,(v.byteOffset||0)+v.byteLength), gl.STATIC_DRAW);
+        gl.bufferData(target, bin.subarray(view.byteOffset||0,(view.byteOffset||0)+view.byteLength), gl.STATIC_DRAW);
       }
       const materials = (doc.materials||[]).map(m => m.pbrMetallicRoughness||{}), plain = {};
-      // Attributes may be floats or the normalised integers of a quantised (lite) export.
+      // Attributes may be floats or the integers of a quantised (lite) export.
       function bindAttributes(prim) {
         for (const [slot,name] of ["POSITION","NORMAL"].entries()) {
-          const acc = doc.accessors[prim.attributes[name]], v = doc.bufferViews[acc.bufferView];
+          const acc = doc.accessors[prim.attributes[name]], view = doc.bufferViews[acc.bufferView];
           gl.bindBuffer(gl.ARRAY_BUFFER,buffers[acc.bufferView]); gl.enableVertexAttribArray(slot);
-          gl.vertexAttribPointer(slot,3,acc.componentType,!!acc.normalized,v.byteStride||0,acc.byteOffset||0);
+          gl.vertexAttribPointer(slot,3,acc.componentType,!!acc.normalized,view.byteStride||0,acc.byteOffset||0);
         }
       }
       for (const mesh of doc.meshes) geometries.push(mesh.primitives.map(prim => {
@@ -152,12 +164,11 @@
           type:index.componentType, offset:index.byteOffset||0, bounds:doc.accessors[prim.attributes.POSITION]};
       }));
       function readAccessor(id) {
-        const acc = doc.accessors[id], v = doc.bufferViews[acc.bufferView], Kind = KINDS[acc.componentType];
-        const width = acc.type==="VEC3" ? 3 : 1, stride = v.byteStride || width*Kind.BYTES_PER_ELEMENT;
-        const start = bin.byteOffset+(v.byteOffset||0)+(acc.byteOffset||0), data = new DataView(bin.buffer,start);
-        const out = new (acc.componentType===5126 ? Float32Array : acc.type==="VEC3" ? Float32Array : Uint32Array)(acc.count*width);
-        const get = {5120:"getInt8",5121:"getUint8",5122:"getInt16",5123:"getUint16",5125:"getUint32",5126:"getFloat32"}[acc.componentType];
-        for (let i=0;i<acc.count;i++) for (let k=0;k<width;k++) out[i*width+k] = data[get](i*stride+k*Kind.BYTES_PER_ELEMENT,true);
+        const acc = doc.accessors[id], view = doc.bufferViews[acc.bufferView], bytes = WIDTH[acc.componentType];
+        const width = acc.type==="VEC3" ? 3 : 1, stride = view.byteStride || width*bytes;
+        const data = new DataView(bin.buffer, bin.byteOffset+(view.byteOffset||0)+(acc.byteOffset||0));
+        const out = new (acc.type==="VEC3" ? Float32Array : Uint32Array)(acc.count*width), get = GETTER[acc.componentType];
+        for (let i=0;i<acc.count;i++) for (let k=0;k<width;k++) out[i*width+k] = data[get](i*stride+k*bytes,true);
         return out;
       }
       function splitJaws(node,matrix) {
@@ -166,7 +177,7 @@
           const pos = readAccessor(prim.attributes.POSITION), idx = readAccessor(prim.indices), lists = {left:[],right:[]};
           for (let t=0;t<idx.length;t+=3) {
             let x=0;
-            for (let k=0;k<3;k++) { const v=idx[t+k]*3; x += matrix[0]*pos[v]+matrix[4]*pos[v+1]+matrix[8]*pos[v+2]+matrix[12]; }
+            for (let k=0;k<3;k++) { const p=idx[t+k]*3; x += matrix[0]*pos[p]+matrix[4]*pos[p+1]+matrix[8]*pos[p+2]+matrix[12]; }
             lists[x/3<JAW_SPLIT_X?"left":"right"].push(idx[t],idx[t+1],idx[t+2]);
           }
           for (const side of ["left","right"]) {
@@ -192,10 +203,10 @@
         for (const {bounds,count} of primitives) {
           triangles += count/3; drawCalls++;
           for (const x of [bounds.min[0],bounds.max[0]]) for (const y of [bounds.min[1],bounds.max[1]]) for (const z of [bounds.min[2],bounds.max[2]])
-            apply(matrix,[x,y,z]).forEach((v,k) => { low[k]=Math.min(low[k],v); high[k]=Math.max(high[k],v); });
+            apply(matrix,[x,y,z]).forEach((p,k) => { low[k]=Math.min(low[k],p); high[k]=Math.max(high[k],p); });
         }
-        low.forEach((v,k) => { min[k]=Math.min(min[k],v); max[k]=Math.max(max[k],high[k]); });
-        const result = {id:i, name:node.name, matrix, primitives, low, high, mid:low.map((v,k)=>(v+high[k])/2), groups:[]};
+        low.forEach((p,k) => { min[k]=Math.min(min[k],p); max[k]=Math.max(max[k],high[k]); });
+        const result = {id:i, name:node.name, matrix, primitives, low, high, mid:low.map((p,k)=>(p+high[k])/2), groups:[]};
         if (/^Jaws-1@/.test(node.name)) result.jaw = splitJaws(node,matrix);
         result.tilts = TILT_PARTS.test(node.name);
         return result;
@@ -209,25 +220,26 @@
         const c = clusters.get(key);
         for (let a=0;a<3;a++) { c.low[a]=Math.min(c.low[a],node.low[a]); c.high[a]=Math.max(c.high[a],node.high[a]); }
       }
-      const center = min.map((v,k)=>(v+max[k])/2), span = Math.hypot(...max.map((v,k)=>v-min[k]));
+      const center = min.map((p,k)=>(p+max[k])/2);
       for (const node of nodes) {
-        const c = clusters.get(node.name.split("/")[0]), root = c.low.map((v,a)=>(v+c.high[a])/2);
+        const c = clusters.get(node.name.split("/")[0]), root = c.low.map((p,a)=>(p+c.high[a])/2);
         const board = node.name.startsWith("YD-ESP32-S3-");
-        node.burst = root.map((v,a) => (v-center[a])*(a===1?1.45:.98) + (board ? 0 : (node.mid[a]-v)*.56));
+        node.burst = root.map((p,a) => (p-center[a])*(a===1?1.45:.98) + (board ? 0 : (node.mid[a]-p)*.56));
       }
       // Named groups: every node a pattern matches, and the nodes its anchor sits on.
       const groups = new Map();
       for (const [name,spec] of Object.entries(groupSpecs)) {
         const members = nodes.filter(n => spec.match.test(n.name));
+        if (!members.length) continue;
         const anchors = spec.anchor ? members.filter(n => spec.anchor.test(n.name)) : members;
         members.forEach(n => n.groups.push(name));
         const low=[Infinity,Infinity,Infinity], high=[-Infinity,-Infinity,-Infinity];
         for (const n of anchors) for (let a=0;a<3;a++) { low[a]=Math.min(low[a],n.low[a]); high[a]=Math.max(high[a],n.high[a]); }
-        groups.set(name,{name, members, anchors, ids:new Set(members.map(n=>n.id)),
-          rest:low.map((v,a)=>(v+high[a])/2 + (spec.offset?.[a]||0)), radius:Math.hypot(...high.map((v,a)=>v-low[a]))/2, spec});
+        groups.set(name,{name, members, anchors:anchors.map(n => nodes.indexOf(n)), ids:new Set(members.map(n=>n.id)),
+          radius:Math.hypot(...high.map((p,a)=>p-low[a]))/2, offset:spec.offset||[0,0,0]});
       }
       stats.triangles = Math.round(triangles); stats.nodes = nodes.length; stats.drawCalls = drawCalls;
-      return {buffers, vaos, nodes, center, span, groups};
+      return {buffers, vaos, nodes, center, groups};
     }
     function release(model) {
       if (!model || !gl) return;
@@ -235,7 +247,7 @@
       for (const buffer of model.buffers) gl.deleteBuffer(buffer);
     }
 
-    // Where every node is for the current explode, tilt and jaw pose. Rebuilt only when the pose changes.
+    // Where every node is for the current explode, tilt and jaw pose, in the car's frame. Rebuilt only when the pose changes.
     function tiltMatrix(base, shift, angle) {
       const c=Math.cos(angle), s=Math.sin(angle), py=TILT_PIVOT[0]+shift[1], pz=TILT_PIVOT[1]+shift[2];
       return multiply([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,py-c*py+s*pz,pz-s*py-c*pz,1], base);
@@ -244,59 +256,56 @@
       const c=Math.cos(angle), s=Math.sin(angle), px=pivot[0], pz=pivot[1];
       return multiply([c,0,-s,0, 0,1,0,0, s,0,c,0, px-c*px-s*pz,0,pz+s*px-c*pz,1], base);
     }
+    // CAD node matrices are a rotation, a translation and at most one uniform scale, so they can be undone directly.
+    function unplace(m, p) {
+      const d = [p[0]-m[12], p[1]-m[13], p[2]-m[14]], s = m[0]*m[0]+m[1]*m[1]+m[2]*m[2] || 1;
+      return [0,1,2].map(i => (m[i*4]*d[0]+m[i*4+1]*d[1]+m[i*4+2]*d[2])/s);
+    }
     function posedScene() {
-      const key = pose.explode+"|"+pose.jaws+"|"+pose.tilt;
+      const key = v.explode+"|"+v.jaws+"|"+v.tilt;
       if (posed && posed.key===key && posed.source===scene) return posed;
-      const low=[Infinity,Infinity,Infinity], high=[-Infinity,-Infinity,-Infinity];
       const items = scene.nodes.map(node => {
-        const shift = node.burst.map(v => v*pose.explode);
+        const shift = node.burst.map(b => b*v.explode);
         let matrix = node.matrix;
-        if (pose.explode) { matrix = matrix.slice(); for (let a=0;a<3;a++) matrix[12+a] += shift[a]; }
-        for (let a=0;a<3;a++) { low[a]=Math.min(low[a],node.low[a]+shift[a]); high[a]=Math.max(high[a],node.high[a]+shift[a]); }
+        if (v.explode) { matrix = matrix.slice(); for (let a=0;a<3;a++) matrix[12+a] += shift[a]; }
         let passes;
-        if (node.jaw && pose.jaws) passes = [["left",pose.jaws],["right",-pose.jaws]].map(([side,angle]) =>
+        if (node.jaw && v.jaws) passes = [["left",v.jaws],["right",-v.jaws]].map(([side,angle]) =>
           ({matrix:jawMatrix(matrix,[JAW_PIVOTS[side][0]+shift[0],JAW_PIVOTS[side][1]+shift[2]],angle), parts:node.jaw[side]}));
         else passes = [{matrix, parts:node.primitives}];
         let whole = matrix;
-        if (node.tilts && pose.tilt) {
-          for (const pass of passes) pass.matrix = tiltMatrix(pass.matrix,shift,pose.tilt);
-          whole = tiltMatrix(matrix,shift,pose.tilt);
+        if (node.tilts && v.tilt) {
+          for (const pass of passes) pass.matrix = tiltMatrix(pass.matrix,shift,v.tilt);
+          whole = tiltMatrix(matrix,shift,v.tilt);
         }
-        // The node's rest centre carried to where the pose puts it, for anchors.
-        const back = apply(whole, invertRigid(node.matrix, node.mid));
-        return {node, passes, mid:back};
+        return {node, passes, mid:apply(whole, unplace(node.matrix, node.mid))};   // the node's centre, carried by the pose
       });
-      posed = {key, source:scene, items, center:low.map((v,a)=>(v+high[a])/2)};
+      posed = {key, source:scene, items};
       return posed;
     }
-    // CAD node matrices here are rotation plus translation (a uniform dequantising scale at most), so undo them directly.
-    function invertRigid(m, p) {
-      const d = [p[0]-m[12], p[1]-m[13], p[2]-m[14]];
-      const s = m[0]*m[0]+m[1]*m[1]+m[2]*m[2] || 1;
-      return [0,1,2].map(i => (m[i*4]*d[0]+m[i*4+1]*d[1]+m[i*4+2]*d[2])/s);
-    }
-    function groupPoint(group) {
-      const current = posedScene(), sum=[0,0,0];
-      for (const n of group.anchors) { const item = current.items[scene.nodes.indexOf(n)]; for (let a=0;a<3;a++) sum[a] += item.mid[a]; }
-      const offset = group.spec.offset || [0,0,0];
-      return sum.map((v,a) => v/group.anchors.length + offset[a]);
-    }
 
+    // The car on the field: CAD frame (forward is -z) to world (X = field x, Z = -field y), wheels on the floor.
+    function worldMatrix() {
+      const a = v.heading-Math.PI/2, c = Math.cos(a), s = Math.sin(a);
+      return [c,0,-s,0, 0,1,0,0, s,0,c,0, v.fx,-FLOOR,-v.fy,1];
+    }
     function axes() {
-      const sin=Math.sin(view.yaw), cos=Math.cos(view.yaw), up=Math.sin(view.pitch), flat=Math.cos(view.pitch);
+      const sin=Math.sin(v.yaw), cos=Math.cos(v.yaw), up=Math.sin(v.pitch), flat=Math.cos(v.pitch);
       return {eye:[sin*flat,up,cos*flat], right:[cos,0,-sin], up:[-sin*up,flat,-cos*up]};
     }
     function frame() {
-      const width = canvas.clientWidth||1, height = canvas.clientHeight||1, aspect = width/height;
-      const extent = scene.span*.49/view.zoom;
-      const centre = Array.isArray(view.target) ? view.target : posedScene().center;
-      return {width, height, centre, half:[extent*Math.max(1,aspect), extent/Math.min(1,aspect)], depth:scene.span*2.5, ...axes()};
+      const width = canvas.clientWidth||1, height = canvas.clientHeight||1, aspect = width/height, extent = v.size/2;
+      return {width, height, centre:[v.tx,v.ty,v.tz], half:[extent*Math.max(1,aspect), extent/Math.min(1,aspect)],
+        depth:Math.max(1,v.size*2.2), ...axes()};
     }
-    const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
     function project(point, f=frame()) {
-      const d = point.map((v,a) => v-f.centre[a]);
-      const x = dot(d,f.right)/f.half[0]+view.shiftX, y = dot(d,f.up)/f.half[1]+view.shiftY;
+      const d = point.map((p,a) => p-f.centre[a]);
+      const x = dot(d,f.right)/f.half[0]+v.shiftX, y = dot(d,f.up)/f.half[1]+v.shiftY;
       return {x:(x*.5+.5)*f.width, y:(1-(y*.5+.5))*f.height, depth:(-dot(d,f.eye)/f.depth)*.5+.5};
+    }
+    function groupPoint(group) {
+      const items = posedScene().items, sum=[0,0,0];
+      for (const index of group.anchors) for (let a=0;a<3;a++) sum[a] += items[index].mid[a];
+      return apply(worldMatrix(), sum.map((p,a) => p/group.anchors.length+group.offset[a]));
     }
 
     function sizeCanvas() {
@@ -322,16 +331,19 @@
       return pickTarget;
     }
     function render(picking) {
-      const f = frame(), current = posedScene();
+      const f = frame(), current = posedScene(), world = worldMatrix();
       gl.useProgram(program);
+      gl.uniformMatrix4fv(uniforms.world,false,world);
       gl.uniform3fv(uniforms.center,f.centre); gl.uniform3fv(uniforms.eyeAxis,f.eye);
+      // The eye direction in the car's frame, for shading that travels with the car.
+      gl.uniform3f(uniforms.eyeLocal, world[0]*f.eye[0]+world[2]*f.eye[2], f.eye[1], world[8]*f.eye[0]+world[10]*f.eye[2]);
       gl.uniform3fv(uniforms.rightAxis,f.right); gl.uniform3fv(uniforms.upAxis,f.up);
-      gl.uniform2f(uniforms.halfSize,f.half[0],f.half[1]); gl.uniform2f(uniforms.shift,view.shiftX,view.shiftY);
+      gl.uniform2f(uniforms.halfSize,f.half[0],f.half[1]); gl.uniform2f(uniforms.shift,v.shiftX,v.shiftY);
       gl.uniform1f(uniforms.depth,f.depth);
       const dark = document.documentElement.getAttribute("data-theme")==="dark";
-      gl.uniform3f(uniforms.ghostColor, ...(dark ? [.42,.46,.54] : [.80,.83,.89]));
+      gl.uniform3f(uniforms.ghostColor, ...(dark ? [.36,.40,.48] : [.83,.85,.90]));
       gl.uniform1f(uniforms.ghost,ghostAmount);
-      const focus = !picking && focusGroup && ghostAmount>0 ? scene.groups.get(focusGroup) : null;
+      const focus = !picking && focusIds && ghostAmount>0 ? focusIds : null;
       let material = null, mode = -1;
       const drawItems = (items, drawMode) => {
         if (mode!==drawMode) { gl.uniform1i(uniforms.mode,drawMode); mode = drawMode; }
@@ -353,23 +365,36 @@
       };
       if (picking) drawItems(current.items,2);
       else if (focus) {
-        // Ghosts first, then the chosen group over a cleared depth so it reads through whatever stood in front.
-        drawItems(current.items.filter(i => !focus.ids.has(i.node.id)),1);
+        // Ghosts first, then the chosen parts over a cleared depth so they read through whatever stood in front.
+        drawItems(current.items.filter(i => !focus.has(i.node.id)),1);
         if (ghostAmount>.5) gl.clear(gl.DEPTH_BUFFER_BIT);
-        drawItems(current.items.filter(i => focus.ids.has(i.node.id)),0);
+        drawItems(current.items.filter(i => focus.has(i.node.id)),0);
       } else drawItems(current.items,0);
       gl.bindVertexArray(null);
+    }
+    // Move every eased value to where it should be now. Returns true while anything is still moving.
+    function advance(now) {
+      let moving = false;
+      for (const [key,track] of tracks) {
+        const u = track.ms<=0 || reduced.matches ? (now>=track.start ? 1 : 0) : clamp((now-track.start)/track.ms,0,1);
+        if (now>=track.start) v[key] = track.from+(track.to-track.from)*track.ease(u);
+        else track.from = v[key];                 // still waiting: start from wherever the value is by then
+        if (u>=1) tracks.delete(key); else moving = true;
+      }
+      if (turnRate && !tracks.has("yaw")) { v.yaw += turnRate*Math.min(.1,(now-lastFrame)/1000); moving = true; }
+      if (ghostAmount!==ghostGoal) {
+        ghostAmount = reduced.matches ? ghostGoal : clamp(ghostAmount+Math.sign(ghostGoal-ghostAmount)*.08,0,1);
+        if (Math.abs(ghostAmount-ghostGoal)<.01) ghostAmount = ghostGoal;
+        if (ghostAmount===0) focusIds = null;
+        moving = moving || ghostAmount!==ghostGoal;
+      }
+      lastFrame = now;
+      return moving;
     }
     function draw() {
       pending = null;
       if (!scene || disposed || gl.isContextLost()) return;
-      const started = performance.now();
-      stepTween(started);
-      if (ghostAmount!==ghostGoal) {
-        ghostAmount = reduced.matches ? ghostGoal : clamp(ghostAmount+Math.sign(ghostGoal-ghostAmount)*.09,0,1);
-        if (Math.abs(ghostAmount-ghostGoal)<.01) ghostAmount = ghostGoal;
-        schedule();
-      }
+      const started = performance.now(), moving = advance(started);
       sizeCanvas();
       gl.bindFramebuffer(gl.FRAMEBUFFER,null);
       gl.viewport(0,0,canvas.width,canvas.height);
@@ -377,52 +402,35 @@
       render(false);
       if (pickTarget) pickTarget.fresh = false;
       if (options.measure) gl.finish();
-      stats.lastDrawMs = performance.now()-started; stats.drawMs += stats.lastDrawMs; stats.frames++;
-      for (const listener of listeners) listener(stage);
+      stats.lastDrawMs = performance.now()-started; stats.frames++;
+      for (const listener of listeners) listener(stage, moving);
+      if (moving) schedule();
     }
     function schedule() { if (!pending && !disposed) pending = requestAnimationFrame(draw); }
 
     // One half-size pass gives part ids and depths: used for clicks and to tell which anchors are covered.
-    function pickPass() {
-      const target = bindPick();
+    function sample(x, y) {
+      const target = bindPick(), pixel = new Uint8Array(4);
       if (!target.fresh) {
         gl.viewport(0,0,target.width,target.height);
         gl.disable(gl.DITHER); gl.clearColor(0,0,1,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
         render(true); gl.enable(gl.DITHER); target.fresh = true;
       }
-      return target;
-    }
-    function sample(x, y) {
-      const target = pickPass(), pixel = new Uint8Array(4);
       const px = Math.floor(x/canvas.clientWidth*target.width), py = target.height-1-Math.floor(y/canvas.clientHeight*target.height);
-      if (px<0||py<0||px>=target.width||py>=target.height) { gl.bindFramebuffer(gl.FRAMEBUFFER,null); return null; }
-      gl.readPixels(px,py,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
-      gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-      const id = pixel[0]+256*pixel[1];
-      return {node:id ? scene.nodes.find(n => n.id===id-1) : null, depth:(pixel[2]*256+pixel[3])/65535};
-    }
-
-    function stepTween(now) {
-      if (!tween) return;
-      const u = reduced.matches ? 1 : clamp((now-tween.start)/tween.ms,0,1), k = ease(u);
-      for (const [key,[from,to]] of Object.entries(tween.values)) {
-        if (key==="target") view.target = from.map((v,a) => v+(to[a]-v)*k);
-        else (key in pose ? pose : view)[key] = from+(to-from)*k;
+      let hit = null;
+      if (px>=0 && py>=0 && px<target.width && py<target.height) {
+        gl.readPixels(px,py,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+        const id = pixel[0]+256*pixel[1];
+        hit = {node:id ? scene.nodes.find(n => n.id===id-1) : null, depth:(pixel[2]*256+pixel[3])/65535};
       }
-      if (u>=1) { const done = tween.done; if (tween.release) view.target = null; tween = null; done(); }
-      else schedule();
+      gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+      return hit;
     }
-    function resolveTarget(target) {
-      if (target==null) return null;
-      if (typeof target==="string") { const g = scene.groups.get(target); if (!g) throw Error("Unknown part group "+target); return groupPoint(g); }
-      return target;
-    }
-    function currentCentre() { return frame().centre.slice(); }
 
     const stage = {
-      canvas, view, pose, stats,
+      canvas, values:v, stats,
       get ready() { return !!scene; },
-      get groups() { return scene ? [...scene.groups.keys()] : []; },
+      get moving() { return tracks.size>0; },
       async load(url, onProgress) {
         if (!gl) initialize();
         const started = performance.now(), response = await fetch(url);
@@ -436,120 +444,131 @@
           bytes = all.buffer;
         } else bytes = await response.arrayBuffer();
         stats.fetchMs = performance.now()-started; stats.bytes = bytes.byteLength;
-        const parsing = performance.now(), next = upload(readGlb(bytes));
+        const building = performance.now(), next = upload(readGlb(bytes));
         release(scene); scene = next; posed = null;
         sizeCanvas(); draw(); gl.finish();
-        stats.parseMs = performance.now()-parsing;
+        stats.buildMs = performance.now()-building;
         return stage;
       },
-      /* Set any of yaw, pitch, zoom, shiftX, shiftY, target, explode, jaws, tilt at once. */
+      /* Put values where they should be, at once. */
       set(values) {
-        tween = null;
-        for (const [key,value] of Object.entries(values)) {
-          if (key==="target") view.target = scene ? resolveTarget(value) : null;
-          else if (key in pose) pose[key] = value; else if (key in view) view[key] = value;
-        }
+        for (const [key,value] of Object.entries(values)) if (key in v) { v[key] = value; tracks.delete(key); }
         schedule(); return stage;
       },
-      /* Ease to the given values. The yaw takes the short way round unless spin is true. */
-      to(values, ms=600, {spin=false}={}) {
-        return new Promise(done => {
-          const entries = {};
-          for (const [key,value] of Object.entries(values)) {
-            if (key==="target") {
-              const to = resolveTarget(value) || posedScene().center.slice();
-              entries.target = [currentCentre(), to];
-            } else if (key==="yaw" && !spin) {
-              let delta = (value-view.yaw)%(2*Math.PI);
-              if (delta>Math.PI) delta -= 2*Math.PI; else if (delta<-Math.PI) delta += 2*Math.PI;
-              entries.yaw = [view.yaw, view.yaw+delta];
-            } else entries[key] = [(key in pose ? pose : view)[key], value];
+      /* Ease values to a target from wherever they are now. A later call for the same value replaces this one.
+         The yaw goes the short way round unless spin is true. */
+      to(values, ms=700, {delay=0, ease="standard", spin=false}={}) {
+        const now = performance.now();
+        for (let [key,value] of Object.entries(values)) {
+          if (!(key in v)) continue;
+          if ((key==="yaw" && !spin) || key==="heading") {
+            let delta = (value-v[key])%(2*Math.PI);
+            if (delta>Math.PI) delta -= 2*Math.PI; else if (delta<-Math.PI) delta += 2*Math.PI;
+            value = v[key]+delta;
           }
-          if (tween) tween.done();
-          tween = {start:performance.now(), ms, values:entries, done, release:"target" in values && values.target==null};
-          schedule();
-        });
+          tracks.set(key,{from:v[key], to:value, start:now+delay, ms, ease:EASE[ease]||EASE.standard});
+        }
+        schedule();
+        return new Promise(done => setTimeout(done, reduced.matches ? 0 : ms+delay));
       },
-      /* Ghost everything but one named group; null restores the whole car. */
-      highlight(name) {
-        if (name) { focusGroup = name; ghostGoal = 1; } else ghostGoal = 0;
+      /* Turn steadily about the vertical axis, in radians per second; 0 stops. */
+      turn(rate) { turnRate = rate; lastFrame = performance.now(); schedule(); return stage; },
+      /* Draw only these named groups solid and the rest pale; null restores the whole car. */
+      highlight(names) {
+        const list = names==null ? [] : [].concat(names);
+        if (list.length && scene) {
+          focusIds = new Set();
+          for (const name of list) for (const id of scene.groups.get(name)?.ids||[]) focusIds.add(id);
+          ghostGoal = 1;
+        } else ghostGoal = 0;
         schedule(); return stage;
       },
-      /* Frame one group: centre it, zoom so it fills about a third of the short side, and ghost the rest. */
-      focus(name, {ms=650, fill=.36, ...rest}={}) {
-        const group = scene.groups.get(name);
-        const zoom = clamp(scene.span*.49/(group.radius/fill), .9, 6);
-        stage.highlight(name);
-        return stage.to({target:name, zoom, ...rest}, ms);
-      },
-      home(ms=650, values={}) { stage.highlight(null); return stage.to({...HOME, target:null, ...values}, ms); },
-      /* Screen position of a group's anchor, in CSS pixels of the canvas, and whether other parts cover it. */
+      /* A point of the car, given in the CAD frame, as a world point for tx, ty, tz. */
+      carPoint(local=[0,.02,-.04]) { return apply(worldMatrix(), local); },
+      /* World position of a group's anchor, and how big the group is. */
+      group(name) { const g = scene?.groups.get(name); return g ? {point:groupPoint(g), radius:g.radius} : null; },
+      /* Screen position of a group's anchor in CSS pixels of the canvas. With occlusion, also whether other parts cover it. */
       anchor(name, {occlusion=false}={}) {
-        const group = scene.groups.get(name), point = groupPoint(group), p = project(point);
-        let covered = lastAnchors.get(name)?.covered || false;
+        const group = scene.groups.get(name), p = project(groupPoint(group));
         if (occlusion) {
-          const hit = sample(p.x,p.y);
-          covered = !!hit && !!hit.node && !group.ids.has(hit.node.id) && hit.depth < p.depth-.004;
+          const hit = sample(p.x,p.y), margin = .006/(2*frame().depth);
+          covered.set(name, !!hit && !!hit.node && !group.ids.has(hit.node.id) && hit.depth < p.depth-margin);
         }
-        const result = {x:p.x, y:p.y, covered, off:p.x<0||p.y<0||p.x>canvas.clientWidth||p.y>canvas.clientHeight};
-        lastAnchors.set(name,result);
-        return result;
+        return {x:p.x, y:p.y, covered:covered.get(name)||false};
+      },
+      /* Screen position of any world point. */
+      project(point) { const p = project(point); return {x:p.x, y:p.y}; },
+      /* CSS matrix(a,b,c,d,e,f) that maps field metres (x, y) on the floor to CSS pixels of the canvas. */
+      ground() {
+        const f = frame(), o = project([0,0,0],f), x = project([1,0,0],f), y = project([0,0,-1],f);
+        return [x.x-o.x, x.y-o.y, y.x-o.x, y.y-o.y, o.x, o.y];
       },
       /* The named group under a point of the canvas (CSS pixels), or null. */
       pick(x, y) {
-        const hit = sample(x,y);
-        return hit?.node ? {node:hit.node.name, group:hit.node.groups[0]||null} : null;
+        const hit = scene ? sample(x,y) : null;
+        return hit?.node ? {node:hit.node.name, group:hit.node.groups[0]||null, groups:hit.node.groups} : null;
       },
       onFrame(listener) { listeners.add(listener); return () => listeners.delete(listener); },
       redraw: schedule,
-      /* A still of the current view as a data URL, for posters. */
-      snapshot(type="image/webp", quality=.9) { draw(); return canvas.toDataURL(type,quality); },
+      /* A still of the current view as a data URL. */
+      snapshot(type="image/webp", quality=.92) { tracks.clear(); draw(); return canvas.toDataURL(type,quality); },
       dispose() { disposed = true; release(scene); discardPick(); scene = null; },
     };
 
     // Direct manipulation: drag to turn, pinch or Ctrl-wheel to zoom, arrow keys. A vertical swipe still scrolls the page.
-    if (options.interactive!==false) {
-      const pointers = new Map();
+    let draggable = options.interactive!==false;
+    stage.interactive = on => { draggable = on; canvas.style.cursor = on ? "grab" : ""; return stage; };
+    {
+      const pointers = new Map(), limits = options.sizeLimits || [.25,1.4];
+      const announce = () => canvas.dispatchEvent(new CustomEvent("stage-orbit"));
       canvas.style.touchAction = "pan-y";
       canvas.addEventListener("pointerdown", e => {
         if (!scene) return;
-        canvas.setPointerCapture(e.pointerId);
+        if (e.pointerType==="mouse") canvas.setPointerCapture(e.pointerId);
         pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false});
       });
       canvas.addEventListener("pointermove", e => {
         const last = pointers.get(e.pointerId); if (!last) return;
         const dx = e.clientX-last.x, dy = e.clientY-last.y;
         if (Math.hypot(e.clientX-last.startX,e.clientY-last.startY)>5) last.moved = true;
+        if (!draggable) { last.x = e.clientX; last.y = e.clientY; return; }
         if (pointers.size===2) {
           const [a,b] = [...pointers.values()], before = Math.hypot(a.x-b.x,a.y-b.y);
           last.x = e.clientX; last.y = e.clientY;
           const after = Math.hypot(a.x-b.x,a.y-b.y);
-          if (before>0 && after>0) view.zoom = clamp(view.zoom*after/before,.6,6);
+          if (before>0 && after>0) { tracks.delete("size"); v.size = clamp(v.size*before/after,...limits); }
         } else {
           last.x = e.clientX; last.y = e.clientY;
-          if (last.moved) { tween = null; view.yaw -= dx*.009; view.pitch = clamp(view.pitch+dy*.008,-1.2,1.48); }
+          if (last.moved) {
+            tracks.delete("yaw"); tracks.delete("pitch"); turnRate = 0;
+            v.yaw -= dx*.009;
+            if (e.pointerType==="mouse") v.pitch = clamp(v.pitch+dy*.008,-.2,1.48);
+          }
         }
-        if (last.moved) { schedule(); canvas.dispatchEvent(new CustomEvent("stage-orbit")); }
+        if (last.moved) { schedule(); announce(); }
       });
       const lift = e => {
         const pointer = pointers.get(e.pointerId); pointers.delete(e.pointerId);
         if (pointer && !pointer.moved && e.type==="pointerup" && scene) {
-          const rect = canvas.getBoundingClientRect(), hit = stage.pick(e.clientX-rect.left,e.clientY-rect.top);
-          canvas.dispatchEvent(new CustomEvent("stage-pick",{detail:hit}));
+          const rect = canvas.getBoundingClientRect();
+          canvas.dispatchEvent(new CustomEvent("stage-pick",{detail:stage.pick(e.clientX-rect.left,e.clientY-rect.top)}));
         }
       };
       canvas.addEventListener("pointerup",lift); canvas.addEventListener("pointercancel",lift);
       canvas.addEventListener("wheel", e => {
-        if (!e.ctrlKey && !e.metaKey) return;
+        if (!draggable || (!e.ctrlKey && !e.metaKey)) return;
         e.preventDefault();
-        view.zoom = clamp(view.zoom*Math.exp(-(e.deltaMode===1?e.deltaY*16:e.deltaY)*.014),.6,6); schedule();
+        tracks.delete("size"); v.size = clamp(v.size*Math.exp((e.deltaMode===1?e.deltaY*16:e.deltaY)*.014),...limits); schedule();
       },{passive:false});
       canvas.addEventListener("keydown", e => {
-        const actions = {ArrowLeft:()=>{view.yaw-=.15;}, ArrowRight:()=>{view.yaw+=.15;}, ArrowUp:()=>{view.pitch=clamp(view.pitch+.12,-1.2,1.48);},
-          ArrowDown:()=>{view.pitch=clamp(view.pitch-.12,-1.2,1.48);}, "+":()=>{view.zoom=clamp(view.zoom*1.15,.6,6);},
-          "=":()=>{view.zoom=clamp(view.zoom*1.15,.6,6);}, "-":()=>{view.zoom=clamp(view.zoom/1.15,.6,6);}};
+        if (!draggable) return;
+        const actions = {ArrowLeft:()=>{v.yaw-=.15;}, ArrowRight:()=>{v.yaw+=.15;}, ArrowUp:()=>{v.pitch=clamp(v.pitch+.12,-.2,1.48);},
+          ArrowDown:()=>{v.pitch=clamp(v.pitch-.12,-.2,1.48);}, "+":()=>{v.size=clamp(v.size/1.15,...limits);},
+          "=":()=>{v.size=clamp(v.size/1.15,...limits);}, "-":()=>{v.size=clamp(v.size*1.15,...limits);}};
+        if (e.key==="Home") { e.preventDefault(); canvas.dispatchEvent(new CustomEvent("stage-home")); return; }
         if (!Object.hasOwn(actions,e.key)) return;
-        e.preventDefault(); tween = null; actions[e.key](); schedule(); canvas.dispatchEvent(new CustomEvent("stage-orbit"));
+        e.preventDefault(); for (const key of ["yaw","pitch","size"]) tracks.delete(key);
+        turnRate = 0; actions[e.key](); schedule(); announce();
       });
     }
     canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); scene = null; pickTarget = null; gl = null; canvas.dispatchEvent(new CustomEvent("stage-lost")); });
@@ -558,5 +577,5 @@
     return stage;
   }
 
-  globalThis.R6Stage = {create, HOME};
+  globalThis.R6Stage = {create, EASE, FLOOR};
 })();

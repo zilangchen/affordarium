@@ -9,12 +9,12 @@
 <title>Affordarium · 宾夕法尼亚大学自主取块投篮机器人 R6</title>
 <link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="overview.css?v=aaac89c32a31" rel="stylesheet"/><link href="site.css?v=72338bcc733d" rel="stylesheet"/>
-<script defer="" src="orbit.js?v=cccf305d66f2"></script><script defer="" src="overview.js?v=939e1b8c7ba7"></script><script defer="" src="model-sliders.js?v=3ca59acdaf34"></script>
-<link href="theme/dark.css?v=93371bfb6d9a" rel="stylesheet"/>
-<link href="finals.css?v=8cb9fb9c5c3b" rel="stylesheet"/>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css" rel="stylesheet"/><link href="home.css" rel="stylesheet"/><link href="site.css" rel="stylesheet"/><link href="scenes.css" rel="stylesheet"/>
+<link as="image" fetchpriority="high" href="vehicle-v5/stills/hero.webp" rel="preload"/>
+<script defer="" src="stage.js"></script><script defer="" src="scenes.js"></script>
+<link href="theme/dark.css" rel="stylesheet"/>
 </head>
-<body class="home">
+<body class="home overview" data-scene="1">
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><img alt="" class="r6-mark" height="25" src="brand/r6-mark.svg" width="31"/>Affordarium</a>
@@ -29,143 +29,119 @@
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=b82343b14619"></script>
-<div class="page-layout wrap">
-<aside class="reading-nav">
-<div class="reading-label">本页目录</div>
-<nav aria-label="阅读进度" id="chapter-rail">
-<a aria-current="location" href="#overview">概览</a><a href="#robot">机器人</a><a href="#summary">项目短片</a><a href="#drive">自己开小车</a><a href="#abilities">它能做什么</a><a href="#tasks">七项任务一览</a><a href="#latest">最新进展</a><a href="#qa">常见问题</a><a href="#team">项目成员</a>
+<nav aria-label="Scenes" class="ov-rail" id="scene-rail">
+<a aria-current="true" href="#overview"><span class="ov-rail-n">01</span><span class="ov-rail-t">R6</span></a>
+<a href="#delivery"><span class="ov-rail-n">02</span><span class="ov-rail-t">投放</span></a>
+<a href="#tasks"><span class="ov-rail-n">03</span><span class="ov-rail-t">Tasks</span></a>
+<a href="#inside"><span class="ov-rail-n">04</span><span class="ov-rail-t">Inside</span></a>
+<a href="#sections"><span class="ov-rail-n">05</span><span class="ov-rail-t">Sections</span></a>
 </nav>
-<p class="rail-docs"><a href="robot.zh.html">认识机器人 →</a><a href="simulation.zh.html">仿真结果 →</a><a href="docs.zh.html">搭建指南 →</a></p>
-</aside>
-<div class="mobile-progress"><details id="mobile-toc"><summary id="mobile-chapter">概览</summary><nav aria-label="手机端本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
-<main class="chapters" id="main">
-<section aria-labelledby="name" class="intro" id="overview">
-<div class="intro-meta">
-<a class="penn-affiliation" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a>
-<a class="grasp-affiliation" href="https://www.grasp.upenn.edu/"><img alt="GRASP 实验室：通用机器人、自动化、感知与认知实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a>
-</div>
-<div class="final-hero">
-<div class="project-identity">
-<p class="course-name">MEAM 5100 · R6</p>
+<main id="main">
+<div class="ov wrap" id="ov">
+<section aria-labelledby="name" class="ov-panel" data-scene="1" id="overview">
+<div class="ov-text">
+<p class="ov-kicker">MEAM 5100 · Penn Engineering · Fall 2026</p>
 <h1 id="name">Affordarium</h1>
-<p class="hero-lead">我们做的 R6 能自己找到泡沫方块，夹住它，带上坡道，再推进篮筐。</p>
-<p class="byline">Zilang Chen <span></span> Xi Chen <span></span> Hengrun Zhao</p>
-<div class="intro-actions">
-<a class="dark-button" href="real-car.zh.html#high-run">看实车上坡 · 24 秒</a>
-<a class="quiet-link" href="#summary" id="watch-film">项目短片 · 1 分钟</a>
-<a class="quiet-link" href="simulation.zh.html#live">自己开小车</a>
+<p class="ov-lead">R6 is a small robot car. It finds foam cubes, lifts them and drives up a ramp to score, on its own.</p>
+<p class="ov-byline">Zilang Chen · Xi Chen · Hengrun Zhao</p>
+<div class="ov-actions">
+<a class="ov-primary" href="#delivery" id="tour">Start <span aria-hidden="true">↓</span></a>
+<a class="ov-quiet" href="media/r6-story.mp4" id="watch-film">项目短片 · 1 分钟</a>
 </div>
-</div>
-<a class="final-portrait" href="media/finals/r6.jpg"><img alt="比赛日的 R6，前方夹爪张开，车身装有四个麦克纳姆轮和白色 TopHat 顶盖。" fetchpriority="high" height="1280" src="media/finals/r6.jpg" width="960"/></a>
-</div>
-<div class="results-strip">
+<div class="ov-results">
 <a href="real-car.zh.html#checkoff"><strong>56/65</strong><span>性能验收</span></a>
 <a href="real-car.zh.html#three-cubes"><strong>90 秒内投进 3 块</strong><span>自主取送验收</span></a>
 <a href="real-car.zh.html#competition"><strong>两次高篮各得 5 分</strong><span>最终比赛</span></a>
 </div>
+</div>
 </section>
-<section aria-labelledby="cad-title" class="chapter" id="robot">
-<div class="kicker">机器人</div><div class="section-heading"><h2 id="cad-title">R6 三维模型</h2></div>
-<div class="model-pair">
-<div class="model-3d">
-<div class="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=0fa8079319bc" id="orbit-shell">
-<img alt="v5 机器人：装好的夹指、相机、黑色亚克力层板和双色麦克纳姆轮。" class="orbit-poster" height="1080" loading="lazy" src="vehicle-v5/assembly.jpg?v=05150198bebd" width="1920"/>
-<canvas aria-label="三维模型。拖动旋转，Shift 拖动或双指平移，捏合或加减号缩放。方向键旋转，Shift 加方向键平移，Home 复位。" hidden="" id="orbit" tabindex="0"></canvas>
-<button class="orbit-start" hidden="" id="orbit-retry" type="button">重新加载三维</button>
-<div class="orbit-tools" hidden=""><button aria-label="向左转" id="orbit-left">↶</button><button aria-label="向右转" id="orbit-right">↷</button><button aria-pressed="false" id="pan-mode">平移</button><button aria-label="放大" id="zoom-in">+</button><button aria-label="缩小" id="zoom-out">−</button><button id="orbit-reset">复位</button></div>
-<p class="orbit-status" id="orbit-status" role="status"></p>
+<section aria-labelledby="delivery-title" class="ov-panel" data-scene="2" id="delivery">
+<div class="ov-text">
+<p class="ov-kicker">02 · What it can do</p>
+<h2 id="delivery-title">One delivery, 24 seconds.</h2>
+<p class="ov-body">The jaws can carry a cube up the ramp, but they cannot fit under the rail with it. So R6 sets the cube down, backs up and pushes it through.</p>
+<div aria-label="Jump to a moment of the delivery" class="ov-chapters" role="group">
+<button data-time="3" type="button"><span class="ov-mono">0:03</span>Carry the cube uphill</button>
+<button data-time="10" type="button"><span class="ov-mono">0:10</span>Lower it onto the deck</button>
+<button data-time="15" type="button"><span class="ov-mono">0:15</span>Back up, then push it through</button>
 </div>
-<div aria-label="操作模型" class="model-sliders" role="group">
-<div class="model-slider"><label for="model-explode">爆炸视图</label><input aria-valuetext="0%" id="model-explode" max="100" min="0" step="1" type="range" value="0"/><output for="model-explode" id="model-explode-value">0%</output><button class="jaw-play" id="model-explode-play" type="button">拆开再装回</button></div>
-<div class="model-slider"><label for="model-jaws">打开夹爪</label><input aria-valuetext="0%" id="model-jaws" max="100" min="0" step="1" type="range" value="0"/><output for="model-jaws" id="model-jaws-value">0%</output><button class="jaw-play" id="model-jaws-play" type="button">开合演示</button></div>
-<div class="model-slider"><label for="model-tilt">俯仰夹爪</label><input aria-valuetext="0°" id="model-tilt" max="90" min="-30" step="1" type="range" value="0"/><output for="model-tilt" id="model-tilt-value">0°</output><button class="jaw-play" id="model-tilt-play" type="button">放低再抬起</button></div>
+<a class="ov-more" href="real-car.zh.html#high-run">More from the real car <span aria-hidden="true">→</span></a>
 </div>
-<div class="model-note"><p id="model-description">V5 装配 · 已装夹爪和相机</p></div>
-</div>
-<aside aria-label="实车照片" class="finish-photos" id="finish-photos">
-<figure><a href="media/photos/real-car/car-top-6dec.jpg"><img alt="12 月 6 日沿墙时从上方拍的实车：黑色层板、亮着灯环的白色 Top Hat 盖板、收起的夹爪。" height="510" loading="lazy" src="media/photos/real-car/car-top-6dec.jpg" width="680"/></a><figcaption>俯视 · Top Hat 灯环和层板</figcaption></figure>
-<figure><a href="media/photos/real-car/car-ramp-6dec.jpg"><img alt="12 月 6 日高篮测试时实车在坡道上，夹爪抬起夹着方块。" height="450" loading="lazy" src="media/photos/real-car/car-ramp-6dec.jpg" width="600"/></a><figcaption>坡道上 · 夹爪抬起夹着方块</figcaption></figure>
-<p class="finish-note">12 月 6 日的实车，截自测试视频。</p>
-</aside>
-</div>
-<p class="finish-source">v5 装配体包含 267 个可见 CAD 实例，包括六个测距传感器和轮子下方的灰色地面参考。每层底盘都用 1/8 英寸（3.175 毫米）黑色亚克力切割。外观颜色参照实拍照片。<a href="vehicle-v5/record.json">V5 CAD 和外观记录 ↗</a></p>
-<dl class="fact-row">
-<div><dt>尺寸</dt><dd>25 × 21 厘米，高 27 厘米</dd></div>
-<div><dt>驱动</dt><dd>4 个麦轮</dd></div>
-<div><dt>主控</dt><dd>2 块 ESP32-S3</dd></div>
-<div><dt>感知</dt><dd>夹爪相机、6 个测距传感器、2 个 Vive 接收器</dd></div>
-</dl>
-<div class="film-links"><a download="" href="vehicle-v5/assembly.zip" id="model-original">SolidWorks 原生装配 ↓</a><a download="" href="vehicle-v5/assembly.glb" id="model-download">网页三维模型 ↓</a><a href="vehicle-v5/record.json" id="model-record">模型记录 ↗</a><a href="fabrication.zh.html#gripper">夹爪 STEP 文件 ↗</a><a href="robot.zh.html">机器人详细介绍 →</a></div>
 </section>
-<section aria-labelledby="film-title" class="film-chapter" id="summary">
-<div class="chapter-line"><h2 id="film-title">项目短片</h2><span>1 分钟</span></div>
-<figure class="project-movie"><div class="movie-frame"><video aria-label="带问答的项目短片" controls="" height="720" id="summary-video" playsinline="" poster="media/r6-story.jpg?v=310fc4b8b327" preload="metadata" tabindex="0" width="1280"><source src="media/r6-story.mp4?v=7dc1f5e3b884" type="video/mp4"/><track kind="captions" label="English" src="media/r6-story.vtt?v=7884a7748e90" srclang="en"/><track kind="captions" label="中文" src="media/r6-story.zh.vtt?v=325c8afd8b73" srclang="zh"/><track kind="chapters" label="Chapters" src="media/r6-story.chapters.vtt?v=5a3ee8160a11" srclang="en"/><a href="media/r6-story.mp4?v=7dc1f5e3b884">下载 MP4</a></video><button aria-label="播放项目短片" class="film-play" hidden="" type="button"><span aria-hidden="true"></span></button></div><figcaption><span>1 分钟 · 英文旁白 · 12 月 6 日与 13 日实拍及仿真</span><span><a download="" href="media/r6-story.mp4?v=7dc1f5e3b884">下载短片</a> · <a href="evidence/story.json">素材来源</a></span></figcaption><p class="film-status" id="summary-status" role="status"></p></figure>
-<div aria-label="跳到短片章节" class="film-chapters"><a data-film-time="0" href="media/r6-story.mp4?v=7dc1f5e3b884#t=0"><span class="timecode">0:00</span>认识 R6</a>
-<a data-film-time="8" href="media/r6-story.mp4?v=7dc1f5e3b884#t=8"><span class="timecode">0:08</span>靠测距绕开障碍</a>
-<a data-film-time="15" href="media/r6-story.mp4?v=7dc1f5e3b884#t=15"><span class="timecode">0:15</span>用自己的模型找方块</a>
-<a data-film-time="25" href="media/r6-story.mp4?v=7dc1f5e3b884#t=25"><span class="timecode">0:25</span>自己焊的接收板</a>
-<a data-film-time="32" href="media/r6-story.mp4?v=7dc1f5e3b884#t=32"><span class="timecode">0:32</span>仿真里跑几百局</a>
-<a data-film-time="44" href="media/r6-story.mp4?v=7dc1f5e3b884#t=44"><span class="timecode">0:44</span>实车投进高篮</a>
-<a data-film-time="54" href="media/r6-story.mp4?v=7dc1f5e3b884#t=54"><span class="timecode">0:54</span>赛果与团队</a></div>
-<p class="film-scope">片中的批量测试使用了<a href="simulation.zh.html#release">12 月上旬的控制器</a>。</p>
+<section aria-labelledby="tasks-title" class="ov-panel" data-scene="3" id="tasks">
+<div class="ov-text">
+<p class="ov-kicker">03 · Results</p>
+<h2 id="tasks-title">Seven tasks. Six with full points.</h2>
+<p class="ov-body ov-desk">On 10 December we had one 15-minute slot to show the real car. Pick a task to see where it happens and how it went.</p>
+<p class="ov-line"><a href="real-car.zh.html#checkoff"><strong>56/65</strong> in the full checkoff. We needed 50 for full performance credit. <span aria-hidden="true">→</span></a></p>
+<p class="ov-line"><a href="real-car.zh.html#competition">Final competition, 13 December: loss, win, loss, with a five-point high basket in each of the last two matches. <span aria-hidden="true">→</span></a></p>
+</div>
 </section>
-<section aria-labelledby="drive-title" class="chapter drive-chapter" id="drive"><a class="drive-card" href="simulation.zh.html#live"><img alt="实时仿真画面：小车夹着方块停在场地上，旁边是夹爪相机、测距读数和场地小地图" height="820" loading="lazy" src="media/sim-live/poster.jpg?v=fc7a87e6daa3" width="1400"/><span class="drive-card-text"><span class="kicker">试一试</span><strong id="drive-title">自己开小车</strong><span>就是我们做测试用的那套仿真，直接在浏览器里运行。开着 R6 在场地上跑，把夹爪放到方块上方再抬起来。</span><span class="drive-card-go">打开仿真 <span aria-hidden="true">→</span></span></span></a></section>
-<section aria-labelledby="abilities-title" class="chapter" id="abilities">
-<div class="kicker">功能</div><div class="section-heading"><h2 id="abilities-title">它能做什么</h2></div>
-<ul class="ability-grid">
-<li><a href="electronics.zh.html#drive"><img alt="四个电机和麦克纳姆轮摆在工作台上。" height="1440" loading="lazy" src="media/photos/drive-bench.jpg" width="1920"/><h3>避开障碍</h3><p>四个麦克纳姆轮让 R6 可以横移，六个测距传感器测量车与墙和障碍物的间距。</p></a></li>
-<li><a href="field.zh.html"><img alt="场地上的小车，左边立着 Vive 基站。" height="900" loading="lazy" src="media/photos/gallery/car-on-field.jpg" width="1200"/><h3>知道自己在哪</h3><p>我们自己焊的两个 Vive 接收器、六个测距传感器加上轮子计数，合起来告诉它自己在场上哪里。</p></a></li>
-<li><a href="vision.zh.html#competition-vision"><img alt="小车和它爪子前面地上的一个白色泡沫方块。" height="900" loading="lazy" src="media/photos/gallery/car-and-cube.jpg" width="1200"/><h3>看见方块</h3><p>我们用夹爪相机拍摄的图像训练了 Sophie V3。这个 502 kB 的检测模型就运行在两爪之间的相机板上。</p></a></li>
-<li><a href="real-car.zh.html"><img alt="小车在场地上，夹爪夹着一个离开地面的方块。" height="510" loading="lazy" src="media/photos/real-car/cube-lifted.jpg" width="680"/><h3>夹起和抬起</h3><p>两片夹爪合上夹住方块，第三个舵机把它抬离地面。</p></a></li>
-<li><a href="electronics.zh.html#beacon"><img alt="我们手焊的红外接收板：洞洞板上的光电三极管、放大芯片、电阻和白色跳线。" height="510" loading="lazy" src="media/photos/gallery/beacon-receiver.jpg" width="765"/><h3>读信标</h3><p>我们焊接的红外接收器能分辨 25 Hz 和 662 Hz。信标指定的篮值 5 分，另一个篮值 1 分。</p></a></li>
-<li><a href="real-car.zh.html#real-high-basket"><img alt="方块落在红色高篮里，是小车刚从上方平台推进去的。" height="720" loading="lazy" src="media/photos/real-car/high-basket-scored.jpg" width="960"/><h3>投进篮子</h3><p>把方块放进低篮，或者带上坡道放进高篮。</p></a></li>
+<section aria-labelledby="inside-title" class="ov-panel" data-scene="4" id="inside">
+<div class="ov-text">
+<p class="ov-kicker">04 · How it is designed</p>
+<h2 id="inside-title">Sense. Decide. Act.</h2>
+<div aria-label="Part of the design" class="ov-seg" role="radiogroup">
+<label><input checked="" name="group" type="radio" value="sense"/><span>Sense</span></label>
+<label><input name="group" type="radio" value="decide"/><span>Decide</span></label>
+<label><input name="group" type="radio" value="act"/><span>Act</span></label>
+</div>
+<div aria-live="polite" class="ov-groups">
+<p class="ov-body" data-group="sense">A camera between the jaws finds cubes. Six laser range sensors measure the walls. Two Vive receivers and an infrared receiver tell it where it is and which basket is live.</p>
+<p class="ov-body" data-group="decide" hidden="">Two ESP32-S3 boards. The one in the gripper runs the cube detector. The other runs a 100 Hz control loop and one plan per task.</p>
+<p class="ov-body" data-group="act" hidden="">Four mecanum wheels let R6 slide sideways without turning. Two jaws close on a cube, and a third servo lifts it.</p>
+</div>
+<div class="ov-slider"><label for="open-up">Open it up</label><input aria-valuetext="55%" id="open-up" max="100" min="0" step="5" type="range" value="55"/><output for="open-up" id="open-up-value">55%</output></div>
+<a class="ov-more" href="robot.zh.html">Meet the whole robot <span aria-hidden="true">→</span></a>
+</div>
+</section>
+<div class="ov-stage" id="stage-box">
+<svg aria-hidden="true" class="ov-floor" focusable="false" id="floor">
+<defs><radialgradient id="contact"><stop class="ov-shadow-core" offset="0"></stop><stop class="ov-shadow-mid" offset=".62"></stop><stop class="ov-shadow-edge" offset="1"></stop></radialgradient></defs>
+<g id="floor-plane"><g id="floor-plan"></g><g id="floor-car"><ellipse class="ov-contact" fill="url(#contact)" rx=".2" ry=".17"></ellipse></g></g>
+</svg>
+<img alt="" class="ov-still" fetchpriority="high" height="1200" id="still" src="vehicle-v5/stills/hero.webp" width="1200"/>
+<canvas aria-hidden="true" id="stage"></canvas>
+<div class="ov-hotspots" hidden="" id="hotspots">
+<div class="hs" data-groups="sense decide" data-part="camera"><button aria-controls="hs-camera" aria-expanded="false" aria-label="夹爪相机" class="hs-dot" type="button"></button>
+<div class="hs-note" id="hs-camera"><h3>夹爪相机</h3><p>Rides between the jaws, so it always looks where they will close. Runs Sophie V3, a 502 kB cube detector.</p><a href="vision.zh.html">Vision <span aria-hidden="true">→</span></a></div></div>
+<div class="hs" data-groups="sense" data-part="range"><button aria-controls="hs-range" aria-expanded="false" aria-label="Range sensors, six" class="hs-dot" type="button"></button>
+<div class="hs-note" id="hs-range"><h3>Range sensors × 6</h3><p>Two face forward. Two on each side measure the walls beside the wheels.</p><a href="electronics.zh.html#range">Electronics <span aria-hidden="true">→</span></a></div></div>
+<div class="hs" data-groups="sense" data-part="vive"><button aria-controls="hs-vive" aria-expanded="false" aria-label="Vive receivers, two" class="hs-dot" type="button"></button>
+<div class="hs-note" id="hs-vive"><h3>Vive receivers × 2</h3><p>Small boards we soldered by hand. They time light sweeps from the base stations to fix the car’s position.</p><a href="electronics.zh.html#localization">Electronics <span aria-hidden="true">→</span></a></div></div>
+<div class="hs" data-groups="sense" data-part="beacon"><button aria-controls="hs-beacon" aria-expanded="false" aria-label="Beacon receiver" class="hs-dot" type="button"></button>
+<div class="hs-note" id="hs-beacon"><h3>Beacon receiver</h3><p>Tells 25 Hz from 662 Hz. The live basket pays five points, the other pays one.</p><a href="electronics.zh.html#beacon">Electronics <span aria-hidden="true">→</span></a></div></div>
+<div class="hs" data-groups="decide" data-part="board"><button aria-controls="hs-board" aria-expanded="false" aria-label="Main board" class="hs-dot" type="button"></button>
+<div class="hs-note" id="hs-board"><h3>Main board</h3><p>An ESP32-S3 reads the sensors, drives the motors and decides where to go.</p><a href="electronics.zh.html#boards">Electronics <span aria-hidden="true">→</span></a></div></div>
+<div class="hs" data-groups="decide" data-part="tophat"><button aria-controls="hs-tophat" aria-expanded="false" aria-label="Top Hat" class="hs-dot" type="button"></button>
+<div class="hs-note" id="hs-tophat"><h3>Top Hat</h3><p>The course’s link to the referee. It reports stamina points, and a valid zero stops the drive.</p><a href="electronics.zh.html#tophat">Electronics <span aria-hidden="true">→</span></a></div></div>
+<div class="hs" data-groups="act" data-part="wheels"><button aria-controls="hs-wheels" aria-expanded="false" aria-label="Mecanum wheels, four" class="hs-dot" type="button"></button>
+<div class="hs-note" id="hs-wheels"><h3>Mecanum wheels × 4</h3><p>Rollers set at 45°. Spin the diagonal pairs in opposite directions and the car slides sideways.</p><a href="electronics.zh.html#drive">Electronics <span aria-hidden="true">→</span></a></div></div>
+<div class="hs" data-groups="act" data-part="jaws"><button aria-controls="hs-jaws" aria-expanded="false" aria-label="Jaws and lift" class="hs-dot" type="button"></button>
+<div class="hs-note" id="hs-jaws"><h3>Jaws and lift</h3><p>Two jaws close on the cube. One larger servo tips the whole gripper up and down.</p><a href="fabrication.zh.html#gripper">Mechanical <span aria-hidden="true">→</span></a></div></div>
+</div>
+<div class="ov-sheet" hidden="" id="sheet"></div>
+<p class="ov-hint" hidden="" id="drag-hint"><svg aria-hidden="true" viewbox="0 0 22 12"><path d="M1 6h20M5 2 1 6l4 4M17 2l4 4-4 4"></path></svg><span>Drag to turn</span></p>
+<p class="ov-caption" data-for="1">R6 · V5 assembly · 25 × 21 cm, 27 cm tall</p>
+<p class="ov-caption" data-for="4">V5 assembly · three laser-cut acrylic decks</p>
+<p class="ov-status" id="stage-status" role="status"></p>
+</div>
+</div>
+<section aria-labelledby="sections-title" class="ov-doors wrap" data-scene="5" id="sections">
+<p class="ov-kicker">05 · Go deeper</p>
+<h2 id="sections-title">Now pick a thread.</h2>
+<ul class="ov-door-list">
+<li><a href="robot.zh.html"><strong>Robot</strong><span>Mechanics, electronics, vision and navigation, one system at a time.</span><i aria-hidden="true">→</i></a></li>
+<li><a href="real-car.zh.html"><strong>Results</strong><span>The real car at checkoff and competition, and the simulator runs behind it.</span><i aria-hidden="true">→</i></a></li>
+<li><a href="development.zh.html"><strong>Journal</strong><span>What broke, what we learned and what we changed.</span><i aria-hidden="true">→</i></a></li>
+<li><a href="docs.zh.html"><strong>Resources</strong><span>Guides, CAD files and data to build and test your own.</span><i aria-hidden="true">→</i></a></li>
 </ul>
-</section>
-<section aria-labelledby="tasks-title" class="chapter" id="tasks">
-<div class="kicker">比赛任务</div><div class="section-heading"><h2 id="tasks-title">七项比赛任务</h2><p>仿真可以反复跑同一个布局。12 月 10 日的实车验收只有 15 分钟，七项自主任务中有六项拿到了满分。</p></div>
-<table class="task-table">
-<thead><tr><th scope="col">任务</th><th scope="col">分值</th><th scope="col">仿真 · 12 月 5 日</th><th scope="col">实车结果</th></tr></thead>
-<tbody>
-<tr><th scope="row"><a href="simulation.zh.html#task-points">依次到达三个 Vive 点</a></th><td class="pts">9 分</td><td class="ok" data-label="Simulation">3/3 个点 · 18.2 秒 · 8 次全成</td><td class="ok" data-label="Field"><a href="real-car.zh.html#checkoff">三点全部到达 · 9/9</a></td></tr>
-<tr><th scope="row"><a href="simulation.zh.html#task-lap">沿墙跑一圈</a></th><td class="pts">10 分</td><td class="ok" data-label="Simulation">跑完一圈 · 52.4 秒 · 8 次全成</td><td class="ok" data-label="Field"><a href="real-car.zh.html#checkoff">跑完全程 · 10/10</a></td></tr>
-<tr><th scope="row"><a href="simulation.zh.html#task-low">把方块投进低篮</a></th><td class="pts">3 分</td><td class="ok" data-label="Simulation">投进 · 15.4 秒 · 8 次全成</td><td class="ok" data-label="Field"><a href="real-car.zh.html#checkoff">投进 · 3/3</a></td></tr>
-<tr><th scope="row"><a href="simulation.zh.html#task-high">把方块投进高篮</a></th><td class="pts">3 分</td><td class="ok" data-label="Simulation">投进 · 21.1 秒 · 8 次全成</td><td class="ok" data-label="Field"><a href="real-car.zh.html#checkoff">投进 · 3/3</a></td></tr>
-<tr><th scope="row"><a href="simulation.zh.html#task-beacon-read">找到并读出信标</a></th><td class="pts">3 分</td><td class="ok" data-label="Simulation">读到 · 8.8 秒 · 8 次全成</td><td class="ok" data-label="Field"><a href="real-car.zh.html#checkoff">找到并读出信标 · 3/3</a></td></tr>
-<tr><th scope="row"><a href="simulation.zh.html#task-beacon-goal">按信标指示投进对应的篮</a></th><td class="pts">4 分</td><td class="ok" data-label="Simulation">投进 · 41.6 秒 · 12 次全成</td><td class="part" data-label="Field"><a href="real-car.zh.html#checkoff">验收时间用尽，未演示 · 0/4</a></td></tr>
-<tr><th scope="row"><a href="simulation.zh.html#task-cubes">自己找三个散落方块并投进</a></th><td class="pts">12 分</td><td class="ok" data-label="Simulation">录像中 92 秒投进三块 · 8 次中有 2 次在 95 秒内完成</td><td class="ok" data-label="Field"><a href="real-car.zh.html#three-cubes">90 秒内三块全进 · 12/12</a></td></tr>
-<tr class="match-row"><th scope="row"><a href="simulation.zh.html#match">三分钟整场比赛全部串起来</a></th><td class="pts"></td><td class="ok" data-label="Simulation">进 3 块 · 6 次都得分</td><td class="ok" data-label="Field"><a href="real-car.zh.html#competition">最终比赛 · 负、胜、负</a></td></tr>
-</tbody>
-<caption>12 月 5 日的仿真录像使用早期版本，其中三块任务超出验收时限两秒。点任务名称看录像。<a href="simulation.zh.html#release">对照 300 局测试</a>。</caption>
-</table>
-<a class="section-action" href="simulation.zh.html">看全部任务 <span aria-hidden="true">→</span></a>
-<a class="section-action" href="real-car.zh.html">看实车视频 <span aria-hidden="true">→</span></a>
-</section>
-<section aria-labelledby="latest-title" class="chapter" id="latest">
-<div class="kicker">开发日志</div><div class="section-heading"><h2 id="latest-title">最新进展</h2></div>
-<div class="journey-list">
-<a href="development.zh.html#traffic"><span class="journey-name">当场地上挤满了车</span><span>沿墙拿了满分，为什么到了中场还是会被堵住？</span><i aria-hidden="true">→</i></a>
-<a href="docs.zh.html#competition-build"><span class="journey-name">走进 V12.4</span><span>从夹爪相机到最后一次投篮，看比赛版程序如何工作。</span><i aria-hidden="true">→</i></a>
-<a href="development.zh.html#first-field-autonomy"><span class="journey-name">第一次在真场地上自己跑</span><span>12 月 4–5 日。首次实车自主运行与早期固件冻结。</span><i aria-hidden="true">→</i></a>
-<a href="development.zh.html#nav-rewrite"><span class="journey-name">一项一项任务来</span><span>我们重写了导航：每项任务有自己的走法，不再共用一套规则。</span><i aria-hidden="true">→</i></a>
-<a href="development.zh.html#logs-vs-sim"><span class="journey-name">真车日志对照仿真</span><span>车上自己记的日志显示仿真哪里太理想，我们把这些地方改了。</span><i aria-hidden="true">→</i></a>
+<div class="ov-features">
+<a href="simulation.zh.html#live"><strong>Drive R6 in your browser</strong><span>The simulator we tested with, running in your browser.</span></a>
+<a href="media/r6-story.mp4" id="watch-film-2"><strong>Watch the project film</strong><span>1 minute, English narration.</span></a>
 </div>
-<a class="section-action" href="development.zh.html">打开制作日志 <span aria-hidden="true">→</span></a>
-</section>
-<section aria-labelledby="qa-title" class="chapter" id="qa">
-<div class="kicker">问答</div><div class="section-heading"><h2 id="qa-title">常见问题</h2></div>
-<div class="qa-list"><details><summary>它怎么横着走？</summary><div class="qa-answer"><p>每个麦轮上都有 45° 斜放的小滚子。两组对角轮反向转，小车就横着滑。场地日志里四个轮子正是这样转的。</p><div class="film-links"><a href="field-replay/?t=37">查看四个轮子的编码器读数 ↗</a></div></div></details>
-<details><summary>它定位能有多准？</summary><div class="qa-answer"><p>12 月 13 日，在场地中心做了四次静态检查，计入接收器误差后最大偏差为 42.4 毫米。行驶中 Vive 有时会丢失定位，小车会继续根据轮子转数和到墙的距离推算位置。</p><div class="film-links"><a data-film-time="25" href="media/r6-story.mp4?v=7dc1f5e3b884#t=25">在 0:25 观看 ↗</a><a href="field.zh.html#competition-fit">查看场地测量 ↗</a></div></div></details>
-<details><summary>相机看到了什么？</summary><div class="qa-answer"><p>相机板上的小检测模型会给每个方块画一个框。以前白色信标会骗过它，第 30752 张画面就是这样一例，旁边是人工标注。</p><div class="film-links"><a data-film-time="15" href="media/r6-story.mp4?v=7dc1f5e3b884#t=15">在 0:15 观看 ↗</a><a href="vision.zh.html?frame=2026-12-01-30752#explorer">查看第 30752 张图像 ↗</a></div></div></details>
-<details><summary>方块夹起来了吗？</summary><div class="qa-answer"><p>夹起来了。12 月 6 日实车从地上夹起方块，带着它开上坡道，推进了高篮。仿真里方块也一直夹在爪里，直到放手。</p><div class="film-links"><a data-film-time="44" href="media/r6-story.mp4?v=7dc1f5e3b884#t=44">在 0:44 观看 ↗</a><a href="real-car.zh.html#real-high-basket">看实车视频 ↗</a><a href="simulation.zh.html#pickup">拖动查看仿真夹取 ↗</a></div></div></details>
-<details><summary>为什么叫 R6？</summary><div class="qa-answer"><p>R6 是 revision 6 的缩写，即小车硬件布局的第六版。前几版测距传感器的摆法不同：R4 有六个，车头一低一高；R5 有七个，其中一个跟着夹爪动。R6 是六个固定的测距传感器，加上夹爪里的相机。</p></div></details></div>
-</section>
-<section aria-labelledby="team-title" class="chapter" id="team">
-<div class="kicker">团队</div><div class="section-heading"><h2 id="team-title">项目成员</h2></div>
-<ul class="team-list"><li><strong>Zilang Chen</strong></li><li><strong>Xi Chen</strong></li><li><strong>Hengrun Zhao</strong></li></ul>
-<p class="team-note">宾夕法尼亚大学 MEAM 5100，2026 年秋季。<a href="https://github.com/zilangchen/affordarium">公开仓库</a>收录了网站、交互模型和部分测试数据。欢迎通过 <a href="https://github.com/zilangchen/affordarium/issues">GitHub Issues</a> 提问。</p>
-<p class="team-note">许可证：代码用 <a href="https://github.com/zilangchen/affordarium/blob/main/LICENSE">MIT</a>；照片、视频、文字和 CAD 用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，使用时请署名 Zilang Chen、Xi Chen 和 Hengrun Zhao。标志、识别模型文件（来自 ESPDet，AGPL-3.0）和第三方材料不在此列，详见 <a href="https://github.com/zilangchen/affordarium#license">README</a>。</p>
+<p class="ov-team" id="team">Zilang Chen, Xi Chen and Hengrun Zhao · MEAM 5100, University of Pennsylvania, fall 2026 · <a href="https://github.com/zilangchen/affordarium#license">Licence and credits</a> · <a href="https://github.com/zilangchen/affordarium/issues">Questions</a></p>
 </section>
 </main>
-</div>
 <footer class="home-footer"><div class="wrap"><b>Affordarium · 宾夕法尼亚大学工程学院</b><span>Zilang Chen、Xi Chen 和 Hengrun Zhao</span><a href="https://github.com/zilangchen/affordarium/issues">GitHub Issues</a><a href="docs.zh.html">文档 ↗</a></div></footer>
 <script defer="" src="i18n/live.zh.js?v=dec61040bcb4"></script></body></html>

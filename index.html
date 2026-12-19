@@ -8,13 +8,12 @@
   <title>Affordarium · R6, an autonomous cube-scoring robot at Penn</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=f722190a85cd"><link rel="stylesheet" href="home.css?v=8b192c233f97"><link rel="stylesheet" href="overview.css?v=aaac89c32a31"><link rel="stylesheet" href="site.css?v=72338bcc733d">
-  <script src="orbit.js?v=cccf305d66f2" defer></script><script src="overview.js?v=939e1b8c7ba7" defer></script><script src="model-sliders.js?v=3ca59acdaf34" defer></script>
-  <link rel="stylesheet" href="theme/dark.css?v=93371bfb6d9a">
-  <link rel="stylesheet" href="finals.css?v=8cb9fb9c5c3b">
-
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="scenes.css">
+  <link rel="preload" as="image" href="vehicle-v5/stills/hero.webp" fetchpriority="high">
+  <script src="stage.js" defer></script><script src="scenes.js" defer></script>
+  <link rel="stylesheet" href="theme/dark.css">
 </head>
-<body class="home">
+<body class="home overview" data-scene="1">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
   <a class="brand" href="index.html" aria-label="Affordarium project home"><img class="r6-mark" src="brand/r6-mark.svg" width="31" height="25" alt="">Affordarium</a>
@@ -30,146 +29,124 @@
 </div></header>
 <script defer src="navigation.js?v=b82343b14619"></script>
 
+<nav class="ov-rail" id="scene-rail" aria-label="Scenes">
+  <a href="#overview" aria-current="true"><span class="ov-rail-n">01</span><span class="ov-rail-t">R6</span></a>
+  <a href="#delivery"><span class="ov-rail-n">02</span><span class="ov-rail-t">Delivery</span></a>
+  <a href="#tasks"><span class="ov-rail-n">03</span><span class="ov-rail-t">Tasks</span></a>
+  <a href="#inside"><span class="ov-rail-n">04</span><span class="ov-rail-t">Inside</span></a>
+  <a href="#sections"><span class="ov-rail-n">05</span><span class="ov-rail-t">Sections</span></a>
+</nav>
+<main id="main">
+  <div class="ov wrap" id="ov">
+    <section class="ov-panel" id="overview" data-scene="1" aria-labelledby="name">
+      <div class="ov-text">
+        <p class="ov-kicker">MEAM 5100 · Penn Engineering · Fall 2026</p>
+        <h1 id="name">Affordarium</h1>
+        <p class="ov-lead">R6 is a small robot car. It finds foam cubes, lifts them and drives up a ramp to score, on its own.</p>
+        <p class="ov-byline">Zilang Chen · Xi Chen · Hengrun Zhao</p>
+        <div class="ov-actions">
+          <a class="ov-primary" id="tour" href="#delivery">Start <span aria-hidden="true">↓</span></a>
+          <a class="ov-quiet" id="watch-film" href="media/r6-story.mp4">Project film · 1 min</a>
+        </div>
+        <div class="ov-results">
+          <a href="real-car.html#checkoff"><strong>56/65</strong><span>Performance checkoff</span></a>
+          <a href="real-car.html#three-cubes"><strong>3 cubes in 90 s</strong><span>Autonomous checkoff</span></a>
+          <a href="real-car.html#competition"><strong>2 five-point goals</strong><span>Final competition</span></a>
+        </div>
+      </div>
+    </section>
 
-<div class="page-layout wrap">
-  <aside class="reading-nav">
-    <div class="reading-label">On this page</div>
-    <nav aria-label="Reading progress" id="chapter-rail">
-      <a href="#overview" aria-current="location">Overview</a><a href="#robot">The robot</a><a href="#summary">Project film</a><a href="#drive">Drive the car</a><a href="#abilities">What it can do</a><a href="#tasks">Seven tasks</a><a href="#latest">Latest progress</a><a href="#qa">Questions</a><a href="#team">The team</a>
-    </nav>
-    <p class="rail-docs"><a href="robot.html">Meet the robot →</a><a href="simulation.html">Simulation results →</a><a href="docs.html">Build guide →</a></p>
-  </aside>
-  <div class="mobile-progress"><details id="mobile-toc"><summary id="mobile-chapter">Overview</summary><nav aria-label="Page chapters on mobile"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
-  <main class="chapters" id="main">
-    <section id="overview" aria-labelledby="name" class="intro">
-      <div class="intro-meta">
-        <a class="penn-affiliation" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a>
-        <a class="grasp-affiliation" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory: General Robotics, Automation, Sensing and Perception Lab"></a>
-      </div>
-      <div class="final-hero">
-        <div class="project-identity">
-          <p class="course-name">MEAM 5100 · R6</p>
-          <h1 id="name">Affordarium</h1>
-          <p class="hero-lead">R6 finds foam cubes, lifts them and drives up the ramp to score on its own.</p>
-          <p class="byline">Zilang Chen <span></span> Xi Chen <span></span> Hengrun Zhao</p>
-          <div class="intro-actions">
-            <a class="dark-button" href="real-car.html#high-run">Watch the climb · 24 s</a>
-            <a class="quiet-link" id="watch-film" href="#summary">Project film · 1 min</a>
-            <a class="quiet-link" href="simulation.html#live">Drive the car</a>
-          </div>
+    <section class="ov-panel" id="delivery" data-scene="2" aria-labelledby="delivery-title">
+      <div class="ov-text">
+        <p class="ov-kicker">02 · What it can do</p>
+        <h2 id="delivery-title">One delivery, 24 seconds.</h2>
+        <p class="ov-body">The jaws can carry a cube up the ramp, but they cannot fit under the rail with it. So R6 sets the cube down, backs up and pushes it through.</p>
+        <div class="ov-chapters" role="group" aria-label="Jump to a moment of the delivery">
+          <button type="button" data-time="3"><span class="ov-mono">0:03</span>Carry the cube uphill</button>
+          <button type="button" data-time="10"><span class="ov-mono">0:10</span>Lower it onto the deck</button>
+          <button type="button" data-time="15"><span class="ov-mono">0:15</span>Back up, then push it through</button>
         </div>
-        <a class="final-portrait" href="media/finals/r6.jpg"><img src="media/finals/r6.jpg" width="960" height="1280" fetchpriority="high" alt="R6 on competition day with its open gripper, four mecanum wheels and white TopHat cover."></a>
-      </div>
-      <div class="results-strip">
-        <a href="real-car.html#checkoff"><strong>56/65</strong><span>Performance checkoff</span></a>
-        <a href="real-car.html#three-cubes"><strong>3 cubes in 90 s</strong><span>Autonomous checkoff</span></a>
-        <a href="real-car.html#competition"><strong>2 five-point goals</strong><span>Final competition</span></a>
+        <a class="ov-more" href="real-car.html#high-run">More from the real car <span aria-hidden="true">→</span></a>
       </div>
     </section>
-    <section id="robot" class="chapter" aria-labelledby="cad-title">
-      <div class="kicker">The robot</div><div class="section-heading"><h2 id="cad-title">R6 in 3D</h2></div>
-      <div class="model-pair">
-        <div class="model-3d">
-      <div class="orbit-shell" id="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=0fa8079319bc">
-        <img class="orbit-poster" src="vehicle-v5/assembly.jpg?v=05150198bebd" alt="The v5 robot with its installed jaws, camera, black acrylic decks and two-tone mecanum wheels." width="1920" height="1080" loading="lazy">
-        <canvas id="orbit" hidden tabindex="0" aria-label="3D model. Drag to rotate. Shift-drag or use two fingers to pan. Pinch or use plus and minus to zoom. Arrow keys rotate, Shift and arrow keys pan, Home resets."></canvas>
-        <button type="button" id="orbit-retry" class="orbit-start" hidden>Retry 3D</button>
-        <div class="orbit-tools" hidden><button id="orbit-left" aria-label="Rotate left">↶</button><button id="orbit-right" aria-label="Rotate right">↷</button><button id="pan-mode" aria-pressed="false">Pan</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="orbit-reset">Reset</button></div>
-        <p id="orbit-status" class="orbit-status" role="status"></p>
+
+    <section class="ov-panel" id="tasks" data-scene="3" aria-labelledby="tasks-title">
+      <div class="ov-text">
+        <p class="ov-kicker">03 · Results</p>
+        <h2 id="tasks-title">Seven tasks. Six with full points.</h2>
+        <p class="ov-body ov-desk">On 10 December we had one 15-minute slot to show the real car. Pick a task to see where it happens and how it went.</p>
+        <p class="ov-line"><a href="real-car.html#checkoff"><strong>56/65</strong> in the full checkoff. We needed 50 for full performance credit. <span aria-hidden="true">→</span></a></p>
+        <p class="ov-line"><a href="real-car.html#competition">Final competition, 13 December: loss, win, loss, with a five-point high basket in each of the last two matches. <span aria-hidden="true">→</span></a></p>
       </div>
-      <div class="model-sliders" role="group" aria-label="Move the model">
-        <div class="model-slider"><label for="model-explode">Exploded view</label><input type="range" id="model-explode" min="0" max="100" step="1" value="0" aria-valuetext="0%"><output id="model-explode-value" for="model-explode">0%</output><button type="button" id="model-explode-play" class="jaw-play">Take apart</button></div>
-        <div class="model-slider"><label for="model-jaws">Open the jaws</label><input type="range" id="model-jaws" min="0" max="100" step="1" value="0" aria-valuetext="0%"><output id="model-jaws-value" for="model-jaws">0%</output><button type="button" id="model-jaws-play" class="jaw-play">Open and close</button></div>
-        <div class="model-slider"><label for="model-tilt">Tilt the gripper</label><input type="range" id="model-tilt" min="-30" max="90" step="1" value="0" aria-valuetext="0°"><output id="model-tilt-value" for="model-tilt">0°</output><button type="button" id="model-tilt-play" class="jaw-play">Lower and lift</button></div>
-      </div>
-      <div class="model-note"><p id="model-description">V5 assembly · installed gripper and camera</p></div>
+    </section>
+
+    <section class="ov-panel" id="inside" data-scene="4" aria-labelledby="inside-title">
+      <div class="ov-text">
+        <p class="ov-kicker">04 · How it is designed</p>
+        <h2 id="inside-title">Sense. Decide. Act.</h2>
+        <div class="ov-seg" role="radiogroup" aria-label="Part of the design">
+          <label><input type="radio" name="group" value="sense" checked><span>Sense</span></label>
+          <label><input type="radio" name="group" value="decide"><span>Decide</span></label>
+          <label><input type="radio" name="group" value="act"><span>Act</span></label>
         </div>
-        <aside class="finish-photos" id="finish-photos" aria-label="Photos of the real car">
-          <figure><a href="media/photos/real-car/car-top-6dec.jpg"><img src="media/photos/real-car/car-top-6dec.jpg" width="680" height="510" alt="The real car seen from above during the 6 December wall lap: black decks, the white Top Hat cover with its lit LED ring, and the gripper folded in." loading="lazy"></a><figcaption>From above · Top Hat LED ring and decks</figcaption></figure>
-          <figure><a href="media/photos/real-car/car-ramp-6dec.jpg"><img src="media/photos/real-car/car-ramp-6dec.jpg" width="600" height="450" alt="The real car on the ramp during the 6 December high-basket run, gripper raised with a cube." loading="lazy"></a><figcaption>On the ramp · gripper raised with a cube</figcaption></figure>
-          <p class="finish-note">The real car on 6 December, still frames from the run videos.</p>
-        </aside>
+        <div class="ov-groups" aria-live="polite">
+          <p class="ov-body" data-group="sense">A camera between the jaws finds cubes. Six laser range sensors measure the walls. Two Vive receivers and an infrared receiver tell it where it is and which basket is live.</p>
+          <p class="ov-body" data-group="decide" hidden>Two ESP32-S3 boards. The one in the gripper runs the cube detector. The other runs a 100 Hz control loop and one plan per task.</p>
+          <p class="ov-body" data-group="act" hidden>Four mecanum wheels let R6 slide sideways without turning. Two jaws close on a cube, and a third servo lifts it.</p>
+        </div>
+        <div class="ov-slider"><label for="open-up">Open it up</label><input type="range" id="open-up" min="0" max="100" step="5" value="55" aria-valuetext="55%"><output id="open-up-value" for="open-up">55%</output></div>
+        <a class="ov-more" href="robot.html">Meet the whole robot <span aria-hidden="true">→</span></a>
       </div>
-      <p class="finish-source">The v5 assembly contains 267 visible CAD instances, including six range sensors and the gray ground reference beneath the wheels. Each chassis deck is cut from 1/8 in (3.175 mm) black acrylic. The photographs guide the visible finishes. <a href="vehicle-v5/record.json">V5 CAD and finish record ↗</a></p>
-      <dl class="fact-row">
-        <div><dt>Size</dt><dd>25 × 21 cm, 27 cm tall</dd></div>
-        <div><dt>Drive</dt><dd>4 mecanum wheels</dd></div>
-        <div><dt>Brains</dt><dd>2 ESP32-S3 boards</dd></div>
-        <div><dt>Sensing</dt><dd>Gripper camera, 6 range sensors, 2 Vive receivers</dd></div>
-      </dl>
-      <div class="film-links"><a id="model-original" href="vehicle-v5/assembly.zip" download>Native SolidWorks assembly ↓</a><a id="model-download" href="vehicle-v5/assembly.glb" download>Browser mesh ↓</a><a id="model-record" href="vehicle-v5/record.json">Model record ↗</a><a href="fabrication.html#gripper">Gripper STEP files ↗</a><a href="robot.html">More about the robot →</a></div>
     </section>
-    <section id="summary" class="film-chapter" aria-labelledby="film-title">
-      <div class="chapter-line"><h2 id="film-title">Project film</h2><span>1 minute</span></div>
-      <figure class="project-movie"><div class="movie-frame"><video id="summary-video" tabindex="0" controls playsinline preload="metadata" width="1280" height="720" poster="media/r6-story.jpg?v=310fc4b8b327" aria-label="Project film with Q&A"><source src="media/r6-story.mp4?v=7dc1f5e3b884" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/r6-story.vtt?v=7884a7748e90"><track kind="captions" srclang="zh" label="中文" src="media/r6-story.zh.vtt?v=325c8afd8b73"><track kind="chapters" srclang="en" label="Chapters" src="media/r6-story.chapters.vtt?v=5a3ee8160a11"><a href="media/r6-story.mp4?v=7dc1f5e3b884">Download the MP4</a></video><button class="film-play" type="button" aria-label="Play the project film" hidden><span aria-hidden="true"></span></button></div><figcaption><span>1:00 · English narration · 6 and 13 December footage plus simulation</span><span><a href="media/r6-story.mp4?v=7dc1f5e3b884" download>Download film</a> · <a href="evidence/story.json">Film sources</a></span></figcaption><p id="summary-status" role="status" class="film-status"></p></figure>
-      <div class="film-chapters" aria-label="Jump to a film chapter"><a href="media/r6-story.mp4?v=7dc1f5e3b884#t=0" data-film-time="0"><span class="timecode">0:00</span>Meet R6</a>
-<a href="media/r6-story.mp4?v=7dc1f5e3b884#t=8" data-film-time="8"><span class="timecode">0:08</span>Around obstacles with range sensors</a>
-<a href="media/r6-story.mp4?v=7dc1f5e3b884#t=15" data-film-time="15"><span class="timecode">0:15</span>Finding cubes with our own model</a>
-<a href="media/r6-story.mp4?v=7dc1f5e3b884#t=25" data-film-time="25"><span class="timecode">0:25</span>Boards we soldered</a>
-<a href="media/r6-story.mp4?v=7dc1f5e3b884#t=32" data-film-time="32"><span class="timecode">0:32</span>Hundreds of runs in simulation</a>
-<a href="media/r6-story.mp4?v=7dc1f5e3b884#t=44" data-film-time="44"><span class="timecode">0:44</span>Scoring on the real field</a>
-<a href="media/r6-story.mp4?v=7dc1f5e3b884#t=54" data-film-time="54"><span class="timecode">0:54</span>Results and team</a></div>
-      <p class="film-scope">The film’s batch tests cover <a href="simulation.html#release">early December controllers</a>.</p>
-    </section>
-    <section id="drive" class="chapter drive-chapter" aria-labelledby="drive-title">
-      <a class="drive-card" href="simulation.html#live"><img src="media/sim-live/poster.jpg?v=fc7a87e6daa3" width="1400" height="820" alt="The live simulator: the car on the field holding a cube, with its gripper camera, range sensors and field map beside it" loading="lazy"><span class="drive-card-text"><span class="kicker">Try it</span><strong id="drive-title">Drive the car yourself</strong><span>The simulator we tested with, running in your browser. Drive R6 around the field, lower the gripper over a cube and lift it.</span><span class="drive-card-go">Open the simulator <span aria-hidden="true">→</span></span></span></a>
-    </section>
-    <section id="abilities" class="chapter" aria-labelledby="abilities-title">
-      <div class="kicker">Functions</div><div class="section-heading"><h2 id="abilities-title">What it can do</h2></div>
-      <ul class="ability-grid">
-        <li><a href="electronics.html#drive"><img src="media/photos/drive-bench.jpg" width="1920" height="1440" alt="The four motors and mecanum wheels laid out on a bench." loading="lazy"><h3>Drive around obstacles</h3><p>Four mecanum wheels let R6 slide sideways. Six range sensors measure clearances to walls and obstacles.</p></a></li>
-        <li><a href="field.html"><img src="media/photos/gallery/car-on-field.jpg" width="1200" height="900" alt="The car on the course field, with a Vive base station on its stand at the left." loading="lazy"><h3>Know where it is</h3><p>Two Vive receivers we soldered, six range sensors and the wheel counts, combined, tell it where it is on the field.</p></a></li>
-        <li><a href="vision.html#competition-vision"><img src="media/photos/gallery/car-and-cube.jpg" width="1200" height="900" alt="The car with a white foam cube on the floor in front of its jaws." loading="lazy"><h3>See cubes</h3><p>We trained Sophie V3 with images from the gripper camera. The 502 kB detector runs on the camera board between the jaws.</p></a></li>
-        <li><a href="real-car.html"><img src="media/photos/real-car/cube-lifted.jpg" width="680" height="510" alt="The car on the field holding a cube lifted off the floor in its gripper." loading="lazy"><h3>Grab and lift</h3><p>Two jaws close on a cube, and a third servo lifts it off the floor.</p></a></li>
-        <li><a href="electronics.html#beacon"><img src="media/photos/gallery/beacon-receiver.jpg" width="765" height="510" alt="Our hand-soldered infrared receiver board: a phototransistor, an amplifier chip, resistors and white jumper wires on perfboard." loading="lazy"><h3>Read the beacon</h3><p>Our infrared receiver distinguishes 25 Hz from 662 Hz. The live basket pays five points and the other pays one.</p></a></li>
-        <li><a href="real-car.html#real-high-basket"><img src="media/photos/real-car/high-basket-scored.jpg" width="960" height="720" alt="A cube sitting in the red high basket, just pushed in by the car on the deck above." loading="lazy"><h3>Score in a basket</h3><p>It puts cubes in the low basket, or carries one up the ramp to the high basket.</p></a></li>
-      </ul>
-    </section>
-    <section id="tasks" class="chapter" aria-labelledby="tasks-title">
-      <div class="kicker">The course</div><div class="section-heading"><h2 id="tasks-title">The seven tasks</h2><p>The simulator let us repeat the same layout. On 10 December we had one 15-minute slot to show the real car. Six of these seven autonomous tasks earned full points.</p></div>
-      <table class="task-table">
-        <thead><tr><th scope="col">Task</th><th scope="col">Points</th><th scope="col">Simulation · 5 Dec</th><th scope="col">Field results</th></tr></thead>
-        <tbody>
-<tr><th scope="row"><a href="simulation.html#task-points">Visit three Vive points</a></th><td class="pts">9 pts</td><td data-label="Simulation" class="ok">3 of 3 points · 18.2 s · 8 of 8 runs</td><td data-label="Field" class="ok"><a href="real-car.html#checkoff">All three points · 9/9</a></td></tr>
-<tr><th scope="row"><a href="simulation.html#task-lap">Drive a lap along the wall</a></th><td class="pts">10 pts</td><td data-label="Simulation" class="ok">Full lap · 52.4 s · 8 of 8 runs</td><td data-label="Field" class="ok"><a href="real-car.html#checkoff">Full lap · 10/10</a></td></tr>
-<tr><th scope="row"><a href="simulation.html#task-low">Score a cube in the low basket</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Scored · 15.4 s · 8 of 8 runs</td><td data-label="Field" class="ok"><a href="real-car.html#checkoff">Scored · 3/3</a></td></tr>
-<tr><th scope="row"><a href="simulation.html#task-high">Score a cube in the high basket</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Scored · 21.1 s · 8 of 8 runs</td><td data-label="Field" class="ok"><a href="real-car.html#checkoff">Scored · 3/3</a></td></tr>
-<tr><th scope="row"><a href="simulation.html#task-beacon-read">Find and read the beacon</a></th><td class="pts">3 pts</td><td data-label="Simulation" class="ok">Read · 8.8 s · 8 of 8 runs</td><td data-label="Field" class="ok"><a href="real-car.html#checkoff">Found and read · 3/3</a></td></tr>
-<tr><th scope="row"><a href="simulation.html#task-beacon-goal">Score in the basket the beacon names</a></th><td class="pts">4 pts</td><td data-label="Simulation" class="ok">Scored · 41.6 s · 12 of 12 runs</td><td data-label="Field" class="part"><a href="real-car.html#checkoff">Slot ended before the attempt · 0/4</a></td></tr>
-<tr><th scope="row"><a href="simulation.html#task-cubes">Find and score three loose cubes</a></th><td class="pts">12 pts</td><td data-label="Simulation" class="ok">3/3 in 92 s · 2 of 8 runs finished within 95 s</td><td data-label="Field" class="ok"><a href="real-car.html#three-cubes">All three within 90 s · 12/12</a></td></tr>
-<tr class="match-row"><th scope="row"><a href="simulation.html#match">All of it in a three-minute match</a></th><td class="pts"></td><td data-label="Simulation" class="ok">3 cubes scored · all 6 runs scored</td><td data-label="Field" class="ok"><a href="real-car.html#competition">Final competition · Loss, win, loss</a></td></tr>
-        </tbody>
-        <caption>The 5 December films show earlier software. The three-cube film runs two seconds over the checkoff limit. Select a task for its film. <a href="simulation.html#release">Compare the 300-run tests</a>.</caption>
-      </table>
-      <a class="section-action" href="simulation.html">Watch every task <span aria-hidden="true">→</span></a>
-      <a class="section-action" href="real-car.html">Watch the real car <span aria-hidden="true">→</span></a>
-    </section>
-    <section id="latest" class="chapter" aria-labelledby="latest-title">
-      <div class="kicker">Build journal</div><div class="section-heading"><h2 id="latest-title">Latest progress</h2></div>
-      <div class="journey-list">
-        <a href="development.html#traffic"><span class="journey-name">When the field got crowded</span><span>Why a perfect wall lap did not prepare us for midfield traffic.</span><i aria-hidden="true">→</i></a>
-        <a href="docs.html#competition-build"><span class="journey-name">Inside V12.4</span><span>From the gripper camera to the last delivery, follow the competition build.</span><i aria-hidden="true">→</i></a>
-        <a href="development.html#first-field-autonomy"><span class="journey-name">First runs on the real field</span><span>4–5 December. The first autonomous runs and an early firmware freeze.</span><i aria-hidden="true">→</i></a>
-        <a href="development.html#nav-rewrite"><span class="journey-name">One task at a time</span><span>We rewrote navigation so each task has its own plan instead of one shared set of rules.</span><i aria-hidden="true">→</i></a>
-        <a href="development.html#logs-vs-sim"><span class="journey-name">Real logs against the simulator</span><span>The car’s own logs showed where the simulator was too kind, and we fixed it.</span><i aria-hidden="true">→</i></a>
+
+    <div class="ov-stage" id="stage-box">
+      <svg class="ov-floor" id="floor" aria-hidden="true" focusable="false">
+        <defs><radialGradient id="contact"><stop offset="0" class="ov-shadow-core"/><stop offset=".62" class="ov-shadow-mid"/><stop offset="1" class="ov-shadow-edge"/></radialGradient></defs>
+        <g id="floor-plane"><g id="floor-plan"></g><g id="floor-car"><ellipse class="ov-contact" rx=".2" ry=".17" fill="url(#contact)"/></g></g>
+      </svg>
+      <img class="ov-still" id="still" src="vehicle-v5/stills/hero.webp" width="1200" height="1200" alt="" fetchpriority="high">
+      <canvas id="stage" aria-hidden="true"></canvas>
+      <div class="ov-hotspots" id="hotspots" hidden>
+        <div class="hs" data-part="camera" data-groups="sense decide"><button type="button" class="hs-dot" aria-expanded="false" aria-controls="hs-camera" aria-label="Gripper camera"></button>
+          <div class="hs-note" id="hs-camera"><h3>Gripper camera</h3><p>Rides between the jaws, so it always looks where they will close. Runs Sophie V3, a 502 kB cube detector.</p><a href="vision.html">Vision <span aria-hidden="true">→</span></a></div></div>
+        <div class="hs" data-part="range" data-groups="sense"><button type="button" class="hs-dot" aria-expanded="false" aria-controls="hs-range" aria-label="Range sensors, six"></button>
+          <div class="hs-note" id="hs-range"><h3>Range sensors × 6</h3><p>Two face forward. Two on each side measure the walls beside the wheels.</p><a href="electronics.html#range">Electronics <span aria-hidden="true">→</span></a></div></div>
+        <div class="hs" data-part="vive" data-groups="sense"><button type="button" class="hs-dot" aria-expanded="false" aria-controls="hs-vive" aria-label="Vive receivers, two"></button>
+          <div class="hs-note" id="hs-vive"><h3>Vive receivers × 2</h3><p>Small boards we soldered by hand. They time light sweeps from the base stations to fix the car’s position.</p><a href="electronics.html#localization">Electronics <span aria-hidden="true">→</span></a></div></div>
+        <div class="hs" data-part="beacon" data-groups="sense"><button type="button" class="hs-dot" aria-expanded="false" aria-controls="hs-beacon" aria-label="Beacon receiver"></button>
+          <div class="hs-note" id="hs-beacon"><h3>Beacon receiver</h3><p>Tells 25 Hz from 662 Hz. The live basket pays five points, the other pays one.</p><a href="electronics.html#beacon">Electronics <span aria-hidden="true">→</span></a></div></div>
+        <div class="hs" data-part="board" data-groups="decide"><button type="button" class="hs-dot" aria-expanded="false" aria-controls="hs-board" aria-label="Main board"></button>
+          <div class="hs-note" id="hs-board"><h3>Main board</h3><p>An ESP32-S3 reads the sensors, drives the motors and decides where to go.</p><a href="electronics.html#boards">Electronics <span aria-hidden="true">→</span></a></div></div>
+        <div class="hs" data-part="tophat" data-groups="decide"><button type="button" class="hs-dot" aria-expanded="false" aria-controls="hs-tophat" aria-label="Top Hat"></button>
+          <div class="hs-note" id="hs-tophat"><h3>Top Hat</h3><p>The course’s link to the referee. It reports stamina points, and a valid zero stops the drive.</p><a href="electronics.html#tophat">Electronics <span aria-hidden="true">→</span></a></div></div>
+        <div class="hs" data-part="wheels" data-groups="act"><button type="button" class="hs-dot" aria-expanded="false" aria-controls="hs-wheels" aria-label="Mecanum wheels, four"></button>
+          <div class="hs-note" id="hs-wheels"><h3>Mecanum wheels × 4</h3><p>Rollers set at 45°. Spin the diagonal pairs in opposite directions and the car slides sideways.</p><a href="electronics.html#drive">Electronics <span aria-hidden="true">→</span></a></div></div>
+        <div class="hs" data-part="jaws" data-groups="act"><button type="button" class="hs-dot" aria-expanded="false" aria-controls="hs-jaws" aria-label="Jaws and lift"></button>
+          <div class="hs-note" id="hs-jaws"><h3>Jaws and lift</h3><p>Two jaws close on the cube. One larger servo tips the whole gripper up and down.</p><a href="fabrication.html#gripper">Mechanical <span aria-hidden="true">→</span></a></div></div>
       </div>
-      <a class="section-action" href="development.html">Open the build journal <span aria-hidden="true">→</span></a>
-    </section>
-<section id="qa" class="chapter" aria-labelledby="qa-title">
-      <div class="kicker">Q&amp;A</div><div class="section-heading"><h2 id="qa-title">Common questions</h2></div>
-      <div class="qa-list"><details><summary>How does it move sideways?</summary><div class="qa-answer"><p>Each mecanum wheel has rollers set at 45°. When the two diagonal pairs spin in opposite directions, the car slides sideways. The field log shows all four wheels doing exactly that.</p><div class="film-links"><a href="field-replay/?t=37">Read the four wheel encoders ↗</a></div></div></details>
-<details><summary>How accurately can it locate itself?</summary><div class="qa-answer"><p>On 13 December the worst of four static checks at the field centre was 42.4 mm, including receiver error. In motion, Vive sometimes lost the car. R6 kept tracking wheel turns and distances to walls.</p><div class="film-links"><a href="media/r6-story.mp4?v=7dc1f5e3b884#t=25" data-film-time="25">Watch at 0:25 ↗</a><a href="field.html#competition-fit">Explore the field survey ↗</a></div></div></details>
-<details><summary>What does the camera see?</summary><div class="qa-answer"><p>A small detector on the camera board puts a box around each cube. A white beacon used to fool it. Exposure 30752 shows one of those cases next to the hand label.</p><div class="film-links"><a href="media/r6-story.mp4?v=7dc1f5e3b884#t=15" data-film-time="15">Watch at 0:15 ↗</a><a href="vision.html?frame=2026-12-01-30752#explorer">Inspect exposure 30752 ↗</a></div></div></details>
-<details><summary>Did it lift the cube?</summary><div class="qa-answer"><p>Yes. On 6 December the real car picked a cube off the floor, carried it up the ramp and pushed it into the high basket. In simulation the cube stays in the jaws until it is let go.</p><div class="film-links"><a href="media/r6-story.mp4?v=7dc1f5e3b884#t=44" data-film-time="44">Watch at 0:44 ↗</a><a href="real-car.html#real-high-basket">Watch the real car ↗</a><a href="simulation.html#pickup">Scrub the simulated pickup ↗</a></div></div></details>
-<details><summary>Why is it called R6?</summary><div class="qa-answer"><p>R6 stands for revision 6. It is the sixth version of the car’s hardware layout. Earlier versions placed the range sensors differently: R4 had six, with a low and a high one at the front, and R5 had seven, one of them moving with the gripper. R6 has six fixed range sensors and the camera in the gripper.</p></div></details></div>
-          </section>
-    <section id="team" class="chapter" aria-labelledby="team-title">
-      <div class="kicker">Team</div><div class="section-heading"><h2 id="team-title">The team</h2></div>
-      <ul class="team-list"><li><strong>Zilang Chen</strong></li><li><strong>Xi Chen</strong></li><li><strong>Hengrun Zhao</strong></li></ul>
-      <p class="team-note">MEAM 5100, University of Pennsylvania, fall 2026. The <a href="https://github.com/zilangchen/affordarium">public repository</a> contains this site, the interactive models and selected data. For questions, open a <a href="https://github.com/zilangchen/affordarium/issues">GitHub issue</a>.</p>
-      <p class="team-note">License: code under <a href="https://github.com/zilangchen/affordarium/blob/main/LICENSE">MIT</a>; photos, videos, text and CAD under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit Zilang Chen, Xi Chen and Hengrun Zhao. Logos, the detector model files (AGPL-3.0, from ESPDet) and third-party material are excluded; see the <a href="https://github.com/zilangchen/affordarium#license">README</a>.</p>
-    </section>
-  </main>
-</div>
+      <div class="ov-sheet" id="sheet" hidden></div>
+      <p class="ov-hint" id="drag-hint" hidden><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h20M5 2 1 6l4 4M17 2l4 4-4 4"/></svg><span>Drag to turn</span></p>
+      <p class="ov-caption" data-for="1">R6 · V5 assembly · 25 × 21 cm, 27 cm tall</p>
+      <p class="ov-caption" data-for="4">V5 assembly · three laser-cut acrylic decks</p>
+      <p class="ov-status" id="stage-status" role="status"></p>
+    </div>
+  </div>
+
+  <section class="ov-doors wrap" id="sections" data-scene="5" aria-labelledby="sections-title">
+    <p class="ov-kicker">05 · Go deeper</p>
+    <h2 id="sections-title">Now pick a thread.</h2>
+    <ul class="ov-door-list">
+      <li><a href="robot.html"><strong>Robot</strong><span>Mechanics, electronics, vision and navigation, one system at a time.</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="real-car.html"><strong>Results</strong><span>The real car at checkoff and competition, and the simulator runs behind it.</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="development.html"><strong>Journal</strong><span>What broke, what we learned and what we changed.</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="docs.html"><strong>Resources</strong><span>Guides, CAD files and data to build and test your own.</span><i aria-hidden="true">→</i></a></li>
+    </ul>
+    <div class="ov-features">
+      <a href="simulation.html#live"><strong>Drive R6 in your browser</strong><span>The simulator we tested with, running in your browser.</span></a>
+      <a href="media/r6-story.mp4" id="watch-film-2"><strong>Watch the project film</strong><span>1 minute, English narration.</span></a>
+    </div>
+    <p class="ov-team" id="team">Zilang Chen, Xi Chen and Hengrun Zhao · MEAM 5100, University of Pennsylvania, fall 2026 · <a href="https://github.com/zilangchen/affordarium#license">Licence and credits</a> · <a href="https://github.com/zilangchen/affordarium/issues">Questions</a></p>
+  </section>
+</main>
 <footer class="home-footer"><div class="wrap"><b>Affordarium · Penn Engineering</b><span>Zilang Chen, Xi Chen &amp; Hengrun Zhao</span><a href="https://github.com/zilangchen/affordarium/issues">GitHub Issues</a><a href="docs.html">Documentation ↗</a></div></footer>
 </body></html>
