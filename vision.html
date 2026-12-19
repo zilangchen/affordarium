@@ -18,9 +18,10 @@
   <script defer src="vision.js?v=1d5773048f42"></script>
 <link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
   <link rel="stylesheet" href="site.css?v=8345f2e54aed">
+  <link rel="stylesheet" href="sections.css?v=714e6e700752">
   <link rel="stylesheet" href="theme/dark.css?v=7af3f6597f3f">
 </head>
-<body class="vision-page rail-fixed has-subbar">
+<body class="vision-page rail-fixed has-subbar section-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory, University of Pennsylvania"></a></div></div>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
@@ -36,181 +37,160 @@
   </nav></details></div>
 </div></header>
 <script defer src="navigation.js?v=7889c5ba0c22"></script>
+<script defer src="sections.js?v=cc879e2e8cda"></script>
 <nav class="robot-tabs group-tabs" aria-label="Robot pages"><div class="wrap"><a href="robot.html">At a glance</a><a href="fabrication.html">Mechanical</a><a href="electronics.html">Electronics</a><a href="vision.html" aria-current="page">Vision</a><a href="field.html">Navigation</a></div></nav>
-<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#models">Detector versions</a><a href="#competition-vision">The two views</a><a href="#lift-check">Lift check photos</a><a href="#explorer">Camera view</a><a href="#records">Photos and data</a><a href="#espdet">Earlier stage</a></nav></aside>
-<div class="rail-mobile"><details><summary>Detector versions</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
+<aside aria-label="On this page" class="rail-nav"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#explorer">Camera view</a><a href="#models">Detector versions</a><a href="#competition-vision">The two views</a><a href="#lift-check">Lift check</a><a class="rail-band" href="#deeper">Go deeper</a><a class="rail-band" href="#espdet">Earlier versions</a><a class="rail-band" href="#files">Files</a></nav></aside>
+<div class="rail-mobile"><details><summary>Camera view</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 
   <main id="main">
-    <header class="container page-head" id="top">
-      <p class="page-kicker">Robot system</p>
-      <h1>Machine vision</h1>
-      <p class="page-lead">A small camera between the jaws looks for white foam cubes. Its detector runs on the camera board itself. It started as a simple color rule and is now a trained network called Sophie V3.</p>
-    </header>
-
-    <section id="models" class="container vision-section models-section" aria-labelledby="models-title">
-      <div class="page-kicker">Detector versions</div>
-      <div class="section-heading"><h2 id="models-title">How the cube detector improved</h2><p>SeanV2 found every floor cube in a 34-photo test but saw only one of ten held cubes. We kept Sophie V3 on the competition car because it could recognize both views.</p></div>
-      <ol class="model-steps">
-        <li><p class="model-when">Late November</p><h3>Color rule</h3><p>Count bright white pixels in the image.</p><p class="model-result"><strong>11 of 15</strong> test photos right. It mistook the white beacon for a cube.</p></li>
-        <li><p class="model-when">28 Nov – 1 Dec</p><h3>ESPDet-Pico</h3><p>A small neural network from Espressif, retrained on photos of our cubes and shrunk to fit on the camera board.</p><p class="model-result"><strong>15 of 15</strong> test photos right, with no false boxes.</p></li>
-        <li><p class="model-when">2 December</p><h3>SeanV2</h3><p>Retrained on 160 real photos, now with tilted and partly hidden cubes.</p><p class="model-result"><strong>33 of 33</strong> new photos right (the last version got 29). Tilted cubes: 12 of 12.</p></li>
-        <li class="model-now"><p class="model-when">4 December · on the car</p><h3>Sophie V3</h3><p>One network for two jobs: finding cubes on the floor, and checking that a cube is really in the jaws after a lift. It is told where the gripper is, so it knows which view it is looking at.</p><p class="model-result">Sees a held cube in <strong>10 of 10</strong> photos. SeanV2 saw 1.</p></li>
-      </ol>
-      <div class="model-row">
-        <div class="model-compare">
-        <h3>SeanV2 and Sophie V3 on the same 52 real photos</h3>
-        <table><thead><tr><th scope="col">Test</th><th scope="col">SeanV2</th><th scope="col">Sophie V3</th></tr></thead><tbody>
-          <tr><th scope="row">Cube on the floor found</th><td>34 / 34</td><td>34 / 34</td></tr>
-          <tr><th scope="row">Cube in the jaws seen after a lift</th><td>1 / 10</td><td><strong>10 / 10</strong></td></tr>
-          <tr><th scope="row">Empty jaws wrongly called full</th><td>0 / 8</td><td>0 / 8</td></tr>
-          <tr><th scope="row">Distance within 5 cm of the ruler</th><td>5 / 6</td><td><strong>6 / 6</strong></td></tr>
-        </tbody></table>
-        <p class="table-note">These counts come from replaying recorded images on a computer. A successful lift also depends on where the jaws close and whether they hold the cube during the drive.</p>
-      </div>
-        <figure class="team-frame" id="team-frame">
-          <img src="media/vision/lift-check/team.png?v=3da035bef2a1" width="240" height="240" alt="The three of us smiling up at the gripper camera, one holding a laptop, in the lab." loading="lazy">
-          <figcaption><strong>The last photo in our lift set.</strong> The three of us, taken by the gripper camera itself on 3 December. Every photo the model learned from came from this camera.</figcaption>
-        </figure>
-      </div>
-      <details class="more"><summary>More detail</summary>
-        <p>The 52 photos are earlier real captures from the gripper camera, replayed on a computer through the same integer model and message code the boards use. Speed on the board and pickup success on the field are measured separately on the car.</p>
-        <table class="model-full"><caption>All four candidates tested on 4 December</caption><thead><tr><th scope="col">Model</th><th scope="col">Floor cube found /34</th><th scope="col">Held cube seen /10</th><th scope="col">Held cube boxed tightly /10</th><th scope="col">Empty jaws called full /8</th><th scope="col">Ruler within 5 cm /6</th></tr></thead><tbody>
-          <tr><th scope="row">SeanV2</th><td>34</td><td>1</td><td>0</td><td>0</td><td>5 (mean 3.20 cm)</td></tr>
-          <tr><th scope="row">Two-class pose model</th><td>23</td><td>8</td><td>6</td><td>0</td><td>2</td></tr>
-          <tr><th scope="row">Fixed-pose control</th><td>34</td><td>10</td><td>10</td><td>1</td><td>4</td></tr>
-          <tr><th scope="row">Sophie V3</th><td>34</td><td>10</td><td>9</td><td>0</td><td>6 (mean 2.07 cm)</td></tr>
-        </tbody></table>
-        <p>Sophie V3 is one 502 kB INT8 file on the ESP32-S3 camera board. The main board sends it the gripper pose with each request: floor search or lifted check. A box counts as tight when it overlaps the hand-drawn box by at least 70%. Relative distance error on the ruler photos was 3.9% for Sophie V3 and 6.0% for SeanV2. SeanV2 was also called Pico B2. The two-class pose model was a step between them.</p>
-        <p>Earlier steps: a shape template raised the color rule to 13 of 15 test photos. The first ESPDet-Pico build on 28 November got 14 of 15, and the 30 November build 15 of 15. The sections below cover that ESPDet-Pico stage in depth.</p>
-      </details>
-    </section>
-    <section class="container vision-section" id="competition-vision" aria-labelledby="competition-vision-title">
-      <div class="page-kicker">Sophie V3 · Competition firmware</div>
-      <div class="section-heading"><h2 id="competition-vision-title">Did the cube come with us?</h2><p>The first row of the network input identifies the view. A box that guides the approach can say nothing about whether the next lift worked. For that, the camera needs a fresh image.</p></div>
-      <ol class="model-steps">
-        <li><h3>Find a cube</h3><p>In a 240 × 240 frame, a centered box 60 pixels tall puts the cube center about 412 mm ahead of the chassis. We fitted that conversion using 46 stationary photos.</p></li>
-        <li><h3>Close in</h3><p>As the cube fills the frame, the car loses sight of its edges. Wheel travel guides the last few centimeters before the jaws close.</p></li>
-        <li><h3>Check the lift</h3><p>A held cube must span at least 120 pixels and reach row 232 or lower. Two clear views of empty jaws reject an ordinary pickup. A missing reply leaves the result uncertain.</p></li>
-        <li><h3>Carry and recheck</h3><p>R6 can carry a confirmed load higher. To check again on the way, the arm returns to the same viewing angle. A confirmed loss sends the car back to search.</p></li>
-      </ol>
-    </section>
-
-    <section id="lift-check" class="container vision-section" aria-labelledby="lift-title">
-      <div class="page-kicker">Our own data</div>
-      <div class="section-heading"><h2 id="lift-title">Lift check photos</h2><p>After each lift the camera looks up between the raised jaws. A held cube fills the bottom of the picture. With empty jaws it sees only the ceiling. We took 80 of these on 3 December at 17 spots on the field and labelled each one by what really happened.</p></div>
-      <div class="lift-grid">
-        <div class="lift-row"><h3>Holding a cube <span>40 photos</span></h3><ul>
-          <li><img src="media/vision/lift-check/held-1.jpg" width="240" height="240" loading="lazy" alt="Lifted jaws holding a cube: the white cube fills the bottom of the frame under the ceiling lights."></li>
-          <li><img src="media/vision/lift-check/held-2.jpg" width="240" height="240" loading="lazy" alt="Another held cube seen from the lifted gripper camera, ceiling light above."></li>
-          <li><img src="media/vision/lift-check/held-3.jpg" width="240" height="240" loading="lazy" alt="Held cube at a third spot, ceiling duct above."></li>
-          <li><img src="media/vision/lift-check/held-4.jpg" width="240" height="240" loading="lazy" alt="Held cube at a fourth spot."></li>
-        </ul></div>
-        <div class="lift-row"><h3>Empty jaws <span>40 photos</span></h3><ul>
-          <li><img src="media/vision/lift-check/empty-1.jpg" width="240" height="240" loading="lazy" alt="Empty lifted jaws: only the ceiling and a light are in view."></li>
-          <li><img src="media/vision/lift-check/empty-2.jpg" width="240" height="240" loading="lazy" alt="Empty jaws at another spot: ceiling pipes and a light."></li>
-          <li><img src="media/vision/lift-check/empty-3.jpg" width="240" height="240" loading="lazy" alt="Empty jaws: ceiling beam, light and a hanging cable reel."></li>
-          <li><img src="media/vision/lift-check/empty-4.jpg" width="240" height="240" loading="lazy" alt="Empty jaws: ceiling, a duct and a pipe."></li>
-        </ul></div>
-      </div>
-      <p class="lift-note">These 80 photos and 245 floor photos make up all 325 pictures we collected with the gripper camera. Sophie V3 trained on 323 of them; on held-out photos it saw the cube in 10 of 10 lifts and never called empty jaws full (0 of 8). </p>
-    </section>
-
-    <section id="explorer" class="vision-bench" aria-labelledby="explorer-title">
-      <div class="container bench-grid">
-        <figure class="camera-view">
-          <div class="exhibit-photo">
-            <img id="frame-image" src="vision/frames/2026-12-01-30320.png" width="240" height="240" alt="Gripper camera exposure 30320 with a white cube and a white beacon on the course floor.">
-            <svg id="overlays" viewBox="0 0 240 240" aria-hidden="true"></svg>
-          </div>
-          <figcaption><span class="photo-legend"><i class="truth-key"></i>Human annotation</span><span class="photo-legend"><i class="detector-key"></i>Detector output</span><span id="pixel-kind">240 × 240 px · RGB565</span></figcaption>
-        </figure>
-        <div class="frame-notes">
-          <h2 id="explorer-title">Through the gripper camera</h2>
-          <p class="feature-summary" id="frame-story">One cube shares the frame with a white beacon. Only the cube is a pickup target.</p>
-          <div class="scene-buttons" aria-label="Featured field images">
-            <button type="button" data-case="2026-12-01-30320">Cube + beacon</button>
-            <button type="button" data-case="2026-12-01-29338">Near the jaws</button>
-            <button type="button" data-case="2026-12-01-19552">Two cubes</button>
-            <button type="button" data-case="2026-12-01-16532">Green obstacle</button>
-          </div>
-          <h3 id="frame-heading">Exposure #30320</h3>
-          <p class="meta" id="frame-date">December 1 · evening session</p>
-          <fieldset class="layer-field"><legend>Image layer</legend><div id="layer-buttons" class="layer-buttons"></div></fieldset>
-          <p id="overlap-reading" class="reading" aria-live="polite"></p>
-          <details id="frame-analysis" class="compact-fold"><summary>Ruler readings, data use and downloads</summary>
-            <dl><div><dt>On the field</dt><dd id="position"></dd></div><div><dt>Grouping</dt><dd id="placement"></dd></div><div><dt>Data use</dt><dd id="training-use"></dd></div></dl>
-            <p id="frame-note"></p><div class="downloads"><a id="jpeg-download" href="vision/frames/2026-12-01-30320.png" download>Download image</a><a id="raw-download" href="vision/frames/2026-12-01-30320.rgb565" download>Sensor pixels</a></div>
-          </details>
-        </div>
-        <details id="browse-tools" class="browse-tools"><summary>Browse all 113 photographs</summary>
-          <div class="filters"><label>Capture session<select id="session"><option value="all">All four dates</option><option value="2026-11-26">November 26</option><option value="2026-11-28">November 28</option><option value="2026-11-30">November 30</option><option value="dec-evening">December 1 evening</option></select></label>
-            <label>Show<select id="observation"><option value="all">All scenes</option><option value="single">One cube</option><option value="multiple">Multiple cubes</option><option value="negative">No cube</option><option value="beacon">Beacon in frame</option><option value="geometry">Measured placement</option><option value="disputed">Disputed side label</option><option value="validation">Frozen-model development set</option></select></label>
-            <label>Exposure<select id="exposure"></select></label></div>
-          <p id="no-frames" hidden>No photographs match both filters. <button type="button" id="reset-filters">Show all photographs</button></p>
-          <div class="strip-nav"><strong id="sample-count"></strong><div><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div></div>
-          <div id="filmstrip" class="filmstrip" aria-label="Photographs matching your filters"></div>
-        </details>
-        <noscript><p>JavaScript enables image layers and frame selection. The original sensor image and the downloadable data are available on this page.</p></noscript>
-      </div>
-    </section>
-    <section id="records" class="container vision-section">
-      <div class="section-heading"><h2 id="records-title">Photos and data</h2><p>You can view and download 113 gripper-camera photos here.</p></div>
-      <details class="compact-fold"><summary>Inspect the 48 coordinate records</summary><div class="record-inspector"><label>Daytime exposure<select id="record-exposure"></select></label><p id="record-summary"></p><pre id="record-boxes" aria-live="polite"></pre></div></details>
-      <div class="record-links"><a href="vision/evidence/field-atlas.json" download>Download image index and predictions</a><a href="vision/evidence/pico-dec01-models.zip" download>Download the 1 December Pico model</a><a href="development.html#build-journal">Read the build journal</a></div>
-
-    </section>
-
-    <div class="earlier-stage" id="espdet">
-      <details class="stage-fold">
-        <summary><span class="container stage-head"><span class="stage-title">Earlier stage: ESPDet-Pico</span><span class="stage-note">26 November – 1 December. How we trained the first detector, what shrinking it changed, the first camera-to-distance fit, and how a box reached the wheels. The car no longer runs this model.</span></span></summary>
-    <section class="container vision-section" id="training" aria-labelledby="training-title">
-      <div class="section-heading"><h2 id="training-title">How we trained ESPDet-Pico</h2><p>We started from a small detector published by Espressif, retrained it on photos of our foam cubes, and stored its numbers as 8-bit integers so it fits on the camera board.</p></div>
-      <div class="training-grid"><div>
-        <h3>Keep each placement together</h3><details class="more"><summary>More detail</summary><p>One placement can produce several near-identical shutters. The December collection contains <strong>187 unique exposures across 72 placement groups</strong>.</p></details>
-        <div class="split-chart" role="img" aria-label="146 fit and quantization exposures from 54 groups, 15 frozen-model development exposures from seven groups, 26 sealed historical exposures from eleven groups"><i></i><i></i><i></i></div>
-        <dl class="split-list"><div><dt><i></i>Fit and quantization</dt><dd>146 images · 54 groups</dd></div><div><dt><i></i>Development check</dt><dd>15 images · 7 groups</dd></div><div><dt><i></i>Historical sealed set</dt><dd>26 images · 11 groups</dd></div></dl>
-      </div><div>
-        <h3>What changed in training?</h3><details class="more"><summary>More detail</summary><p>Each 240 × 240 exposure becomes a 224 × 224 RGB input. Three grouped folds compared geometry and lighting, measured camera noise, and extra blur. Geometry, light and noise won the prespecified comparison.</p></details>
-        <details class="compact-fold"><summary>Training, quantization and exported weights</summary><p>Each fold calibrated INT8 only on its unaugmented fitting images. The selected fold checkpoints were at epochs 28, 35 and 14. The final network trained for their median of 28 epochs on all 146 fitting images. The ESP32-S3 INT8 model occupies 501,520 bytes.</p><p>The model was initialized from Espressif’s single-class cat detector. The 15 development exposures were opened after the policy, weights and thresholds were frozen. The 26 historical test exposures remained sealed for this experiment.</p><p class="downloads"><a href="vision/evidence/pico-dec01-models.zip" download>Download weights, ONNX and S3 model</a><a href="vision/evidence/freeze.json" download>Freeze record</a><a href="https://github.com/espressif/esp-detection/tree/28de5902a357d99dd9a5db0f52905255641c5a78">Upstream ESPDet-Pico</a></p></details>
-      </div></div>
-      <div class="results-line" id="results-title"><div><h3>What did the frozen models see?</h3><details class="more"><summary>More detail</summary><p>Each trial uses the same hand-labeled exposure. A correct frame requires every cube to match once at overlap ≥ 0.70, with zero extra boxes. The negative example in this set is a green object at one placement. In a separate fitting group with a white cube beside the beacon, the recorded rule matched 0/6 frames and the shape template matched 6/6.</p></details></div>
-        <table><caption>December 1 development replay</caption><thead><tr><th>Detector</th><th>Correct frames</th><th>Placements¹</th></tr></thead><tbody><tr><th>Recorded camera rule</th><td>11 / 15</td><td>5 / 7</td></tr><tr><th>Shape template</th><td>13 / 15</td><td>6 / 7</td></tr><tr><th>Nov 30 Pico · host INT8</th><td>15 / 15</td><td>7 / 7</td></tr><tr><th>Dec 1 Pico · host INT8</th><td>15 / 15</td><td>7 / 7</td></tr></tbody></table><p class="table-note">¹ Earliest exposure per placement. Each INT8 model matched 16 white cubes across the 15 images and produced zero extra boxes. <a href="vision/evidence/summary.json" download>All nine methods</a></p></div>
-    </section>
-    <section id="model-check" class="model-band" aria-labelledby="backend-title"><div class="container vision-section">
-      <div class="section-heading"><h2 id="backend-title">What shrinking the model changed</h2><p>Storing the network as 8-bit integers moves its boxes a little. In this photo that was just enough to fail our strict overlap test.</p></div>
-      <div class="backend-bar"><label>November 30 exposure<select id="paired-exposure"></select></label><fieldset class="backend-options"><legend>Run on the host</legend><div><label><input type="radio" name="backend" value="pytorch">PyTorch FP32</label><label><input type="radio" name="backend" value="onnx">ONNX FP32</label><label><input type="radio" name="backend" value="int8-sim" checked>INT8</label></div></fieldset></div>
-      <div class="paired-photos"><figure><div class="method-photo"><img id="old-photo" src="vision/frames/2026-11-30-25156.jpg" alt="Two cubes in gripper-camera exposure 25156." width="240" height="240" loading="lazy"><svg id="old-drawing" viewBox="0 0 240 240" aria-hidden="true"></svg></div><figcaption><strong>Nov 28 model</strong><span id="old-metric"></span></figcaption></figure>
-        <figure><div class="method-photo"><img id="new-photo" src="vision/frames/2026-11-30-25156.jpg" alt="The same two cubes seen by the November 30 detector." width="240" height="240" loading="lazy"><svg id="new-drawing" viewBox="0 0 240 240" aria-hidden="true"></svg></div><figcaption><strong>Nov 30 model</strong><span id="new-metric"></span></figcaption></figure></div>
-      <p class="pair-reading" id="paired-reading" aria-live="polite"></p>
-      <details class="compact-fold"><summary>November 30 development scores and overlap</summary><p>Intersection over union (IoU) divides the overlap of two boxes by their combined area. On the 10 development images used for checkpoint selection, November 28 → November 30 FP32 improved from 8/10 to 10/10, and host INT8 changed from 10/10 to 9/10. Those historical roles predate the December allocation. The 15-image December development check above used a new cohort.</p><a id="paired-gallery-link" href="#explorer">Open this photograph in the field viewer</a></details>
-    </div></section>
-    <section id="camera-fit" class="container vision-section" aria-labelledby="fit-title">
-      <div class="section-heading"><h2 id="fit-title">From a box to a distance</h2><p>A cube 40 cm away looks half as wide as one 20 cm away. We measured this with a ruler, and the car uses it to turn a box in the image into a spot on the floor.</p></div>
-      <div class="fit-frames"><figure><div class="method-photo"><img src="vision/frames/2026-11-26-29777.jpg" width="240" height="240" loading="lazy" alt="November 26 calibration photo with the cube centered at 200 mm."><svg viewBox="0 0 240 240" aria-hidden="true"><rect class="review-box" x="70" y="104" width="106" height="109"/></svg></div><figcaption><strong>200 mm from the chassis</strong><span>106 × 109 px</span></figcaption></figure>
-      <figure><div class="method-photo"><img src="vision/frames/2026-11-26-25375.jpg" width="240" height="240" loading="lazy" alt="Same camera and cube at 400 mm."><svg viewBox="0 0 240 240" aria-hidden="true"><rect class="review-box" x="104" y="82" width="52" height="53"/></svg></div><figcaption><strong>400 mm from the chassis</strong><span>52 × 53 px</span></figcaption></figure></div>
-      <details class="compact-fold fit-inspector"><summary>Compare a free camera fit with the v5 mount</summary><div class="fit-detail"><figure><div class="method-photo"><img id="fit-photo" src="vision/frames/2026-11-26-29777.jpg" width="240" height="240" alt="Measured November 26 cube."><svg id="fit-drawing" viewBox="0 0 240 240" aria-hidden="true"></svg></div><figcaption><span class="photo-legend"><i class="truth-key"></i>Hand box</span><span class="photo-legend"><i class="detector-key"></i>Projected corners</span></figcaption></figure>
-      <div><label>Public calibration exposure<select id="fit-exposure"></select></label><fieldset class="backend-options"><legend>Camera model</legend><div><label><input type="radio" name="geometry" value="cad" checked>v5 mount</label><label><input type="radio" name="geometry" value="free">Free fit</label></div></fieldset>
-      <p id="fit-reading" aria-live="polite"></p><p>The historical fits used 14 exposures at five placements. With a free lens pose, a level-gripper assumption gives 392 px focal length and 1.95 px edge RMS. Holding the lens at the v5 CAD mount gives 424 px focal length, 7.5° downward gripper tilt and 3.6 px edge RMS. The overlay uses the model’s published rounded CAD parameters.</p><p>These residuals measure agreement on the fitted pictures. Measuring floor range on the car also requires a repeatable jaw angle, a field reference and fresh ruler placements.</p><div class="downloads"><a href="vision-method/checkerboard.pdf" download>Printable 20 mm target</a><a href="fabrication.html#assembly">Inspect the mount</a></div></div></div></details>
-      <div class="direction-block" id="orientation"><div><h3>Which way is left?</h3><p>Both cubes below sat on the car’s left. In the 26 November photos the image was mirrored, so the cube showed up on the right. From 30 November every checked photo was the right way round.</p></div><div class="direction-photos"><figure><img src="vision/frames/2026-11-26-35646.jpg" width="240" height="240" loading="lazy" alt="Cube on the car's left appears on the right of the older image."><figcaption>Nov 26 · 285 mm forward, 50 mm left</figcaption></figure><figure><img src="vision/frames/2026-11-30-7689.jpg" width="240" height="240" loading="lazy" alt="Cube on the car's left appears on the left of the November 30 image."><figcaption>Nov 30 · 400 mm forward, 50 mm left</figcaption></figure></div></div>
-      <details class="compact-fold"><summary>Disputed labels and the 53 mm range difference</summary><p>On November 28, 15/15 reliable off-center exposures at 320–450 mm agreed with the vehicle side. Four 285 mm labels conflict with the image and background evidence. Their image annotations remain usable, while their signed side measurements are unresolved.</p><p>For November 30 frame #19176, the ruler read 330 mm forward and 35 mm left. Feeding its hand box to two offline calculations produced 353 mm forward, 40 mm left and 406 mm forward, 31 mm right, respectively. The camera recorded zero targets on that exposure. The approximately 53 mm forward difference persists across 40 box calculations. The lens versus chassis datum and the face versus center of the cube need a common physical reference.</p><p>In the December check, a frozen historical scale applied to ten ruler-measured single cubes yielded mean absolute errors of 11.1 mm forward and 3.4 mm sideways for the new host INT8 detector. The capture poses still need to be matched on hardware. <a href="vision/evidence/ruler-summary.json" download>Download ruler comparison</a></p></details>
-    </section>
-    <section class="pipeline-band"><div class="container vision-section">
-      <div class="section-heading"><h2 id="perception-title">From camera to wheels</h2><p>The camera board finds the cube and sends its box to the main board, which turns it into a target and drives there.</p></div>
-      <ol class="sensor-path"><li><h3>Take a photo</h3><p>The camera takes a small 240 × 240 picture and runs the detector on it.</p></li><li><h3>Send the box</h3><p>It sends the cube’s position and size to the main board over a short wire. A box older than a quarter second is ignored.</p></li><li><h3>Move the robot</h3><p>The main board turns the box into a spot on the floor and drives the jaws to it.</p><a href="simulation-studies.html#pickup">Watch the simulated pickup</a></li></ol>
-      <div id="navigation-replay" class="results-line">
-        <div><h3>Did the car aim at the right side?</h3><p>With the first default settings, every cube that was off to one side came out on the wrong side. With settings fitted to our ruler photos, all eight came out right.</p></div>
-        <table><caption>Predicted side agrees with the ruler · host packet replay</caption><thead><tr><th scope="col">Calibration</th><th scope="col">Nov 30 Pico</th><th scope="col">Dec 1 Pico</th></tr></thead><tbody><tr><th scope="row">Firmware default</th><td>0 / 8</td><td>0 / 8</td></tr><tr><th scope="row">Photo calibration</th><td>8 / 8</td><td>8 / 8</td></tr></tbody></table>
-      </div>
-      <details class="compact-fold"><summary>Follow the same exposure through the 12-byte target packet</summary><p>In exposure 28895 the ruler placed the cube 250 mm ahead and 25 mm left. After the controller decoded the integer box, the photo calibration estimated 245 mm ahead and 22 mm left with the November model, or 271 mm ahead and 25 mm left with the December model. The newer box was shorter, which increased the estimated distance.</p>
-        <p>Across the same ten measured single-cube frames, the photo calibration’s mean absolute forward error was 5.35 mm for November and 11.82 mm for December. These targets used a simulated source age of 100 ms. The measured placements at 250 and 500 mm lie outside the older calibration’s 330–438 mm validation range. Matching a calibration to the installed camera and measuring packet age on the moving car remain field checks.</p>
-        <div class="downloads"><a href="vision.html?frame=2026-12-01-28895#explorer">Inspect exposure 28895</a></div>
-      </details>
-      <details class="compact-fold" id="deployment"><summary id="deploy-title">What had run on the hardware by 1 December</summary><p>The photographs and the recorded field rule come from the robot. The frozen December FP32, ONNX and INT8 comparisons ran on a host. The S3 artifact is ready for a stationary bench comparison. Board inference FPS, phone display FPS, live I²C frame age, independent field performance and autonomous hardware pickup remain open measurements.</p><p>The next independent evaluation calls for 20 complete single-cube placements and 20 distractor or unmeasurable placements collected after freezing the model. <a href="electronics.html#boards">Boards and wiring</a> · <a href="docs.html">Capture and deployment guides</a></p></details>
-    </div></section>
-      </details>
-    </div>
-
-  </main>
+<header class="container page-head" id="top">
+<p class="page-kicker">Robot · Vision</p>
+<h1>Machine vision</h1>
+<p class="page-lead">A small camera between the jaws looks for white foam cubes. Its detector runs on the camera board itself. It started as a simple color rule and is now a trained network called Sophie V3.</p><ul class="lead-facts"><li><a href="#models"><b>502 kB</b><span>Sophie V3 detector</span></a></li><li><a href="#lift-check"><b>325</b><span>Photographs we collected</span></a></li><li><a href="#competition-vision"><b>2</b><span>Views: floor and lift</span></a></li></ul>
+</header><section aria-labelledby="explorer-title" class="vision-bench chapter chapter-lite" id="explorer">
+<div class="container bench-grid">
+<figure class="camera-view">
+<div class="exhibit-photo">
+<img alt="Gripper camera exposure 30320 with a white cube and a white beacon on the course floor." height="240" id="frame-image" src="vision/frames/2026-12-01-30320.png" width="240"/>
+<svg aria-hidden="true" id="overlays" viewbox="0 0 240 240"></svg>
+</div>
+<figcaption><span class="photo-legend"><i class="truth-key"></i>Human annotation</span><span class="photo-legend"><i class="detector-key"></i>Detector output</span><span id="pixel-kind">240 × 240 px · RGB565</span></figcaption>
+</figure>
+<div class="frame-notes">
+<p class="ch-num">01 / 04</p><h2 id="explorer-title">Through the gripper camera</h2>
+<p class="feature-summary" id="frame-story">One cube shares the frame with a white beacon. Only the cube is a pickup target.</p>
+<div aria-label="Featured field images" class="scene-buttons">
+<button data-case="2026-12-01-30320" type="button">Cube + beacon</button>
+<button data-case="2026-12-01-29338" type="button">Near the jaws</button>
+<button data-case="2026-12-01-19552" type="button">Two cubes</button>
+<button data-case="2026-12-01-16532" type="button">Green obstacle</button>
+</div>
+<h3 id="frame-heading">Exposure #30320</h3>
+<p class="meta" id="frame-date">December 1 · evening session</p>
+<fieldset class="layer-field"><legend>Image layer</legend><div class="layer-buttons" id="layer-buttons"></div></fieldset>
+<p aria-live="polite" class="reading" id="overlap-reading"></p>
+<details class="compact-fold" id="frame-analysis"><summary>Ruler readings, data use and downloads</summary>
+<dl><div><dt>On the field</dt><dd id="position"></dd></div><div><dt>Grouping</dt><dd id="placement"></dd></div><div><dt>Data use</dt><dd id="training-use"></dd></div></dl>
+<p id="frame-note"></p><div class="downloads"><a download="" href="vision/frames/2026-12-01-30320.png" id="jpeg-download">Download image</a><a download="" href="vision/frames/2026-12-01-30320.rgb565" id="raw-download">Sensor pixels</a></div>
+</details>
+</div>
+<details class="browse-tools" id="browse-tools"><summary>Browse all 113 photographs</summary>
+<div class="filters"><label>Capture session<select id="session"><option value="all">All four dates</option><option value="2026-11-26">November 26</option><option value="2026-11-28">November 28</option><option value="2026-11-30">November 30</option><option value="dec-evening">December 1 evening</option></select></label>
+<label>Show<select id="observation"><option value="all">All scenes</option><option value="single">One cube</option><option value="multiple">Multiple cubes</option><option value="negative">No cube</option><option value="beacon">Beacon in frame</option><option value="geometry">Measured placement</option><option value="disputed">Disputed side label</option><option value="validation">Frozen-model development set</option></select></label>
+<label>Exposure<select id="exposure"></select></label></div>
+<p hidden="" id="no-frames">No photographs match both filters. <button id="reset-filters" type="button">Show all photographs</button></p>
+<div class="strip-nav"><strong id="sample-count"></strong><div><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div></div>
+<div aria-label="Photographs matching your filters" class="filmstrip" id="filmstrip"></div>
+</details>
+<noscript><p>JavaScript enables image layers and frame selection. The original sensor image and the downloadable data are available on this page.</p></noscript>
+</div>
+</section>
+<section aria-labelledby="models-title" class="container vision-section models-section chapter" id="models">
+<div class="ch-head"><p class="ch-num">02 / 04</p><h2 id="models-title">How the cube detector improved</h2><p class="ch-intro">SeanV2 found every floor cube in a 34-photo test but saw only one of ten held cubes. We kept Sophie V3 on the competition car because it could recognize both views.</p></div>
+<ol class="model-steps">
+<li><p class="model-when">Late November</p><h3>Color rule</h3><p>Count bright white pixels in the image.</p><p class="model-result"><strong>11 of 15</strong> test photos right. It mistook the white beacon for a cube.</p></li>
+<li><p class="model-when">28 Nov – 1 Dec</p><h3>ESPDet-Pico</h3><p>A small neural network from Espressif, retrained on photos of our cubes and shrunk to fit on the camera board.</p><p class="model-result"><strong>15 of 15</strong> test photos right, with no false boxes.</p></li>
+<li><p class="model-when">2 December</p><h3>SeanV2</h3><p>Retrained on 160 real photos, now with tilted and partly hidden cubes.</p><p class="model-result"><strong>33 of 33</strong> new photos right (the last version got 29). Tilted cubes: 12 of 12.</p></li>
+<li class="model-now"><p class="model-when">4 December · on the car</p><h3>Sophie V3</h3><p>One network for two jobs: finding cubes on the floor, and checking that a cube is really in the jaws after a lift. It is told where the gripper is, so it knows which view it is looking at.</p><p class="model-result">Sees a held cube in <strong>10 of 10</strong> photos. SeanV2 saw 1.</p></li>
+</ol>
+</section>
+<section aria-labelledby="competition-vision-title" class="container vision-section chapter" id="competition-vision">
+<div class="ch-head"><p class="ch-num">03 / 04</p><h2 id="competition-vision-title">Did the cube come with us?</h2><p class="ch-intro">The first row of the network input identifies the view. A box that guides the approach can say nothing about whether the next lift worked. For that, the camera needs a fresh image.</p></div>
+<ol class="model-steps">
+<li><h3>Find a cube</h3><p>In a 240 × 240 frame, a centered box 60 pixels tall puts the cube center about 412 mm ahead of the chassis. We fitted that conversion using 46 stationary photos.</p></li>
+<li><h3>Close in</h3><p>As the cube fills the frame, the car loses sight of its edges. Wheel travel guides the last few centimeters before the jaws close.</p></li>
+<li><h3>Check the lift</h3><p>A held cube must span at least 120 pixels and reach row 232 or lower. Two clear views of empty jaws reject an ordinary pickup. A missing reply leaves the result uncertain.</p></li>
+<li><h3>Carry and recheck</h3><p>R6 can carry a confirmed load higher. To check again on the way, the arm returns to the same viewing angle. A confirmed loss sends the car back to search.</p></li>
+</ol>
+</section>
+<section aria-labelledby="lift-title" class="container vision-section chapter" id="lift-check">
+<div class="ch-head"><p class="ch-num">04 / 04</p><h2 id="lift-title">Lift check photos</h2><p class="ch-intro">After each lift the camera looks up between the raised jaws. A held cube fills the bottom of the picture. With empty jaws it sees only the ceiling. We took 80 of these on 3 December at 17 spots on the field and labelled each one by what really happened.</p></div>
+<div class="lift-grid">
+<div class="lift-row"><h3>Holding a cube <span>40 photos</span></h3><ul>
+<li><img alt="Lifted jaws holding a cube: the white cube fills the bottom of the frame under the ceiling lights." height="240" loading="lazy" src="media/vision/lift-check/held-1.jpg" width="240"/></li>
+<li><img alt="Another held cube seen from the lifted gripper camera, ceiling light above." height="240" loading="lazy" src="media/vision/lift-check/held-2.jpg" width="240"/></li>
+<li><img alt="Held cube at a third spot, ceiling duct above." height="240" loading="lazy" src="media/vision/lift-check/held-3.jpg" width="240"/></li>
+<li><img alt="Held cube at a fourth spot." height="240" loading="lazy" src="media/vision/lift-check/held-4.jpg" width="240"/></li>
+</ul></div>
+<div class="lift-row"><h3>Empty jaws <span>40 photos</span></h3><ul>
+<li><img alt="Empty lifted jaws: only the ceiling and a light are in view." height="240" loading="lazy" src="media/vision/lift-check/empty-1.jpg" width="240"/></li>
+<li><img alt="Empty jaws at another spot: ceiling pipes and a light." height="240" loading="lazy" src="media/vision/lift-check/empty-2.jpg" width="240"/></li>
+<li><img alt="Empty jaws: ceiling beam, light and a hanging cable reel." height="240" loading="lazy" src="media/vision/lift-check/empty-3.jpg" width="240"/></li>
+<li><img alt="Empty jaws: ceiling, a duct and a pipe." height="240" loading="lazy" src="media/vision/lift-check/empty-4.jpg" width="240"/></li>
+</ul></div>
+</div>
+<p class="lift-note">These 80 photos and 245 floor photos make up all 325 pictures we collected with the gripper camera. Sophie V3 trained on 323 of them; on held-out photos it saw the cube in 10 of 10 lifts and never called empty jaws full (0 of 8). </p>
+</section><section aria-labelledby="deeper-title" class="container vision-section band band-deep" id="deeper"><div class="band-head"><span class="band-kicker">Go deeper</span><span class="band-title"><strong aria-level="2" id="deeper-title" role="heading">Test method and coordinate records</strong><span class="band-intro">What supports the four chapters above. Each row opens in place.</span></span></div><div class="deep-list"><details class="deep-row" id="model-compare"><summary><span class="deep-tag">Comparison</span><span class="deep-text"><strong>SeanV2 and Sophie V3 on the same 52 real photos</strong><span>A cube in the jaws seen after a lift: 1 of 10 against 10 of 10.</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><div class="model-row">
+<div class="model-compare">
+<table><thead><tr><th scope="col">Test</th><th scope="col">SeanV2</th><th scope="col">Sophie V3</th></tr></thead><tbody>
+<tr><th scope="row">Cube on the floor found</th><td>34 / 34</td><td>34 / 34</td></tr>
+<tr><th scope="row">Cube in the jaws seen after a lift</th><td>1 / 10</td><td><strong>10 / 10</strong></td></tr>
+<tr><th scope="row">Empty jaws wrongly called full</th><td>0 / 8</td><td>0 / 8</td></tr>
+<tr><th scope="row">Distance within 5 cm of the ruler</th><td>5 / 6</td><td><strong>6 / 6</strong></td></tr>
+</tbody></table>
+<p class="table-note">These counts come from replaying recorded images on a computer. A successful lift also depends on where the jaws close and whether they hold the cube during the drive.</p>
+</div>
+<figure class="team-frame" id="team-frame">
+<img alt="The three of us smiling up at the gripper camera, one holding a laptop, in the lab." height="240" loading="lazy" src="media/vision/lift-check/team.png?v=3da035bef2a1" width="240"/>
+<figcaption><strong>The last photo in our lift set.</strong> The three of us, taken by the gripper camera itself on 3 December. Every photo the model learned from came from this camera.</figcaption>
+</figure>
+</div></div></details><details class="deep-row"><summary><span class="deep-tag">Detector</span><span class="deep-text"><strong>How the 52 photos were replayed, and the earlier steps</strong><span>The same integer model and message code as the boards; 13 of 15, then 14 of 15.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<p>The 52 photos are earlier real captures from the gripper camera, replayed on a computer through the same integer model and message code the boards use. Speed on the board and pickup success on the field are measured separately on the car.</p>
+<table class="model-full"><caption>All four candidates tested on 4 December</caption><thead><tr><th scope="col">Model</th><th scope="col">Floor cube found /34</th><th scope="col">Held cube seen /10</th><th scope="col">Held cube boxed tightly /10</th><th scope="col">Empty jaws called full /8</th><th scope="col">Ruler within 5 cm /6</th></tr></thead><tbody>
+<tr><th scope="row">SeanV2</th><td>34</td><td>1</td><td>0</td><td>0</td><td>5 (mean 3.20 cm)</td></tr>
+<tr><th scope="row">Two-class pose model</th><td>23</td><td>8</td><td>6</td><td>0</td><td>2</td></tr>
+<tr><th scope="row">Fixed-pose control</th><td>34</td><td>10</td><td>10</td><td>1</td><td>4</td></tr>
+<tr><th scope="row">Sophie V3</th><td>34</td><td>10</td><td>9</td><td>0</td><td>6 (mean 2.07 cm)</td></tr>
+</tbody></table>
+<p>Sophie V3 is one 502 kB INT8 file on the ESP32-S3 camera board. The main board sends it the gripper pose with each request: floor search or lifted check. A box counts as tight when it overlaps the hand-drawn box by at least 70%. Relative distance error on the ruler photos was 3.9% for Sophie V3 and 6.0% for SeanV2. SeanV2 was also called Pico B2. The two-class pose model was a step between them.</p>
+<p>Earlier steps: a shape template raised the color rule to 13 of 15 test photos. The first ESPDet-Pico build on 28 November got 14 of 15, and the 30 November build 15 of 15. The sections below cover that ESPDet-Pico stage in depth.</p>
+</div></details><details class="deep-row"><summary><span class="deep-tag">Records</span><span class="deep-text"><strong>Inspect the 48 coordinate records</strong><span>Box coordinates for each daytime exposure.</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><div class="record-inspector"><label>Daytime exposure<select id="record-exposure"></select></label><p id="record-summary"></p><pre aria-live="polite" id="record-boxes"></pre></div></div></details></div></section><section aria-labelledby="espdet-title" class="container vision-section band band-earlier" id="espdet"><details class="band-fold"><summary class="band-head"><span class="band-kicker">Earlier versions</span><span class="band-title"><strong aria-level="2" id="espdet-title" role="heading">Earlier stage: ESPDet-Pico</strong><span class="band-intro">26 November to 1 December. How we trained the first detector, what shrinking it changed, and the first camera-to-distance fit. The car no longer runs this model.</span></span><i aria-hidden="true"></i></summary><div class="band-body">
+<section aria-labelledby="training-title" class="container vision-section" id="training">
+<div class="section-heading"><h2 id="training-title">How we trained ESPDet-Pico</h2><p>We started from a small detector published by Espressif, retrained it on photos of our foam cubes, and stored its numbers as 8-bit integers so it fits on the camera board.</p></div>
+<div class="training-grid"><div>
+<h3>Keep each placement together</h3><details class="more"><summary>More detail</summary><p>One placement can produce several near-identical shutters. The December collection contains <strong>187 unique exposures across 72 placement groups</strong>.</p></details>
+<div aria-label="146 fit and quantization exposures from 54 groups, 15 frozen-model development exposures from seven groups, 26 sealed historical exposures from eleven groups" class="split-chart" role="img"><i></i><i></i><i></i></div>
+<dl class="split-list"><div><dt><i></i>Fit and quantization</dt><dd>146 images · 54 groups</dd></div><div><dt><i></i>Development check</dt><dd>15 images · 7 groups</dd></div><div><dt><i></i>Historical sealed set</dt><dd>26 images · 11 groups</dd></div></dl>
+</div><div>
+<h3>What changed in training?</h3><details class="more"><summary>More detail</summary><p>Each 240 × 240 exposure becomes a 224 × 224 RGB input. Three grouped folds compared geometry and lighting, measured camera noise, and extra blur. Geometry, light and noise won the prespecified comparison.</p></details>
+<details class="compact-fold"><summary>Training, quantization and exported weights</summary><p>Each fold calibrated INT8 only on its unaugmented fitting images. The selected fold checkpoints were at epochs 28, 35 and 14. The final network trained for their median of 28 epochs on all 146 fitting images. The ESP32-S3 INT8 model occupies 501,520 bytes.</p><p>The model was initialized from Espressif’s single-class cat detector. The 15 development exposures were opened after the policy, weights and thresholds were frozen. The 26 historical test exposures remained sealed for this experiment.</p><p class="downloads"><a download="" href="vision/evidence/pico-dec01-models.zip">Download weights, ONNX and S3 model</a><a download="" href="vision/evidence/freeze.json">Freeze record</a><a href="https://github.com/espressif/esp-detection/tree/28de5902a357d99dd9a5db0f52905255641c5a78">Upstream ESPDet-Pico</a></p></details>
+</div></div>
+<div class="results-line" id="results-title"><div><h3>What did the frozen models see?</h3><details class="more"><summary>More detail</summary><p>Each trial uses the same hand-labeled exposure. A correct frame requires every cube to match once at overlap ≥ 0.70, with zero extra boxes. The negative example in this set is a green object at one placement. In a separate fitting group with a white cube beside the beacon, the recorded rule matched 0/6 frames and the shape template matched 6/6.</p></details></div>
+<table><caption>December 1 development replay</caption><thead><tr><th>Detector</th><th>Correct frames</th><th>Placements¹</th></tr></thead><tbody><tr><th>Recorded camera rule</th><td>11 / 15</td><td>5 / 7</td></tr><tr><th>Shape template</th><td>13 / 15</td><td>6 / 7</td></tr><tr><th>Nov 30 Pico · host INT8</th><td>15 / 15</td><td>7 / 7</td></tr><tr><th>Dec 1 Pico · host INT8</th><td>15 / 15</td><td>7 / 7</td></tr></tbody></table><p class="table-note">¹ Earliest exposure per placement. Each INT8 model matched 16 white cubes across the 15 images and produced zero extra boxes. <a download="" href="vision/evidence/summary.json">All nine methods</a></p></div>
+</section>
+<section aria-labelledby="backend-title" class="model-band" id="model-check"><div class="container vision-section">
+<div class="section-heading"><h2 id="backend-title">What shrinking the model changed</h2><p>Storing the network as 8-bit integers moves its boxes a little. In this photo that was just enough to fail our strict overlap test.</p></div>
+<div class="backend-bar"><label>November 30 exposure<select id="paired-exposure"></select></label><fieldset class="backend-options"><legend>Run on the host</legend><div><label><input name="backend" type="radio" value="pytorch"/>PyTorch FP32</label><label><input name="backend" type="radio" value="onnx"/>ONNX FP32</label><label><input checked="" name="backend" type="radio" value="int8-sim"/>INT8</label></div></fieldset></div>
+<div class="paired-photos"><figure><div class="method-photo"><img alt="Two cubes in gripper-camera exposure 25156." height="240" id="old-photo" loading="lazy" src="vision/frames/2026-11-30-25156.jpg" width="240"/><svg aria-hidden="true" id="old-drawing" viewbox="0 0 240 240"></svg></div><figcaption><strong>Nov 28 model</strong><span id="old-metric"></span></figcaption></figure>
+<figure><div class="method-photo"><img alt="The same two cubes seen by the November 30 detector." height="240" id="new-photo" loading="lazy" src="vision/frames/2026-11-30-25156.jpg" width="240"/><svg aria-hidden="true" id="new-drawing" viewbox="0 0 240 240"></svg></div><figcaption><strong>Nov 30 model</strong><span id="new-metric"></span></figcaption></figure></div>
+<p aria-live="polite" class="pair-reading" id="paired-reading"></p>
+<details class="compact-fold"><summary>November 30 development scores and overlap</summary><p>Intersection over union (IoU) divides the overlap of two boxes by their combined area. On the 10 development images used for checkpoint selection, November 28 → November 30 FP32 improved from 8/10 to 10/10, and host INT8 changed from 10/10 to 9/10. Those historical roles predate the December allocation. The 15-image December development check above used a new cohort.</p><a href="#explorer" id="paired-gallery-link">Open this photograph in the field viewer</a></details>
+</div></section>
+<section aria-labelledby="fit-title" class="container vision-section" id="camera-fit">
+<div class="section-heading"><h2 id="fit-title">From a box to a distance</h2><p>A cube 40 cm away looks half as wide as one 20 cm away. We measured this with a ruler, and the car uses it to turn a box in the image into a spot on the floor.</p></div>
+<div class="fit-frames"><figure><div class="method-photo"><img alt="November 26 calibration photo with the cube centered at 200 mm." height="240" loading="lazy" src="vision/frames/2026-11-26-29777.jpg" width="240"/><svg aria-hidden="true" viewbox="0 0 240 240"><rect class="review-box" height="109" width="106" x="70" y="104"></rect></svg></div><figcaption><strong>200 mm from the chassis</strong><span>106 × 109 px</span></figcaption></figure>
+<figure><div class="method-photo"><img alt="Same camera and cube at 400 mm." height="240" loading="lazy" src="vision/frames/2026-11-26-25375.jpg" width="240"/><svg aria-hidden="true" viewbox="0 0 240 240"><rect class="review-box" height="53" width="52" x="104" y="82"></rect></svg></div><figcaption><strong>400 mm from the chassis</strong><span>52 × 53 px</span></figcaption></figure></div>
+<details class="compact-fold fit-inspector"><summary>Compare a free camera fit with the v5 mount</summary><div class="fit-detail"><figure><div class="method-photo"><img alt="Measured November 26 cube." height="240" id="fit-photo" src="vision/frames/2026-11-26-29777.jpg" width="240"/><svg aria-hidden="true" id="fit-drawing" viewbox="0 0 240 240"></svg></div><figcaption><span class="photo-legend"><i class="truth-key"></i>Hand box</span><span class="photo-legend"><i class="detector-key"></i>Projected corners</span></figcaption></figure>
+<div><label>Public calibration exposure<select id="fit-exposure"></select></label><fieldset class="backend-options"><legend>Camera model</legend><div><label><input checked="" name="geometry" type="radio" value="cad"/>v5 mount</label><label><input name="geometry" type="radio" value="free"/>Free fit</label></div></fieldset>
+<p aria-live="polite" id="fit-reading"></p><p>The historical fits used 14 exposures at five placements. With a free lens pose, a level-gripper assumption gives 392 px focal length and 1.95 px edge RMS. Holding the lens at the v5 CAD mount gives 424 px focal length, 7.5° downward gripper tilt and 3.6 px edge RMS. The overlay uses the model’s published rounded CAD parameters.</p><p>These residuals measure agreement on the fitted pictures. Measuring floor range on the car also requires a repeatable jaw angle, a field reference and fresh ruler placements.</p><div class="downloads"><a download="" href="vision-method/checkerboard.pdf">Printable 20 mm target</a><a href="fabrication.html#assembly">Inspect the mount</a></div></div></div></details>
+<div class="direction-block" id="orientation"><div><h3>Which way is left?</h3><p>Both cubes below sat on the car’s left. In the 26 November photos the image was mirrored, so the cube showed up on the right. From 30 November every checked photo was the right way round.</p></div><div class="direction-photos"><figure><img alt="Cube on the car's left appears on the right of the older image." height="240" loading="lazy" src="vision/frames/2026-11-26-35646.jpg" width="240"/><figcaption>Nov 26 · 285 mm forward, 50 mm left</figcaption></figure><figure><img alt="Cube on the car's left appears on the left of the November 30 image." height="240" loading="lazy" src="vision/frames/2026-11-30-7689.jpg" width="240"/><figcaption>Nov 30 · 400 mm forward, 50 mm left</figcaption></figure></div></div>
+<details class="compact-fold"><summary>Disputed labels and the 53 mm range difference</summary><p>On November 28, 15/15 reliable off-center exposures at 320–450 mm agreed with the vehicle side. Four 285 mm labels conflict with the image and background evidence. Their image annotations remain usable, while their signed side measurements are unresolved.</p><p>For November 30 frame #19176, the ruler read 330 mm forward and 35 mm left. Feeding its hand box to two offline calculations produced 353 mm forward, 40 mm left and 406 mm forward, 31 mm right, respectively. The camera recorded zero targets on that exposure. The approximately 53 mm forward difference persists across 40 box calculations. The lens versus chassis datum and the face versus center of the cube need a common physical reference.</p><p>In the December check, a frozen historical scale applied to ten ruler-measured single cubes yielded mean absolute errors of 11.1 mm forward and 3.4 mm sideways for the new host INT8 detector. The capture poses still need to be matched on hardware. <a download="" href="vision/evidence/ruler-summary.json">Download ruler comparison</a></p></details>
+</section>
+<section class="pipeline-band"><div class="container vision-section">
+<div class="section-heading"><h2 id="perception-title">From camera to wheels</h2><p>The camera board finds the cube and sends its box to the main board, which turns it into a target and drives there.</p></div>
+<ol class="sensor-path"><li><h3>Take a photo</h3><p>The camera takes a small 240 × 240 picture and runs the detector on it.</p></li><li><h3>Send the box</h3><p>It sends the cube’s position and size to the main board over a short wire. A box older than a quarter second is ignored.</p></li><li><h3>Move the robot</h3><p>The main board turns the box into a spot on the floor and drives the jaws to it.</p><a href="simulation-studies.html#pickup">Watch the simulated pickup</a></li></ol>
+<div class="results-line" id="navigation-replay">
+<div><h3>Did the car aim at the right side?</h3><p>With the first default settings, every cube that was off to one side came out on the wrong side. With settings fitted to our ruler photos, all eight came out right.</p></div>
+<table><caption>Predicted side agrees with the ruler · host packet replay</caption><thead><tr><th scope="col">Calibration</th><th scope="col">Nov 30 Pico</th><th scope="col">Dec 1 Pico</th></tr></thead><tbody><tr><th scope="row">Firmware default</th><td>0 / 8</td><td>0 / 8</td></tr><tr><th scope="row">Photo calibration</th><td>8 / 8</td><td>8 / 8</td></tr></tbody></table>
+</div>
+<details class="compact-fold"><summary>Follow the same exposure through the 12-byte target packet</summary><p>In exposure 28895 the ruler placed the cube 250 mm ahead and 25 mm left. After the controller decoded the integer box, the photo calibration estimated 245 mm ahead and 22 mm left with the November model, or 271 mm ahead and 25 mm left with the December model. The newer box was shorter, which increased the estimated distance.</p>
+<p>Across the same ten measured single-cube frames, the photo calibration’s mean absolute forward error was 5.35 mm for November and 11.82 mm for December. These targets used a simulated source age of 100 ms. The measured placements at 250 and 500 mm lie outside the older calibration’s 330–438 mm validation range. Matching a calibration to the installed camera and measuring packet age on the moving car remain field checks.</p>
+<div class="downloads"><a href="vision.html?frame=2026-12-01-28895#explorer">Inspect exposure 28895</a></div>
+</details>
+<details class="compact-fold" id="deployment"><summary id="deploy-title">What had run on the hardware by 1 December</summary><p>The photographs and the recorded field rule come from the robot. The frozen December FP32, ONNX and INT8 comparisons ran on a host. The S3 artifact is ready for a stationary bench comparison. Board inference FPS, phone display FPS, live I²C frame age, independent field performance and autonomous hardware pickup remain open measurements.</p><p>The next independent evaluation calls for 20 complete single-cube placements and 20 distractor or unmeasurable placements collected after freezing the model. <a href="electronics.html#boards">Boards and wiring</a> · <a href="docs.html">Capture and deployment guides</a></p></details>
+</div></section>
+</div></details></section><section aria-labelledby="files-title" class="container vision-section band band-files" id="files"><div class="band-head"><span class="band-kicker">Files</span><span class="band-title"><strong aria-level="2" id="files-title" role="heading">Photos and data</strong><span class="band-intro">You can view and download 113 gripper-camera photos in the camera view above. These are the data files.</span></span></div><ul class="file-list"><li><a href="vision/evidence/field-atlas.json"><strong>Image index and predictions</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="vision/evidence/pico-dec01-models.zip"><strong>The 1 December Pico model: weights, ONNX and S3 model</strong><span>ZIP</span><i aria-hidden="true">↓</i></a></li><li><a href="vision/evidence/summary.json"><strong>All nine methods, summary</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="vision/evidence/ruler-summary.json"><strong>Ruler comparison</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="vision-method/checkerboard.pdf"><strong>Printable 20 mm target</strong><span>PDF</span><i aria-hidden="true">↓</i></a></li></ul><p class="file-more"><a href="library.html?group=vision">All vision data in the Source library →</a></p></section><div class="container vision-section pager-wrap"><nav aria-label="Reading order" class="pager"><a href="electronics.html" rel="prev"><span>← Previous</span><strong>Electronics</strong><em>Boards, wiring, sensors and drive</em></a><a href="field.html" rel="next"><span>Next →</span><strong>Navigation</strong><em>Deciding where to go, knowing where it is</em></a></nav></div>
+</main>
   <footer><div class="container footer-inner"><p>Zilang Chen, Xi Chen &amp; Hengrun Zhao</p><a href="index.html">Affordarium project home</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a></div></footer>
 </body>
 </html>

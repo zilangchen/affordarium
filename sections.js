@@ -23,6 +23,8 @@
       "task-high-heading": "task-high", "task-beacon-read-heading": "task-beacon-read", "task-beacon-goal-heading": "task-beacon-goal", "task-cubes-heading": "task-cubes", "match-heading": "match"},
     "real-car.html": {"films-heading": "films", "photos-heading": "photos", "first-runs-heading": "first-runs"},
     "robot.html": {"parts-title": "parts", "qa-title": "qa"},
+    "vision.html": {"records": "files", "records-title": "files"},
+    "fabrication.html": {"catalog-title": "catalog"},
     "field.html": {"field-title": "survey", "crossing-title": "ramp-crossings", "range-title": "tof", "field-history-title": "history"}
   };
   function forward() {

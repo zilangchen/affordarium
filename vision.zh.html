@@ -19,9 +19,10 @@
 <script defer="" src="vision.js?v=1d5773048f42"></script>
 <link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
 <link href="site.css?v=8345f2e54aed" rel="stylesheet"/>
+<link href="sections.css?v=714e6e700752" rel="stylesheet"/>
 <link href="theme/dark.css?v=7af3f6597f3f" rel="stylesheet"/>
 </head>
-<body class="vision-page rail-fixed has-subbar">
+<body class="vision-page rail-fixed has-subbar section-page">
 <a class="skip-link" href="#main">跳到正文</a>
 <div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></div></div>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
@@ -37,82 +38,16 @@
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=7889c5ba0c22"></script>
+<script defer="" src="sections.js?v=cc879e2e8cda"></script>
 <nav aria-label="机器人各页" class="robot-tabs group-tabs"><div class="wrap"><a href="robot.zh.html">一览</a><a href="fabrication.zh.html">机械</a><a href="electronics.zh.html">电子</a><a aria-current="page" href="vision.zh.html">视觉</a><a href="field.zh.html">导航</a></div></nav>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#models">识别模型版本</a><a href="#competition-vision">两个视角</a><a href="#lift-check">抬爪验夹照片</a><a href="#explorer">相机视角</a><a href="#records">照片和数据</a><a href="#espdet">早期阶段</a></nav></aside>
-<div class="rail-mobile"><details><summary>识别模型版本</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#explorer">相机视角</a><a href="#models">识别模型版本</a><a href="#competition-vision">两个视角</a><a href="#lift-check">抬爪验夹</a><a class="rail-band" href="#deeper">深入了解</a><a class="rail-band" href="#espdet">之前的版本</a><a class="rail-band" href="#files">文件</a></nav></aside>
+<div class="rail-mobile"><details><summary>相机视角</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
 <header class="container page-head" id="top">
-<p class="page-kicker">机器人系统</p>
+<p class="page-kicker">机器人 · 视觉</p>
 <h1>机器视觉</h1>
-<p class="page-lead">夹爪中间的小摄像头负责找白色泡沫方块，识别模型直接在相机板上运行。它最早是一条简单的颜色规则，现在是训练出来的神经网络 Sophie V3。</p>
-</header>
-<section aria-labelledby="models-title" class="container vision-section models-section" id="models">
-<div class="page-kicker">识别模型版本</div>
-<div class="section-heading"><h2 id="models-title">方块识别是怎么一步步变好的</h2><p>在 34 张地面测试照里，SeanV2 全部找对了，但换成 10 张夹住方块的照片，它只认出一张。比赛时我们选了两种视角都能识别的 Sophie V3。</p></div>
-<ol class="model-steps">
-<li><p class="model-when">11 月下旬</p><h3>颜色规则</h3><p>数图里亮白色的像素。</p><p class="model-result">测试照片对了 <strong>11/15</strong>。会把白色信标当成方块。</p></li>
-<li><p class="model-when">11 月 28 日 – 12 月 1 日</p><h3>ESPDet-Pico</h3><p>乐鑫（Espressif）的小型神经网络，用我们方块的照片重新训练，再压缩到能放进相机板。</p><p class="model-result">测试照片对了 <strong>15/15</strong>，没有误框。</p></li>
-<li><p class="model-when">12 月 2 日</p><h3>SeanV2</h3><p>用 160 张实拍重新训练，这次加入了倾斜和被挡住一部分的方块。</p><p class="model-result">新照片对了 <strong>33/33</strong>（上一版 29 张）。倾斜方块 12/12。</p></li>
-<li class="model-now"><p class="model-when">12 月 4 日 · 现在车上</p><h3>Sophie V3</h3><p>一个网络干两件事：在地上找方块，以及抬起后确认方块真的在爪子里。它会被告知夹爪当前的姿势，所以知道自己看的是哪种画面。</p><p class="model-result">抬起后在 <strong>10/10</strong> 张照片里看到爪中的方块，SeanV2 只看到 1 张。</p></li>
-</ol>
-<div class="model-row">
-<div class="model-compare">
-<h3>SeanV2 和 Sophie V3 在同样 52 张实拍上的对比</h3>
-<table><thead><tr><th scope="col">测试</th><th scope="col">SeanV2</th><th scope="col">Sophie V3</th></tr></thead><tbody>
-<tr><th scope="row">找到地上的方块</th><td>34 / 34</td><td>34 / 34</td></tr>
-<tr><th scope="row">抬起后看到爪中的方块</th><td>1 / 10</td><td><strong>10 / 10</strong></td></tr>
-<tr><th scope="row">空爪被误判为夹着</th><td>0 / 8</td><td>0 / 8</td></tr>
-<tr><th scope="row">距离和尺量相差 5 厘米以内</th><td>5 / 6</td><td><strong>6 / 6</strong></td></tr>
-</tbody></table>
-<p class="table-note">这些数字来自电脑上的照片回放。实车能否完成取送，还取决于合爪位置和运输途中能否夹稳方块。</p>
-</div>
-<figure class="team-frame" id="team-frame">
-<img alt="我们三个在实验室里笑着看向夹爪相机，其中一人捧着笔记本电脑。" height="240" loading="lazy" src="media/vision/lift-check/team.png?v=3da035bef2a1" width="240"/>
-<figcaption><strong>抬爪数据集的最后一张。</strong>我们三个人，由夹爪相机自己在 12 月 3 日拍下。模型学过的每一张照片都来自这台相机。</figcaption>
-</figure>
-</div>
-<details class="more"><summary>更多细节</summary>
-<p>这 52 张是夹爪摄像头以前的实拍，在电脑上用和板子相同的整数模型和通信代码重放。板上运行速度和实地夹取成功率在车上另外测。</p>
-<table class="model-full"><caption>12 月 4 日测试的全部四个候选</caption><thead><tr><th scope="col">模型</th><th scope="col">找到地上方块 /34</th><th scope="col">看到爪中方块 /10</th><th scope="col">爪中方块框得准 /10</th><th scope="col">空爪误判为夹着 /8</th><th scope="col">尺量 5 厘米以内 /6</th></tr></thead><tbody>
-<tr><th scope="row">SeanV2</th><td>34</td><td>1</td><td>0</td><td>0</td><td>5（平均 3.20 厘米）</td></tr>
-<tr><th scope="row">双类姿势模型</th><td>23</td><td>8</td><td>6</td><td>0</td><td>2</td></tr>
-<tr><th scope="row">固定姿势对照</th><td>34</td><td>10</td><td>10</td><td>1</td><td>4</td></tr>
-<tr><th scope="row">Sophie V3</th><td>34</td><td>10</td><td>9</td><td>0</td><td>6（平均 2.07 厘米）</td></tr>
-</tbody></table>
-<p>Sophie V3 是相机板（ESP32-S3）上一个 502 kB 的 INT8 文件。主控板每次请求都附上夹爪姿势：地面找块或抬起确认。框和人工框重叠至少 70% 才算框得准。尺量照片上的相对距离误差，Sophie V3 是 3.9%，SeanV2 是 6.0%。SeanV2 也叫 Pico B2。双类姿势模型是两者之间的过渡版本。</p>
-<p>更早的几步：形状模板把颜色规则提高到测试照片 13/15。11 月 28 日第一版 ESPDet-Pico 是 14/15，11 月 30 日那版是 15/15。下面几节详细讲 ESPDet-Pico 这一阶段。</p>
-</details>
-</section>
-<section aria-labelledby="competition-vision-title" class="container vision-section" id="competition-vision">
-<div class="page-kicker">Sophie V3 · 比赛固件</div>
-<div class="section-heading"><h2 id="competition-vision-title">方块跟着夹爪抬起来了吗？</h2><p>网络输入的第一行标明当前视角。地面图上的检测框能引导小车靠近，要确认夹取成功，还得在抬爪后重拍一张。</p></div>
-<ol class="model-steps">
-<li><h3>找方块</h3><p>在 240 × 240 的图上，如果检测框居中、高 60 像素，方块中心就在车头前方约 412 毫米。这个换算关系来自 46 张静态照片。</p></li>
-<li><h3>靠近合爪</h3><p>方块越靠越近，边缘逐渐移出画面。合爪前最后几厘米，车靠轮子转过的距离判断。</p></li>
-<li><h3>抬爪复核</h3><p>夹住的方块在画面中至少要有 120 像素宽，下沿要到第 232 行或更低。常规夹取时，连续两次看清空爪才判定失败。没收到回复时，结果仍然未知。</p></li>
-<li><h3>途中再看</h3><p>确认夹住后，R6 可以把方块举得更高。途中复核时，夹爪先回到同一拍摄角度。如果确认掉块，车就重新找块。</p></li>
-</ol>
-</section>
-<section aria-labelledby="lift-title" class="container vision-section" id="lift-check">
-<div class="page-kicker">我们自己的数据</div>
-<div class="section-heading"><h2 id="lift-title">抬爪验夹照片</h2><p>每次抬起夹爪后，相机从两指之间朝上看。夹住方块时，方块占满画面下方；夹空时只能看到天花板。我们 12 月 3 日在场地上 17 个位置拍了 80 张，每张都按实际结果标注。</p></div>
-<div class="lift-grid">
-<div class="lift-row"><h3>夹着方块 <span>40 张</span></h3><ul>
-<li><img alt="抬起的夹爪夹着方块：白色方块占满画面下方，上面是天花板灯。" height="240" loading="lazy" src="media/vision/lift-check/held-1.jpg" width="240"/></li>
-<li><img alt="另一处夹住的方块，从抬起的夹爪相机看，上方是天花板灯。" height="240" loading="lazy" src="media/vision/lift-check/held-2.jpg" width="240"/></li>
-<li><img alt="第三处夹住的方块，上方是天花板风管。" height="240" loading="lazy" src="media/vision/lift-check/held-3.jpg" width="240"/></li>
-<li><img alt="第四处夹住的方块。" height="240" loading="lazy" src="media/vision/lift-check/held-4.jpg" width="240"/></li>
-</ul></div>
-<div class="lift-row"><h3>夹空 <span>40 张</span></h3><ul>
-<li><img alt="抬起的空夹爪：画面里只有天花板和一盏灯。" height="240" loading="lazy" src="media/vision/lift-check/empty-1.jpg" width="240"/></li>
-<li><img alt="另一处的空夹爪：天花板管道和灯。" height="240" loading="lazy" src="media/vision/lift-check/empty-2.jpg" width="240"/></li>
-<li><img alt="空夹爪：天花板横梁、灯和一个吊着的线盘。" height="240" loading="lazy" src="media/vision/lift-check/empty-3.jpg" width="240"/></li>
-<li><img alt="空夹爪：天花板、风管和一根管子。" height="240" loading="lazy" src="media/vision/lift-check/empty-4.jpg" width="240"/></li>
-</ul></div>
-</div>
-<p class="lift-note">这 80 张照片和 245 张地面照片，合起来就是我们用夹爪相机拍摄的全部 325 张照片。Sophie V3 使用其中 323 张训练。在留出的测试照片中，10 次抬起方块均检测成功，8 次空爪均无误报。</p>
-</section>
-<section aria-labelledby="explorer-title" class="vision-bench" id="explorer">
+<p class="page-lead">夹爪中间的小摄像头负责找白色泡沫方块，识别模型直接在相机板上运行。它最早是一条简单的颜色规则，现在是训练出来的神经网络 Sophie V3。</p><ul class="lead-facts"><li><a href="#models"><b>502 kB</b><span>Sophie V3 识别模型</span></a></li><li><a href="#lift-check"><b>325</b><span>张我们采集的照片</span></a></li><li><a href="#competition-vision"><b>2</b><span>个视角：地面和抬爪</span></a></li></ul>
+</header><section aria-labelledby="explorer-title" class="vision-bench chapter chapter-lite" id="explorer">
 <div class="container bench-grid">
 <figure class="camera-view">
 <div class="exhibit-photo">
@@ -122,7 +57,7 @@
 <figcaption><span class="photo-legend"><i class="truth-key"></i>人工标注</span><span class="photo-legend"><i class="detector-key"></i>检测器输出</span><span id="pixel-kind">240 × 240 像素 · RGB565</span></figcaption>
 </figure>
 <div class="frame-notes">
-<h2 id="explorer-title">透过夹爪相机</h2>
+<p class="ch-num">01 / 04</p><h2 id="explorer-title">透过夹爪相机</h2>
 <p class="feature-summary" id="frame-story">画面里一块方块和一个白色信标同框，只有方块是夹取目标。</p>
 <div aria-label="精选场地图像" class="scene-buttons">
 <button data-case="2026-12-01-30320" type="button">方块 + 信标</button>
@@ -150,14 +85,66 @@
 <noscript><p>图层和帧选择需要 JavaScript。本页提供原始传感器图像和可下载的数据。</p></noscript>
 </div>
 </section>
-<section class="container vision-section" id="records">
-<div class="section-heading"><h2 id="records-title">照片和数据</h2><p>这里可以查看并下载 113 张夹爪相机照片。</p></div>
-<details class="compact-fold"><summary>查看 48 条坐标记录</summary><div class="record-inspector"><label>白天图像<select id="record-exposure"></select></label><p id="record-summary"></p><pre aria-live="polite" id="record-boxes"></pre></div></details>
-<div class="record-links"><a download="" href="vision/evidence/field-atlas.json">下载图像索引和预测</a><a download="" href="vision/evidence/pico-dec01-models.zip">下载 12 月 1 日的 Pico 模型</a><a href="development.zh.html#build-journal">阅读开发日志</a></div>
+<section aria-labelledby="models-title" class="container vision-section models-section chapter" id="models">
+<div class="ch-head"><p class="ch-num">02 / 04</p><h2 id="models-title">方块识别是怎么一步步变好的</h2><p class="ch-intro">在 34 张地面测试照里，SeanV2 全部找对了，但换成 10 张夹住方块的照片，它只认出一张。比赛时我们选了两种视角都能识别的 Sophie V3。</p></div>
+<ol class="model-steps">
+<li><p class="model-when">11 月下旬</p><h3>颜色规则</h3><p>数图里亮白色的像素。</p><p class="model-result">测试照片对了 <strong>11/15</strong>。会把白色信标当成方块。</p></li>
+<li><p class="model-when">11 月 28 日 – 12 月 1 日</p><h3>ESPDet-Pico</h3><p>乐鑫（Espressif）的小型神经网络，用我们方块的照片重新训练，再压缩到能放进相机板。</p><p class="model-result">测试照片对了 <strong>15/15</strong>，没有误框。</p></li>
+<li><p class="model-when">12 月 2 日</p><h3>SeanV2</h3><p>用 160 张实拍重新训练，这次加入了倾斜和被挡住一部分的方块。</p><p class="model-result">新照片对了 <strong>33/33</strong>（上一版 29 张）。倾斜方块 12/12。</p></li>
+<li class="model-now"><p class="model-when">12 月 4 日 · 现在车上</p><h3>Sophie V3</h3><p>一个网络干两件事：在地上找方块，以及抬起后确认方块真的在爪子里。它会被告知夹爪当前的姿势，所以知道自己看的是哪种画面。</p><p class="model-result">抬起后在 <strong>10/10</strong> 张照片里看到爪中的方块，SeanV2 只看到 1 张。</p></li>
+</ol>
 </section>
-<div class="earlier-stage" id="espdet">
-<details class="stage-fold">
-<summary><span class="container stage-head"><span class="stage-title">早期阶段：ESPDet-Pico</span><span class="stage-note">11 月 26 日到 12 月 1 日。第一个识别模型怎么训练、压缩模型带来什么变化、最早的相机到距离拟合，以及一个框怎么传到车轮。车上已经不用这个模型。</span></span></summary>
+<section aria-labelledby="competition-vision-title" class="container vision-section chapter" id="competition-vision">
+<div class="ch-head"><p class="ch-num">03 / 04</p><h2 id="competition-vision-title">方块跟着夹爪抬起来了吗？</h2><p class="ch-intro">网络输入的第一行标明当前视角。地面图上的检测框能引导小车靠近，要确认夹取成功，还得在抬爪后重拍一张。</p></div>
+<ol class="model-steps">
+<li><h3>找方块</h3><p>在 240 × 240 的图上，如果检测框居中、高 60 像素，方块中心就在车头前方约 412 毫米。这个换算关系来自 46 张静态照片。</p></li>
+<li><h3>靠近合爪</h3><p>方块越靠越近，边缘逐渐移出画面。合爪前最后几厘米，车靠轮子转过的距离判断。</p></li>
+<li><h3>抬爪复核</h3><p>夹住的方块在画面中至少要有 120 像素宽，下沿要到第 232 行或更低。常规夹取时，连续两次看清空爪才判定失败。没收到回复时，结果仍然未知。</p></li>
+<li><h3>途中再看</h3><p>确认夹住后，R6 可以把方块举得更高。途中复核时，夹爪先回到同一拍摄角度。如果确认掉块，车就重新找块。</p></li>
+</ol>
+</section>
+<section aria-labelledby="lift-title" class="container vision-section chapter" id="lift-check">
+<div class="ch-head"><p class="ch-num">04 / 04</p><h2 id="lift-title">抬爪验夹照片</h2><p class="ch-intro">每次抬起夹爪后，相机从两指之间朝上看。夹住方块时，方块占满画面下方；夹空时只能看到天花板。我们 12 月 3 日在场地上 17 个位置拍了 80 张，每张都按实际结果标注。</p></div>
+<div class="lift-grid">
+<div class="lift-row"><h3>夹着方块 <span>40 张</span></h3><ul>
+<li><img alt="抬起的夹爪夹着方块：白色方块占满画面下方，上面是天花板灯。" height="240" loading="lazy" src="media/vision/lift-check/held-1.jpg" width="240"/></li>
+<li><img alt="另一处夹住的方块，从抬起的夹爪相机看，上方是天花板灯。" height="240" loading="lazy" src="media/vision/lift-check/held-2.jpg" width="240"/></li>
+<li><img alt="第三处夹住的方块，上方是天花板风管。" height="240" loading="lazy" src="media/vision/lift-check/held-3.jpg" width="240"/></li>
+<li><img alt="第四处夹住的方块。" height="240" loading="lazy" src="media/vision/lift-check/held-4.jpg" width="240"/></li>
+</ul></div>
+<div class="lift-row"><h3>夹空 <span>40 张</span></h3><ul>
+<li><img alt="抬起的空夹爪：画面里只有天花板和一盏灯。" height="240" loading="lazy" src="media/vision/lift-check/empty-1.jpg" width="240"/></li>
+<li><img alt="另一处的空夹爪：天花板管道和灯。" height="240" loading="lazy" src="media/vision/lift-check/empty-2.jpg" width="240"/></li>
+<li><img alt="空夹爪：天花板横梁、灯和一个吊着的线盘。" height="240" loading="lazy" src="media/vision/lift-check/empty-3.jpg" width="240"/></li>
+<li><img alt="空夹爪：天花板、风管和一根管子。" height="240" loading="lazy" src="media/vision/lift-check/empty-4.jpg" width="240"/></li>
+</ul></div>
+</div>
+<p class="lift-note">这 80 张照片和 245 张地面照片，合起来就是我们用夹爪相机拍摄的全部 325 张照片。Sophie V3 使用其中 323 张训练。在留出的测试照片中，10 次抬起方块均检测成功，8 次空爪均无误报。</p>
+</section><section aria-labelledby="deeper-title" class="container vision-section band band-deep" id="deeper"><div class="band-head"><span class="band-kicker">深入了解</span><span class="band-title"><strong aria-level="2" id="deeper-title" role="heading">测试方法和坐标记录</strong><span class="band-intro">上面四章的依据。点开任意一行，就地展开。</span></span></div><div class="deep-list"><details class="deep-row" id="model-compare"><summary><span class="deep-tag">对比</span><span class="deep-text"><strong>SeanV2 和 Sophie V3 在同样 52 张实拍上的对比</strong><span>抬爪后认出夹爪里的方块：10 张里 1 张，对 10 张里 10 张。</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><div class="model-row">
+<div class="model-compare">
+<table><thead><tr><th scope="col">测试</th><th scope="col">SeanV2</th><th scope="col">Sophie V3</th></tr></thead><tbody>
+<tr><th scope="row">找到地上的方块</th><td>34 / 34</td><td>34 / 34</td></tr>
+<tr><th scope="row">抬起后看到爪中的方块</th><td>1 / 10</td><td><strong>10 / 10</strong></td></tr>
+<tr><th scope="row">空爪被误判为夹着</th><td>0 / 8</td><td>0 / 8</td></tr>
+<tr><th scope="row">距离和尺量相差 5 厘米以内</th><td>5 / 6</td><td><strong>6 / 6</strong></td></tr>
+</tbody></table>
+<p class="table-note">这些数字来自电脑上的照片回放。实车能否完成取送，还取决于合爪位置和运输途中能否夹稳方块。</p>
+</div>
+<figure class="team-frame" id="team-frame">
+<img alt="我们三个在实验室里笑着看向夹爪相机，其中一人捧着笔记本电脑。" height="240" loading="lazy" src="media/vision/lift-check/team.png?v=3da035bef2a1" width="240"/>
+<figcaption><strong>抬爪数据集的最后一张。</strong>我们三个人，由夹爪相机自己在 12 月 3 日拍下。模型学过的每一张照片都来自这台相机。</figcaption>
+</figure>
+</div></div></details><details class="deep-row"><summary><span class="deep-tag">检测器</span><span class="deep-text"><strong>52 张照片是怎么重放的，以及之前的几步</strong><span>用的是和电路板上相同的整数模型和通信代码；先是 15 张对 13 张，后来 15 张对 14 张。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<p>这 52 张是夹爪摄像头以前的实拍，在电脑上用和板子相同的整数模型和通信代码重放。板上运行速度和实地夹取成功率在车上另外测。</p>
+<table class="model-full"><caption>12 月 4 日测试的全部四个候选</caption><thead><tr><th scope="col">模型</th><th scope="col">找到地上方块 /34</th><th scope="col">看到爪中方块 /10</th><th scope="col">爪中方块框得准 /10</th><th scope="col">空爪误判为夹着 /8</th><th scope="col">尺量 5 厘米以内 /6</th></tr></thead><tbody>
+<tr><th scope="row">SeanV2</th><td>34</td><td>1</td><td>0</td><td>0</td><td>5（平均 3.20 厘米）</td></tr>
+<tr><th scope="row">双类姿势模型</th><td>23</td><td>8</td><td>6</td><td>0</td><td>2</td></tr>
+<tr><th scope="row">固定姿势对照</th><td>34</td><td>10</td><td>10</td><td>1</td><td>4</td></tr>
+<tr><th scope="row">Sophie V3</th><td>34</td><td>10</td><td>9</td><td>0</td><td>6（平均 2.07 厘米）</td></tr>
+</tbody></table>
+<p>Sophie V3 是相机板（ESP32-S3）上一个 502 kB 的 INT8 文件。主控板每次请求都附上夹爪姿势：地面找块或抬起确认。框和人工框重叠至少 70% 才算框得准。尺量照片上的相对距离误差，Sophie V3 是 3.9%，SeanV2 是 6.0%。SeanV2 也叫 Pico B2。双类姿势模型是两者之间的过渡版本。</p>
+<p>更早的几步：形状模板把颜色规则提高到测试照片 13/15。11 月 28 日第一版 ESPDet-Pico 是 14/15，11 月 30 日那版是 15/15。下面几节详细讲 ESPDet-Pico 这一阶段。</p>
+</div></details><details class="deep-row"><summary><span class="deep-tag">记录</span><span class="deep-text"><strong>查看 48 条坐标记录</strong><span>每张白天照片的检测框坐标。</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><div class="record-inspector"><label>白天图像<select id="record-exposure"></select></label><p id="record-summary"></p><pre aria-live="polite" id="record-boxes"></pre></div></div></details></div></section><section aria-labelledby="espdet-title" class="container vision-section band band-earlier" id="espdet"><details class="band-fold"><summary class="band-head"><span class="band-kicker">之前的版本</span><span class="band-title"><strong aria-level="2" id="espdet-title" role="heading">早期阶段：ESPDet-Pico</strong><span class="band-intro">11 月 26 日到 12 月 1 日。第一个识别模型是怎么训练的，压缩后有什么变化，以及第一次从画面换算距离。车上已经不再运行这个模型。</span></span><i aria-hidden="true"></i></summary><div class="band-body">
 <section aria-labelledby="training-title" class="container vision-section" id="training">
 <div class="section-heading"><h2 id="training-title">ESPDet-Pico 是怎么训练的</h2><p>我们从乐鑫公开的一个小型检测模型开始，用我们泡沫方块的照片重新训练，再把参数存成 8 位整数，好放进相机板。</p></div>
 <div class="training-grid"><div>
@@ -202,8 +189,7 @@
 </details>
 <details class="compact-fold" id="deployment"><summary id="deploy-title">截至 12 月 1 日在硬件上跑过什么</summary><p>照片和记录下来的场地规则来自机器人。冻结的 12 月 FP32、ONNX 和 INT8 对比在主机上运行。S3 模型文件已经可以做静止台架对比。板上推理帧率、手机显示帧率、实时 I²C 帧时长、独立的场地表现和实车自主夹取都还没有测。</p><p>下一次独立评估需要在模型冻结后采集 20 个完整的单块摆放和 20 个干扰物或无法测量的摆放。<a href="electronics.zh.html#boards">电路板和接线</a> · <a href="docs.zh.html">采集和部署指南</a></p></details>
 </div></section>
-</details>
-</div>
+</div></details></section><section aria-labelledby="files-title" class="container vision-section band band-files" id="files"><div class="band-head"><span class="band-kicker">文件</span><span class="band-title"><strong aria-level="2" id="files-title" role="heading">照片和数据</strong><span class="band-intro">上面的相机视角里可以查看和下载 113 张夹爪相机照片。下面是数据文件。</span></span></div><ul class="file-list"><li><a href="vision/evidence/field-atlas.json"><strong>图像索引和识别结果</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="vision/evidence/pico-dec01-models.zip"><strong>12 月 1 日的 Pico 模型：权重、ONNX 和 S3 模型</strong><span>ZIP</span><i aria-hidden="true">↓</i></a></li><li><a href="vision/evidence/summary.json"><strong>全部九种方法的汇总</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="vision/evidence/ruler-summary.json"><strong>与尺子读数的对比</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="vision-method/checkerboard.pdf"><strong>可打印的 20 mm 标定板</strong><span>PDF</span><i aria-hidden="true">↓</i></a></li></ul><p class="file-more"><a href="library.zh.html?group=vision">资料库里的全部视觉数据 →</a></p></section><div class="container vision-section pager-wrap"><nav aria-label="阅读顺序" class="pager"><a href="electronics.zh.html" rel="prev"><span>← 上一页</span><strong>电子</strong><em>电路板、接线、传感器和驱动</em></a><a href="field.zh.html" rel="next"><span>下一页 →</span><strong>导航</strong><em>决定往哪走，知道自己在哪</em></a></nav></div>
 </main>
 <footer><div class="container footer-inner"><p>Zilang Chen、Xi Chen 和 Hengrun Zhao</p><a href="index.zh.html">Affordarium 项目首页</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer>
 <script defer="" src="i18n/live.zh.js?v=dec61040bcb4"></script></body>

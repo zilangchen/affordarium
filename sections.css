@@ -297,8 +297,9 @@ summary.band-head:hover strong,a.band-head:hover strong{text-decoration:underlin
 .section-page .page-head.split,.section-page .lead-split{align-items:start}
 .section-page .page-head .page-kicker{margin-top:0}
 .section-page #robot.page-head.split{align-items:start}
-@media(max-width:1179px){.section-page > main.rail-main,.section-page > main > .container{width:min(100% - clamp(36px,8vw,140px),1120px);max-width:none;margin-inline:auto}
-  .section-page > main > .container{padding-inline:0}}
+@media(max-width:1179px){.section-page > main.rail-main,.section-page > main > .container,.section-page > main > .fab-hero > .container{width:min(100% - clamp(36px,8vw,140px),1120px);max-width:none;margin-inline:auto}
+  .section-page > main > .container,.section-page > main > .fab-hero > .container{padding-inline:0}}
+.section-page.fabrication .fab-intro.page-head h1{font-size:clamp(2.6rem,4.6vw,4.4rem);line-height:.95}
 /* the three facts share one row at every width above the phone; a label may take two lines */
 @media(min-width:701px){.section-page .lead-facts{flex-wrap:nowrap}.section-page .lead-facts li{min-width:0}
   .section-page .lead-film .lead-facts li{padding-right:14px;margin-right:14px}}
