@@ -12,7 +12,8 @@
  *   stage.ground();                                   // CSS matrix that lays an SVG on the floor under the car
  *
  * Values: yaw, pitch (radians), size (metres across the short side of the canvas), tx ty tz (the world point at
- * the centre), shiftX shiftY (fractions of the half canvas), explode (0..1), jaws, tilt (radians), and the car's
+ * the centre), shiftX shiftY (fractions of the half canvas), explode (0..1), grow (the view widens by 1 + grow x
+ * explode, so an opening car keeps its outline), jaws, tilt (radians), and the car's
  * place on the field: fx fy (metres, field frame) and heading (radians, anticlockwise from field +x).
  * World frame: X is field x, Z is minus field y, Y is up; the floor is where the wheels touch.
  */
@@ -23,7 +24,7 @@
   // The two jaws share one CAD node. Each half turns about its MG90D shaft; the gripper tips about the MG996R shaft.
   const JAW_PIVOTS = {left:[-0.034,-0.099], right:[0.049,-0.099]}, JAW_SPLIT_X = 0.0075;
   const TILT_PIVOT = [-0.0165,-0.083], TILT_PARTS = /^(Gripper_body|Jaws-1@|MG90D-|MG90D_horn|Camera-1@|996R_Hron)/;
-  const DEFAULTS = {yaw:2.36, pitch:.44, size:.6, tx:0, ty:.1, tz:0, shiftX:0, shiftY:0, explode:0, jaws:0, tilt:0, fx:0, fy:0, heading:Math.PI/2};
+  const DEFAULTS = {yaw:2.36, pitch:.44, size:.6, tx:0, ty:.1, tz:0, shiftX:0, shiftY:0, explode:0, grow:0, jaws:0, tilt:0, fx:0, fy:0, heading:Math.PI/2};
 
   const VERTEX = `#version 300 es
   precision highp float;
@@ -43,7 +44,7 @@
   precision highp float;
   in vec3 n;
   uniform vec3 eyeLocal, baseColor, ghostColor;
-  uniform float metallic, roughness, ghost;
+  uniform float metallic, roughness, ghost, night;
   uniform int mode;
   uniform vec2 pickId;
   out vec4 color;
@@ -69,12 +70,12 @@
     if (mode == 1) {
       // Ghosted parts keep a trace of their shading as a pale tone and let the page show through.
       float tone = dot(lit, vec3(.3,.59,.11));
-      vec3 pale = mix(ghostColor, vec3(tone), .2);
-      float alpha = mix(1., .42, ghost);
+      vec3 pale = mix(ghostColor, vec3(tone), .28) * (1. - .16 * rim);
+      float alpha = mix(1., .88, ghost);
       color = vec4(mix(lit, pale, ghost)*alpha, alpha);
       return;
     }
-    color = vec4(lit,1.);
+    color = vec4(lit + night*rim*.22*vec3(.85,.90,1.), 1.);      // at night a cool rim keeps black parts off the dark page
   }`;
 
   const EASE = {
@@ -123,7 +124,7 @@
       for (const s of shaders) gl.deleteShader(s);
       if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
       for (const name of ["model","world","center","eyeAxis","eyeLocal","rightAxis","upAxis","halfSize","shift","depth","baseColor",
-          "ghostColor","metallic","roughness","ghost","mode","pickId"]) uniforms[name] = gl.getUniformLocation(program,name);
+          "ghostColor","metallic","roughness","ghost","night","mode","pickId"]) uniforms[name] = gl.getUniformLocation(program,name);
       gl.enable(gl.DEPTH_TEST);
     }
     function readGlb(bytes) {
@@ -293,7 +294,7 @@
       return {eye:[sin*flat,up,cos*flat], right:[cos,0,-sin], up:[-sin*up,flat,-cos*up]};
     }
     function frame() {
-      const width = canvas.clientWidth||1, height = canvas.clientHeight||1, aspect = width/height, extent = v.size/2;
+      const width = canvas.clientWidth||1, height = canvas.clientHeight||1, aspect = width/height, extent = v.size*(1+v.grow*v.explode)/2;
       return {width, height, centre:[v.tx,v.ty,v.tz], half:[extent*Math.max(1,aspect), extent/Math.min(1,aspect)],
         depth:Math.max(1,v.size*2.2), ...axes()};
     }
@@ -341,7 +342,7 @@
       gl.uniform2f(uniforms.halfSize,f.half[0],f.half[1]); gl.uniform2f(uniforms.shift,v.shiftX,v.shiftY);
       gl.uniform1f(uniforms.depth,f.depth);
       const dark = document.documentElement.getAttribute("data-theme")==="dark";
-      gl.uniform3f(uniforms.ghostColor, ...(dark ? [.36,.40,.48] : [.83,.85,.90]));
+      gl.uniform3f(uniforms.ghostColor, ...(dark ? [.30,.33,.39] : [.78,.81,.86])); gl.uniform1f(uniforms.night, dark ? 1 : 0);
       gl.uniform1f(uniforms.ghost,ghostAmount);
       const focus = !picking && focusIds && ghostAmount>0 ? focusIds : null;
       let material = null, mode = -1;
@@ -377,7 +378,11 @@
       let moving = false;
       for (const [key,track] of tracks) {
         const u = track.ms<=0 || reduced.matches ? (now>=track.start ? 1 : 0) : clamp((now-track.start)/track.ms,0,1);
-        if (now>=track.start) v[key] = track.from+(track.to-track.from)*track.ease(u);
+        if (now>=track.start) {
+          const e = track.ease(u);
+          // Zoom is eased as a ratio, so a move from car scale to field scale shrinks evenly.
+          v[key] = key==="size" && track.from>0 && track.to>0 ? track.from*Math.pow(track.to/track.from,e) : track.from+(track.to-track.from)*e;
+        }
         else track.from = v[key];                 // still waiting: start from wherever the value is by then
         if (u>=1) tracks.delete(key); else moving = true;
       }
@@ -502,6 +507,23 @@
       ground() {
         const f = frame(), o = project([0,0,0],f), x = project([1,0,0],f), y = project([0,0,-1],f);
         return [x.x-o.x, x.y-o.y, y.x-o.x, y.y-o.y, o.x, o.y];
+      },
+      /* How far the car's outline stands from the four canvas edges, in CSS pixels, for the current values or for
+         values given (a target not reached yet). Nodes whose name matches skip are left out. */
+      extent(values, skip) {
+        if (!scene) return null;
+        const keep = {...v}; Object.assign(v, values||{});
+        const f = frame(), world = worldMatrix();
+        let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+        for (const node of scene.nodes) {
+          if (skip && skip.test(node.name)) continue;
+          for (let corner = 0; corner<8; corner++) {
+            const p = project(apply(world, [0,1,2].map(a => ((corner>>a)&1 ? node.high[a] : node.low[a])+node.burst[a]*v.explode)), f);
+            x0 = Math.min(x0,p.x); x1 = Math.max(x1,p.x); y0 = Math.min(y0,p.y); y1 = Math.max(y1,p.y);
+          }
+        }
+        Object.assign(v, keep);
+        return {left:x0, top:y0, right:f.width-x1, bottom:f.height-y1, width:x1-x0, height:y1-y0};
       },
       /* The named group under a point of the canvas (CSS pixels), or null. */
       pick(x, y) {

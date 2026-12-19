@@ -43,7 +43,7 @@
         <p class="ov-kicker">MEAM 5100 · Penn Engineering · Fall 2026</p>
         <h1 id="name">Affordarium</h1>
         <p class="ov-lead">R6 is a small robot car. It finds foam cubes, lifts them and drives up a ramp to score, on its own.</p>
-        <p class="ov-byline">Zilang Chen · Xi Chen · Hengrun Zhao</p>
+        <p class="ov-byline">Zilang Chen <i>·</i> Xi Chen <i>·</i> Hengrun Zhao</p>
         <div class="ov-actions">
           <a class="ov-primary" id="tour" href="#delivery">Start <span aria-hidden="true">↓</span></a>
           <a class="ov-quiet" id="watch-film" href="media/r6-story.mp4">Project film · 1 min</a>
@@ -75,8 +75,18 @@
         <p class="ov-kicker">03 · Results</p>
         <h2 id="tasks-title">Seven tasks. Six with full points.</h2>
         <p class="ov-body ov-desk">On 10 December we had one 15-minute slot to show the real car. Pick a task to see where it happens and how it went.</p>
-        <p class="ov-line"><a href="real-car.html#checkoff"><strong>56/65</strong> in the full checkoff. We needed 50 for full performance credit. <span aria-hidden="true">→</span></a></p>
-        <p class="ov-line"><a href="real-car.html#competition">Final competition, 13 December: loss, win, loss, with a five-point high basket in each of the last two matches. <span aria-hidden="true">→</span></a></p>
+        <fieldset class="ov-tasks" id="task-list">
+          <legend>Tasks at the checkoff, with points earned on the real field</legend>
+          <label class="ov-task"><input type="radio" name="task" value="1"><span class="ov-task-n">1</span><span class="ov-task-name" id="task-name-1">Visit three Vive points</span><span class="ov-task-pts">9/9</span><span class="ov-task-res">Reached all three points.</span></label>
+          <label class="ov-task"><input type="radio" name="task" value="2" checked><span class="ov-task-n">2</span><span class="ov-task-name" id="task-name-2">Lap along the wall</span><span class="ov-task-pts">10/10</span><span class="ov-task-res">Completed the circuit.</span></label>
+          <label class="ov-task"><input type="radio" name="task" value="3"><span class="ov-task-n">3</span><span class="ov-task-name" id="task-name-3">Score in the low basket</span><span class="ov-task-pts">3/3</span><span class="ov-task-res">Scored.</span></label>
+          <label class="ov-task"><input type="radio" name="task" value="4"><span class="ov-task-n">4</span><span class="ov-task-name" id="task-name-4">Score in the high basket</span><span class="ov-task-pts">3/3</span><span class="ov-task-res">Scored.</span></label>
+          <label class="ov-task"><input type="radio" name="task" value="5"><span class="ov-task-n">5</span><span class="ov-task-name" id="task-name-5">Find and read the beacon</span><span class="ov-task-pts">3/3</span><span class="ov-task-res">Approached and read the signal.</span></label>
+          <label class="ov-task is-miss"><input type="radio" name="task" value="6"><span class="ov-task-n">6</span><span class="ov-task-name" id="task-name-6">Score where the beacon says</span><span class="ov-task-pts">0/4</span><span class="ov-task-res">Slot ended before the attempt. We passed the beacon and both baskets separately.</span></label>
+          <label class="ov-task"><input type="radio" name="task" value="7"><span class="ov-task-n">7</span><span class="ov-task-name" id="task-name-7">Find and score three cubes</span><span class="ov-task-pts">12/12</span><span class="ov-task-res">All three scored within 90 seconds.</span></label>
+        </fieldset>
+        <p class="ov-line"><strong>56/65</strong> in the full checkoff. We needed 50 for full performance credit. <a href="real-car.html#checkoff">Checkoff <span aria-hidden="true">→</span></a></p>
+        <p class="ov-line">Final competition, 13 December: loss, win, loss, with a five-point high basket in each of the last two matches. <a href="real-car.html#competition">Competition <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
@@ -101,8 +111,8 @@
 
     <div class="ov-stage" id="stage-box">
       <svg class="ov-floor" id="floor" aria-hidden="true" focusable="false">
-        <defs><radialGradient id="contact"><stop offset="0" class="ov-shadow-core"/><stop offset=".62" class="ov-shadow-mid"/><stop offset="1" class="ov-shadow-edge"/></radialGradient></defs>
-        <g id="floor-plane"><g id="floor-plan"></g><g id="floor-car"><ellipse class="ov-contact" rx=".2" ry=".17" fill="url(#contact)"/></g></g>
+        <defs><radialGradient id="contact"><stop offset="0" class="ov-shadow-core"/><stop offset=".55" class="ov-shadow-mid"/><stop offset="1" class="ov-shadow-edge"/></radialGradient></defs>
+        <g id="floor-plane"><g id="floor-plan" transform="translate(0 1.45) scale(.001 -.001)"></g><g id="floor-car"><ellipse class="ov-contact" rx=".15" ry=".13" fill="url(#contact)"/></g></g>
       </svg>
       <img class="ov-still" id="still" src="vehicle-v5/stills/hero.webp" width="1200" height="1200" alt="" fetchpriority="high">
       <canvas id="stage" aria-hidden="true"></canvas>
@@ -124,10 +134,32 @@
         <div class="hs" data-part="jaws" data-groups="act"><button type="button" class="hs-dot" aria-expanded="false" aria-controls="hs-jaws" aria-label="Jaws and lift"></button>
           <div class="hs-note" id="hs-jaws"><h3>Jaws and lift</h3><p>Two jaws close on the cube. One larger servo tips the whole gripper up and down.</p><a href="fabrication.html#gripper">Mechanical <span aria-hidden="true">→</span></a></div></div>
       </div>
-      <div class="ov-sheet" id="sheet" hidden></div>
+      <svg class="ov-leader" id="leader" aria-hidden="true" focusable="false"><line id="leader-line" x1="0" y1="0" x2="0" y2="0"/></svg>
+      <div class="ov-sheet" id="sheet" role="status" hidden></div>
       <p class="ov-hint" id="drag-hint" hidden><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h20M5 2 1 6l4 4M17 2l4 4-4 4"/></svg><span>Drag to turn</span></p>
       <p class="ov-caption" data-for="1">R6 · V5 assembly · 25 × 21 cm, 27 cm tall</p>
       <p class="ov-caption" data-for="4">V5 assembly · three laser-cut acrylic decks</p>
+      <div class="ov-field" id="field" hidden>
+        <p class="ov-caption ov-caption-top">Field · 3.60 × 1.45 m · from above</p>
+        <div class="ov-seg ov-view" id="view-switch" role="radiogroup" aria-label="What the stage shows for this task" hidden>
+          <label><input type="radio" name="view" value="path" checked><span>Path</span></label>
+          <label><input type="radio" name="view" value="film"><span>Film</span></label>
+        </div>
+        <figure class="ov-film" id="task-film" hidden>
+          <span class="ov-tag" data-kind="real">Real car</span>
+          <span class="ov-tag is-sim" data-kind="sim">Simulation</span>
+          <video id="task-video" playsinline preload="none" width="1280" height="720" aria-labelledby="task-name-2"></video>
+          <button class="ov-play" id="task-play" type="button" aria-label="Play the film"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0v18l16-9z"/></svg></button>
+        </figure>
+        <dl class="ov-reads" id="reads" hidden>
+          <div><dt>Elapsed</dt><dd><span id="read-time">0.0</span><small>s</small></dd></div>
+          <div><dt>Travelled</dt><dd><span id="read-distance">0.00</span><small>m</small></dd></div>
+          <div><dt>Heading</dt><dd><span id="read-heading">0</span>°</dd></div>
+        </dl>
+        <p class="ov-caption ov-caption-task" data-kind="path">Simulation · recorded path · <span id="path-seconds">47.3</span> s, shown faster</p>
+        <p class="ov-caption ov-caption-task" data-kind="real" hidden>Real car · 6 December</p>
+        <p class="ov-caption ov-caption-task" data-kind="sim" hidden>Simulation film · 5 December build</p>
+      </div>
       <p class="ov-status" id="stage-status" role="status"></p>
     </div>
   </div>

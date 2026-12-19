@@ -14,7 +14,7 @@
   // Parts a visitor can point at: which CAD nodes belong to each, and which node carries the hotspot.
   const PARTS = {
     camera:{match:/^Camera-1@/},
-    range:{match:/^TOF200C-/, anchor:/^TOF200C-6@/},
+    range:{match:/^TOF200C-/, anchor:/^TOF200C-5@/},
     vive:{match:/^vive-/, anchor:/^vive-1@/},
     beacon:{match:/^beacon_receiver/},
     board:{match:/^(YD-ESP32-S3|ESP32_S3 GPIO)/},
@@ -27,26 +27,61 @@
   const PARK = {fx:.1315, fy:.7143, heading:-.0131};
   // Views are given relative to the car (yaw 0 looks at its back, the car faces -z) and turned into the field frame when used.
   const VIEWS = {
-    hero:{yaw:3.92, pitch:.5, size:.43, at:[0,-.012,-.035]},
+    // size is the base; the stage widens the view by 1 + .74 x explode, so an opening car keeps its outline.
+    hero:{yaw:2.36, pitch:.40, size:.41, at:[.017,-.004,-.018]},
     delivery:{yaw:4.71, pitch:.08, size:.42, at:[0,0,-.07], shiftX:-.42},
-    sense:{yaw:3.72, pitch:.46, size:.66, at:[0,.02,-.03]},
-    decide:{yaw:3.95, pitch:.82, size:.66, at:[0,.02,-.03]},
-    act:{yaw:4.42, pitch:.24, size:.66, at:[0,.02,-.03]},
+    sense:{yaw:2.2, pitch:.42, size:.42, at:[.018,.012,-.005], band:true},
+    decide:{yaw:2.52, pitch:.62, size:.42, at:[.024,.012,-.0125], band:true},
+    act:{yaw:1.9, pitch:.26, size:.42, at:[.003,.012,-.021], band:true},
   };
   const FIELD = {length:3.6, width:1.45};
 
-  const stage = globalThis.R6Stage.create(canvas,{groups:PARTS, start:PARK, measure:query.has("measure")});
+  const stage = globalThis.R6Stage.create(canvas,{groups:PARTS, start:{...PARK, grow:.74}, measure:query.has("measure")});
   function carView(view) {
-    return {yaw:view.yaw+stage.values.heading-Math.PI/2, pitch:view.pitch, size:view.size,
-      shiftX:(view.shiftX||0)-railRoom(), shiftY:view.shiftY||0, ...point(stage.carPoint(view.at))};
+    // Scene 4 keeps a band at the top of the stage for the call-out: the car sits in what is left, smaller on short windows.
+    const H = Math.max(1,canvas.clientHeight), band = view.band && !phone.matches;
+    const fit = band ? Math.max(1, .66*H/Math.max(120,H-206)) : 1;
+    return {yaw:view.yaw+stage.values.heading-Math.PI/2, pitch:view.pitch, size:view.size*fit,
+      shiftX:(view.shiftX||0)-railRoom(), shiftY:(view.shiftY||0)-(band ? 94/H : 0), ...point(stage.carPoint(view.at))};
   }
   const point = p => ({tx:p[0], ty:p[1], tz:p[2]});
+  /* The stage's safe rectangle: every part of the car stays inside it (the thin antenna on the Top Hat may cross the top).
+     Zoom out if the outline is too big for it, then slide the view until nothing crosses an edge. */
+  const ANTENNA = /^Tophat-1@/;
+  function keepInside(view, pose={}, room={}) {
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    const safe = phone.matches ? {left:18, right:18, top:8, bottom:34, ...room} : {left:44, right:96, top:24, bottom:56, ...room};
+    const out = {...view};
+    for (let pass = 0; pass<3; pass++) {
+      const e = stage.extent({...out, ...pose}, ANTENNA);
+      if (!e) break;
+      const over = Math.max(e.width/(W-safe.left-safe.right), e.height/(H-safe.top-safe.bottom));
+      if (over>1) { out.size *= over*1.01; continue; }
+      const dx = e.left<safe.left ? safe.left-e.left : e.right<safe.right ? e.right-safe.right : 0;
+      const dy = e.top<safe.top ? safe.top-e.top : e.bottom<safe.bottom ? e.bottom-safe.bottom : 0;
+      out.shiftX += dx/(W/2); out.shiftY -= dy/(H/2);
+      break;
+    }
+    return out;
+  }
   // On desktop the scene rail stands at the right edge of the stage, so the car sits a little left of centre.
   const railRoom = () => phone.matches ? 0 : 84/Math.max(1,canvas.clientWidth);   // 42 px, the same shift the still has in CSS
+  /* Where the field plan lies on the stage, in CSS pixels of the canvas. */
+  function fieldBox() {
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    const left = phone.matches ? gutter() : 44, right = phone.matches ? gutter() : 150;
+    let width = Math.max(120,W-left-right), height = width*FIELD.width/FIELD.length, x = left;
+    const tallest = H*(phone.matches ? .5 : .72);
+    if (height>tallest) { x += (width-tallest*FIELD.length/FIELD.width)/2; height = tallest; width = height*FIELD.length/FIELD.width; }
+    const top = phone.matches ? H*.43-height/2 : H*.5-height*.54;
+    return {left:x, top, width, height, scale:width/FIELD.length};
+  }
+  const gutter = () => parseFloat(getComputedStyle($("ov")).paddingLeft) || 18;
+  /* The camera that lays the field into that box: straight down, north up. */
   function fieldView() {
-    const aspect = canvas.clientWidth/Math.max(1,canvas.clientHeight), margin = phone.matches ? .25 : .5;
-    const size = Math.max((FIELD.length+margin)/Math.max(1,aspect), (FIELD.width+margin+.3)*Math.min(1,aspect));
-    return {yaw:0, pitch:Math.PI/2, size, shiftX:0, shiftY:0, tx:FIELD.length/2, ty:0, tz:-FIELD.width/2};
+    const b = fieldBox(), W = canvas.clientWidth, H = canvas.clientHeight;
+    return {yaw:0, pitch:Math.PI/2, size:Math.min(W,H)/b.scale, tx:FIELD.length/2, ty:0, tz:-FIELD.width/2,
+      shiftX:(b.left+b.width/2-W/2)/(W/2), shiftY:-(b.top+b.height/2-H/2)/(H/2)};
   }
 
   // ---- the floor: an SVG laid on the ground plane, moved with the camera every frame
@@ -55,7 +90,7 @@
     const m = stage.ground(), v = stage.values;
     plane.setAttribute("transform","matrix("+m.map(n => n.toFixed(4)).join(" ")+")");
     floorCar.setAttribute("transform",`translate(${v.fx.toFixed(4)} ${v.fy.toFixed(4)}) rotate(${(v.heading*180/Math.PI).toFixed(2)})`);
-    floorCar.style.opacity = String(clamp(1.6-v.size,0,1)*clamp(1-v.explode*1.4,0,1));
+    floorCar.style.opacity = String(clamp(1.6-v.size,0,1)*(1-.6*clamp(v.explode*1.8,0,1)));   // an opened car still stands on something
   }
 
   // ---- scene state
@@ -66,23 +101,31 @@
     dot:el.querySelector(".hs-dot"), note:el.querySelector(".hs-note")}));
   const hotspots = $("hotspots"), sheet = $("sheet");
 
+  /* Leaving the plan for a car view (section 3a): the car grows first, then the camera tilts, then the pose settles. */
+  function fromField(view, pose) {
+    stage.to({size:view.size, tx:view.tx, ty:view.ty, tz:view.tz, shiftX:view.shiftX, shiftY:view.shiftY}, 700);
+    stage.to({yaw:view.yaw, pitch:view.pitch}, 600, {delay:300});
+    stage.to(pose, 500, {delay:600});
+  }
   const enter = {
-    1() {
+    1(previous) {
       stage.highlight(null).interactive(true);
-      stage.to({...carView(VIEWS.hero), explode:0, jaws:0, tilt:0});
+      const pose = {explode:0, jaws:0, tilt:0}, view = keepInside(carView(VIEWS.hero), pose);
+      if (previous===3) fromField(view,pose); else stage.to({...view, ...pose});
       if (!reduced.matches) stage.turn(TAU/40);
     },
-    2() {
+    2(previous) {
       stage.turn(0).highlight(null).interactive(false);
-      stage.to({...carView(VIEWS.delivery), explode:0, jaws:0, tilt:.61});
+      const view = carView(VIEWS.delivery), pose = {explode:0, jaws:0, tilt:.61};
+      if (previous===3) fromField(view,pose); else stage.to({...view, ...pose});
     },
     3() {
       stage.turn(0).highlight(null).interactive(false);
-      stage.to({...fieldView(), explode:0, jaws:0, tilt:0}, 1100);
+      enterField();
     },
-    4() {
+    4(previous) {
       stage.turn(0).interactive(true);
-      showGroup(group, true);
+      showGroup(group, true, previous===3);
     },
     5() {},
   };
@@ -94,22 +137,26 @@
       if (link.hash===sceneHash[next-1]) link.setAttribute("aria-current","true"); else link.removeAttribute("aria-current");
       link.classList.toggle("is-done", sceneHash.indexOf(link.hash)<next-1);
     }
-    if (previous===4 && next!==5) release(false);
-    hotspots.classList.toggle("is-on", next===4 || next===5);
-    enter[next]();
+    if (previous===4) { release(false); note(null); }
+    if (previous===3) leaveField();
+    hotspots.classList.toggle("is-on", next===4);
+    enter[next](previous);
   }
 
   // ---- scene 4: groups, hotspots, the opening slider
-  function showGroup(name, force) {
+  const bandRoom = () => phone.matches ? {} : {top:150};
+  const groupView = name => keepInside(carView(VIEWS[name]), {explode:explodeAmount()}, bandRoom());
+  function showGroup(name, force, staged) {
     if (name===group && !force) return;
-    group = name; release(false);
+    group = name; release(false); hovered = null; note(null);
     for (const p of document.querySelectorAll(".ov-groups [data-group]")) p.hidden = p.dataset.group!==name;
     for (const spot of spots) spot.el.hidden = !spot.groups.includes(name);
     if (scene!==4) return;
     stage.highlight(GROUPS[name]);
-    stage.to({...carView(VIEWS[name]), explode:explodeAmount(), jaws:name==="act" ? .32 : 0, tilt:0});
+    const pose = {explode:explodeAmount(), jaws:name==="act" ? .32 : 0, tilt:0}, view = groupView(name);
+    if (staged) fromField(view,pose); else stage.to({...view, ...pose});
   }
-  for (const radio of document.querySelectorAll('.ov-seg input')) radio.addEventListener("change",() => { if (radio.checked) showGroup(radio.value); });
+  for (const radio of document.querySelectorAll('.ov-seg input[name="group"]')) radio.addEventListener("change",() => { if (radio.checked) showGroup(radio.value); });
   openUp.addEventListener("input",() => {
     const text = openUp.value+"%"; openUpValue.textContent = text; openUp.setAttribute("aria-valuetext",text);
     if (scene===4) stage.set({explode:explodeAmount()});
@@ -118,28 +165,62 @@
   let coverAt = 0, settle = null;
   function placeSpots(check) {
     if (!live || (scene!==4 && scene!==5)) return;
-    const width = box.clientWidth;
     for (const spot of spots) {
       if (spot.el.hidden) continue;
       const at = stage.anchor(spot.part,{occlusion:check});
       spot.el.style.transform = `translate(${at.x.toFixed(1)}px,${at.y.toFixed(1)}px)`;
       spot.el.classList.toggle("is-covered", at.covered && pinned!==spot);
-      spot.el.classList.toggle("flip", at.x>width*.5);
     }
+    placeLeader();
   }
+  // The call-out has one place on the stage; it shows the pinned part, or the one under the pointer or the focus.
+  const leader = $("leader"), leaderLine = $("leader-line");
+  let noted = null, hovered = null;
+  function note(spot) {
+    if (spot===noted) return;
+    if (noted) { noted.el.classList.remove("is-open"); noted.dot.setAttribute("aria-expanded","false"); }
+    noted = spot;
+    sheet.hidden = !spot; leader.classList.toggle("is-on", !!spot);
+    if (!spot) return;
+    sheet.innerHTML = spot.note.innerHTML;
+    spot.el.classList.add("is-open"); spot.dot.setAttribute("aria-expanded","true");
+    placeSpots(false);
+  }
+  /* The leader leaves the hairline straight above the ring where it can, and ends at the ring's edge. */
+  function placeLeader() {
+    if (!noted || phone.matches) return;
+    const at = stage.anchor(noted.part), y0 = sheet.offsetTop+sheet.offsetHeight;
+    const x0 = clamp(at.x, sheet.offsetLeft+16, sheet.offsetLeft+sheet.offsetWidth), reach = Math.hypot(at.x-x0, at.y-y0)||1, gap = 9/reach;
+    leaderLine.setAttribute("x1",x0.toFixed(1)); leaderLine.setAttribute("y1",y0.toFixed(1));
+    leaderLine.setAttribute("x2",(at.x-(at.x-x0)*gap).toFixed(1)); leaderLine.setAttribute("y2",(at.y-(at.y-y0)*gap).toFixed(1));
+  }
+  const SMALL = new Set(["camera","range","beacon","vive","board","tophat"]);
   function pin(spot) {
     if (pinned===spot) { release(true); return; }
     release(false);
-    pinned = spot; spot.el.classList.add("is-pinned"); spot.dot.setAttribute("aria-expanded","true");
-    if (phone.matches) { sheet.innerHTML = spot.note.innerHTML; sheet.hidden = false; }
-    const part = stage.group(spot.part);
-    if (part) stage.to({...point(part.point), size:clamp(part.radius*12,.44,.56), shiftX:phone.matches ? 0 : .16, shiftY:phone.matches ? .18 : 0}, 600);
+    pinned = spot; spot.el.classList.add("is-pinned"); note(spot);
+    // The part comes forward a little and the car stays whole: a slight zoom, and the centre moves 30% toward the part, sideways only.
+    const part = stage.group(spot.part), view = carView(VIEWS[group]);
+    if (!part) return;
+    const right = [Math.cos(view.yaw),0,-Math.sin(view.yaw)], reach = (part.point[0]-view.tx)*right[0]+(part.point[2]-view.tz)*right[2];
+    const closer = {...view, size:view.size*(SMALL.has(spot.part) ? .88 : .94), tx:view.tx+right[0]*reach*.3, tz:view.tz+right[2]*reach*.3};
+    const room = phone.matches ? {bottom:sheet.offsetHeight+8} : {top:Math.max(150, sheet.offsetTop+sheet.offsetHeight+14)};
+    stage.to(keepInside(closer, {explode:explodeAmount()}, room), 600);
   }
   function release(back) {
     if (!pinned) return;
-    pinned.el.classList.remove("is-pinned"); pinned.dot.setAttribute("aria-expanded","false");
-    pinned = null; sheet.hidden = true;
-    if (back && scene===4) stage.to(carView(VIEWS[group]), 600);
+    pinned.el.classList.remove("is-pinned");
+    pinned = null; note(hovered);
+    if (back && scene===4) stage.to(groupView(group), 600);
+  }
+  for (const spot of spots) {
+    spot.dot.setAttribute("aria-controls","sheet");
+    const over = () => { hovered = spot; if (!pinned && !phone.matches) note(spot); };
+    const out = () => { if (hovered===spot) hovered = null; if (!pinned) note(null); };
+    spot.dot.addEventListener("pointerenter",e => { if (e.pointerType==="mouse") over(); });
+    spot.dot.addEventListener("pointerleave",out);
+    spot.dot.addEventListener("focus",() => { if (spot.dot.matches(":focus-visible")) over(); });
+    spot.dot.addEventListener("blur",out);
   }
   for (const spot of spots) spot.dot.addEventListener("click",() => pin(spot));
   addEventListener("keydown",e => { if (e.key==="Escape" && pinned) { const dot = pinned.dot; release(true); dot.focus({preventScroll:true}); } });
@@ -149,7 +230,7 @@
     if (spot && spot!==pinned) pin(spot); else release(true);
   });
   canvas.addEventListener("stage-orbit",() => { turned = true; $("drag-hint").hidden = true; });
-  canvas.addEventListener("stage-home",() => { if (scene===1) stage.to(carView(VIEWS.hero)); else if (scene===4) stage.to(carView(VIEWS[group])); });
+  canvas.addEventListener("stage-home",() => { if (scene===1) stage.to(carView(VIEWS.hero)); else if (scene===4) stage.to(groupView(group)); });
 
   stage.onFrame((_, moving) => {
     syncFloor();
@@ -159,6 +240,173 @@
     clearTimeout(settle);
     if (scene===4 || scene===5) settle = setTimeout(() => placeSpots(true),180);   // one exact check once the car is still
   });
+
+
+  // ---- scene 3: the field from above and the seven tasks
+  const field = $("field"), plan = $("floor-plan"), reads = $("reads"), viewSwitch = $("view-switch");
+  const film = $("task-film"), video = $("task-video"), playButton = $("task-play");
+  const SHOWCASE = "simulation-results/iterations/2026-12-05-showcase-7e4e12b2/", REAL = "media/real-car/2026-12/";
+  // What the repo holds for each task. Only the lap and the beacon run have a clean recorded path.
+  const TASKS = {
+    1:{film:SHOWCASE+"points-blue-s0", kind:"sim"},
+    2:{path:"lap", film:REAL+"wall-lap", kind:"real"},
+    3:{film:SHOWCASE+"lowgoal-blue-s3", kind:"sim", marks:'<rect class="pl-mark" x="3600" y="661" width="70" height="128"/>'},
+    4:{film:REAL+"high-basket", kind:"real", marks:'<rect class="pl-mark" x="1395" y="505" width="235" height="160"/><rect class="pl-mark" x="1995" y="505" width="235" height="160"/>'},
+    5:{film:SHOWCASE+"beaconread-blue-s3", kind:"sim"},
+    6:{path:"beacon_goal", film:SHOWCASE+"beacongoal662-blue-s3", kind:"sim"},
+    7:{film:SHOWCASE+"cubes-blue-s1", kind:"sim"},
+  };
+  let task = 2, view = "path", run = 0, played = false, settleAt = 0, traces = null, loading = null, drawn = false;
+
+  /* The plan, in millimetres with north up, from the surveyed layout (ramp 390 to 3235 along the north wall,
+     deck 1330 to 2295, baskets under the rail, low-basket notches in the end walls, the two start boxes). */
+  function drawPlan() {
+    if (drawn) return; drawn = true;
+    const Y = y => 1450-y, L = [];
+    L.push('<clipPath id="plan-reveal"><rect id="plan-reveal-rect" x="-300" y="-300" width="0" height="2050"/></clipPath>');
+    L.push('<g class="pl-detail">');
+    for (let x = 390; x<=1330; x += 47) L.push(`<line class="pl-hatch" x1="${x}" y1="0" x2="${x}" y2="${Y(930)}"/>`);
+    for (let x = 2295; x<=3235; x += 47) L.push(`<line class="pl-hatch" x1="${x}" y1="0" x2="${x}" y2="${Y(930)}"/>`);
+    L.push(`<path class="pl-thin" d="M390 0V${Y(930)}H3235V0M1330 0V${Y(930)}M2295 0V${Y(930)}"/>`);
+    L.push(`<path class="pl-thin" d="M560 ${Y(1190)}h560m-70 -45 70 45-70 45M3065 ${Y(1190)}h-560m70 -45-70 45 70 45"/>`);
+    L.push(`<rect class="pl-thin" x="1330" y="${Y(930)}" width="965" height="20"/>`);
+    for (const [a,b] of [[1357,1393],[1643,1679],[1947,1983],[2232,2268]]) L.push(`<rect class="pl-post" x="${a}" y="${Y(930)}" width="${b-a}" height="20"/>`);
+    L.push(`<rect class="pl-basket is-red" x="1410" y="${Y(930)}" width="205" height="130"/><rect class="pl-basket is-blue" x="2010" y="${Y(930)}" width="205" height="130"/>`);
+    L.push(`<rect class="pl-dash" x="0" y="${Y(910)}" width="259" height="586"/><rect class="pl-dash" x="3341" y="${Y(973)}" width="259" height="617"/>`);
+    L.push('<g class="pl-labels" id="plan-labels">');
+    L.push('<text x="860" y="315" text-anchor="middle">Ramp</text><text x="1812" y="315" text-anchor="middle">Deck</text><text x="2765" y="315" text-anchor="middle">Ramp</text>');
+    L.push(`<text x="1812" y="${Y(930)+190}" text-anchor="middle">High baskets</text>`);
+    L.push(`<text x="-96" y="${Y(725)}" text-anchor="middle" transform="rotate(-90 -96 ${Y(725)})">Low basket</text><text x="3696" y="${Y(725)}" text-anchor="middle" transform="rotate(90 3696 ${Y(725)})">Low basket</text>`);
+    L.push(`<text x="130" y="${Y(324)+60}" text-anchor="middle">Start</text>`);
+    L.push('</g></g>');
+    L.push('<g clip-path="url(#plan-reveal)">');
+    L.push(`<path class="pl-wall" d="M0 ${Y(789)}V0H3600V${Y(789)}M3600 ${Y(661)}V1450H0V${Y(661)}"/>`);
+    L.push(`<path class="pl-wall" d="M0 ${Y(789)}h-70v128h70M3600 ${Y(789)}h70v128h-70"/>`);
+    L.push('</g><g id="plan-marks"></g><polyline class="pl-path" id="plan-trace" points=""/><g id="plan-dots"></g>');
+    plan.innerHTML = L.join("");
+    // The labels are written in English here; the Chinese page names them through its own table.
+    const names = field.dataset.labels ? field.dataset.labels.split("|") : null;
+    if (names) plan.querySelectorAll("#plan-labels text").forEach((text,i) => { if (names[i]) text.textContent = names[i]; });
+  }
+  const tween = (ms, delay, each) => {
+    const begin = performance.now()+delay;
+    const step = now => { const u = clamp((now-begin)/ms,0,1); each(u<.5 ? 2*u*u : 1-Math.pow(-2*u+2,2)/2); if (u<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  function loadTraces() {
+    return loading ||= fetch("simulation-results/course-traces.json").then(response => response.json()).then(data => {
+      const all = {};
+      for (const [name,record] of Object.entries(data.runs)) {
+        // Distance and turning are summed over every sample; every fourth one is kept for drawing.
+        const rows = record.track, points = [];
+        let distance = 0, yaw = rows[0][3];
+        rows.forEach((row,i) => {
+          if (i) { distance += Math.hypot(row[1]-rows[i-1][1], row[2]-rows[i-1][2]); let d = (row[3]-yaw)%TAU; if (d>Math.PI) d -= TAU; else if (d<-Math.PI) d += TAU; yaw += d; }
+          if (i%4===0 || i===rows.length-1) points.push({t:row[0], x:row[1], y:row[2], yaw, distance});
+        });
+        all[name] = {seconds:record.terminal, points};
+      }
+      traces = all;
+    }).catch(() => { traces = {}; });
+  }
+  /* Size the plan to the stage and tell the HTML furniture where it lies. */
+  function placeField() {
+    const b = fieldBox();
+    for (const [key,value] of Object.entries({"--fl":b.left, "--ft":b.top, "--fw":b.width, "--fh":b.height})) field.style.setProperty(key,value.toFixed(1)+"px");
+    const labels = $("plan-labels"); if (labels) labels.setAttribute("font-size",(clamp(8.6/b.scale,.03,.11)*1000).toFixed(0));
+    plan.style.setProperty("--dot",(2.2/b.scale*1000).toFixed(1));
+    return fieldView();
+  }
+  function poseAt(trace, k) {
+    const i = Math.min(trace.points.length-2,Math.floor(k)), u = k-i, a = trace.points[i], b = trace.points[i+1];
+    const mix = (p,q) => p+(q-p)*u;
+    return {t:mix(a.t,b.t), x:mix(a.x,b.x), y:mix(a.y,b.y), yaw:mix(a.yaw,b.yaw), distance:mix(a.distance,b.distance), i};
+  }
+  /* Draw the recorded path up to sample k (a fraction is allowed) and stand the car at its end. */
+  function drawPath(trace, k) {
+    const at = poseAt(trace,k), mm = p => `${(p.x*1000).toFixed(0)},${(1450-p.y*1000).toFixed(0)}`;
+    $("plan-trace").setAttribute("points", trace.points.slice(0,at.i+1).map(mm).join(" ")+" "+mm(at));
+    let dots = "";
+    for (let j = 12; j<=at.i; j += 12) dots += `<circle class="pl-dot" cx="${(trace.points[j].x*1000).toFixed(0)}" cy="${(1450-trace.points[j].y*1000).toFixed(0)}"/>`;
+    const holder = $("plan-dots"); if (holder.dataset.count!==String(dots.length)) { holder.innerHTML = dots; holder.dataset.count = String(dots.length); }
+    stage.set({fx:at.x, fy:at.y, heading:at.yaw});
+    $("read-time").textContent = at.t.toFixed(1);
+    $("read-distance").textContent = at.distance.toFixed(2);
+    $("read-heading").textContent = String(Math.round((((at.yaw*180/Math.PI)%360)+360)%360)%360);
+  }
+  function clearPath() { const trace = $("plan-trace"); if (trace) { trace.setAttribute("points",""); $("plan-dots").innerHTML = ""; $("plan-dots").dataset.count = ""; } }
+  const filmOn = () => view==="film" || !TASKS[task].path;
+  /* Set the stage furniture for the selected task; the path or the film follows in showTask. */
+  function armTask() {
+    const t = TASKS[task], on = filmOn();
+    viewSwitch.hidden = !t.path;
+    for (const radio of viewSwitch.querySelectorAll("input")) radio.checked = radio.value===(on ? "film" : "path");
+    box.classList.toggle("is-film", on && scene===3);
+    film.hidden = !on; reads.hidden = on;
+    for (const caption of field.querySelectorAll(".ov-caption-task")) caption.hidden = caption.dataset.kind!==(on ? t.kind : "path");
+    for (const tag of film.querySelectorAll(".ov-tag")) tag.hidden = tag.dataset.kind!==t.kind;
+    const marks = $("plan-marks"); if (marks) marks.innerHTML = t.marks||"";
+    if (on) {
+      if (video.dataset.film!==t.film) {
+        video.pause(); video.removeAttribute("controls"); video.dataset.film = t.film;
+        video.poster = t.film+".jpg"; video.preload = "metadata"; video.src = t.film+".mp4";
+        video.setAttribute("aria-labelledby","task-name-"+task); playButton.hidden = false;
+      }
+    } else video.pause();
+  }
+  function showTask(play) {
+    const my = ++run, t = TASKS[task];
+    armTask(); clearPath();
+    if (filmOn() || scene!==3) return;
+    if (!traces) { loadTraces().then(() => { if (my===run) showTask(play); }); return; }
+    const trace = traces[t.path]; if (!trace) return;
+    $("path-seconds").textContent = trace.seconds.toFixed(1);
+    const last = trace.points.length-1;
+    if (!play || reduced.matches) { drawPath(trace,last); return; }
+    // A choice made mid-move plays once the car has settled; the car drives to the start of the path, it never jumps.
+    const first = trace.points[0], v = stage.values, away = Math.hypot(v.fx-first.x, v.fy-first.y)>.01;
+    const wait = Math.max(away ? 420 : 0, settleAt-performance.now());
+    if (away && performance.now()>=settleAt) stage.to({fx:first.x, fy:first.y, heading:first.yaw}, 380);
+    $("read-time").textContent = "0.0"; $("read-distance").textContent = "0.00";
+    setTimeout(() => {
+      if (my!==run || scene!==3) return;
+      const begin = performance.now(), long = 3500;
+      const step = now => {
+        if (my!==run || scene!==3) return;
+        const u = clamp((now-begin)/long,0,1);
+        drawPath(trace,u*last);
+        if (u<1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, wait);
+  }
+  function enterField() {
+    field.hidden = false; drawPlan(); loadTraces();
+    const fv = placeField(), my = ++run, t = TASKS[task];
+    armTask(); clearPath();
+    const from = traces?.[t.path]?.points[played ? traces[t.path].points.length-1 : 0];
+    const pose = filmOn() || !from ? {fx:PARK.fx, fy:PARK.fy, heading:PARK.heading} : {fx:from.x, fy:from.y, heading:from.yaw};
+    if (reduced.matches) { stage.set({...fv, ...pose, explode:0, jaws:0, tilt:0}); $("plan-reveal-rect").setAttribute("width","4200"); settleAt = 0; }
+    else {
+      // Section 3a: the camera rises, the walls draw from the start box outward, the car shrinks into its box.
+      stage.to({yaw:fv.yaw, pitch:fv.pitch}, 600);
+      stage.to({explode:0, jaws:0, tilt:0}, 200);
+      stage.to({size:fv.size, tx:fv.tx, ty:fv.ty, tz:fv.tz, shiftX:fv.shiftX, shiftY:fv.shiftY, ...pose}, 700, {delay:400});
+      const rect = $("plan-reveal-rect"); rect.setAttribute("width","0");
+      tween(600, 300, u => rect.setAttribute("width",(u*4200).toFixed(0)));
+      settleAt = performance.now()+1300;
+    }
+    setTimeout(() => { if (my===run && scene===3) { showTask(!played); played = true; } }, reduced.matches ? 0 : 1300);
+  }
+  function leaveField() { run++; video.pause(); box.classList.remove("is-film"); }
+  for (const radio of document.querySelectorAll('#task-list input')) radio.addEventListener("change",() => {
+    if (!radio.checked) return;
+    task = Number(radio.value); view = TASKS[task].path ? "path" : "film"; played = true;
+    if (scene===3) showTask(true); else armTask();
+  });
+  for (const radio of viewSwitch.querySelectorAll("input")) radio.addEventListener("change",() => { if (radio.checked) { view = radio.value; showTask(true); } });
+  playButton.addEventListener("click",() => { video.controls = true; playButton.hidden = true; video.play().catch(() => { playButton.hidden = false; }); });
+  video.addEventListener("ended",() => { playButton.hidden = false; });
 
   // ---- which scene is on stage
   const panels = [...document.querySelectorAll("[data-scene]")].filter(el => el!==body);
@@ -181,7 +429,9 @@
   }
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(watch); } };
   addEventListener("scroll",queue,{passive:true});
-  addEventListener("resize",() => { measure(); syncFloor(); const now = scene; scene = 0; setScene(now); });
+  // A resize keeps the scene and refits it; only a change between the phone and desktop layouts plays the entry again.
+  addEventListener("resize",() => { measure(); if (scene===3) stage.set(placeField()); else if (scene && scene<5 && !pinned) stage.to({shiftX:-railRoom()+(scene===2 ? VIEWS.delivery.shiftX : 0)},200); syncFloor(); });
+  phone.addEventListener("change",() => { const now = scene; scene = 0; setScene(now); });
   if (header) new ResizeObserver(measure).observe(header);
 
   // ---- first paint: the still stands in until the mesh is drawn at the same view
