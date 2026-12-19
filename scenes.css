@@ -120,7 +120,7 @@ html:has(.overview) {--bar:101px; --stage-h:calc(100svh - var(--bar)); scroll-sn
 .ov-time {min-width:5.2em; font:500 .75rem/1 var(--mono); color:var(--quiet); text-align:right; font-variant-numeric:tabular-nums;}
 @media (min-width:701px) {
   /* The scrubber belongs to the text panel (reading order) and lies along the foot of the pinned stage. */
-  .ov-panel[data-scene="2"] .ov-text {position:relative; z-index:6;}
+  .overview .ov-panel[data-scene="2"] .ov-text {position:relative; z-index:6; transform:none!important;}   /* a transform here would take the fixed scrubber with it */
   .ov-scrub {position:fixed; left:var(--stage-l,50%); right:calc(var(--stage-r,0px) + 84px); bottom:30px; margin:0; pointer-events:none;}
   .overview[data-scene="2"] .ov-scrub {pointer-events:auto;}
 }
@@ -142,8 +142,8 @@ html:has(.overview) {--bar:101px; --stage-h:calc(100svh - var(--bar)); scroll-sn
 .pl-path {stroke:var(--penn-blue); stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
 .pl-dot {fill:var(--penn-blue); r:calc(var(--dot) * 1px);}
 .pl-mark {stroke:var(--penn-blue); stroke-width:1.5;}
-.pl-detail {opacity:0; transition:opacity .2s ease;}
-.overview[data-scene="3"] .pl-detail {opacity:1; transition:opacity .3s ease .7s;}
+.pl-detail, .pl-labels {opacity:0; transition:opacity .2s ease;}
+.overview[data-scene="3"] .pl-detail, .overview[data-scene="3"] .pl-labels {opacity:1; transition:opacity .3s ease .7s;}
 .ov-field {position:absolute; inset:0; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .3s ease, visibility 0s .3s;}
 .ov-field[hidden] {display:none;}
 .overview[data-scene="3"] .ov-field {opacity:1; visibility:visible; transition:opacity .3s ease .7s, visibility 0s;}

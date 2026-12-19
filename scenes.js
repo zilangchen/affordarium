@@ -498,6 +498,8 @@
     setTimeout(() => { if (my===run && scene===3) { showTask(!played); played = true; } }, reduced.matches ? 0 : 1300);
   }
   function leaveField() { run++; video.pause(); box.classList.remove("is-film"); }
+  // The plan and its furniture are in the page from the start (invisible), so their first appearance can fade like every later one.
+  field.hidden = false; drawPlan();
   for (const radio of document.querySelectorAll('#task-list input')) radio.addEventListener("change",() => {
     if (!radio.checked) return;
     task = Number(radio.value); view = TASKS[task].path ? "path" : "film"; played = true;

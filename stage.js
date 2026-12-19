@@ -24,6 +24,7 @@
   // The two jaws share one CAD node. Each half turns about its MG90D shaft; the gripper tips about the MG996R shaft.
   const JAW_PIVOTS = {left:[-0.034,-0.099], right:[0.049,-0.099]}, JAW_SPLIT_X = 0.0075;
   const TILT_PIVOT = [-0.0165,-0.083], TILT_PARTS = /^(Gripper_body|Jaws-1@|MG90D-|MG90D_horn|Camera-1@|996R_Hron)/;
+  const METRES = new Set(["tx","ty","tz","fx","fy"]);
   const DEFAULTS = {yaw:2.36, pitch:.44, size:.6, tx:0, ty:.1, tz:0, shiftX:0, shiftY:0, explode:0, grow:0, jaws:0, tilt:0, fx:0, fy:0, heading:Math.PI/2};
 
   const VERTEX = `#version 300 es
@@ -376,10 +377,16 @@
     // Move every eased value to where it should be now. Returns true while anything is still moving.
     function advance(now) {
       let moving = false;
+      const progress = track => track.ms<=0 || reduced.matches ? (now>=track.start ? 1 : 0) : clamp((now-track.start)/track.ms,0,1);
+      // During a big zoom, places given in metres follow the zoom itself and not the clock. Otherwise the view centre
+      // runs ahead of the scale and the car swings off the stage on its way between car scale and field scale.
+      const zoom = tracks.get("size"); let along = null;
+      if (zoom && now>=zoom.start && zoom.from>0 && zoom.to>0 && Math.abs(Math.log(zoom.to/zoom.from))>.2)
+        along = (zoom.from*Math.pow(zoom.to/zoom.from,zoom.ease(progress(zoom)))-zoom.from)/(zoom.to-zoom.from);
       for (const [key,track] of tracks) {
-        const u = track.ms<=0 || reduced.matches ? (now>=track.start ? 1 : 0) : clamp((now-track.start)/track.ms,0,1);
+        const u = progress(track);
         if (now>=track.start) {
-          const e = track.ease(u);
+          const e = along!==null && METRES.has(key) && track.start===zoom.start && track.ms===zoom.ms ? along : track.ease(u);
           // Zoom is eased as a ratio, so a move from car scale to field scale shrinks evenly.
           v[key] = key==="size" && track.from>0 && track.to>0 ? track.from*Math.pow(track.to/track.from,e) : track.from+(track.to-track.from)*e;
         }
