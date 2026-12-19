@@ -60,6 +60,11 @@
       <div class="ov-text">
         <p class="ov-kicker">02 · What it can do</p>
         <h2 id="delivery-title">One delivery, 24 seconds.</h2>
+        <div class="ov-scrub" id="scrub">
+          <button type="button" class="ov-scrub-play" id="delivery-play" aria-pressed="false"><svg viewBox="0 0 16 18" aria-hidden="true"><path class="i-play" d="M1 0v18l15-9z"/><path class="i-pause" d="M1 1h5v16H1zM10 1h5v16h-5z"/></svg><span class="ov-vh" data-say="play">Play</span><span class="ov-vh" data-say="pause" hidden>Pause</span></button>
+          <div class="ov-track"><input type="range" id="delivery-time" min="0" max="24.3" step="0.1" value="0" aria-label="Position in the film"><b></b><i style="left:12.35%"></i><i style="left:41.15%"></i><i style="left:61.73%"></i><u></u></div>
+          <span class="ov-time" id="delivery-clock">0:00 / 0:24</span>
+        </div>
         <p class="ov-body">The jaws can carry a cube up the ramp, but they cannot fit under the rail with it. So R6 sets the cube down, backs up and pushes it through.</p>
         <div class="ov-chapters" role="group" aria-label="Jump to a moment of the delivery">
           <button type="button" data-time="3"><span class="ov-mono">0:03</span>Carry the cube uphill</button>
@@ -139,6 +144,20 @@
       <p class="ov-hint" id="drag-hint" hidden><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h20M5 2 1 6l4 4M17 2l4 4-4 4"/></svg><span>Drag to turn</span></p>
       <p class="ov-caption" data-for="1">R6 · V5 assembly · 25 × 21 cm, 27 cm tall</p>
       <p class="ov-caption" data-for="4">V5 assembly · three laser-cut acrylic decks</p>
+      <div class="ov-delivery" id="delivery-stage">
+        <div class="ov-d-side">
+          <p class="ov-mono ov-d-cap">3D model · pose keyed to the film</p>
+          <dl class="ov-d-reads">
+            <dt>Lift</dt><dd id="read-lift"><span data-word="raised">raised</span><span data-word="lowering" hidden>lowering</span><span data-word="down" hidden>down</span><span data-word="stowed" hidden>stowed</span></dd>
+            <dt>Jaws</dt><dd id="read-jaws"><span data-word="closed">closed</span><span data-word="open" hidden>open</span></dd>
+          </dl>
+        </div>
+        <div class="ov-d-inset" aria-hidden="true"></div>
+        <figure class="ov-d-film">
+          <div class="ov-d-picture"><span class="ov-tag">Real car</span><video id="delivery-video" muted playsinline preload="none" poster="media/finals/high.jpg" width="720" height="1280" aria-labelledby="delivery-title"><source src="media/finals/high-overview.mp4" type="video/mp4"></video></div>
+          <figcaption><span class="ov-mono">Real car · 13 December · silent field footage</span><span class="ov-d-note">We cannot tie this clip to a particular match or software version.</span></figcaption>
+        </figure>
+      </div>
       <div class="ov-field" id="field" hidden>
         <p class="ov-caption ov-caption-top">Field · 3.60 × 1.45 m · from above</p>
         <div class="ov-seg ov-view" id="view-switch" role="radiogroup" aria-label="What the stage shows for this task" hidden>

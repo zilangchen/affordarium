@@ -29,7 +29,8 @@
   const VIEWS = {
     // size is the base; the stage widens the view by 1 + .74 x explode, so an opening car keeps its outline.
     hero:{yaw:2.36, pitch:.40, size:.41, at:[.017,-.004,-.018]},
-    delivery:{yaw:4.71, pitch:.08, size:.42, at:[0,0,-.07], shiftX:-.42},
+    // Scene 2 is placed by deliveryView(): span is how many metres the reference picture of the spec is tall.
+    delivery:{yaw:4.46, pitch:.16, at:[0,.0199,-.0393], span:.2988},
     sense:{yaw:2.2, pitch:.42, size:.42, at:[.018,.012,-.005], band:true},
     decide:{yaw:2.52, pitch:.62, size:.42, at:[.024,.012,-.0125], band:true},
     act:{yaw:1.9, pitch:.26, size:.42, at:[.003,.012,-.021], band:true},
@@ -69,11 +70,11 @@
   /* Where the field plan lies on the stage, in CSS pixels of the canvas. */
   function fieldBox() {
     const W = canvas.clientWidth, H = canvas.clientHeight;
-    const left = phone.matches ? gutter() : 44, right = phone.matches ? gutter() : 150;
+    const left = phone.matches ? gutter() : 30, right = phone.matches ? gutter() : 112;   // the rail and the right-hand label live in those 112 px
     let width = Math.max(120,W-left-right), height = width*FIELD.width/FIELD.length, x = left;
     const tallest = H*(phone.matches ? .5 : .72);
     if (height>tallest) { x += (width-tallest*FIELD.length/FIELD.width)/2; height = tallest; width = height*FIELD.length/FIELD.width; }
-    const top = phone.matches ? H*.43-height/2 : H*.5-height*.54;
+    const top = phone.matches ? H*.43-height/2 : H*.45-height/2;
     return {left:x, top, width, height, scale:width/FIELD.length};
   }
   const gutter = () => parseFloat(getComputedStyle($("ov")).paddingLeft) || 18;
@@ -90,7 +91,7 @@
     const m = stage.ground(), v = stage.values;
     plane.setAttribute("transform","matrix("+m.map(n => n.toFixed(4)).join(" ")+")");
     floorCar.setAttribute("transform",`translate(${v.fx.toFixed(4)} ${v.fy.toFixed(4)}) rotate(${(v.heading*180/Math.PI).toFixed(2)})`);
-    floorCar.style.opacity = String(clamp(1.6-v.size,0,1)*(1-.6*clamp(v.explode*1.8,0,1)));   // an opened car still stands on something
+    floorCar.style.opacity = scene===2 ? "0" : String(clamp(1.6-v.size,0,1)*(1-.6*clamp(v.explode*1.8,0,1)));   // an opened car still stands on something
   }
 
   // ---- scene state
@@ -115,9 +116,8 @@
       if (!reduced.matches) stage.turn(TAU/40);
     },
     2(previous) {
-      stage.turn(0).highlight(null).interactive(false);
-      const view = carView(VIEWS.delivery), pose = {explode:0, jaws:0, tilt:.61};
-      if (previous===3) fromField(view,pose); else stage.to({...view, ...pose});
+      stage.turn(0).highlight(["jaws","camera"]).interactive(false);
+      enterDelivery(previous);
     },
     3() {
       stage.turn(0).highlight(null).interactive(false);
@@ -139,6 +139,7 @@
     }
     if (previous===4) { release(false); note(null); }
     if (previous===3) leaveField();
+    if (previous===2) leaveDelivery();
     hotspots.classList.toggle("is-on", next===4);
     enter[next](previous);
   }
@@ -241,6 +242,101 @@
     if (scene===4 || scene===5) settle = setTimeout(() => placeSpots(true),180);   // one exact check once the car is still
   });
 
+
+  // ---- scene 2: the real film, with the model's lift and jaws keyed to it
+  const reel = $("delivery-video"), seek = $("delivery-time"), bar = seek.parentElement, clockText = $("delivery-clock"), reelPlay = $("delivery-play");
+  const chapterButtons = [...document.querySelectorAll(".ov-chapters button")], inset = document.querySelector(".ov-d-inset");
+  const REEL = 24.3, GRIP = {raised:.61, down:-.35, stowed:1.57, held:.1, open:.5};
+  const part = (t,a,b) => clamp((t-a)/(b-a),0,1), glide = (a,b,k) => a+(b-a)*k*k*(3-2*k);
+  /* The delivery key table (spec section 3): what the real gripper is doing at each second of the film, matched by eye. */
+  function gripAt(t) {
+    return {
+      tilt:t<19 ? glide(GRIP.raised,GRIP.down,part(t,10,11.5)) : glide(GRIP.down,GRIP.stowed,part(t,19,21)),
+      jaws:t<15 ? glide(GRIP.held,GRIP.open,part(t,12,13.5)) : glide(GRIP.open,0,part(t,15,16)),
+      lift:t<10 ? "raised" : t<11.5 ? "lowering" : t<19 ? "down" : "stowed",
+      grip:t>12.4 && t<15.6 ? "open" : "closed",
+    };
+  }
+  /* Where the car stands in scene 2. Desktop: the spec's 5:4 picture, .98 of the film block tall, its left edge 14 px
+     outside the stage, the car's centre 10% of the half-width left of the picture's centre. Phone: the same picture at
+     the height of the small inset, of which the inset shows the left part. */
+  function deliveryView() {
+    const W = canvas.clientWidth, H = canvas.clientHeight, view = VIEWS.delivery;
+    let tall, left, top;
+    if (phone.matches) { const r = inset.getBoundingClientRect(), b = box.getBoundingClientRect(); tall = r.height||100; left = r.left-b.left; top = r.top-b.top; }
+    else { const block = Math.min(H-122,640); tall = .98*block; left = -14; top = H/2-.393*block-70; }
+    const x = left+.45*1.25*tall, y = top+tall/2;
+    return {yaw:view.yaw+stage.values.heading-Math.PI/2, pitch:view.pitch, size:Math.min(W,H)*view.span/tall,
+      shiftX:(x-W/2)/(W/2), shiftY:-(y-H/2)/(H/2), ...point(stage.carPoint(view.at))};
+  }
+  /* On phone the model shows through a small window over the film: tell the canvas where that window is. */
+  function placeDelivery() {
+    const r = inset.getBoundingClientRect(), b = box.getBoundingClientRect(), on = phone.matches && r.width>0;
+    const sides = on ? {"--it":r.top-b.top, "--il":r.left-b.left, "--ir":b.right-r.right, "--ib":b.bottom-r.bottom} : {"--it":0, "--il":0, "--ir":0, "--ib":0};
+    for (const [key,value] of Object.entries(sides)) box.style.setProperty(key,value.toFixed(1)+"px");
+  }
+  let moment = 0, poseFrom = 0, autoPlayed = false, reelRun = 0, wanted = null;
+  const say = (holder,word) => { for (const el of holder.children) el.hidden = el.dataset.word!==word; };
+  const stamp = t => "0:"+String(Math.floor(t)).padStart(2,"0");
+  /* Show one moment of the delivery everywhere: the scrubber, the clock, the chapter, the read-outs and the model. */
+  function showMoment(t) {
+    moment = t = clamp(t,0,REEL);
+    const g = gripAt(t);
+    if (scene===2 && performance.now()>=poseFrom) stage.set({tilt:g.tilt, jaws:g.jaws});
+    say($("read-lift"),g.lift); say($("read-jaws"),g.grip);
+    bar.style.setProperty("--at",(t/REEL*100).toFixed(2)+"%");
+    seek.value = t.toFixed(1); seek.setAttribute("aria-valuetext",stamp(t));
+    const text = stamp(t)+" / "+stamp(REEL); if (clockText.textContent!==text) clockText.textContent = text;
+    let current = null; for (const button of chapterButtons) if (Number(button.dataset.time)<=t) current = button;
+    for (const button of chapterButtons) { if (button===current) button.setAttribute("aria-current","true"); else button.removeAttribute("aria-current"); }
+  }
+  function armReel() { if (reel.preload==="none") { reel.preload = "auto"; reel.load(); } }
+  function seekTo(t) {
+    armReel(); t = clamp(t,0,REEL);
+    if (reel.readyState>0) reel.currentTime = t; else wanted = t;
+    showMoment(t);
+  }
+  function playReel() {
+    armReel();
+    if (reel.ended || moment>=REEL-.05) seekTo(0);
+    reel.play().catch(() => {});
+  }
+  const toggleReel = () => { if (reel.paused) playReel(); else reel.pause(); };
+  function reelState() {
+    const playing = !reel.paused && !reel.ended;
+    reelPlay.setAttribute("aria-pressed",String(playing));
+    for (const el of reelPlay.querySelectorAll("[data-say]")) el.hidden = el.dataset.say!==(playing ? "pause" : "play");
+  }
+  function follow() { if (reel.paused || reel.ended) return; showMoment(reel.currentTime); requestAnimationFrame(follow); }
+  reel.addEventListener("loadedmetadata",() => { if (wanted!==null) { reel.currentTime = wanted; wanted = null; } });
+  reel.addEventListener("play",() => { reelState(); requestAnimationFrame(follow); });
+  reel.addEventListener("pause",reelState);
+  reel.addEventListener("ended",() => { reelState(); showMoment(REEL); });
+  reel.addEventListener("seeked",() => { if (reel.paused && wanted===null) showMoment(reel.currentTime); });
+  reel.parentElement.addEventListener("click",toggleReel);
+  reelPlay.addEventListener("click",toggleReel);
+  seek.addEventListener("input",() => seekTo(Number(seek.value)));
+  seek.addEventListener("keydown",e => {
+    const step = {ArrowLeft:-.5, ArrowDown:-.5, ArrowRight:.5, ArrowUp:.5}[e.key];
+    if (step) { e.preventDefault(); seekTo(moment+step); }
+    else if (e.key===" ") { e.preventDefault(); toggleReel(); }
+  });
+  for (const button of chapterButtons) button.addEventListener("click",() => { seekTo(Number(button.dataset.time)); playReel(); });
+  // The scrubber stands at the foot of the stage on desktop while its panel is elsewhere: bring the panel along on focus.
+  $("scrub").addEventListener("focusin",() => { if (scene!==2) $("delivery").scrollIntoView(); });
+  function enterDelivery(previous) {
+    placeDelivery();
+    const g = gripAt(moment), view = deliveryView(), pose = {explode:0, jaws:g.jaws, tilt:g.tilt};
+    poseFrom = performance.now()+(previous===3 ? 1150 : 720);
+    if (previous===3) fromField(view,pose); else stage.to({...view, ...pose});
+    armReel();
+    // The film plays once by itself, the first time the scene is on stage; after that only when asked.
+    const my = ++reelRun;
+    if (!autoPlayed && !reduced.matches && !navigator.connection?.saveData && !query.has("calm"))
+      setTimeout(() => { if (scene===2 && my===reelRun && reel.paused && !autoPlayed) { autoPlayed = true; playReel(); } }, 400);
+  }
+  function leaveDelivery() { reelRun++; reel.pause(); }
+  showMoment(0);
 
   // ---- scene 3: the field from above and the seven tasks
   const field = $("field"), plan = $("floor-plan"), reads = $("reads"), viewSwitch = $("view-switch");
@@ -413,7 +509,11 @@
   const rail = [...document.querySelectorAll("#scene-rail a")], sceneHash = rail.map(a => a.hash);
   const header = document.querySelector(".project-nav");
   function measure() {
-    if (header) document.documentElement.style.setProperty("--bar",header.offsetHeight+"px");
+    const root = document.documentElement;
+    if (header) root.style.setProperty("--bar",header.offsetHeight+"px");
+    // The scene 2 scrubber is laid along the foot of the stage from its text panel, so it needs the stage's sides.
+    const b = box.getBoundingClientRect();
+    root.style.setProperty("--stage-l",b.left.toFixed(1)+"px"); root.style.setProperty("--stage-r",(root.clientWidth-b.right).toFixed(1)+"px");
   }
   let queued = false;
   function watch() {
@@ -430,7 +530,7 @@
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(watch); } };
   addEventListener("scroll",queue,{passive:true});
   // A resize keeps the scene and refits it; only a change between the phone and desktop layouts plays the entry again.
-  addEventListener("resize",() => { measure(); if (scene===3) stage.set(placeField()); else if (scene && scene<5 && !pinned) stage.to({shiftX:-railRoom()+(scene===2 ? VIEWS.delivery.shiftX : 0)},200); syncFloor(); });
+  addEventListener("resize",() => { measure(); if (scene===3) stage.set(placeField()); else if (scene===2) { placeDelivery(); stage.set(deliveryView()); } else if (scene && scene<5 && !pinned) stage.to({shiftX:-railRoom()},200); syncFloor(); });
   phone.addEventListener("change",() => { const now = scene; scene = 0; setScene(now); });
   if (header) new ResizeObserver(measure).observe(header);
 
@@ -474,7 +574,8 @@
     still(name, px=1200, pose={}) {
       Object.assign(canvas.style,{position:"fixed", inset:"auto", left:"0", top:"0", width:px+"px", height:px+"px", opacity:"1", zIndex:"99"});
       stage.turn(0).highlight(pose.highlight||null);
-      stage.set({explode:0, jaws:0, tilt:0, ...carView({...VIEWS[name], shiftY:0}), shiftX:0, ...(pose.values||{})});
+      const view = name==="delivery" ? {...VIEWS.delivery, size:VIEWS.delivery.span*1.25} : VIEWS[name];
+      stage.set({explode:0, jaws:0, tilt:0, ...carView({...view, shiftY:0}), shiftX:name==="delivery" ? -.1 : 0, ...(pose.values||{})});
       return stage.snapshot("image/webp",.92);
     },
     /* Turn the car for a while and report what the browser managed. */

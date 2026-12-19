@@ -27,7 +27,7 @@ html:has(.overview) {--bar:101px; --stage-h:calc(100svh - var(--bar)); scroll-sn
 .ov-stage canvas, .ov-still, .ov-floor {position:absolute; inset:0; width:100%; height:100%; display:block;}
 .ov-floor {overflow:visible; pointer-events:none;}
 .ov-still {object-fit:contain; transform:translateX(-42px); transition:opacity .3s ease;}
-.ov-stage canvas {opacity:0; transition:opacity .3s ease; outline:none;}
+.ov-stage canvas {opacity:0; transition:opacity .3s ease, clip-path .6s cubic-bezier(.2,.7,.2,1); outline:none; clip-path:inset(0 0 0 0 round 0px);}
 .ov-stage.is-live canvas {opacity:1;}
 .ov-stage.is-live .ov-still {opacity:0; visibility:hidden; transition:opacity .3s ease, visibility 0s .3s;}
 .ov-contact {transition:opacity .3s ease;}
@@ -36,7 +36,7 @@ html:has(.overview) {--bar:101px; --stage-h:calc(100svh - var(--bar)); scroll-sn
 .ov-kicker, .ov-caption, .ov-hint, .ov-mono, .ov-rail-n, .ov-status {font-family:var(--mono); font-size:.69rem; line-height:1.4; letter-spacing:.1em; text-transform:uppercase; font-weight:600;}
 .ov-kicker {color:var(--penn-red); margin:0 0 16px;}
 .overview .ov-panel h1 {font-size:clamp(3.2rem,6.5vw,6.9rem); line-height:.92; letter-spacing:-.065em; font-weight:700; margin:0;}
-.overview .ov-panel h2, .overview .ov-doors h2 {font-size:clamp(2.2rem,4.1vw,4.2rem); line-height:1; letter-spacing:-.05em; font-weight:700; margin:0;}
+.overview .ov-panel h2, .overview .ov-doors h2 {font-size:clamp(2.2rem,4.1vw,4.2rem); line-height:1; letter-spacing:-.05em; font-weight:700; margin:0; text-wrap:balance;}
 .ov-lead {font-size:clamp(1.15rem,1.5vw,1.5rem); line-height:1.38; letter-spacing:-.015em; margin-top:22px; max-width:30ch;}
 .ov-body {font-size:1.0625rem; line-height:1.5; letter-spacing:-.005em; margin-top:20px; max-width:34ch; color:var(--text);}
 .ov-byline {margin-top:18px; color:var(--quiet); font-size:1rem;}
@@ -60,7 +60,7 @@ html:has(.overview) {--bar:101px; --stage-h:calc(100svh - var(--bar)); scroll-sn
 /* Scene 2: chapters */
 .ov-chapters {display:grid; margin-top:28px; border-top:1px solid var(--rule); max-width:34ch;}
 .ov-chapters button {display:flex; align-items:baseline; gap:14px; min-height:44px; padding:10px 0; border:0; border-bottom:1px solid var(--rule); background:none; font:inherit; font-weight:700; letter-spacing:-.01em; color:var(--text); text-align:left; cursor:pointer; transition:color .16s ease;}
-.ov-chapters button .ov-mono {font-weight:400; letter-spacing:.04em; color:var(--quiet);}
+.ov-chapters button .ov-mono {font-weight:400; letter-spacing:.04em; color:var(--penn-red);}
 .ov-chapters button:hover, .ov-chapters button[aria-current="true"] {color:var(--blue-figure);}
 .ov-chapters button[aria-current="true"] .ov-mono {color:var(--blue-figure);}
 
@@ -85,6 +85,45 @@ html:has(.overview) {--bar:101px; --stage-h:calc(100svh - var(--bar)); scroll-sn
 .ov-task:has(input:focus-visible) {outline:3px solid var(--focus); outline-offset:2px;}
 .ov-line a {font-weight:700; color:var(--text); text-underline-offset:3px; white-space:nowrap;}
 @media (min-width:701px) and (max-height:800px) { .ov-task {padding-block:7px;} }
+
+/* ---- scene 2: the real film in front of the car, the gripper keyed to it, one scrubber for both */
+.ov-vh {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+.ov-delivery {position:absolute; inset:0; --dh:min(calc(100% - 122px), 640px); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .25s ease, visibility 0s .25s;}
+.overview[data-scene="2"] .ov-delivery {opacity:1; visibility:visible; transition:opacity .4s ease .3s, visibility 0s;}
+.ov-d-side {position:absolute; left:44px; top:24px; z-index:3; display:flex; flex-direction:column; gap:14px; max-width:215px;}
+.ov-d-cap {margin:0; color:var(--quiet); line-height:1.5;}
+.ov-d-reads {display:grid; grid-template-columns:auto 1fr; gap:7px 16px; margin:0; align-items:baseline; font-family:var(--mono); text-transform:uppercase;}
+.ov-d-reads dt {font-size:.69rem; font-weight:600; letter-spacing:.1em; color:var(--quiet);}
+.ov-d-reads dd {margin:0; font-size:1.05rem; font-weight:600; letter-spacing:.06em; color:var(--blue-figure);}
+.ov-d-inset {display:none;}
+.ov-d-film {position:absolute; right:112px; top:50%; transform:translateY(-54%); z-index:2; display:grid; grid-template-rows:minmax(0,1fr) auto; width:max-content; height:var(--dh); margin:0;}
+.ov-d-picture {position:relative; min-width:calc((var(--dh) - 64px) * 9 / 16); border:1px solid var(--rule); border-radius:4px; overflow:hidden; background:#0e1524; cursor:pointer;}
+.overview[data-scene="2"] .ov-d-picture {pointer-events:auto;}
+.ov-d-picture video {position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover;}
+.ov-d-film figcaption {display:flex; flex-direction:column; margin-top:9px; color:var(--quiet);}
+.ov-d-film figcaption .ov-mono {white-space:nowrap;}
+.ov-d-note {margin-top:4px; max-width:34ch; font-size:.78rem; line-height:1.35;}
+.overview[data-scene="2"] .ov-stage canvas {pointer-events:none;}
+.ov-scrub {display:flex; align-items:center; gap:14px; margin-top:22px;}
+.ov-scrub-play {position:relative; display:grid; place-items:center; flex:none; width:34px; height:34px; padding:0; border:1px solid var(--penn-blue); border-radius:50%; background:var(--page); color:var(--penn-blue); cursor:pointer;}
+.ov-scrub-play svg {width:11px; height:12px; fill:currentColor;}
+.ov-scrub-play .i-play {transform:translateX(1px);}
+.ov-scrub-play .i-pause, .ov-scrub-play[aria-pressed="true"] .i-play {display:none;}
+.ov-scrub-play[aria-pressed="true"] .i-pause {display:inline;}
+.ov-track {position:relative; flex:1; height:34px; --at:0%;}
+.ov-track input {position:absolute; inset:0; z-index:2; width:100%; height:100%; margin:0; opacity:0; cursor:pointer;}
+.ov-track::before {content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:#9da5b7;}
+.ov-track b {position:absolute; left:0; top:50%; width:var(--at); height:2px; margin-top:-.5px; background:var(--penn-blue);}
+.ov-track u {position:absolute; left:var(--at); top:50%; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; background:var(--penn-blue);}
+.ov-track i {position:absolute; top:calc(50% - 6px); width:1px; height:12px; background:var(--text);}
+.ov-track input:focus-visible ~ u {outline:3px solid var(--focus); outline-offset:3px;}
+.ov-time {min-width:5.2em; font:500 .75rem/1 var(--mono); color:var(--quiet); text-align:right; font-variant-numeric:tabular-nums;}
+@media (min-width:701px) {
+  /* The scrubber belongs to the text panel (reading order) and lies along the foot of the pinned stage. */
+  .ov-panel[data-scene="2"] .ov-text {position:relative; z-index:6;}
+  .ov-scrub {position:fixed; left:var(--stage-l,50%); right:calc(var(--stage-r,0px) + 84px); bottom:30px; margin:0; pointer-events:none;}
+  .overview[data-scene="2"] .ov-scrub {pointer-events:auto;}
+}
 
 /* Scene 3: the plan on the floor and the furniture over it */
 #floor-plan {opacity:0; transition:opacity .3s ease;}
@@ -255,6 +294,20 @@ html:has(.overview) {--bar:101px; --stage-h:calc(100svh - var(--bar)); scroll-sn
   .ov-rail a[aria-current="true"]::after {width:auto;}
   .ov-rail a .ov-rail-t, .ov-rail-n {display:none!important;}
   .overview[data-scene="5"] .ov-rail {opacity:1; pointer-events:auto;}
+  .ov-delivery {z-index:-1; display:grid; padding:8px var(--gutter) 26px;}
+  .ov-d-film {position:static; z-index:auto; transform:none; width:auto; height:100%; min-height:0;}
+  .ov-d-picture {min-width:0;}
+  .ov-d-film figcaption {margin-top:5px;}
+  .ov-d-film figcaption .ov-mono {font-size:.5rem;}
+  .ov-d-note, .ov-d-cap {display:none;}
+  .ov-d-inset {display:block; position:absolute; left:calc(var(--gutter) + 10px); bottom:52px; z-index:1; width:100px; height:100px; border:1px solid var(--rule); border-radius:4px; background:var(--page);}
+  .ov-d-side {left:calc(var(--gutter) + 120px); top:auto; bottom:52px; z-index:1; max-width:none; padding:7px 10px; border-radius:3px; background:rgba(14,21,36,.82);}
+  .ov-d-reads {gap:3px 9px;}
+  .ov-d-reads dt {font-size:.6rem; color:#c8ccd5;}
+  .ov-d-reads dd {font-size:.6rem; color:#fff;}
+  .overview[data-scene="2"] .ov-stage canvas {clip-path:inset(var(--it,0px) var(--ir,0px) var(--ib,0px) var(--il,0px) round 4px);}
+  .ov-scrub {display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 14px; margin-top:16px;}
+  .ov-time {grid-column:2; min-width:0; text-align:left;}
   .ov-sheet:not([hidden]) {left:0; right:0; top:auto; bottom:0; width:auto; padding:12px var(--gutter) 14px; background:var(--page); border-bottom:0; border-top:1px solid var(--penn-blue); z-index:6;}
   .ov-sheet p {font-size:.86rem;}
   .ov-leader {display:none;}
