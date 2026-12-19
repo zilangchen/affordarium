@@ -218,6 +218,22 @@ summary.band-head:hover strong,a.band-head:hover strong{text-decoration:underlin
   .section-page .lead-visual .high-replay #climb{margin:0}
   .section-page .lead-visual .climb-copy > p{font-size:.9rem}
 }
+/* Lead's P3: the camera view. The photo starts level with the heading; where the card is one column the chapter
+   opens with its number, heading and paragraph, and the photo follows. */
+.section-page .vision-bench .bench-grid{align-items:start}
+/* Design's V1: the card keeps a small top padding, so the first screen does not end on an empty white card */
+@media (min-width:861px){.section-page #explorer{padding-top:clamp(14px,1.6vw,24px)}}
+@media(max-width:780px){
+  .section-page .vision-bench .bench-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .section-page .vision-bench:not(.no-matches) .frame-notes{display:contents}
+  .section-page .vision-bench .frame-notes > *{order:5}
+  .section-page .vision-bench .frame-notes > .ch-num{order:1}
+  .section-page .vision-bench .frame-notes > h2{order:2}
+  .section-page .vision-bench .frame-notes > .feature-summary{order:3}
+  .section-page .vision-bench .camera-view{order:4;margin:16px 0 4px}
+  .section-page .vision-bench .browse-tools,.section-page .vision-bench noscript{order:6}
+  .section-page .vision-bench .browse-tools{margin-top:17px}
+}
 /* Lead's P1: on a phone the film is the main thing. Heading and paragraph, the film at the column width (capped),
    the three time buttons as full rows, then the note and the links. No left column. */
 @media(max-width:600px){
@@ -299,6 +315,10 @@ summary.band-head:hover strong,a.band-head:hover strong{text-decoration:underlin
 .section-page #robot.page-head.split{align-items:start}
 @media(max-width:1179px){.section-page > main.rail-main,.section-page > main > .container,.section-page > main > .fab-hero > .container{width:min(100% - clamp(36px,8vw,140px),1120px);max-width:none;margin-inline:auto}
   .section-page > main > .container,.section-page > main > .fab-hero > .container{padding-inline:0}}
+@media(max-width:1179px){.section-page > main.rail-main > .wrap{width:auto;max-width:none;margin-inline:0}}
+/* a page without the second bar (the Journal) keeps the bar's 40 px as space, so the heading does not jump between tabs */
+.section-page:not(.has-subbar) > main{margin-top:40px}
+@media(min-width:1180px){body.section-page.rail-fixed:not(.has-subbar) > .rail-nav{top:205px;max-height:calc(100vh - 221px)}}
 .section-page.fabrication .fab-intro.page-head h1{font-size:clamp(2.6rem,4.6vw,4.4rem);line-height:.95}
 /* the three facts share one row at every width above the phone; a label may take two lines */
 @media(min-width:701px){.section-page .lead-facts{flex-wrap:nowrap}.section-page .lead-facts li{min-width:0}

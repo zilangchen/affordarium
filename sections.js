@@ -25,6 +25,7 @@
     "robot.html": {"parts-title": "parts", "qa-title": "qa"},
     "vision.html": {"records": "files", "records-title": "files"},
     "fabrication.html": {"catalog-title": "catalog"},
+    "development.html": {"latest-title": "latest"},
     "field.html": {"field-title": "survey", "crossing-title": "ramp-crossings", "range-title": "tof", "field-history-title": "history"}
   };
   function forward() {

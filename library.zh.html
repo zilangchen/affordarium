@@ -7,9 +7,10 @@
 <link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="library.css?v=15ed63f44c8b" rel="stylesheet"/>
 <script defer="" src="data/repository.js?v=928e1496bae3"></script><script defer="" src="data/simulation.js?v=c7f1e8ad229a"></script><script defer="" src="library.js?v=30319b228bb3"></script><link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
 <link href="site.css?v=8345f2e54aed" rel="stylesheet"/>
+<link href="sections.css?v=7fa69145e881" rel="stylesheet"/>
 <link href="theme/dark.css?v=7af3f6597f3f" rel="stylesheet"/>
 </head>
-<body class="library-page rail-fixed"><a class="skip-link" href="#main">跳到正文</a><div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></div></div>
+<body class="library-page rail-fixed section-page has-subbar"><a class="skip-link" href="#main">跳到正文</a><div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></div></div>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><img alt="" class="r6-mark" height="25" src="brand/r6-mark.svg" width="31"/>Affordarium</a>
 <span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span>
@@ -23,26 +24,11 @@
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=7889c5ba0c22"></script>
+<script defer="" src="sections.js?v=0926e7f5d25b"></script>
 <nav aria-label="资源各页" class="robot-tabs group-tabs"><div class="wrap"><a href="docs.zh.html">文档</a><a aria-current="page" href="library.zh.html">资料库</a></div></nav>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#competition-sources">参赛版本</a><a href="#tasks">常见问题</a><a href="#directories">目录地图</a><a href="#simulation">早期仿真</a><a href="#source">搜索文件</a></nav></aside>
-<div class="rail-mobile"><details><summary>参赛版本</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
-<main class="wrap" id="main"><header class="page-head" id="top"><p class="page-kicker">项目资料</p><h1>资料库</h1><p class="page-lead">按子系统了解 R6，也可以直接搜索本站提供的文件。</p></header>
-<section class="directory-map" id="competition-sources"><h2>V12.4 各子系统</h2>
-<p>每个示例都能打开一段录像、一组实测数据或一次控制器决策。完整固件与课程报告由团队另行保存。</p>
-<dl>
-<div><dt>操作</dt><dd>比赛页选择起步时是否预装方块，然后发送任务。<a href="docs.zh.html#competition-build">追踪这条指令</a>。</dd></div>
-<div><dt>相机</dt><dd>Sophie V3 检查地面和抬起的夹爪。<a href="vision.zh.html#competition-vision">比较两种视角</a>。</dd></div>
-<div><dt>定位</dt><dd>主控结合轮子行程、墙距和 Vive 估计位姿。<a href="field.zh.html#competition-fit">查看场地标定</a>。</dd></div>
-<div><dt>策略</dt><dd>调度器决定下一步做什么。<a href="field.zh.html#decision">试试最后一块的 20 种情形</a>。</dd></div>
-<div><dt>投放</dt><dd>投放程序负责对准、上坡和最后一推。<a href="real-car.zh.html#high-run">看实车投放</a>。</dd></div>
-</dl></section>
-<section aria-label="按任务查找" class="shelves" id="tasks">
-<article><h2>哪些零件装上了车？</h2><a data-scope="final" href="#source">下载 v5 装配体和已装夹爪</a><a href="fabrication.zh.html#assembly">旋转、拆开或单独查看已装零件</a><a href="vehicle-v5/record.json">V5 几何、照片和外观</a><a download="" href="evidence/bom.csv">元件和采购记录</a></article>
-<article><h2>怎么让它跑起来？</h2><a href="docs.zh.html#source">在本地运行网站</a><a href="docs-archive.zh.html#firmware">团队如何编译固件</a><a href="docs-archive.zh.html#bringup">两块电路板如何启动</a><a href="electronics.zh.html">电气和软件接口</a></article>
-<article><h2>场地测量在哪里？</h2><a href="field-replay/?t=37">手动横移和轮速反馈</a><a href="field.zh.html#ramp-crossings">两次记录的过坡道</a><a href="field.zh.html#survey">Vive 位姿和独立检验</a><a href="field.zh.html#tof">ToF 挡板扫过和回波质量</a><a href="vision.zh.html#explorer">浏览场地相机图像</a><a href="vision.zh.html#model-check">对比检测器输出</a><a href="docs.zh.html#capture">采集和取回一份场地记录</a></article>
-<article><h2>哪些结果可以直接回放？</h2><a href="simulation-studies.zh.html#pickup">看一次自主视觉夹取</a><a href="simulation-studies.zh.html#scores">查看 840 局结果表</a><a href="simulation-studies.zh.html#field-tasks">看一次沿墙和一次按信标投篮</a><a href="field.zh.html#drawn-route">查看五路点导航运行</a><a href="#simulation">拖动查看早期的居中主机回放</a><a href="docs-archive.zh.html#simulation">关于这次实验</a></article>
-</section>
-<section class="directory-map" id="directories"><h2>目录地图</h2><p>选择一个类别，筛选下方的公开文件。</p>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#source">搜索文件</a><a href="#competition-sources">V12.4 各子系统</a><a href="#tasks">常见问题</a><a class="rail-band" href="#deeper">深入了解</a><a class="rail-band" href="#history">之前的版本</a></nav></aside>
+<div class="rail-mobile"><details><summary>搜索文件</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
+<main class="wrap" id="main"><header class="page-head lead-band" id="top"><p class="page-kicker">资源 · 资料库</p><h1>资料库</h1><p class="page-lead">按子系统了解 R6，也可以直接搜索本站提供的文件。</p><ul class="lead-facts"><li><a href="#source"><b>221</b><span>个公开文件可以搜索</span></a></li><li><a href="#directories"><b>6</b><span>个分类</span></a></li><li><a href="#competition-sources"><b>5</b><span>个 V12.4 子系统，各有一个例子</span></a></li></ul></header><section class="chapter chapter-lite finder"><section class="directory-map" id="directories"><h3>目录地图</h3><p>选一个分类，筛选公开文件。</p>
 <dl>
 <div><dt><a data-scope="design" href="#source">设计文件</a></dt><dd>装配视图、夹爪模型和加工图纸。</dd></div>
 <div><dt><a data-scope="field" href="#source">场地实测</a></dt><dd>车轮日志、场地尺寸与实车传感器记录。</dd></div>
@@ -50,16 +36,7 @@
 <div><dt><a data-scope="vision" href="#source">视觉数据</a></dt><dd>标注图像、模型评估和相机几何参数。</dd></div>
 <div><dt><a data-scope="media" href="#source">视频与字幕</a></dt><dd>场地片段、项目短片和分章解说。</dd></div>
 <div><dt><a data-scope="web" href="#source">网站代码</a></dt><dd>交互查看器、页面样式和本地预览服务器。</dd></div>
-</dl></section>
-<details class="sim-fold" id="simulation"><summary>早期主机仿真：居中取块的内部</summary>
-<section class="sim-record"><div><h2>居中夹取内部</h2><p>控制器每 100 毫秒收到一张新的夹爪相机图像。拖动查看这次运行，对比它的画面和仿真器测得的方块高度。</p>
-<p>仿真方块抬高了 25.4 毫米。运行结束时控制器报告负载未知。裁判记录和相机日志保存了这两项观察。</p>
-<details class="run-details"><summary>查看这次运行记录</summary><p>将画面时间与曝光记录、裁判表对应起来。浏览器直接回放已保存的观测数据，无需编译固件。</p></details>
-<p class="download-links"><a download="" href="simulation/referee.csv">裁判 CSV</a><a download="" href="simulation/exposures.csv">曝光 CSV</a><a download="" href="simulation/manifest.json">运行清单（可移植路径）</a></p></div>
-<div class="sim-device"><img alt="第一张仿真夹爪相机图像。" height="240" id="sim-picture" src="simulation/frame-000000.png" width="240"/><div class="sim-control"><label for="sim-frame">曝光时间</label><output for="sim-frame" id="sim-readout"></output><input id="sim-frame" max="62" min="0" step="1" type="range" value="0"/><p id="sim-caption"></p></div></div></section>
-</details>
-<details class="library-history" id="history"><summary>开发历史和早期文件</summary><p>早期版本用 1/8 英寸 MDF，最终的 R6 用 1/8 英寸黑色亚克力。</p><a href="fabrication.zh.html#v4-workbench">早期 v4 装配和爆炸图</a><a href="evidence/final-mechanical-build.md">11 月 30 日 v4 层板和夹爪说明</a><a href="fabrication.zh.html#history">夹爪方案、Lab 4 底盘和切割图</a><a href="experiments/mujoco-pickup.mp4">早期 300 帧脚本机构回放</a><a href="robot.zh.html#history">工作间照片和开发视频</a></details>
-<section class="file-search" id="source"><p class="eyebrow">公开下载</p><h2>搜索文件</h2><p>按名称或文件类型搜索，点击结果即可打开本站文件。</p>
+</dl></section><section class="file-search" id="source"><p class="ch-num">01 / 03</p><h2>搜索文件</h2><p>按名称或文件类型搜索，点击结果即可打开本站文件。</p>
 <p class="source-shortcuts"><a data-scope="final" href="#source">精选模型</a><a data-scope="" href="#source">全部公开文件</a><a data-scope="field" href="#source">场地实测</a></p>
 <div class="query"><label>文件名或路径<input autocomplete="off" id="query" placeholder="试试 gripper、field、vive 或 .step" type="search"/></label><label>浏览<select id="scope"><option selected="" value="final">精选模型</option><option value="">全部公开文件</option><option value="design">设计文件</option><option value="field">场地实测</option><option value="simulation">仿真数据</option><option value="vision">视觉数据</option><option value="media">视频与字幕</option><option value="web">网站代码</option></select></label></div><p id="file-count" role="status"></p>
 <p hidden="" id="search-hint">换个关键词，或<a data-keep-query="" data-scope="" href="#source">搜索全部公开文件</a>。</p>
@@ -68,5 +45,26 @@
 <li data-path="fabrication/gripper-latest/Jaws.step"><a download="" href="fabrication/gripper-latest/Jaws.step">Jaws.step</a><span class="file-size">112.7 KiB</span></li>
 <li data-path="fabrication/gripper-latest/Gripper_body.step"><a download="" href="fabrication/gripper-latest/Gripper_body.step">Gripper_body.step</a><span class="file-size">71.7 KiB</span></li>
 <li data-path="fabrication/gripper-latest/Servo_rack.step"><a download="" href="fabrication/gripper-latest/Servo_rack.step">Servo_rack.step</a><span class="file-size">82.2 KiB</span></li>
-</ul><button hidden="" id="more" type="button">显示更多文件</button></section>
+</ul><button hidden="" id="more" type="button">显示更多文件</button></section></section>
+<section class="directory-map chapter chapter-lite" id="competition-sources"><p class="ch-num">02 / 03</p><h2>V12.4 各子系统</h2>
+<p>每个示例都能打开一段录像、一组实测数据或一次控制器决策。完整固件与课程报告由团队另行保存。</p>
+<dl>
+<div><dt>操作</dt><dd>比赛页选择起步时是否预装方块，然后发送任务。<a href="docs.zh.html#competition-build">追踪这条指令</a>。</dd></div>
+<div><dt>相机</dt><dd>Sophie V3 检查地面和抬起的夹爪。<a href="vision.zh.html#competition-vision">比较两种视角</a>。</dd></div>
+<div><dt>定位</dt><dd>主控结合轮子行程、墙距和 Vive 估计位姿。<a href="field.zh.html#competition-fit">查看场地标定</a>。</dd></div>
+<div><dt>策略</dt><dd>调度器决定下一步做什么。<a href="field.zh.html#decision">试试最后一块的 20 种情形</a>。</dd></div>
+<div><dt>投放</dt><dd>投放程序负责对准、上坡和最后一推。<a href="real-car.zh.html#high-run">看实车投放</a>。</dd></div>
+</dl></section>
+<section aria-label="按任务查找" class="shelves chapter" id="tasks"><div class="ch-head"><p class="ch-num">03 / 03</p><h2 id="tasks-heading">常见问题</h2></div>
+<article><h3>哪些零件装上了车？</h3><a data-scope="final" href="#source">下载 v5 装配体和已装夹爪</a><a href="fabrication.zh.html#assembly">旋转、拆开或单独查看已装零件</a><a href="vehicle-v5/record.json">V5 几何、照片和外观</a><a download="" href="evidence/bom.csv">元件和采购记录</a></article>
+<article><h3>怎么让它跑起来？</h3><a href="docs.zh.html#source">在本地运行网站</a><a href="docs-archive.zh.html#firmware">团队如何编译固件</a><a href="docs-archive.zh.html#bringup">两块电路板如何启动</a><a href="electronics.zh.html">电气和软件接口</a></article>
+<article><h3>场地测量在哪里？</h3><a href="field-replay/?t=37">手动横移和轮速反馈</a><a href="field.zh.html#ramp-crossings">两次记录的过坡道</a><a href="field.zh.html#survey">Vive 位姿和独立检验</a><a href="field.zh.html#tof">ToF 挡板扫过和回波质量</a><a href="vision.zh.html#explorer">浏览场地相机图像</a><a href="vision.zh.html#model-check">对比检测器输出</a><a href="docs.zh.html#capture">采集和取回一份场地记录</a></article>
+<article><h3>哪些结果可以直接回放？</h3><a href="simulation-studies.zh.html#pickup">看一次自主视觉夹取</a><a href="simulation-studies.zh.html#scores">查看 840 局结果表</a><a href="simulation-studies.zh.html#field-tasks">看一次沿墙和一次按信标投篮</a><a href="field.zh.html#drawn-route">查看五路点导航运行</a><a href="#simulation">拖动查看早期的居中主机回放</a><a href="docs-archive.zh.html#simulation">关于这次实验</a></article>
+</section><section aria-labelledby="deeper-title" class="band-wrap band band-deep" id="deeper"><div class="band-head"><span class="band-kicker">深入了解</span><span class="band-title"><strong aria-level="2" id="deeper-title" role="heading">拆开看一次有记录的实验</strong><span class="band-intro">上面那些例子的依据。点开这一行，就地展开。</span></span></div><div class="deep-list"><details class="deep-row" id="simulation"><summary><span class="deep-tag">主机仿真</span><span class="deep-text"><strong>居中夹取内部</strong><span>早期在主机上回放的一次夹取，附它的实验记录。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<section class="sim-record"><div><h2>居中夹取内部</h2><p>控制器每 100 毫秒收到一张新的夹爪相机图像。拖动查看这次运行，对比它的画面和仿真器测得的方块高度。</p>
+<p>仿真方块抬高了 25.4 毫米。运行结束时控制器报告负载未知。裁判记录和相机日志保存了这两项观察。</p>
+<details class="run-details"><summary>查看这次运行记录</summary><p>将画面时间与曝光记录、裁判表对应起来。浏览器直接回放已保存的观测数据，无需编译固件。</p></details>
+<p class="download-links"><a download="" href="simulation/referee.csv">裁判 CSV</a><a download="" href="simulation/exposures.csv">曝光 CSV</a><a download="" href="simulation/manifest.json">运行清单（可移植路径）</a></p></div>
+<div class="sim-device"><img alt="第一张仿真夹爪相机图像。" height="240" id="sim-picture" src="simulation/frame-000000.png" width="240"/><div class="sim-control"><label for="sim-frame">曝光时间</label><output for="sim-frame" id="sim-readout"></output><input id="sim-frame" max="62" min="0" step="1" type="range" value="0"/><p id="sim-caption"></p></div></div></section>
+</div></details></div></section><section aria-labelledby="history-title" class="band-wrap band band-earlier" id="history"><details class="band-fold"><summary class="band-head"><span class="band-kicker">之前的版本</span><span class="band-title"><strong aria-level="2" id="history-title" role="heading">开发历史和早期文件</strong><span class="band-intro">早期的车、被替换的图纸，以及当时配套的文件。</span></span><i aria-hidden="true"></i></summary><div class="band-body"><p>早期版本用 1/8 英寸 MDF，最终的 R6 用 1/8 英寸黑色亚克力。</p><a href="fabrication.zh.html#v4-workbench">早期 v4 装配和爆炸图</a><a href="evidence/final-mechanical-build.md">11 月 30 日 v4 层板和夹爪说明</a><a href="fabrication.zh.html#history">夹爪方案、Lab 4 底盘和切割图</a><a href="experiments/mujoco-pickup.mp4">早期 300 帧脚本机构回放</a><a href="robot.zh.html#history">工作间照片和开发视频</a></div></details></section><div class="band-wrap pager-wrap"><nav aria-label="阅读顺序" class="pager"><a href="docs.zh.html" rel="prev"><span>← 上一页</span><strong>文档</strong><em>追踪一次送块，运行网站，回放日志</em></a><a href="index.zh.html" rel="next"><span>下一页 →</span><strong>概览</strong><em>回到开头</em></a></nav></div>
 </main><footer class="home-footer"><div class="wrap"><a href="index.zh.html">← 项目概览</a><span>Affordarium · 宾夕法尼亚大学</span><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer><script defer="" src="i18n/live.zh.js?v=dec61040bcb4"></script></body></html>

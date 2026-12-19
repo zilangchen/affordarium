@@ -19,10 +19,11 @@
 <script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
 <script defer="" src="development.js?v=22fdebf4826d"></script>
 <link href="site.css?v=8345f2e54aed" rel="stylesheet"/>
+<link href="sections.css?v=7fa69145e881" rel="stylesheet"/>
 <link href="theme/dark.css?v=7af3f6597f3f" rel="stylesheet"/>
 <link href="finals.css?v=8cb9fb9c5c3b" rel="stylesheet"/>
 </head>
-<body class="development">
+<body class="development section-page rail-fixed">
 <a class="skip-link" href="#main">跳到正文</a>
 <div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></div></div>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
@@ -38,28 +39,18 @@
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=7889c5ba0c22"></script>
-<div class="rail-layout">
-<aside aria-label="开发日志章节" class="rail-nav"><div class="rail-label">日志目录</div><nav id="chapter-rail"><a href="#traffic">比赛周</a><a href="#first-field-autonomy">首次场地自主运行</a><a href="#nav-rewrite">一项一项任务来</a><a href="#corner-pail">墙角的长桶</a><a href="#logs-vs-sim">实车日志对照仿真</a><a href="#gripper-stow">把夹爪收起来</a><a href="#wheel-clearance">轮子间隙</a><a href="#i2c-timing">I²C 时序</a><a href="#board-startup">板子启动</a><a href="#wheel-wiring">轮子接线</a><a href="#camera-handedness">哪边是左？</a><a href="#drive-timeout">夹指合上之后</a><a href="#timeline">工程时间线</a></nav></aside>
-<div class="rail-mobile"><details><summary>日志目录</summary><nav aria-label="日志章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
+<script defer="" src="sections.js?v=0926e7f5d25b"></script>
+<aside aria-label="开发日志章节" class="rail-nav"><div class="rail-label">日志目录</div><nav id="chapter-rail"><a href="#latest">从这里开始</a><a href="#traffic">比赛周</a><a href="#first-field-autonomy">第一次上场</a><a href="#wheel-clearance">轮子间隙</a><a href="#timeline">工程时间线</a><a class="rail-band" href="#deeper">深入了解</a><a class="rail-band" href="#files">文件</a></nav></aside>
+<div class="rail-mobile"><details><summary>从这里开始</summary><nav aria-label="日志章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main class="rail-main" id="main">
-<header class="page-head" id="build-journal">
-<p class="page-kicker">2026 年 11–12 月</p><h1>开发日志</h1>
-<p class="page-lead">R6 在空场上能自己走。加上其他车之后，情况就变了。我们从比赛周讲起。</p>
-</header>
-<section aria-labelledby="latest-title" class="journal-latest" id="latest">
-<h2 class="page-kicker" id="latest-title">从这里开始</h2>
-<div class="journey-list">
-<a href="development.zh.html#traffic"><span class="journey-name">当场地上挤满了车</span><span>沿墙拿了满分，为什么到了中场还是会被堵住？</span><i aria-hidden="true">→</i></a>
-<a href="docs.zh.html#competition-build"><span class="journey-name">走进 V12.4</span><span>从夹爪相机到最后一次投篮，看比赛版程序如何工作。</span><i aria-hidden="true">→</i></a>
-<a href="development.zh.html#first-field-autonomy"><span class="journey-name">第一次在真场地上自己跑</span><span>12 月 4–5 日。首次实车自主运行与早期固件冻结。</span><i aria-hidden="true">→</i></a>
-<a href="development.zh.html#nav-rewrite"><span class="journey-name">一项一项任务来</span><span>我们重写了导航：每项任务有自己的走法，不再共用一套规则。</span><i aria-hidden="true">→</i></a>
-<a href="development.zh.html#logs-vs-sim"><span class="journey-name">真车日志对照仿真</span><span>车上自己记的日志显示仿真哪里太理想，我们把这些地方改了。</span><i aria-hidden="true">→</i></a>
-</div>
-</section>
+<header class="page-head lead-band" id="build-journal">
+<p class="page-kicker">开发日志 · 2026 年 11–12 月</p><h1>开发日志</h1>
+<p class="page-lead">R6 在空场上能自己走。加上其他车之后，情况就变了。我们从比赛周讲起。</p><ul class="lead-facts"><li><a href="#traffic"><b>12</b><span>篇故事，从最新的开始</span></a></li><li><a href="#timeline"><b>8</b><span>个阶段在时间线上</span></a></li><li><a href="#dates"><b>21</b><span>天有提交记录，11 月 3–30 日</span></a></li></ul>
+<nav aria-label="从这里开始" class="start-here" id="latest"><p class="start-label">从这里开始</p><div class="start-links"><a href="#traffic"><span class="journey-name">当场地上挤满了车</span><span>沿墙拿了满分，为什么到了中场还是会被堵住？</span></a><a href="docs.zh.html#competition-build"><span class="journey-name">走进 V12.4</span><span>从夹爪相机到最后一次投篮，看比赛版程序如何工作。</span></a><a href="#first-field-autonomy"><span class="journey-name">第一次在真场地上自己跑</span><span>12 月 4–5 日。首次实车自主运行与早期固件冻结。</span></a><a href="#nav-rewrite"><span class="journey-name">一项一项任务来</span><span>我们重写了导航：每项任务有自己的走法，不再共用一套规则。</span></a><a href="#logs-vs-sim"><span class="journey-name">真车日志对照仿真</span><span>车上自己记的日志显示仿真哪里太理想，我们把这些地方改了。</span></a></div></nav></header>
 <div class="journal-layout">
 <div class="journal-pages">
-<article class="lead-story" id="traffic">
-<p class="date-line">12 月 10–13 日 · 验收与比赛</p>
+<article class="lead-story chapter chapter-lite" id="traffic">
+<p class="date-line"><span class="ch-num">01 / 04</span>12 月 10–13 日 · 验收与比赛</p>
 <h2>当场地上挤满了车</h2>
 <div class="lead-copy">
 <p>周四的沿墙验收，我们拿到了全部 10 分。R6 能横移绕过障碍，再回到墙边。到了分组赛，停车找块的工夫，原本能通过的空隙就可能被堵住。有时两边都没地方走。</p>
@@ -70,8 +61,8 @@
 </div>
 <figure class="sweep-note finals-photo"><img alt="最终版 R6 底盘，可以看到轮上的滚子、前夹爪和接线。" height="1280" loading="lazy" src="media/finals/r6.jpg" width="960"/><figcaption>12 月 13 日的 R6。电源线束紧邻车轮内侧。</figcaption></figure>
 </article>
-<article aria-labelledby="field-story-title" class="lead-story" id="first-field-autonomy">
-<p class="date-line">12 月 4–5 日 · 第一次在场地上自主运行</p>
+<article aria-labelledby="field-story-title" class="lead-story chapter chapter-lite" id="first-field-autonomy">
+<p class="date-line"><span class="ch-num">02 / 04</span>12 月 4–5 日 · 第一次在场地上自主运行</p>
 <h2 id="field-story-title">车自己开起来了，然后我们冻结了它跑的版本。</h2>
 <div class="lead-copy">
 <p>12 月 4 日晚上，车第一次在真实场地上自主运行任务，从手机的比赛页启动。一小时里，它报告完成了一次沿墙一圈、三次读信标和两次高篮。低篮和找三块没有完成。</p>
@@ -90,33 +81,8 @@
 <div class="entry-links"><a href="real-car.zh.html">实车日志和低篮路线</a><a href="simulation.zh.html#tasks">七项任务的仿真</a><a href="docs.zh.html#december-build">运行冻结版</a></div>
 </figure>
 </article>
-<details class="journal-story" id="nav-rewrite">
-<summary><span>12 月 4 日 · 导航重写</span><strong>仿真里的车不肯动，我们把守护全拿掉了。</strong></summary>
-<div class="detail-copy"><p>到 12 月初，仿真里的车经常不肯起步或者半路停下。禁区、制动距离证明、Vive 新鲜度检查，每一层都有理由说“不”，叠在一起就把车钉在原地。</p>
-<p>12 月 4 日我们把它们全拿掉，给每项任务单独设计导航。Vive 只做引导，从不拦车；附近有什么由测距和轮子判断。任务只在完成或按 STOP 时结束。碰撞和推挤只计数，不作为停车理由。直道用全速的 75%，转弯 50%，最低 25%。</p>
-<p class="journal-lesson"><strong>我们学到的</strong> 先让车动起来，看视频，再修视频里看到的问题。说不清自己防的是哪种真实故障的检查，不应该放在驱动路径上。</p>
-<div class="entry-links"><a href="simulation.zh.html#task-lap">看沿墙绕场</a></div></div>
-</details>
-<details class="journal-story" id="corner-pail">
-<summary><span>12 月 5 日 · 场地布局</span><strong>墙角的长桶挡住了沿墙。</strong></summary>
-<div class="detail-copy"><p>真实场地上，一个长桶短边贴墙、靠近墙角放着，沿墙一圈绕不过去。仿真里，车在那个墙角原地转弯时车身左前角扫进了桶，轮子堵死；而判断“顶住”的检查要等轮子在转才生效，所以车就停在那里。</p>
-<p>现在沿墙在桶太近时会先退开再转，轮子不转也算顶住。压力测试布局也改了：三个桶随机贴墙摆放，位置和角度各不相同，每个布局有自己的种子，每项任务都必须通过。</p>
-<div class="entry-links"><a href="simulation.zh.html#task-low">有墙角长桶的低篮</a><a href="simulation.zh.html#match">三个桶的整场比赛</a></div></div>
-</details>
-<details class="journal-story" id="logs-vs-sim">
-<summary><span>12 月 5 日 · 实车日志对照仿真</span><strong>侧后方的测距一直在读地板。</strong></summary>
-<div class="detail-copy"><p>12 月 4 日的低篮那趟是第一份完整逐拍日志。自由行驶时，轮子算出的距离和 Vive 相差不到 0.8%。Vive 在 66% 的拍里有位姿，在端墙边丢了 12 秒。两个侧后测距在旁边没有墙时读到 170–250 毫米：它们看到的是地板。</p>
-<p>我们把这两种效应作为可选项加进了仿真。打开地板回波后，当时车上的版本沿墙一圈从 8 个起点全完成掉到只完成 3 个。这让第二天的工作转向过滤地板回波。这些数字来自一趟运行，是拟合值，不是规格。</p>
-<div class="entry-links"><a download="" href="simulation-results/on-car/2026-12-04/low-goal-track.json">那趟的 20 Hz 轨迹</a><a href="real-car.zh.html">车自己以为走过的路线</a></div></div>
-</details>
-<details class="journal-story" id="gripper-stow">
-<summary><span>12 月 5 日 · 夹爪行进姿态</span><strong>张开的夹指到处挂东西。</strong></summary>
-<div class="detail-copy"><p>以前夹指行进时向外张开 90°，接近舵机极限，会蹭到桶和立柱。现在只要车不在找方块，抬升就上翻 90°，合拢的夹指收进底盘缺口。找方块时仍然用张爪看块的姿势，因为相机要朝前下方看。夹取本身也比以前夹得更紧。</p>
-<p class="journal-lesson"><strong>我们学到的</strong> CAD 里收起的夹指一侧只剩不到一毫米的间隙。第一次通电收起之前，需要先在车上用手慢慢检查。</p>
-<div class="entry-links"><a href="fabrication.zh.html?cad=v5#assembly">在 v5 装配体里查看夹爪</a></div></div>
-</details>
-<article aria-labelledby="wheel-story-title" class="lead-story" id="wheel-clearance">
-<p class="date-line">11 月下旬 · 团队 11 月 30 日的回忆</p>
+<article aria-labelledby="wheel-story-title" class="lead-story chapter chapter-lite" id="wheel-clearance">
+<p class="date-line"><span class="ch-num">03 / 04</span>11 月下旬 · 团队 11 月 30 日的回忆</p>
 <h2 id="wheel-story-title">一个轮子动了，主控重启了。</h2>
 <div class="lead-copy">
 <p>左后的飞行时间测距读数很怪。我们量了间隙，发现轮子挡住了传感器的一部分视野，于是在传感器下面垫了一片薄垫片，把它抬高并往外挪。</p>
@@ -134,54 +100,10 @@
 <div class="entry-links"><a href="field.zh.html#tof">查看实测扫描数据</a></div>
 </figure>
 </article>
-<details class="journal-story" id="i2c-timing">
-<summary><span>11 月 24–25 日 · 团队观察和 SDK 时序回放</span><strong>给相机留出回答的时间。</strong></summary>
-<div class="detail-copy">
-<p>我们注意到其他设备用总线时，相机的回复会被耽误。六个 ToF、一个 I/O 扩展芯片和夹爪相机都要轮流用总线。我们能在软件里复现的一部分是相机的接收计数，控制器每半秒给裁判的报告都需要它。在那次回放里，旧的调度只按时送出了 64 个报告窗口中的 47 个。</p>
-<p>我们把传感器和相机的工作错开，并在每个窗口边界前留出最后 8 毫秒给计数。Top Hat 用自己的总线。同样的回放随后送出了全部 64 个报告，包括 13 个真正的零计数。这测的是半秒计数器，行驶中车上的图像送达仍需要单独记录曝光和到达时间。</p>
-<p class="journal-lesson"><strong>我们学到的</strong> 计数为零说明的是无线；错过截止时间说明的是软件。记录哪一次传输错过了窗口，才让我们分清两者。</p>
-<div class="entry-links"><a href="electronics.zh.html#boards">追踪两路总线</a></div>
-</div>
-</details>
-<details class="journal-story" id="board-startup">
-<summary><span>11 月 25–26 日 · 双板回放和车上回读</span><strong>哪块 ESP32 先启动？</strong></summary>
-<div class="detail-copy">
-<p>相机和运动控制器各自有启动过程。控制器先起来时，相机一开始在它的地址上不应答；只有控制器重启时，相机可能还在上一轮里运行。</p>
-<p>我们在软件夹具里分别让相机先启动、控制器先启动来跑两块板的程序。后一种测试里夹具必须看到最初的 NACK。两种顺序都要自主完成配对，并拿到同一个相机身份和它当前的启动编号。另一个测试只重启控制器，检查相机保持原来的启动编号。</p>
-<p>11 月 26 日，实车控制器烧录后的回读给出了另一条具体线索：启动约 12 秒后输出被关闭，记录的第一个故障是左前 ToF 驱动超时。这条记录指出了失败的启动步骤，电气原因仍未查明。</p>
-<p class="journal-lesson"><strong>我们学到的</strong> 记录每块板的启动身份，就知道到底是哪块板重启了。保留第一个启动故障，下一个人拿到的就比“车没起来”具体得多。</p>
-<div class="entry-links"><a href="electronics.zh.html#boards">查看相连的电路板</a></div>
-</div>
-</details>
-<details class="journal-story" id="wheel-wiring">
-<summary><span>11 月 16–28 日 · 台架接线和车辆故障记录</span><strong>慢速转弯掩盖了一个接线错误。</strong></summary>
-<div class="detail-copy">
-<p>原地慢慢转看起来正常。往前或横着开时，左前和右后轮转反，反馈环还把它们推得更猛。三份车辆日志里的第一个故障分别是右后方向反了、右后方向反了、左前编码器没有进展。</p>
-<p>每个六线 D24A 插头带一个电机和它的编码器，但方向指令走的是扩展芯片上单独的线。旧的引脚表把左前和右后的方向位分给了对方的轮子。11 月 28 日我们改正了固件映射，使它和实际线束一致：左前轮用 C 口和扩展引脚 PA6/PA7，右后用 A 口和 PA0/PA1。</p>
-<p>扩展芯片的地址是另一个值得在板上核对的细节。没焊的焊盘的逻辑电平取决于转接板上的上下拉电阻。11 月 24 日，控制器在这台车上回读到的地址是 <code>0x27</code> 。</p>
-<p class="journal-lesson"><strong>我们学到的</strong> 轮子的名字要在线束两端都对得上。查接线或焊点时，把插座字母一路跟到方向引脚，比调电机增益更适合作为起点。</p>
-<div class="entry-links"><a href="electronics.zh.html#history">团队台架照片</a><a href="electronics.zh.html#drive">电机和编码器插座</a></div>
-</div>
-</details>
-<details class="journal-story" id="camera-handedness">
-<summary><span>11 月 26 日到 12 月 1 日 · 场地照片和有线回放</span><strong>框看到了，哪边是左？</strong></summary>
-<div class="detail-copy"><p>我们按车的视角标记左边，重新检查图像。四张早期照片里可靠的左右标签是反的。11 月 30 日那批里，14 个可靠的左右标签全部和相机实际方向一致。</p>
-<p>把第 19176 张图像的人工框送进导航代码，得到的目标在前方 406 毫米、右侧 31 毫米；卷尺量的是前方 330 毫米、左侧 35 毫米。原来的相机规则在这张图上返回零个候选。用来比较坐标的输入框是人工画的。</p>
-<p class="journal-lesson"><strong>我们学到的</strong> 把一张图像从卷尺一路跟到收到的目标。记下车的左右约定和前向距离的起点。同一个框，两种距离公式相差约 53 毫米。</p>
-<div class="entry-links"><a href="vision.zh.html#camera-fit">对比标定后的几何</a><a href="docs.zh.html#camera-batch">重做停车检查</a></div></div>
-</details>
-<details class="journal-story" id="drive-timeout"><summary><span>11 月 30 日 · 驾驶者报告和软件回归</span><strong>夹指动过之后，两种不同的回复。</strong></summary>
-<div class="detail-copy"><p>夹爪回中之后，一次状态读取等了整整一秒然后超时，而新的零速驾驶指令仍在 50–130 毫秒内收到回复。把旧的读取当成最新信息，让手机停掉了一个其实响应正常的控制会话。</p><p class="journal-lesson"><strong>我们学到的</strong> 两路请求和各自的时间戳都要记录。软件修复会检查是否已经确认过更新的驾驶指令。还需要在实车上重复一次来验证场地上的行为。</p><div class="entry-links"><a href="electronics.zh.html#drive">驱动电路</a></div></div>
-</details>
-<figure class="journal-dates"><figcaption><strong>11 月 3–30 日</strong> 每个点代表一个有提交记录的费城日期，这 28 天里有 21 天。没有标记的日期也可能有工作间的工作。这些记录不包含个人工时。</figcaption>
-<ol aria-label="2026 年 11 月有无提交记录的日期" class="journal-calendar"><li aria-label="2026-11-03 · 7 次提交" class="active" title="2026-11-03 · 7 次提交"><span>3</span></li><li aria-label="2026-11-04 · 9 次提交" class="active" title="2026-11-04 · 9 次提交"><span>4</span></li><li aria-label="2026-11-05 · 2 次提交" class="active" title="2026-11-05 · 2 次提交"><span>5</span></li><li aria-label="2026-11-06 · 0 次提交" title="2026-11-06 · 0 次提交"><span>6</span></li><li aria-label="2026-11-07 · 0 次提交" title="2026-11-07 · 0 次提交"><span>7</span></li><li aria-label="2026-11-08 · 0 次提交" title="2026-11-08 · 0 次提交"><span>8</span></li><li aria-label="2026-11-09 · 15 次提交" class="active" title="2026-11-09 · 15 次提交"><span>9</span></li><li aria-label="2026-11-10 · 5 次提交" class="active" title="2026-11-10 · 5 次提交"><span>10</span></li><li aria-label="2026-11-11 · 17 次提交" class="active" title="2026-11-11 · 17 次提交"><span>11</span></li><li aria-label="2026-11-12 · 4 次提交" class="active" title="2026-11-12 · 4 次提交"><span>12</span></li><li aria-label="2026-11-13 · 1 次提交" class="active" title="2026-11-13 · 1 次提交"><span>13</span></li><li aria-label="2026-11-14 · 6 次提交" class="active" title="2026-11-14 · 6 次提交"><span>14</span></li><li aria-label="2026-11-15 · 0 次提交" title="2026-11-15 · 0 次提交"><span>15</span></li><li aria-label="2026-11-16 · 18 次提交" class="active" title="2026-11-16 · 18 次提交"><span>16</span></li><li aria-label="2026-11-17 · 6 次提交" class="active" title="2026-11-17 · 6 次提交"><span>17</span></li><li aria-label="2026-11-18 · 0 次提交" title="2026-11-18 · 0 次提交"><span>18</span></li><li aria-label="2026-11-19 · 0 次提交" title="2026-11-19 · 0 次提交"><span>19</span></li><li aria-label="2026-11-20 · 20 次提交" class="active" title="2026-11-20 · 20 次提交"><span>20</span></li><li aria-label="2026-11-21 · 25 次提交" class="active" title="2026-11-21 · 25 次提交"><span>21</span></li><li aria-label="2026-11-22 · 35 次提交" class="active" title="2026-11-22 · 35 次提交"><span>22</span></li><li aria-label="2026-11-23 · 16 次提交" class="active" title="2026-11-23 · 16 次提交"><span>23</span></li><li aria-label="2026-11-24 · 38 次提交" class="active" title="2026-11-24 · 38 次提交"><span>24</span></li><li aria-label="2026-11-25 · 69 次提交" class="active" title="2026-11-25 · 69 次提交"><span>25</span></li><li aria-label="2026-11-26 · 54 次提交" class="active" title="2026-11-26 · 54 次提交"><span>26</span></li><li aria-label="2026-11-27 · 0 次提交" title="2026-11-27 · 0 次提交"><span>27</span></li><li aria-label="2026-11-28 · 27 次提交" class="active" title="2026-11-28 · 27 次提交"><span>28</span></li><li aria-label="2026-11-29 · 60 次提交" class="active" title="2026-11-29 · 60 次提交"><span>29</span></li><li aria-label="2026-11-30 · 28 次提交" class="active" title="2026-11-30 · 28 次提交"><span>30</span></li></ol>
-<p>11 月 28 日，最终 Vive 测量在 22 个静止位姿上的 110 个样本，第一个和最后一个相隔 12 分 47 秒。第二天九段计时的 ToF 记录一共采了 7 分 58 秒的测距数据。</p>
-<div class="entry-links"><a href="evidence/build-journal.json">日期和记录时段</a><a href="field.zh.html#survey">查看场地测量</a></div>
-</figure>
 </div>
 </div>
 <div class="time-band" id="timeline"><div class="wrap">
-<div class="timeline-intro"><h2>工程时间线</h2><p>选一个阶段，查看它的接线、相机像素、位置误差或测距回波。</p></div>
+<div class="timeline-intro"><p class="ch-num">04 / 04</p><h2>工程时间线</h2><p>选一个阶段，查看它的接线、相机像素、位置误差或测距回波。</p></div>
 <nav aria-label="开发阶段" class="timeline">
 <a href="#drive"><span>11 月 3–20 日</span><strong>四个轮子</strong></a>
 <a href="#boards"><span>11 月 22–26 日</span><strong>两块板</strong></a>
@@ -349,9 +271,59 @@
 </div>
 </details>
 <div class="entry-pager" hidden="" id="entry-pager"><button id="earlier" type="button">← 上一阶段</button><output aria-live="polite" id="chapter-position"></output><button id="later" type="button">下一阶段 →</button></div>
+</div><section aria-labelledby="deeper-title" class="wrap band band-deep" id="deeper"><div class="band-head"><span class="band-kicker">深入了解</span><span class="band-title"><strong aria-level="2" id="deeper-title" role="heading">九个短故事</strong><span class="band-intro">每篇讲一个故障或一个决定，从最新的开始。点开任意一行，就地展开。</span></span></div><div class="deep-list"><details class="deep-row" id="nav-rewrite"><summary><span class="deep-tag">12 月 4 日</span><span class="deep-text"><strong>仿真里的车不肯动，我们把守护全拿掉了。</strong><span>重写导航。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<div class="detail-copy"><p>到 12 月初，仿真里的车经常不肯起步或者半路停下。禁区、制动距离证明、Vive 新鲜度检查，每一层都有理由说“不”，叠在一起就把车钉在原地。</p>
+<p>12 月 4 日我们把它们全拿掉，给每项任务单独设计导航。Vive 只做引导，从不拦车；附近有什么由测距和轮子判断。任务只在完成或按 STOP 时结束。碰撞和推挤只计数，不作为停车理由。直道用全速的 75%，转弯 50%，最低 25%。</p>
+<p class="journal-lesson"><strong>我们学到的</strong> 先让车动起来，看视频，再修视频里看到的问题。说不清自己防的是哪种真实故障的检查，不应该放在驱动路径上。</p>
+<div class="entry-links"><a href="simulation.zh.html#task-lap">看沿墙绕场</a></div></div>
+</div></details><details class="deep-row" id="corner-pail"><summary><span class="deep-tag">12 月 5 日</span><span class="deep-text"><strong>墙角的长桶挡住了沿墙。</strong><span>场地布置。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<div class="detail-copy"><p>真实场地上，一个长桶短边贴墙、靠近墙角放着，沿墙一圈绕不过去。仿真里，车在那个墙角原地转弯时车身左前角扫进了桶，轮子堵死；而判断“顶住”的检查要等轮子在转才生效，所以车就停在那里。</p>
+<p>现在沿墙在桶太近时会先退开再转，轮子不转也算顶住。压力测试布局也改了：三个桶随机贴墙摆放，位置和角度各不相同，每个布局有自己的种子，每项任务都必须通过。</p>
+<div class="entry-links"><a href="simulation.zh.html#task-low">有墙角长桶的低篮</a><a href="simulation.zh.html#match">三个桶的整场比赛</a></div></div>
+</div></details><details class="deep-row" id="logs-vs-sim"><summary><span class="deep-tag">12 月 5 日</span><span class="deep-text"><strong>侧后方的测距一直在读地板。</strong><span>实车日志对照仿真器。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<div class="detail-copy"><p>12 月 4 日的低篮那趟是第一份完整逐拍日志。自由行驶时，轮子算出的距离和 Vive 相差不到 0.8%。Vive 在 66% 的拍里有位姿，在端墙边丢了 12 秒。两个侧后测距在旁边没有墙时读到 170–250 毫米：它们看到的是地板。</p>
+<p>我们把这两种效应作为可选项加进了仿真。打开地板回波后，当时车上的版本沿墙一圈从 8 个起点全完成掉到只完成 3 个。这让第二天的工作转向过滤地板回波。这些数字来自一趟运行，是拟合值，不是规格。</p>
+<div class="entry-links"><a download="" href="simulation-results/on-car/2026-12-04/low-goal-track.json">那趟的 20 Hz 轨迹</a><a href="real-car.zh.html">车自己以为走过的路线</a></div></div>
+</div></details><details class="deep-row" id="gripper-stow"><summary><span class="deep-tag">12 月 5 日</span><span class="deep-text"><strong>张开的夹指到处挂东西。</strong><span>夹爪的行驶姿态。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<div class="detail-copy"><p>以前夹指行进时向外张开 90°，接近舵机极限，会蹭到桶和立柱。现在只要车不在找方块，抬升就上翻 90°，合拢的夹指收进底盘缺口。找方块时仍然用张爪看块的姿势，因为相机要朝前下方看。夹取本身也比以前夹得更紧。</p>
+<p class="journal-lesson"><strong>我们学到的</strong> CAD 里收起的夹指一侧只剩不到一毫米的间隙。第一次通电收起之前，需要先在车上用手慢慢检查。</p>
+<div class="entry-links"><a href="fabrication.zh.html?cad=v5#assembly">在 v5 装配体里查看夹爪</a></div></div>
+</div></details><details class="deep-row" id="i2c-timing"><summary><span class="deep-tag">11 月 24–25 日</span><span class="deep-text"><strong>给相机留出回答的时间。</strong><span>团队观察和 SDK 时序回放。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<div class="detail-copy">
+<p>我们注意到其他设备用总线时，相机的回复会被耽误。六个 ToF、一个 I/O 扩展芯片和夹爪相机都要轮流用总线。我们能在软件里复现的一部分是相机的接收计数，控制器每半秒给裁判的报告都需要它。在那次回放里，旧的调度只按时送出了 64 个报告窗口中的 47 个。</p>
+<p>我们把传感器和相机的工作错开，并在每个窗口边界前留出最后 8 毫秒给计数。Top Hat 用自己的总线。同样的回放随后送出了全部 64 个报告，包括 13 个真正的零计数。这测的是半秒计数器，行驶中车上的图像送达仍需要单独记录曝光和到达时间。</p>
+<p class="journal-lesson"><strong>我们学到的</strong> 计数为零说明的是无线；错过截止时间说明的是软件。记录哪一次传输错过了窗口，才让我们分清两者。</p>
+<div class="entry-links"><a href="electronics.zh.html#boards">追踪两路总线</a></div>
 </div>
+</div></details><details class="deep-row" id="board-startup"><summary><span class="deep-tag">11 月 25–26 日</span><span class="deep-text"><strong>哪块 ESP32 先启动？</strong><span>双板回放和车上读回。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<div class="detail-copy">
+<p>相机和运动控制器各自有启动过程。控制器先起来时，相机一开始在它的地址上不应答；只有控制器重启时，相机可能还在上一轮里运行。</p>
+<p>我们在软件夹具里分别让相机先启动、控制器先启动来跑两块板的程序。后一种测试里夹具必须看到最初的 NACK。两种顺序都要自主完成配对，并拿到同一个相机身份和它当前的启动编号。另一个测试只重启控制器，检查相机保持原来的启动编号。</p>
+<p>11 月 26 日，实车控制器烧录后的回读给出了另一条具体线索：启动约 12 秒后输出被关闭，记录的第一个故障是左前 ToF 驱动超时。这条记录指出了失败的启动步骤，电气原因仍未查明。</p>
+<p class="journal-lesson"><strong>我们学到的</strong> 记录每块板的启动身份，就知道到底是哪块板重启了。保留第一个启动故障，下一个人拿到的就比“车没起来”具体得多。</p>
+<div class="entry-links"><a href="electronics.zh.html#boards">查看相连的电路板</a></div>
+</div>
+</div></details><details class="deep-row" id="wheel-wiring"><summary><span class="deep-tag">11 月 16–28 日</span><span class="deep-text"><strong>慢速转弯掩盖了一个接线错误。</strong><span>工作台接线和车辆故障记录。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<div class="detail-copy">
+<p>原地慢慢转看起来正常。往前或横着开时，左前和右后轮转反，反馈环还把它们推得更猛。三份车辆日志里的第一个故障分别是右后方向反了、右后方向反了、左前编码器没有进展。</p>
+<p>每个六线 D24A 插头带一个电机和它的编码器，但方向指令走的是扩展芯片上单独的线。旧的引脚表把左前和右后的方向位分给了对方的轮子。11 月 28 日我们改正了固件映射，使它和实际线束一致：左前轮用 C 口和扩展引脚 PA6/PA7，右后用 A 口和 PA0/PA1。</p>
+<p>扩展芯片的地址是另一个值得在板上核对的细节。没焊的焊盘的逻辑电平取决于转接板上的上下拉电阻。11 月 24 日，控制器在这台车上回读到的地址是 <code>0x27</code> 。</p>
+<p class="journal-lesson"><strong>我们学到的</strong> 轮子的名字要在线束两端都对得上。查接线或焊点时，把插座字母一路跟到方向引脚，比调电机增益更适合作为起点。</p>
+<div class="entry-links"><a href="electronics.zh.html#history">团队台架照片</a><a href="electronics.zh.html#drive">电机和编码器插座</a></div>
+</div>
+</div></details><details class="deep-row" id="camera-handedness"><summary><span class="deep-tag">11 月 26 日–12 月 1 日</span><span class="deep-text"><strong>框看到了，哪边是左？</strong><span>场地照片和有线回放。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<div class="detail-copy"><p>我们按车的视角标记左边，重新检查图像。四张早期照片里可靠的左右标签是反的。11 月 30 日那批里，14 个可靠的左右标签全部和相机实际方向一致。</p>
+<p>把第 19176 张图像的人工框送进导航代码，得到的目标在前方 406 毫米、右侧 31 毫米；卷尺量的是前方 330 毫米、左侧 35 毫米。原来的相机规则在这张图上返回零个候选。用来比较坐标的输入框是人工画的。</p>
+<p class="journal-lesson"><strong>我们学到的</strong> 把一张图像从卷尺一路跟到收到的目标。记下车的左右约定和前向距离的起点。同一个框，两种距离公式相差约 53 毫米。</p>
+<div class="entry-links"><a href="vision.zh.html#camera-fit">对比标定后的几何</a><a href="docs.zh.html#camera-batch">重做停车检查</a></div></div>
+</div></details><details class="deep-row" id="drive-timeout"><summary><span class="deep-tag">11 月 30 日</span><span class="deep-text"><strong>夹指动过之后，两种不同的回复。</strong><span>驾驶者的报告和软件回归测试。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<div class="detail-copy"><p>夹爪回中之后，一次状态读取等了整整一秒然后超时，而新的零速驾驶指令仍在 50–130 毫秒内收到回复。把旧的读取当成最新信息，让手机停掉了一个其实响应正常的控制会话。</p><p class="journal-lesson"><strong>我们学到的</strong> 两路请求和各自的时间戳都要记录。软件修复会检查是否已经确认过更新的驾驶指令。还需要在实车上重复一次来验证场地上的行为。</p><div class="entry-links"><a href="electronics.zh.html#drive">驱动电路</a></div></div>
+</div></details><details class="deep-row" id="dates"><summary><span class="deep-tag">记录</span><span class="deep-text"><strong>哪些天有提交记录？</strong><span>11 月 3 日到 30 日：28 天里有 21 天。</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><figure class="journal-dates"><figcaption><strong>11 月 3–30 日</strong> 每个点代表一个有提交记录的费城日期，这 28 天里有 21 天。没有标记的日期也可能有工作间的工作。这些记录不包含个人工时。</figcaption>
+<ol aria-label="2026 年 11 月有无提交记录的日期" class="journal-calendar"><li aria-label="2026-11-03 · 7 次提交" class="active" title="2026-11-03 · 7 次提交"><span>3</span></li><li aria-label="2026-11-04 · 9 次提交" class="active" title="2026-11-04 · 9 次提交"><span>4</span></li><li aria-label="2026-11-05 · 2 次提交" class="active" title="2026-11-05 · 2 次提交"><span>5</span></li><li aria-label="2026-11-06 · 0 次提交" title="2026-11-06 · 0 次提交"><span>6</span></li><li aria-label="2026-11-07 · 0 次提交" title="2026-11-07 · 0 次提交"><span>7</span></li><li aria-label="2026-11-08 · 0 次提交" title="2026-11-08 · 0 次提交"><span>8</span></li><li aria-label="2026-11-09 · 15 次提交" class="active" title="2026-11-09 · 15 次提交"><span>9</span></li><li aria-label="2026-11-10 · 5 次提交" class="active" title="2026-11-10 · 5 次提交"><span>10</span></li><li aria-label="2026-11-11 · 17 次提交" class="active" title="2026-11-11 · 17 次提交"><span>11</span></li><li aria-label="2026-11-12 · 4 次提交" class="active" title="2026-11-12 · 4 次提交"><span>12</span></li><li aria-label="2026-11-13 · 1 次提交" class="active" title="2026-11-13 · 1 次提交"><span>13</span></li><li aria-label="2026-11-14 · 6 次提交" class="active" title="2026-11-14 · 6 次提交"><span>14</span></li><li aria-label="2026-11-15 · 0 次提交" title="2026-11-15 · 0 次提交"><span>15</span></li><li aria-label="2026-11-16 · 18 次提交" class="active" title="2026-11-16 · 18 次提交"><span>16</span></li><li aria-label="2026-11-17 · 6 次提交" class="active" title="2026-11-17 · 6 次提交"><span>17</span></li><li aria-label="2026-11-18 · 0 次提交" title="2026-11-18 · 0 次提交"><span>18</span></li><li aria-label="2026-11-19 · 0 次提交" title="2026-11-19 · 0 次提交"><span>19</span></li><li aria-label="2026-11-20 · 20 次提交" class="active" title="2026-11-20 · 20 次提交"><span>20</span></li><li aria-label="2026-11-21 · 25 次提交" class="active" title="2026-11-21 · 25 次提交"><span>21</span></li><li aria-label="2026-11-22 · 35 次提交" class="active" title="2026-11-22 · 35 次提交"><span>22</span></li><li aria-label="2026-11-23 · 16 次提交" class="active" title="2026-11-23 · 16 次提交"><span>23</span></li><li aria-label="2026-11-24 · 38 次提交" class="active" title="2026-11-24 · 38 次提交"><span>24</span></li><li aria-label="2026-11-25 · 69 次提交" class="active" title="2026-11-25 · 69 次提交"><span>25</span></li><li aria-label="2026-11-26 · 54 次提交" class="active" title="2026-11-26 · 54 次提交"><span>26</span></li><li aria-label="2026-11-27 · 0 次提交" title="2026-11-27 · 0 次提交"><span>27</span></li><li aria-label="2026-11-28 · 27 次提交" class="active" title="2026-11-28 · 27 次提交"><span>28</span></li><li aria-label="2026-11-29 · 60 次提交" class="active" title="2026-11-29 · 60 次提交"><span>29</span></li><li aria-label="2026-11-30 · 28 次提交" class="active" title="2026-11-30 · 28 次提交"><span>30</span></li></ol>
+<p>11 月 28 日，最终 Vive 测量在 22 个静止位姿上的 110 个样本，第一个和最后一个相隔 12 分 47 秒。第二天九段计时的 ToF 记录一共采了 7 分 58 秒的测距数据。</p>
+<div class="entry-links"><a href="evidence/build-journal.json">日期和记录时段</a><a href="field.zh.html#survey">查看场地测量</a></div>
+</figure></div></details></div></section><section aria-labelledby="files-title" class="wrap band band-files" id="files"><div class="band-head"><span class="band-kicker">文件</span><span class="band-title"><strong aria-level="2" id="files-title" role="heading">日志背后的记录</strong><span class="band-intro">这些故事最常引用的记录。其余都在资料库。</span></span></div><ul class="file-list"><li><a href="evidence/build-journal.json"><strong>日期和记录时段</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="media/photos/sources.json"><strong>照片记录</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="simulation-results/on-car/2026-12-04/low-goal-track.json"><strong>12 月 4 日低篮运行的 20 Hz 轨迹</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="vision/evidence/pilot-frames.csv"><strong>11 月 26 日的 14 条公开相机记录</strong><span>CSV</span><i aria-hidden="true">↓</i></a></li></ul><p class="file-more"><a href="library.zh.html?group=field">资料库里的全部场地实测 →</a></p></section><div class="wrap pager-wrap"><nav aria-label="阅读顺序" class="pager"><a href="simulation.zh.html" rel="prev"><span>← 上一页</span><strong>仿真</strong><em>试驾、七项任务的影片、上车前把关</em></a><a href="docs.zh.html" rel="next"><span>下一页 →</span><strong>文档</strong><em>追踪一次送块，运行网站，回放日志</em></a></nav></div>
 </main>
-</div>
 <footer class="home-footer"><div class="wrap"><a href="index.zh.html">← 项目概览</a><span>R6 · 宾夕法尼亚大学</span><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer>
 <script defer="" src="i18n/live.zh.js?v=dec61040bcb4"></script></body>
 </html>
