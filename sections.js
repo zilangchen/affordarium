@@ -19,7 +19,9 @@
   var RENAMED = {
     "electronics.html": {"range-title": "range", "localization-title": "localization", "beacon-title": "beacon", "drive-title": "drive", "hat-title": "tophat", "software-title": "software"},
     "simulation.html": {"live-heading": "live", "earlier-heading": "earlier", "task-points-heading": "task-points", "task-lap-heading": "task-lap", "task-low-heading": "task-low",
-      "task-high-heading": "task-high", "task-beacon-read-heading": "task-beacon-read", "task-beacon-goal-heading": "task-beacon-goal", "task-cubes-heading": "task-cubes", "match-heading": "match"}
+      "task-high-heading": "task-high", "task-beacon-read-heading": "task-beacon-read", "task-beacon-goal-heading": "task-beacon-goal", "task-cubes-heading": "task-cubes", "match-heading": "match"},
+    "real-car.html": {"films-heading": "films", "photos-heading": "photos", "first-runs-heading": "first-runs"},
+    "robot.html": {"parts-title": "parts", "qa-title": "qa"}
   };
   function forward() {
     var id = decodeURIComponent(location.hash.slice(1));
