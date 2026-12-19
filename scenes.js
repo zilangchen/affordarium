@@ -40,7 +40,10 @@
   };
   const FIELD = {length:3.6, width:1.45};
 
-  const stage = globalThis.R6Stage.create(canvas,{groups:PARTS, start:{...PARK, grow:.74}, measure:query.has("measure")});
+  // Test switches: ?meter prints the frame cost on the stage, ?aa=0 draws without smoothing, ?ratio=1.5 caps the pixel ratio.
+  const meter = query.has("meter");
+  const stage = globalThis.R6Stage.create(canvas,{groups:PARTS, start:{...PARK, grow:.74}, measure:meter || query.has("measure"),
+    antialias:query.get("aa")!=="0", maxPixelRatio:Number(query.get("ratio"))||2});
   function carView(view) {
     // Scene 4 keeps a band at the top of the stage for the call-out: the car sits in what is left, smaller on short windows.
     const H = Math.max(1,canvas.clientHeight), band = view.band && !phone.matches;
@@ -278,7 +281,8 @@
 
   stage.onFrame((_, moving) => {
     syncFloor();
-    const now = performance.now(), check = now-coverAt>140;
+    // Asking which rings are covered costs a second pass and a read-back: three times a second while frames come, and once when they stop.
+    const now = performance.now(), check = now-coverAt>320;
     if (check) coverAt = now;
     placeSpots(check);
     clearTimeout(settle);
@@ -653,6 +657,22 @@
   }
   const idle = globalThis.requestIdleCallback || (f => setTimeout(f,200));
   if (document.readyState==="complete") idle(start); else addEventListener("load",() => idle(start,{timeout:1200}));
+
+  /* ?meter: what a frame costs on this machine, on the stage. The time is the whole frame, GPU included
+     (the stage waits for it when measuring), over the frames of the last second or so. */
+  if (meter) {
+    const box2 = document.createElement("pre"), times = [];
+    box2.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99;margin:0;padding:8px 10px;background:rgba(1,31,91,.92);color:#fff;font:500 11px/1.45 ui-monospace,Menlo,monospace;border-radius:4px;pointer-events:none;white-space:pre";
+    document.body.append(box2);
+    let frames = 0, picks = 0, since = performance.now(), worst = 0;
+    stage.onFrame(() => { times.push(stage.stats.lastDrawMs); if (times.length>240) times.shift(); frames++; worst = Math.max(worst,stage.stats.lastDrawMs); });
+    setInterval(() => {
+      const now = performance.now(), sorted = [...times].sort((a,b) => a-b), at = q => sorted.length ? sorted[Math.min(sorted.length-1,Math.floor(q*sorted.length))].toFixed(1) : "-";
+      const s = stage.stats, fps = frames/((now-since)/1000), pick = (s.pickPasses-picks)/((now-since)/1000);
+      box2.textContent = `scene ${scene}  ${frames ? fps.toFixed(0)+" frames/s drawn" : "at rest, nothing drawn"}\n${frames ? "frame ms" : "last move"}  median ${at(.5)}  95% ${at(.95)}${frames ? "  worst "+worst.toFixed(1) : ""}\ndraw calls ${s.calls}  triangles ${s.triangles}\ncover passes ${pick.toFixed(1)}/s\ncanvas ${canvas.width} x ${canvas.height}  ratio ${s.pixelRatio}  smoothing ${query.get("aa")==="0" ? "off" : "on"}`;
+      frames = 0; picks = s.pickPasses; since = now; worst = 0;
+    }, 1000);
+  }
 
   // ---- hooks for the review harness and the still renderer
   globalThis.__overview = {

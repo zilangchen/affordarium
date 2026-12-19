@@ -106,7 +106,7 @@
     let turnRate = 0, lastFrame = 0;
     let focusIds = null, ghostAmount = 0, ghostGoal = 0, posed = null;
     const covered = new Map();
-    const stats = {frames:0, lastDrawMs:0, fetchMs:0, buildMs:0, bytes:0, triangles:0, nodes:0, drawCalls:0};
+    const stats = {frames:0, lastDrawMs:0, fetchMs:0, buildMs:0, bytes:0, triangles:0, nodes:0, drawCalls:0, calls:0, pickPasses:0, pixelRatio:1, pixels:0};
     const listeners = new Set();
 
     function shader(type, source) {
@@ -116,7 +116,7 @@
       return object;
     }
     function initialize() {
-      gl = canvas.getContext("webgl2",{alpha:true, premultipliedAlpha:true, antialias:true, powerPreference:"high-performance"});
+      gl = canvas.getContext("webgl2",{alpha:true, premultipliedAlpha:true, antialias:options.antialias!==false, powerPreference:"high-performance"});
       if (!gl) throw Error("WebGL 2 is unavailable.");
       program = gl.createProgram();
       const shaders = [shader(gl.VERTEX_SHADER,VERTEX), shader(gl.FRAGMENT_SHADER,FRAGMENT)];
@@ -311,8 +311,12 @@
     }
 
     function sizeCanvas() {
-      const scale = Math.min(devicePixelRatio||1, options.maxPixelRatio||2);
+      // Two device pixels per CSS pixel at most, and never more than about four million pixels in all (a very large window).
+      let scale = Math.min(devicePixelRatio||1, options.maxPixelRatio||2);
+      const most = options.maxPixels||4.2e6, area = canvas.clientWidth*canvas.clientHeight*scale*scale;
+      if (area>most) scale *= Math.sqrt(most/area);
       const width = Math.max(1,Math.round(canvas.clientWidth*scale)), height = Math.max(1,Math.round(canvas.clientHeight*scale));
+      stats.pixelRatio = +scale.toFixed(2); stats.pixels = width*height;
       if (canvas.width!==width || canvas.height!==height) { canvas.width=width; canvas.height=height; discardPick(); }
     }
     function discardPick() {
@@ -346,7 +350,7 @@
       gl.uniform3f(uniforms.ghostColor, ...(dark ? [.30,.33,.39] : [.78,.81,.86])); gl.uniform1f(uniforms.night, dark ? 1 : 0);
       gl.uniform1f(uniforms.ghost,ghostAmount);
       const focus = !picking && focusIds && ghostAmount>0 ? focusIds : null;
-      let material = null, mode = -1;
+      let material = null, mode = -1, calls = 0;
       const drawItems = (items, drawMode) => {
         if (mode!==drawMode) { gl.uniform1i(uniforms.mode,drawMode); mode = drawMode; }
         for (const {node,passes} of items) {
@@ -360,7 +364,7 @@
                 gl.uniform3f(uniforms.baseColor,r,g,b);
                 gl.uniform1f(uniforms.metallic,material.metallicFactor??1); gl.uniform1f(uniforms.roughness,material.roughnessFactor??1);
               }
-              gl.bindVertexArray(part.vao); gl.drawElements(gl.TRIANGLES,part.count,part.type,part.offset);
+              gl.bindVertexArray(part.vao); gl.drawElements(gl.TRIANGLES,part.count,part.type,part.offset); calls++;
             }
           }
         }
@@ -372,6 +376,7 @@
         if (ghostAmount>.5) gl.clear(gl.DEPTH_BUFFER_BIT);
         drawItems(current.items.filter(i => focus.has(i.node.id)),0);
       } else drawItems(current.items,0);
+      if (picking) stats.pickPasses++; else stats.calls = calls;
       gl.bindVertexArray(null);
     }
     // Move every eased value to where it should be now. Returns true while anything is still moving.
@@ -413,19 +418,26 @@
         if (moving) schedule();
         return;
       }
-      const started = performance.now(), moving = advance(started);
+      const started = performance.now();
+      // The slow turn alone does not need more than about sixty frames a second, whatever the display offers.
+      const idle = !urgent; urgent = false;
+      if (idle && started-painted<15) { schedule(true); return; }
+      const moving = advance(started); painted = started;
       sizeCanvas();
       gl.bindFramebuffer(gl.FRAMEBUFFER,null);
       gl.viewport(0,0,canvas.width,canvas.height);
       gl.disable(gl.BLEND); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       render(false);
       if (pickTarget) pickTarget.fresh = false;
-      if (options.measure) gl.finish();
+      if (options.measure) { gl.finish(); gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,onePixel); }   // waits for the GPU, so the time is the whole frame
       stats.lastDrawMs = performance.now()-started; stats.frames++;
       for (const listener of listeners) listener(stage, moving);
-      if (moving) schedule();
+      if (moving) schedule(tracks.size===0 && ghostAmount===ghostGoal);
     }
-    function schedule() { if (!pending && !disposed) pending = requestAnimationFrame(draw); }
+    // A soft request is the turn asking for its next frame; anything else must be drawn on the next frame.
+    let urgent = false, painted = 0;
+    const onePixel = new Uint8Array(4);
+    function schedule(soft) { if (soft!==true) urgent = true; if (!pending && !disposed) pending = requestAnimationFrame(draw); }
 
     // One half-size pass gives part ids and depths: used for clicks and to tell which anchors are covered.
     function sample(x, y) {
@@ -471,8 +483,10 @@
       },
       /* Put values where they should be, at once. */
       set(values) {
-        for (const [key,value] of Object.entries(values)) if (key in v) { v[key] = value; tracks.delete(key); }
-        schedule(); return stage;
+        let changed = false;
+        for (const [key,value] of Object.entries(values)) if (key in v) { if (v[key]!==value || tracks.has(key)) changed = true; v[key] = value; tracks.delete(key); }
+        if (changed) schedule();                 // a value set to what it already is costs no frame
+        return stage;
       },
       /* Ease values to a target from wherever they are now. A later call for the same value replaces this one.
          The yaw goes the short way round unless spin is true. */
