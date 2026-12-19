@@ -11,7 +11,7 @@
   <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="scenes.css">
   <link rel="preload" as="image" href="vehicle-v5/stills/hero.webp" fetchpriority="high">
   <script src="stage.js" defer></script><script src="scenes.js" defer></script>
-  <link rel="stylesheet" href="theme/dark.css">
+  <link rel="stylesheet" href="theme/dark.css"><link rel="stylesheet" href="scenes-night.css">
 </head>
 <body class="home overview" data-scene="1">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -62,7 +62,7 @@
         <p class="ov-kicker">02 · What it can do</p>
         <h2 id="delivery-title">One delivery, 24 seconds.</h2>
         <div class="ov-scrub" id="scrub">
-          <button type="button" class="ov-scrub-play" id="delivery-play" aria-pressed="false"><svg viewBox="0 0 16 18" aria-hidden="true"><path class="i-play" d="M1 0v18l15-9z"/><path class="i-pause" d="M1 1h5v16H1zM10 1h5v16h-5z"/></svg><span class="ov-vh" data-say="play">Play</span><span class="ov-vh" data-say="pause" hidden>Pause</span></button>
+          <button type="button" class="ov-scrub-play" id="delivery-play" aria-pressed="false"><svg viewBox="0 0 16 18" aria-hidden="true"><path class="i-play" d="M1 0v18l15-9z"/><path class="i-pause" d="M1 1h5v16H1zM10 1h5v16h-5z"/></svg><span class="ov-vh" data-say="play">Play</span><span class="ov-vh" data-say="pause" hidden>Pause</span><span class="ov-replay" data-say="replay" hidden>Replay</span></button>
           <div class="ov-track"><input type="range" id="delivery-time" min="0" max="24.3" step="0.1" value="0" aria-label="Position in the film"><b></b><i style="left:12.35%"></i><i style="left:41.15%"></i><i style="left:61.73%"></i><u></u></div>
           <span class="ov-time" id="delivery-clock">0:00 / 0:24</span>
         </div>
@@ -119,7 +119,7 @@
     <div class="ov-stage" id="stage-box">
       <svg class="ov-floor" id="floor" aria-hidden="true" focusable="false">
         <defs><radialGradient id="contact"><stop offset="0" class="ov-shadow-core"/><stop offset=".55" class="ov-shadow-mid"/><stop offset="1" class="ov-shadow-edge"/></radialGradient></defs>
-        <g id="floor-plane"><g id="floor-plan" transform="translate(0 1.45) scale(.001 -.001)"></g><g id="floor-car"><ellipse class="ov-contact" rx=".15" ry=".13" fill="url(#contact)"/></g></g>
+        <g id="floor-plane"><g id="floor-plan" transform="translate(0 1.45) scale(.001 -.001)"></g><g id="floor-car"><ellipse class="ov-contact" rx=".15" ry=".13" fill="url(#contact)"/></g><g id="floor-rim"><rect class="ov-car-rim" x="-.106" y="-.129" width=".291" height=".258" rx=".014"/></g></g>
       </svg>
       <img class="ov-still" id="still" src="vehicle-v5/stills/hero.webp" width="1200" height="1200" alt="" fetchpriority="high">
       <canvas id="stage" aria-hidden="true"></canvas>
@@ -141,8 +141,9 @@
         <div class="hs" data-part="jaws" data-groups="act"><button type="button" class="hs-dot" aria-expanded="false" aria-controls="hs-jaws" aria-label="Jaws and lift"></button>
           <div class="hs-note" id="hs-jaws"><h3>Jaws and lift</h3><p>Two jaws close on the cube. One larger servo tips the whole gripper up and down.</p><a href="fabrication.html#gripper">Mechanical <span aria-hidden="true">→</span></a></div></div>
       </div>
-      <svg class="ov-leader" id="leader" aria-hidden="true" focusable="false"><line id="leader-line" x1="0" y1="0" x2="0" y2="0"/></svg>
+      <svg class="ov-leader" id="leader" aria-hidden="true" focusable="false"><line id="leader-reach" x1="0" y1="0" x2="0" y2="0"/><line id="leader-line" x1="0" y1="0" x2="0" y2="0"/></svg>
       <div class="ov-sheet" id="sheet" role="status" hidden></div>
+      <ul class="ov-flat-notes" id="flat-notes" hidden></ul>
       <p class="ov-hint" id="drag-hint" hidden><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h20M5 2 1 6l4 4M17 2l4 4-4 4"/></svg><span>Drag to turn</span></p>
       <p class="ov-caption" data-for="1">R6 · V5 assembly · 25 × 21 cm, 27 cm tall</p>
       <p class="ov-caption" data-for="4">V5 assembly · three laser-cut acrylic decks</p>
@@ -150,7 +151,7 @@
         <div class="ov-d-side">
           <p class="ov-mono ov-d-cap">3D model · pose keyed to the film</p>
           <dl class="ov-d-reads">
-            <dt>Lift</dt><dd id="read-lift"><span data-word="raised">raised</span><span data-word="lowering" hidden>lowering</span><span data-word="down" hidden>down</span><span data-word="stowed" hidden>stowed</span></dd>
+            <dt>Lift</dt><dd id="read-lift"><span data-word="raised">raised</span><span data-word="lowering" hidden>lowering</span><span data-word="down" hidden>down</span><span data-word="stowing" hidden>stowing</span><span data-word="stowed" hidden>stowed</span></dd>
             <dt>Jaws</dt><dd id="read-jaws"><span data-word="closed">closed</span><span data-word="open" hidden>open</span></dd>
           </dl>
         </div>
@@ -162,6 +163,7 @@
       </div>
       <div class="ov-field" id="field" hidden>
         <p class="ov-caption ov-caption-top">Field · 3.60 × 1.45 m · from above</p>
+        <p id="plan-names" hidden><span>Ramp</span><span>Deck</span><span>Ramp</span><span>High baskets</span><span>Low basket</span><span>Low basket</span><span>Start</span></p>
         <div class="ov-seg ov-view" id="view-switch" role="radiogroup" aria-label="What the stage shows for this task" hidden>
           <label><input type="radio" name="view" value="path" checked><span>Path</span></label>
           <label><input type="radio" name="view" value="film"><span>Film</span></label>
@@ -175,13 +177,13 @@
         <dl class="ov-reads" id="reads" hidden>
           <div><dt>Elapsed</dt><dd><span id="read-time">0.0</span><small>s</small></dd></div>
           <div><dt>Travelled</dt><dd><span id="read-distance">0.00</span><small>m</small></dd></div>
-          <div><dt>Heading</dt><dd><span id="read-heading">0</span>°</dd></div>
+          <div><dt>Heading</dt><dd><span id="read-heading">000</span>°</dd></div>
         </dl>
         <p class="ov-caption ov-caption-task" data-kind="path">Simulation · recorded path · <span id="path-seconds">47.3</span> s, shown faster</p>
         <p class="ov-caption ov-caption-task" data-kind="real" hidden>Real car · 6 December</p>
         <p class="ov-caption ov-caption-task" data-kind="sim" hidden>Simulation film · 5 December build</p>
       </div>
-      <p class="ov-status" id="stage-status" role="status"></p>
+      <p class="ov-status" id="stage-status" role="status" hidden>3D view unavailable · showing rendered views</p>
     </div>
   </div>
 
@@ -195,8 +197,8 @@
       <li><a href="docs.html"><strong>Resources</strong><span>Guides, CAD files and data to build and test your own.</span><i aria-hidden="true">→</i></a></li>
     </ul>
     <div class="ov-features">
-      <a href="simulation.html#live" id="drive"><strong>Drive R6 in your browser</strong><span>The simulator we tested with, running in your browser.</span></a>
-      <a href="media/r6-story.mp4" id="watch-film-2"><strong>Watch the project film</strong><span>1 minute, English narration.</span></a>
+      <a href="simulation.html#live" id="drive"><strong>Drive R6 in your browser</strong><span>The simulator we tested with, running in your browser.</span><i aria-hidden="true">→</i></a>
+      <a href="media/r6-story.mp4" id="watch-film-2"><strong>Watch the project film</strong><span>1 minute, English narration.</span><i aria-hidden="true">→</i></a>
     </div>
     <p class="ov-team" id="team">Zilang Chen, Xi Chen and Hengrun Zhao · MEAM 5100, University of Pennsylvania, fall 2026 · <a href="https://github.com/zilangchen/affordarium#license">Licence and credits</a> · <a href="https://github.com/zilangchen/affordarium/issues">Questions</a></p>
   </section>

@@ -1,0 +1,33 @@
+/* Night values for the Overview that the generated dark sheet cannot guess (design spec R4.6).
+   Written by hand and loaded after theme/dark.css; theme/build_dark.py does not read this file. */
+:root[data-theme="dark"] .overview {--page:#16181a; --text:#f1f1f1; --quiet:#c7c7c7; --rule:#2d3035; --penn-red:#ffb1a5;
+  --penn-blue:#d9e5fe; --blue-figure:#d9e5fe; --fill:#1d3466; --amber:#e9c46a; --ghost:#2d3035;}
+:root[data-theme="dark"] .overview .ov-rail a {color:#9aa0ab;}
+:root[data-theme="dark"] .overview .ov-rail a[aria-current="true"], :root[data-theme="dark"] .overview .ov-rail a:hover {color:var(--penn-blue);}
+:root[data-theme="dark"] .ov-player-close:hover, :root[data-theme="dark"] .ov-seg input:checked + span {color:#fff;}
+:root[data-theme="dark"] .ov-scrub-play, :root[data-theme="dark"] .ov-player {background:var(--page);}
+/* the car is black on a near-black page: a pool of light stands behind it where it is the subject */
+:root[data-theme="dark"] .ov-stage::before {content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .4s ease;
+  background:radial-gradient(ellipse 46% 44% at 50% 52%, #343943 0, #23272e 48%, transparent 100%);}
+:root[data-theme="dark"] .overview[data-scene="1"] .ov-stage::before, :root[data-theme="dark"] .overview[data-scene="4"] .ov-stage::before {opacity:1;}
+:root[data-theme="dark"] .overview .ov-shadow-core {stop-color:#000; stop-opacity:.5;}
+:root[data-theme="dark"] .overview .ov-shadow-mid {stop-color:#000; stop-opacity:.22;}
+:root[data-theme="dark"] .overview .ov-shadow-edge {stop-color:#000; stop-opacity:0;}
+/* field plan: the black car needs an edge on the black page */
+:root[data-theme="dark"] .overview[data-scene="3"] .ov-car-rim {display:inline; stroke:#d9e5fe; stroke-width:.6px; vector-effect:non-scaling-stroke;}
+:root[data-theme="dark"] .pl-wall {stroke:#f1f1f1;}
+:root[data-theme="dark"] .pl-thin {stroke:#5d6472;}
+:root[data-theme="dark"] .pl-hatch {stroke:#3a404b;}
+:root[data-theme="dark"] .pl-dash {stroke:#8a909c;}
+:root[data-theme="dark"] .pl-post {fill:#8a909c;}
+:root[data-theme="dark"] .pl-labels {fill:#9aa0ab;}
+:root[data-theme="dark"] .pl-basket.is-red {fill:rgba(179,38,30,.16); stroke:#d5483f;}
+:root[data-theme="dark"] .pl-basket.is-blue {fill:rgba(31,79,163,.18); stroke:#5b8be0;}
+:root[data-theme="dark"] .ov-track::before {background:#5d6472;}
+:root[data-theme="dark"] .ov-track i {background:#9aa0ab;}
+:root[data-theme="dark"] .ov-slider input::-webkit-slider-runnable-track {background:#5d6472;}
+:root[data-theme="dark"] .ov-slider input::-moz-range-track {background:#5d6472;}
+:root[data-theme="dark"] .ov-byline i {color:#5d6472;}
+/* tags and film frames keep their day colours */
+:root[data-theme="dark"] .ov-tag {background:#990000; color:#fff;}
+:root[data-theme="dark"] .ov-tag.is-sim {background:var(--page); color:var(--penn-blue); box-shadow:inset 0 0 0 1px var(--penn-blue);}

@@ -15,7 +15,7 @@ import tinycss2
 ROOT = Path(__file__).resolve().parent.parent
 SHEETS = ["styles.css", "home.css", "page-rail.css", "overview.css", "development.css", "docs.css",
           "library.css", "electronics.css", "fabrication.css", "vision.css", "field.css",
-          "simulation-results.css", "pickup-replay.css", "field-replay/replay.css", "site.css"]  # load order: site.css is last on every page
+          "simulation-results.css", "pickup-replay.css", "field-replay/replay.css", "scenes.css", "site.css"]  # load order: site.css is last on every page
 PROPS = re.compile(r"^(--.*|color|background(-color|-image)?|border(-(top|right|bottom|left|block|inline)(-start|-end)?)?(-color)?|"
                    r"outline(-color)?|fill|stroke|caret-color|text-decoration(-color)?|column-rule(-color)?|accent-color|"
                    r"scrollbar-color|text-emphasis-color)$")
@@ -209,6 +209,10 @@ def rules(nodes, depth=0):
                     if m and m.group(1) in ORIG_VARS and (keep or (light_text and d.lower_name.startswith("background"))):
                         nv = ORIG_VARS[m.group(1)]
                     # var()-only and unchanged declarations are copied too, so later light rules keep winning in dark mode
+                    # (not a custom property that is no colour, such as a length: its copy would outrank the page's media queries)
+                    length = d.name.startswith("--") and nv == v and re.search(r"calc\(|\d(px|rem|em|vh|svh|vw|%)", v)
+                    if length and not keep:
+                        continue
                     if keep or nv != v or "var(" in v or d.lower_name in ("color", "background", "background-color"):
                         nv = rebase(nv)
                         body.append("%s:%s%s" % (d.name, nv, " !important" if d.important else ""))

@@ -20,9 +20,9 @@
     range:{match:/^TOF200C-/, anchor:/^TOF200C-5@/},
     vive:{match:/^vive-/, anchor:/^vive-1@/},
     beacon:{match:/^beacon_receiver/},
-    board:{match:/^(YD-ESP32-S3|ESP32_S3 GPIO)/},
+    board:{match:/^(YD-ESP32-S3|ESP32_S3 GPIO)/, anchor:/^ESP32_S3 GPIO/, offset:[-.025,0,-.025]},   // the corner of the board the Top Hat does not cover
     tophat:{match:/^(Tophat|tophat_)/, anchor:/^tophat_LED/},
-    wheels:{match:/^motor assembly_/, anchor:/^motor assembly_left-1@.*\/75mm/},
+    wheels:{match:/^motor assembly_/, anchor:/^motor assembly_right-1@.*\/75mm/},
     jaws:{match:/^(Gripper_body|Jaws-1@|MG90D|996R_Hron|Servo_rack|MG996R Servo Motor - 3D Model-3@)/, anchor:/^Jaws-1@/},
   };
   const GROUPS = {sense:["camera","range","vive","beacon"], decide:["board","tophat","camera"], act:["wheels","jaws"]};
@@ -46,7 +46,7 @@
     const H = Math.max(1,canvas.clientHeight), band = view.band && !phone.matches;
     const fit = band ? Math.max(1, .66*H/Math.max(120,H-206)) : 1;
     return {yaw:view.yaw+stage.values.heading-Math.PI/2, pitch:view.pitch, size:view.size*fit,
-      shiftX:(view.shiftX||0)-railRoom(), shiftY:(view.shiftY||0)-(band ? 94/H : 0), ...point(stage.carPoint(view.at))};
+      shiftX:(view.shiftX||0)-railRoom(), shiftY:view.shiftY||0, ...point(stage.carPoint(view.at))};
   }
   const point = p => ({tx:p[0], ty:p[1], tz:p[2]});
   /* The stage's safe rectangle: every part of the car stays inside it (the thin antenna on the Top Hat may cross the top).
@@ -89,11 +89,12 @@
   }
 
   // ---- the floor: an SVG laid on the ground plane, moved with the camera every frame
-  const plane = $("floor-plane"), floorCar = $("floor-car");
+  const plane = $("floor-plane"), floorCar = $("floor-car"), floorRim = $("floor-rim");
   function syncFloor() {
     const m = stage.ground(), v = stage.values;
     plane.setAttribute("transform","matrix("+m.map(n => n.toFixed(4)).join(" ")+")");
-    floorCar.setAttribute("transform",`translate(${v.fx.toFixed(4)} ${v.fy.toFixed(4)}) rotate(${(v.heading*180/Math.PI).toFixed(2)})`);
+    const stand = `translate(${v.fx.toFixed(4)} ${v.fy.toFixed(4)}) rotate(${(v.heading*180/Math.PI).toFixed(2)})`;
+    floorCar.setAttribute("transform",stand); floorRim.setAttribute("transform",stand);
     floorCar.style.opacity = scene===2 ? "0" : String(clamp(1.6-v.size,0,1)*(1-.6*clamp(v.explode*1.8,0,1)));   // an opened car still stands on something
   }
 
@@ -111,12 +112,33 @@
     stage.to({yaw:view.yaw, pitch:view.pitch}, 600, {delay:300});
     stage.to(pose, 500, {delay:600});
   }
+  /* Without the 3D model the stage is flat: a rendered still for each car view, the film alone in scene 2,
+     and a drawn car on the plan. Everything else on the page works the same. */
+  const stillImage = $("still"), flatNotes = $("flat-notes");
+  let flat = false;
+  function flatten() { flat = true; body.classList.add("is-flat"); flatStage(); syncFloor(); }
+  function flatStage() {
+    if (!flat) return;
+    const name = scene===4 ? "inside-"+group : "hero", src = stillImage.getAttribute("src").replace(/[^/]+\.webp$/, name+".webp");
+    if (stillImage.getAttribute("src")!==src) stillImage.setAttribute("src",src);
+    flatNotes.hidden = scene!==4;
+    if (scene===4) flatNotes.innerHTML = spots.filter(spot => spot.groups.includes(group)).map(spot => {
+      const link = spot.note.querySelector("a");
+      return `<li><a href="${link.getAttribute("href")}">${spot.note.querySelector("h3").innerHTML}</a></li>`;
+    }).join("");
+  }
+  /* The slow turn of scene 1 shows the side with the jaws first, and only starts once the hero pose has been held. */
+  let turnTimer = 0;
+  function turnLater(ms) {
+    clearTimeout(turnTimer);
+    if (!reduced.matches && live) turnTimer = setTimeout(() => { if (scene===1) stage.turn(-TAU/40); }, ms);
+  }
   const enter = {
     1(previous) {
       stage.highlight(null).interactive(true);
       const pose = {explode:0, jaws:0, tilt:0}, view = keepInside(carView(VIEWS.hero), pose);
       if (previous===3) fromField(view,pose); else stage.to({...view, ...pose});
-      if (!reduced.matches) stage.turn(TAU/40);
+      turnLater((previous===3 ? 1300 : 700)+1200);
     },
     2(previous) {
       stage.turn(0).highlight(["jaws","camera"]).interactive(false);
@@ -132,6 +154,12 @@
     },
     5() {},
   };
+  // The rings wait until the car has arrived: they would only ride across the stage with it.
+  let ringTimer = 0;
+  function ringsAfter(ms) {
+    clearTimeout(ringTimer); hotspots.classList.remove("is-ready");
+    ringTimer = setTimeout(() => { placeSpots(true); hotspots.classList.add("is-ready"); }, reduced.matches ? 0 : ms);
+  }
   function setScene(next) {
     if (next===scene) return;
     const previous = scene; scene = next;
@@ -144,21 +172,32 @@
     if (previous===3) leaveField();
     if (previous===2) leaveDelivery();
     hotspots.classList.toggle("is-on", next===4);
+    // Reduced motion: the stage changes at once, under a short fade, with no travel.
+    if (reduced.matches && previous && live) canvas.animate([{opacity:0},{opacity:1}],{duration:150});
+    if (next===4) ringsAfter(1100); else { clearTimeout(ringTimer); hotspots.classList.remove("is-ready"); }
     enter[next](previous);
+    flatStage();
   }
 
   // ---- scene 4: groups, hotspots, the opening slider
   const bandRoom = () => phone.matches ? {} : {top:150};
-  const groupView = name => keepInside(carView(VIEWS[name]), {explode:explodeAmount()}, bandRoom());
+  /* On desktop the car of scene 4 stands in the middle of the stage's height, and never above the call-out band. */
+  function centred(view, pose, room) {
+    const out = keepInside(view, pose, room), e = phone.matches ? null : stage.extent({...out, ...pose}, ANTENNA);
+    if (e) { const H = canvas.clientHeight; out.shiftY -= (Math.max(room.top||150, (H-e.height)/2)-e.top)/(H/2); }
+    return out;
+  }
+  const groupView = name => centred(carView(VIEWS[name]), {explode:explodeAmount()}, bandRoom());
   function showGroup(name, force, staged) {
     if (name===group && !force) return;
     group = name; release(false); hovered = null; note(null);
     for (const p of document.querySelectorAll(".ov-groups [data-group]")) p.hidden = p.dataset.group!==name;
     for (const spot of spots) spot.el.hidden = !spot.groups.includes(name);
+    flatStage();
     if (scene!==4) return;
     stage.highlight(GROUPS[name]);
     const pose = {explode:explodeAmount(), jaws:name==="act" ? .32 : 0, tilt:0}, view = groupView(name);
-    if (staged) fromField(view,pose); else stage.to({...view, ...pose});
+    if (staged) fromField(view,pose); else { stage.to({...view, ...pose}); if (!force) ringsAfter(650); }
   }
   for (const radio of document.querySelectorAll('.ov-seg input[name="group"]')) radio.addEventListener("change",() => { if (radio.checked) showGroup(radio.value); });
   openUp.addEventListener("input",() => {
@@ -178,7 +217,7 @@
     placeLeader();
   }
   // The call-out has one place on the stage; it shows the pinned part, or the one under the pointer or the focus.
-  const leader = $("leader"), leaderLine = $("leader-line");
+  const leader = $("leader"), leaderLine = $("leader-line"), leaderReach = $("leader-reach");
   let noted = null, hovered = null;
   function note(spot) {
     if (spot===noted) return;
@@ -193,10 +232,11 @@
   /* The leader leaves the hairline straight above the ring where it can, and ends at the ring's edge. */
   function placeLeader() {
     if (!noted || phone.matches) return;
-    const at = stage.anchor(noted.part), y0 = sheet.offsetTop+sheet.offsetHeight;
-    const x0 = clamp(at.x, sheet.offsetLeft+16, sheet.offsetLeft+sheet.offsetWidth), reach = Math.hypot(at.x-x0, at.y-y0)||1, gap = 9/reach;
-    leaderLine.setAttribute("x1",x0.toFixed(1)); leaderLine.setAttribute("y1",y0.toFixed(1));
-    leaderLine.setAttribute("x2",(at.x-(at.x-x0)*gap).toFixed(1)); leaderLine.setAttribute("y2",(at.y-(at.y-y0)*gap).toFixed(1));
+    // One horizontal stroke and one vertical: where the ring is not under the hairline, the hairline reaches out to it.
+    const at = stage.anchor(noted.part), y0 = sheet.offsetTop+sheet.offsetHeight-.5, x = Math.round(at.x)+.5;
+    const from = sheet.offsetLeft, to = from+sheet.offsetWidth, edge = x>to ? to : x<from ? from : x;
+    for (const [key,value] of Object.entries({x1:edge, y1:y0, x2:x, y2:y0})) leaderReach.setAttribute(key,value.toFixed(1));
+    for (const [key,value] of Object.entries({x1:x, y1:y0, x2:x, y2:Math.max(y0, at.y-9)})) leaderLine.setAttribute(key,value.toFixed(1));
   }
   const SMALL = new Set(["camera","range","beacon","vive","board","tophat"]);
   function pin(spot) {
@@ -208,8 +248,8 @@
     if (!part) return;
     const right = [Math.cos(view.yaw),0,-Math.sin(view.yaw)], reach = (part.point[0]-view.tx)*right[0]+(part.point[2]-view.tz)*right[2];
     const closer = {...view, size:view.size*(SMALL.has(spot.part) ? .88 : .94), tx:view.tx+right[0]*reach*.3, tz:view.tz+right[2]*reach*.3};
-    const room = phone.matches ? {bottom:sheet.offsetHeight+8} : {top:Math.max(150, sheet.offsetTop+sheet.offsetHeight+14)};
-    stage.to(keepInside(closer, {explode:explodeAmount()}, room), 600);
+    const room = phone.matches ? {bottom:sheet.offsetHeight+8} : {top:Math.max(150, sheet.offsetTop+sheet.offsetHeight+14), right:152};   // clear of the rail's label
+    stage.to(centred(closer, {explode:explodeAmount()}, room), 600);
   }
   function release(back) {
     if (!pinned) return;
@@ -233,7 +273,7 @@
     const hit = e.detail, spot = hit && spots.find(s => !s.el.hidden && hit.groups.includes(s.part));
     if (spot && spot!==pinned) pin(spot); else release(true);
   });
-  canvas.addEventListener("stage-orbit",() => { turned = true; $("drag-hint").hidden = true; });
+  canvas.addEventListener("stage-orbit",() => { turned = true; clearTimeout(turnTimer); $("drag-hint").hidden = true; });
   canvas.addEventListener("stage-home",() => { if (scene===1) stage.to(carView(VIEWS.hero)); else if (scene===4) stage.to(groupView(group)); });
 
   stage.onFrame((_, moving) => {
@@ -256,7 +296,7 @@
     return {
       tilt:t<19 ? glide(GRIP.raised,GRIP.down,part(t,10,11.5)) : glide(GRIP.down,GRIP.stowed,part(t,19,21)),
       jaws:t<15 ? glide(GRIP.held,GRIP.open,part(t,12,13.5)) : glide(GRIP.open,0,part(t,15,16)),
-      lift:t<10 ? "raised" : t<11.5 ? "lowering" : t<19 ? "down" : "stowed",
+      lift:t<10 ? "raised" : t<11.5 ? "lowering" : t<19 ? "down" : t<21 ? "stowing" : "stowed",
       grip:t>12.4 && t<15.6 ? "open" : "closed",
     };
   }
@@ -297,7 +337,7 @@
   function seekTo(t) {
     armReel(); t = clamp(t,0,REEL);
     if (reel.readyState>0) reel.currentTime = t; else wanted = t;
-    showMoment(t);
+    showMoment(t); reelState();
   }
   function playReel() {
     armReel();
@@ -306,15 +346,15 @@
   }
   const toggleReel = () => { if (reel.paused) playReel(); else reel.pause(); };
   function reelState() {
-    const playing = !reel.paused && !reel.ended;
-    reelPlay.setAttribute("aria-pressed",String(playing));
-    for (const el of reelPlay.querySelectorAll("[data-say]")) el.hidden = el.dataset.say!==(playing ? "pause" : "play");
+    const playing = !reel.paused && !reel.ended, over = !playing && (reel.ended || moment>=REEL-.05);
+    reelPlay.setAttribute("aria-pressed",String(playing)); reelPlay.classList.toggle("is-over",over);
+    for (const el of reelPlay.querySelectorAll("[data-say]")) el.hidden = el.dataset.say!==(playing ? "pause" : over ? "replay" : "play");
   }
   function follow() { if (reel.paused || reel.ended) return; showMoment(reel.currentTime); requestAnimationFrame(follow); }
   reel.addEventListener("loadedmetadata",() => { if (wanted!==null) { reel.currentTime = wanted; wanted = null; } });
   reel.addEventListener("play",() => { reelState(); requestAnimationFrame(follow); });
   reel.addEventListener("pause",reelState);
-  reel.addEventListener("ended",() => { reelState(); showMoment(REEL); });
+  reel.addEventListener("ended",() => { showMoment(REEL); reelState(); });
   reel.addEventListener("seeked",() => { if (reel.paused && wanted===null) showMoment(reel.currentTime); });
   reel.parentElement.addEventListener("click",toggleReel);
   reelPlay.addEventListener("click",toggleReel);
@@ -383,9 +423,9 @@
     L.push(`<path class="pl-wall" d="M0 ${Y(789)}h-70v128h70M3600 ${Y(789)}h70v128h-70"/>`);
     L.push('</g><g id="plan-marks"></g><polyline class="pl-path" id="plan-trace" points=""/><g id="plan-dots"></g>');
     plan.innerHTML = L.join("");
-    // The labels are written in English here; the Chinese page names them through its own table.
-    const names = field.dataset.labels ? field.dataset.labels.split("|") : null;
-    if (names) plan.querySelectorAll("#plan-labels text").forEach((text,i) => { if (names[i]) text.textContent = names[i]; });
+    // The plan's words come from the page (a hidden list), so the Chinese page names them through the usual build.
+    const names = [...document.querySelectorAll("#plan-names span")].map(el => el.textContent);
+    plan.querySelectorAll("#plan-labels text").forEach((text,i) => { if (names[i]) text.textContent = names[i]; });
   }
   const tween = (ms, delay, each) => {
     const begin = performance.now()+delay;
@@ -431,7 +471,7 @@
     stage.set({fx:at.x, fy:at.y, heading:at.yaw});
     $("read-time").textContent = at.t.toFixed(1);
     $("read-distance").textContent = at.distance.toFixed(2);
-    $("read-heading").textContent = String(Math.round((((at.yaw*180/Math.PI)%360)+360)%360)%360);
+    $("read-heading").textContent = String(Math.round((((at.yaw*180/Math.PI)%360)+360)%360)%360).padStart(3,"0");
   }
   function clearPath() { const trace = $("plan-trace"); if (trace) { trace.setAttribute("points",""); $("plan-dots").innerHTML = ""; $("plan-dots").dataset.count = ""; } }
   const filmOn = () => view==="film" || !TASKS[task].path;
@@ -582,12 +622,13 @@
   land();
   const status = $("stage-status");
   async function start() {
-    if (query.has("still-only") || navigator.connection?.saveData) return;
+    if (query.has("still-only") || navigator.connection?.saveData) { flatten(); return; }
     const opening = scene===1 && scrollY<40;
     try {
+      if (query.has("no-webgl")) throw Error("3D switched off for a test");
       await stage.load(query.get("model") || canvas.dataset.model || "vehicle-v5/assembly-lite.glb");
     } catch (error) {
-      status.textContent = box.dataset.unavailable || "";
+      flatten(); status.hidden = false;      // only a visitor who should have had 3D is told
       return;
     }
     live = true; hotspots.hidden = false;
@@ -595,10 +636,10 @@
     requestAnimationFrame(() => {
       box.classList.add("is-live");
       placeSpots(true);
-      if (opening && scene===1 && !reduced.matches && !query.has("calm")) {
-        // The parts breathe out and settle, once per visit; then the slow turn carries on.
-        stage.to({explode:.6}, 520, {delay:320, ease:"out"}).then(() => { if (scene===1) stage.to({explode:0}, 1400, {ease:"out"}); });
-      }
+      const breathe = opening && scene===1 && !reduced.matches && !query.has("calm");
+      // The parts breathe out and settle, once per visit; the slow turn starts after that.
+      if (breathe) stage.to({explode:.6}, 520, {delay:320, ease:"out"}).then(() => { if (scene===1) stage.to({explode:0}, 1400, {ease:"out"}); });
+      if (scene===1) turnLater((breathe ? 2240 : 0)+1200);
       $("drag-hint").hidden = turned;
     });
   }

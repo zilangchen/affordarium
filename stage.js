@@ -405,7 +405,14 @@
     }
     function draw() {
       pending = null;
-      if (!scene || disposed || gl.isContextLost()) return;
+      if (disposed) return;
+      if (!scene || gl.isContextLost()) {
+        // No model on the stage (not loaded yet, or never): the values still move, for whoever lays things out by them.
+        const moving = advance(performance.now()) && !turnRate;
+        for (const listener of listeners) listener(stage, moving);
+        if (moving) schedule();
+        return;
+      }
       const started = performance.now(), moving = advance(started);
       sizeCanvas();
       gl.bindFramebuffer(gl.FRAMEBUFFER,null);
@@ -540,7 +547,11 @@
       onFrame(listener) { listeners.add(listener); return () => listeners.delete(listener); },
       redraw: schedule,
       /* A still of the current view as a data URL. */
-      snapshot(type="image/webp", quality=.92) { tracks.clear(); draw(); return canvas.toDataURL(type,quality); },
+      snapshot(type="image/webp", quality=.92) {
+        // a still shows the settled state: no move half done, the highlight fully on or off
+        tracks.clear(); ghostAmount = ghostGoal; if (!ghostGoal) focusIds = null;
+        draw(); return canvas.toDataURL(type,quality);
+      },
       dispose() { disposed = true; release(scene); discardPick(); scene = null; },
     };
 
