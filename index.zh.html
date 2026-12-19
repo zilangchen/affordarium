@@ -9,10 +9,10 @@
 <title>Affordarium · 宾夕法尼亚大学自主取块投篮机器人 R6</title>
 <link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css" rel="stylesheet"/><link href="home.css" rel="stylesheet"/><link href="site.css" rel="stylesheet"/><link href="scenes.css?v=f8153f712216" rel="stylesheet"/>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css" rel="stylesheet"/><link href="home.css" rel="stylesheet"/><link href="site.css" rel="stylesheet"/><link href="scenes.css?v=812a947a7ac7" rel="stylesheet"/>
 <link as="image" fetchpriority="high" href="vehicle-v5/stills/hero.webp" rel="preload"/>
-<script defer="" src="stage.js?v=690e84d47d3f"></script><script defer="" src="scenes.js?v=7332736a176a"></script>
-<link href="theme/dark.css?v=da33c45f6205" rel="stylesheet"/><link href="scenes-night.css?v=10c91f0290a9" rel="stylesheet"/>
+<script defer="" src="stage.js?v=690e84d47d3f"></script><script defer="" src="scenes.js?v=9b475fdb05e2"></script>
+<link href="theme/dark.css?v=089ff39a9243" rel="stylesheet"/><link href="scenes-night.css?v=00e190a7f54d" rel="stylesheet"/>
 </head>
 <body class="home overview" data-scene="1">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -35,6 +35,7 @@
 <a href="#tasks"><span class="ov-rail-n">03</span><span class="ov-rail-t">任务</span></a>
 <a href="#inside"><span class="ov-rail-n">04</span><span class="ov-rail-t">内部</span></a>
 <a href="#sections"><span class="ov-rail-n">05</span><span class="ov-rail-t">栏目</span></a>
+<button aria-label="停止导览" class="ov-tour-stop" hidden="" id="tour-stop" title="停止导览" type="button"></button>
 </nav>
 <main id="main">
 <div class="ov wrap" id="ov">
@@ -45,9 +46,11 @@
 <p class="ov-lead">R6 是一辆小型机器人车。它能自己找到泡沫方块，夹起来，开上坡道投篮得分。</p>
 <p class="ov-byline">Zilang Chen <i>·</i> Xi Chen <i>·</i> Hengrun Zhao</p>
 <div class="ov-actions">
-<a class="ov-primary" href="#delivery" id="tour">开始 <span aria-hidden="true">↓</span></a>
+<a class="ov-primary" href="#delivery" id="tour"><span data-word="start">开始 <span aria-hidden="true">↓</span></span><span data-word="tour" hidden="">60 秒导览 <span aria-hidden="true">▶</span></span><span data-word="stop" hidden="">停止导览 <span aria-hidden="true">■</span></span></a>
 <a class="ov-quiet" href="media/r6-story.mp4" id="watch-film">项目短片 · 1 分钟</a>
 </div>
+<p class="ov-sr" id="tour-status" role="status"></p>
+<div hidden="" id="tour-words"><p data-word="started">导览已开始，共五幕，约一分钟。按 Esc 键可停止。</p><p data-word="stopped">导览已停止。</p><p data-word="finished">导览结束。</p></div>
 <div class="ov-results">
 <a href="real-car.zh.html#checkoff"><strong>56/65</strong><span>性能验收</span></a>
 <a href="real-car.zh.html#three-cubes"><strong>90 秒内投进 3 块</strong><span>自主取送验收</span></a>
@@ -59,7 +62,7 @@
 <span class="ov-anchor" id="abilities"></span>
 <div class="ov-text">
 <p class="ov-kicker">02 · 它能做什么</p>
-<h2 id="delivery-title">一次投送，24 秒。</h2>
+<h2 id="delivery-title"><span class="ov-keep">一次投送，</span><wbr/><span class="ov-keep">24 秒。</span></h2>
 <div class="ov-scrub" id="scrub">
 <button aria-pressed="false" class="ov-scrub-play" id="delivery-play" type="button"><svg aria-hidden="true" viewbox="0 0 16 18"><path class="i-play" d="M1 0v18l15-9z"></path><path class="i-pause" d="M1 1h5v16H1zM10 1h5v16h-5z"></path></svg><span class="ov-vh" data-say="play">播放</span><span class="ov-vh" data-say="pause" hidden="">暂停</span><span class="ov-replay" data-say="replay" hidden="">重播</span></button>
 <div class="ov-track"><input aria-label="播放位置" id="delivery-time" max="24.3" min="0" step="0.1" type="range" value="0"/><b></b><i style="left:12.35%"></i><i style="left:41.15%"></i><i style="left:61.73%"></i><u></u></div>
@@ -77,7 +80,7 @@
 <section aria-labelledby="tasks-title" class="ov-panel" data-scene="3" id="tasks">
 <div class="ov-text">
 <p class="ov-kicker">03 · 结果</p>
-<h2 id="tasks-title">七项任务，六项满分。</h2>
+<h2 id="tasks-title"><span class="ov-keep">七项任务，</span><wbr/><span class="ov-keep">六项满分。</span></h2>
 <p class="ov-body ov-desk">12 月 10 日的实车验收只有 15 分钟。选一项任务，看它在场上哪里进行、结果怎样。</p>
 <fieldset class="ov-tasks" id="task-list">
 <legend>验收任务，以及在真实场地上拿到的分数</legend>
@@ -97,7 +100,7 @@
 <span class="ov-anchor" id="robot"></span>
 <div class="ov-text">
 <p class="ov-kicker">04 · 它是怎么设计的</p>
-<h2 id="inside-title">感知。决策。执行。</h2>
+<h2 id="inside-title"><span class="ov-keep">感知。</span><wbr/><span class="ov-keep">决策。</span><wbr/><span class="ov-keep">执行。</span></h2>
 <div aria-label="设计的组成部分" class="ov-seg" role="radiogroup">
 <label><input checked="" name="group" type="radio" value="sense"/><span>感知</span></label>
 <label><input name="group" type="radio" value="decide"/><span>决策</span></label>
@@ -184,7 +187,7 @@
 </div>
 <section aria-labelledby="sections-title" class="ov-doors wrap" data-scene="5" id="sections">
 <p class="ov-kicker">05 · 深入了解</p>
-<h2 id="sections-title">选一条线，往下看。</h2>
+<h2 id="sections-title" tabindex="-1"><span class="ov-keep">选一条线，</span><wbr/><span class="ov-keep">往下看。</span></h2>
 <ul class="ov-door-list">
 <li><a href="robot.zh.html"><strong>机器人</strong><span>机械、电子、视觉和导航，一个系统一个系统地看。</span><i aria-hidden="true">→</i></a></li>
 <li><a href="real-car.zh.html"><strong>结果</strong><span>实车在验收和比赛中的表现，以及背后的仿真测试。</span><i aria-hidden="true">→</i></a></li>

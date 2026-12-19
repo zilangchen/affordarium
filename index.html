@@ -8,10 +8,10 @@
   <title>Affordarium · R6, an autonomous cube-scoring robot at Penn</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="scenes.css?v=f8153f712216">
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="scenes.css?v=812a947a7ac7">
   <link rel="preload" as="image" href="vehicle-v5/stills/hero.webp" fetchpriority="high">
-  <script src="stage.js?v=690e84d47d3f" defer></script><script src="scenes.js?v=7332736a176a" defer></script>
-  <link rel="stylesheet" href="theme/dark.css?v=da33c45f6205"><link rel="stylesheet" href="scenes-night.css?v=10c91f0290a9">
+  <script src="stage.js?v=690e84d47d3f" defer></script><script src="scenes.js?v=9b475fdb05e2" defer></script>
+  <link rel="stylesheet" href="theme/dark.css?v=089ff39a9243"><link rel="stylesheet" href="scenes-night.css?v=00e190a7f54d">
 </head>
 <body class="home overview" data-scene="1">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -35,6 +35,7 @@
   <a href="#tasks"><span class="ov-rail-n">03</span><span class="ov-rail-t">Tasks</span></a>
   <a href="#inside"><span class="ov-rail-n">04</span><span class="ov-rail-t">Inside</span></a>
   <a href="#sections"><span class="ov-rail-n">05</span><span class="ov-rail-t">Sections</span></a>
+  <button type="button" class="ov-tour-stop" id="tour-stop" aria-label="Stop the tour" title="Stop the tour" hidden></button>
 </nav>
 <main id="main">
   <div class="ov wrap" id="ov">
@@ -45,9 +46,11 @@
         <p class="ov-lead">R6 is a small robot car. It finds foam cubes, lifts them and drives up a ramp to score, on its own.</p>
         <p class="ov-byline">Zilang Chen <i>·</i> Xi Chen <i>·</i> Hengrun Zhao</p>
         <div class="ov-actions">
-          <a class="ov-primary" id="tour" href="#delivery">Start <span aria-hidden="true">↓</span></a>
+          <a class="ov-primary" id="tour" href="#delivery"><span data-word="start">Start <span aria-hidden="true">↓</span></span><span data-word="tour" hidden>Take the tour · 60 s <span aria-hidden="true">▶</span></span><span data-word="stop" hidden>Stop the tour <span aria-hidden="true">■</span></span></a>
           <a class="ov-quiet" id="watch-film" href="media/r6-story.mp4">Project film · 1 min</a>
         </div>
+        <p class="ov-sr" id="tour-status" role="status"></p>
+        <div id="tour-words" hidden><p data-word="started">Tour started. Five scenes, about one minute. Press Escape to stop.</p><p data-word="stopped">Tour stopped.</p><p data-word="finished">Tour finished.</p></div>
         <div class="ov-results">
           <a href="real-car.html#checkoff"><strong>56/65</strong><span>Performance checkoff</span></a>
           <a href="real-car.html#three-cubes"><strong>3 cubes in 90 s</strong><span>Autonomous checkoff</span></a>
@@ -189,7 +192,7 @@
 
   <section class="ov-doors wrap" id="sections" data-scene="5" aria-labelledby="sections-title">
     <p class="ov-kicker">05 · Go deeper</p>
-    <h2 id="sections-title">Now pick a thread.</h2>
+    <h2 id="sections-title" tabindex="-1">Now pick a thread.</h2>
     <ul class="ov-door-list">
       <li><a href="robot.html"><strong>Robot</strong><span>Mechanics, electronics, vision and navigation, one system at a time.</span><i aria-hidden="true">→</i></a></li>
       <li><a href="real-car.html"><strong>Results</strong><span>The real car at checkoff and competition, and the simulator runs behind it.</span><i aria-hidden="true">→</i></a></li>

@@ -737,6 +737,10 @@
 :root[data-theme="dark"] .ov-byline i{color:#9da5b7}
 :root[data-theme="dark"] .overview a.ov-primary{background:#011f5b;color:#ffffff}
 :root[data-theme="dark"] .overview a.ov-primary:hover{background:#3760af}
+:root[data-theme="dark"] .ov-tour-stop{border:1px solid var(--penn-blue);background:var(--page)}
+:root[data-theme="dark"] .ov-tour-stop::before{background:var(--penn-blue)}
+:root[data-theme="dark"] .ov-tour-stop:hover,:root[data-theme="dark"] .ov-tour-stop:focus-visible{background:var(--penn-blue)}
+:root[data-theme="dark"] .ov-tour-stop:hover::before,:root[data-theme="dark"] .ov-tour-stop:focus-visible::before{background:#121212}
 :root[data-theme="dark"] .ov-results{border-top:1px solid var(--rule)}
 :root[data-theme="dark"] .overview .ov-results a + a{border-left:1px solid var(--rule)}
 :root[data-theme="dark"] .ov-results strong{color:var(--blue-figure)}

@@ -183,7 +183,7 @@
   }
 
   // ---- scene 4: groups, hotspots, the opening slider
-  const bandRoom = () => phone.matches ? {} : {top:150};
+  const bandRoom = () => phone.matches ? {} : {top:150, right:170};   // clear of the call-out band and of the rail's label
   /* On desktop the car of scene 4 stands in the middle of the stage's height, and never above the call-out band. */
   function centred(view, pose, room) {
     const out = keepInside(view, pose, room), e = phone.matches ? null : stage.extent({...out, ...pose}, ANTENNA);
@@ -251,7 +251,7 @@
     if (!part) return;
     const right = [Math.cos(view.yaw),0,-Math.sin(view.yaw)], reach = (part.point[0]-view.tx)*right[0]+(part.point[2]-view.tz)*right[2];
     const closer = {...view, size:view.size*(SMALL.has(spot.part) ? .88 : .94), tx:view.tx+right[0]*reach*.3, tz:view.tz+right[2]*reach*.3};
-    const room = phone.matches ? {bottom:sheet.offsetHeight+8} : {top:Math.max(150, sheet.offsetTop+sheet.offsetHeight+14), right:152};   // clear of the rail's label
+    const room = phone.matches ? {bottom:sheet.offsetHeight+8} : {top:Math.max(150, sheet.offsetTop+sheet.offsetHeight+14), right:170};
     stage.to(centred(closer, {explode:explodeAmount()}, room), 600);
   }
   function release(back) {
@@ -406,7 +406,7 @@
     6:{path:"beacon_goal", film:SHOWCASE+"beacongoal662-blue-s3", kind:"sim"},
     7:{film:SHOWCASE+"cubes-blue-s1", kind:"sim"},
   };
-  let task = 2, view = "path", run = 0, played = false, settleAt = 0, traces = null, loading = null, drawn = false;
+  let task = 2, view = "path", run = 0, played = false, settleAt = 0, traces = null, loading = null, drawn = false, pathDone = false;
 
   /* The plan, in millimetres with north up, from the surveyed layout (ramp 390 to 3235 along the north wall,
      deck 1330 to 2295, baskets under the rail, low-basket notches in the end walls, the two start boxes). */
@@ -505,14 +505,14 @@
     } else video.pause();
   }
   function showTask(play) {
-    const my = ++run, t = TASKS[task];
+    const my = ++run, t = TASKS[task]; pathDone = false;
     armTask(); clearPath();
     if (filmOn() || scene!==3) return;
     if (!traces) { loadTraces().then(() => { if (my===run) showTask(play); }); return; }
     const trace = traces[t.path]; if (!trace) return;
     $("path-seconds").textContent = trace.seconds.toFixed(1);
     const last = trace.points.length-1;
-    if (!play || reduced.matches) { drawPath(trace,last); return; }
+    if (!play || reduced.matches) { drawPath(trace,last); pathDone = true; return; }
     // A choice made mid-move plays once the car has settled; the car drives to the start of the path, it never jumps.
     const first = trace.points[0], v = stage.values, away = Math.hypot(v.fx-first.x, v.fy-first.y)>.01;
     const wait = Math.max(away ? 420 : 0, settleAt-performance.now());
@@ -525,7 +525,7 @@
         if (my!==run || scene!==3) return;
         const u = clamp((now-begin)/long,0,1);
         drawPath(trace,u*last);
-        if (u<1) requestAnimationFrame(step);
+        if (u<1) requestAnimationFrame(step); else pathDone = true;
       };
       requestAnimationFrame(step);
     }, wait);
@@ -570,7 +570,7 @@
     const lang = document.documentElement.lang.startsWith("zh") ? "zh" : "en";
     for (const track of playerVideo.textTracks) if (track.kind==="captions") track.mode = track.language===lang && lang==="zh" ? "showing" : "disabled";
     if (playerVideo.preload==="none") playerVideo.preload = "metadata";
-    reel.pause(); video.pause();
+    reel.pause(); video.pause(); endTour("stopped");
     player.showModal(); $("player-close").focus();
     return true;
   }
@@ -622,8 +622,130 @@
   addEventListener("scroll",queue,{passive:true});
   // A resize keeps the scene and refits it; only a change between the phone and desktop layouts plays the entry again.
   addEventListener("resize",() => { measure(); if (scene===3) stage.set(placeField()); else if (scene===2) { placeDelivery(); stage.set(deliveryView()); } else if (scene && scene<5 && !pinned) stage.to({shiftX:-railRoom()},200); syncFloor(); });
-  phone.addEventListener("change",() => { const now = scene; scene = 0; setScene(now); });
+  phone.addEventListener("change",() => { const now = scene; scene = 0; setScene(now); offerTour(); });
+  reduced.addEventListener("change",() => offerTour());
   if (header) new ResizeObserver(measure).observe(header);
+
+  /* ---- the tour (amendment A6): the visitor's own actions, pressed by a clock. It moves to a scene, plays the delivery
+     film, picks the wall lap and picks Sense, Decide, Act; nothing else. Each step waits for the page to finish the one
+     before (with a limit, so it cannot hang). Any input stops it, and the input still does what it would have done.
+     Offered on the desktop frame with a live stage and motion allowed; ?tour=0 ships the plain Start link. */
+  const tourButton = $("tour"), tourStop = $("tour-stop");
+  let touring = 0, tourRuns = 0, tourTop = 0, tourGlide = null;
+  const tourFits = () => live && !phone.matches && !reduced.matches && !navigator.connection?.saveData && query.get("tour")!=="0";
+  function offerTour() {
+    const on = tourFits();
+    if (!on && touring) { endTour("stopped"); return; }
+    if (on) { tourButton.setAttribute("role","button"); tourButton.setAttribute("aria-pressed",String(!!touring)); }
+    else { tourButton.removeAttribute("role"); tourButton.removeAttribute("aria-pressed"); }
+    const word = !on ? "start" : touring ? "stop" : "tour";
+    for (const el of tourButton.querySelectorAll("[data-word]")) {
+      const show = el.dataset.word===word;
+      if (show && el.hidden) el.animate([{opacity:0},{opacity:1}],{duration:150});
+      el.hidden = !show;
+    }
+  }
+  const tourSay = word => { $("tour-status").textContent = $("tour-words").querySelector(`[data-word="${word}"]`).textContent; };
+  function endTour(how, by) {
+    if (!touring) return;
+    touring = 0;
+    tourStop.animate([{opacity:1},{opacity:0}],{duration:200}).finished.then(() => { if (!touring) tourStop.hidden = true; });
+    offerTour(); tourSay(how);
+    // Stopped on the way to scene 5 by something that does not scroll: the page goes on to the nearer of the two scenes.
+    if (tourGlide && how==="stopped" && by!=="wheel" && by!=="touchstart" && by!=="scroll")
+      scrollTo({top:Math.abs(scrollY-tourGlide.from)<Math.abs(scrollY-tourGlide.to) ? tourGlide.from : tourGlide.to, behavior:"smooth"});
+    tourGlide = null;
+    if (how==="finished") $("sections-title").focus({preventScroll:true});
+  }
+  const pause = ms => new Promise(done => setTimeout(done,ms));
+  /* Wait until the page says so, or until the limit. */
+  async function until(test, limit) {
+    const end = performance.now()+limit;
+    while (performance.now()<end) { if (test()) return true; await pause(40); }
+    return test();
+  }
+  async function runTour() {
+    const my = touring = ++tourRuns, on = () => touring===my;
+    const hold = async ms => { await pause(ms); return on(); };
+    const jump = el => { el.scrollIntoView({behavior:"instant", block:"start"}); tourTop = scrollY; };
+    offerTour(); tourSay("started");
+    tourStop.hidden = false; tourStop.animate([{opacity:0},{opacity:1}],{duration:200});
+    tourTop = scrollY; armReel();
+    if (!await hold(1200)) return;
+    // 1 and 2: the delivery, its film from 0:00 to the end
+    autoPlayed = true; reel.pause(); seekTo(0);
+    jump($("delivery"));
+    const asked = performance.now();
+    await until(() => !on() || (scene===2 && !stage.moving), 2500);
+    await until(() => !on() || !!reel.error || reel.readyState>=3, Math.max(0,2500-(performance.now()-asked)));
+    if (!on()) return;
+    let playing = false;
+    if (reel.readyState>=3 && !reel.error) { seekTo(0); playReel(); playing = await until(() => !on() || !reel.paused, 1500); }
+    if (!on()) return;
+    if (playing) {
+      await until(() => !on() || reel.ended || !!reel.error, 30000);
+      if (!on()) return;
+      if (!reel.ended) reel.pause();
+      if (!await hold(900)) return;
+    } else if (!await hold(4000)) return;                       // no film: the scene holds on its poster
+    // 3: the field, the lap along the wall replayed
+    task = 2; view = "path"; played = false; pathDone = false;
+    for (const radio of document.querySelectorAll("#task-list input")) radio.checked = radio.value==="2";
+    jump($("tasks"));
+    await until(() => !on() || (scene===3 && pathDone), 8000);
+    if (!on() || !await hold(3100)) return;
+    // 4 to 6: inside, one view after the other
+    const pick = name => { for (const radio of document.querySelectorAll('.ov-seg input[name="group"]')) radio.checked = radio.value===name; showGroup(name); };
+    openUp.value = "55"; openUp.dispatchEvent(new Event("input"));
+    pick("sense"); jump($("inside"));
+    await until(() => !on() || (scene===4 && !stage.moving), 2500);
+    if (!on() || !await hold(5700)) return;
+    for (const name of ["decide","act"]) {
+      const since = performance.now(); pick(name);
+      await pause(60); await until(() => !on() || !stage.moving, 2500);
+      if (!on() || !await hold(Math.max(0,6000-(performance.now()-since)))) return;
+    }
+    // 7 and 8: the stage is seen leaving, then the doors
+    const from = scrollY, to = Math.min(document.documentElement.scrollHeight-innerHeight, Math.round($("sections").getBoundingClientRect().top+scrollY-(header ? header.offsetHeight : 0)));
+    tourGlide = {from, to};
+    await new Promise(done => {
+      const begin = performance.now();
+      const step = now => {
+        if (!on()) { done(); return; }
+        const u = clamp((now-begin)/800,0,1);
+        scrollTo({top:from+(to-from)*globalThis.R6Stage.EASE.standard(u), behavior:"instant"}); tourTop = scrollY;
+        if (u<1) requestAnimationFrame(step); else done();
+      };
+      requestAnimationFrame(step);
+    });
+    if (!on()) return;
+    tourGlide = null;
+    if (Math.abs(scrollY-to)>2) jump($("sections"));
+    endTour("finished");
+  }
+  tourButton.addEventListener("click", e => {
+    if (touring) { e.preventDefault(); endTour("stopped"); return; }
+    if (!tourFits()) return;                                     // the plain Start link
+    e.preventDefault(); runTour();
+  });
+  tourButton.addEventListener("keydown", e => { if (e.key===" " && tourButton.getAttribute("role")==="button") { e.preventDefault(); tourButton.click(); } });
+  tourStop.addEventListener("click",() => endTour("stopped"));
+  const stopTour = e => {
+    if (!touring) return;
+    if (e.type==="keydown") {
+      if (["Shift","Control","Alt","Meta","AltGraph","CapsLock"].includes(e.key)) return;
+      // Enter or Space on the tour's own two buttons: their click stops it, once
+      if ((e.key==="Enter" || e.key===" ") && (e.target===tourButton || e.target===tourStop)) return;
+    }
+    if (e.type==="pointerdown" && (tourButton.contains(e.target) || tourStop.contains(e.target))) return;
+    if (e.type==="scroll" && Math.abs(scrollY-tourTop)<=4) return;   // the tour's own scrolling
+    endTour("stopped", e.type);
+  };
+  for (const type of ["wheel","touchstart","pointerdown","keydown"]) addEventListener(type,stopTour,{capture:true, passive:true});
+  addEventListener("scroll",stopTour,{passive:true});
+  addEventListener("resize",stopTour);
+  addEventListener("blur",stopTour);
+  document.addEventListener("visibilitychange",() => { if (document.hidden) endTour("stopped"); });
 
   // ---- first paint: the still stands in until the mesh is drawn at the same view
   measure();
@@ -643,7 +765,7 @@
       flatten(); status.hidden = false;      // only a visitor who should have had 3D is told
       return;
     }
-    live = true; hotspots.hidden = false;
+    live = true; hotspots.hidden = false; offerTour();
     if (scene===4) stage.highlight(GROUPS[group]);
     requestAnimationFrame(() => {
       box.classList.add("is-live");

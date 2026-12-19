@@ -31,3 +31,6 @@
 /* tags and film frames keep their day colours */
 :root[data-theme="dark"] .ov-tag {background:#990000; color:#fff;}
 :root[data-theme="dark"] .ov-tag.is-sim {background:var(--page); color:var(--penn-blue); box-shadow:inset 0 0 0 1px var(--penn-blue);}
+/* The tour's stop control */
+:root[data-theme="dark"] .ov-tour-stop:hover, :root[data-theme="dark"] .ov-tour-stop:focus-visible {background:#1d3466;}
+:root[data-theme="dark"] .ov-tour-stop:hover::before, :root[data-theme="dark"] .ov-tour-stop:focus-visible::before {background:#d9e5fe;}
