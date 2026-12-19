@@ -330,3 +330,6 @@ summary.band-head:hover strong,a.band-head:hover strong{text-decoration:underlin
 html:lang(zh) .ch-head h2{max-width:17em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 html:lang(zh) .lead-facts b{font-size:clamp(1.15rem,1.6vw,1.45rem)}
 html:lang(zh) .lead-facts li{padding-right:16px;margin-right:16px}
+
+/* Journal timeline: eight stages on one row from 861 px up (Design J1) */
+@media (min-width:861px){.section-page .timeline{grid-template-columns:repeat(8,minmax(0,1fr))}}
