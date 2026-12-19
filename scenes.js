@@ -10,7 +10,7 @@
   const body = document.body, box = document.getElementById("stage-box"), canvas = document.getElementById("stage");
   if (!box || !canvas || !globalThis.R6Stage) return;
   const query = new URLSearchParams(location.search);
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)"), phone = matchMedia("(max-width: 700px)");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)"), phone = matchMedia("(max-width: 700px), (max-width: 1000px) and (orientation: portrait)");   // the phone frame; the same condition is in scenes.css
   const TAU = Math.PI*2, clamp = (v,a,b) => Math.max(a,Math.min(b,v));
   const $ = id => document.getElementById(id);
 
@@ -303,10 +303,12 @@
   /* Where the car stands in scene 2. Desktop: the spec's 5:4 picture, .98 of the film block tall, its left edge 14 px
      outside the stage, the car's centre 10% of the half-width left of the picture's centre. Phone: the same picture at
      the height of the small inset, of which the inset shows the left part. */
+  let narrow = false;
+  const small = () => phone.matches || narrow;
   function deliveryView() {
     const W = canvas.clientWidth, H = canvas.clientHeight, view = VIEWS.delivery;
     let tall, left, top;
-    if (phone.matches) { const r = inset.getBoundingClientRect(), b = box.getBoundingClientRect(); tall = r.height||100; left = r.left-b.left; top = r.top-b.top; }
+    if (small()) { const r = inset.getBoundingClientRect(), b = box.getBoundingClientRect(); tall = r.height||100; left = r.left-b.left; top = r.top-b.top; }
     else { const block = Math.min(H-122,640); tall = .98*block; left = -14; top = H/2-.393*block-70; }
     const x = left+.45*1.25*tall, y = top+tall/2;
     return {yaw:view.yaw+stage.values.heading-Math.PI/2, pitch:view.pitch, size:Math.min(W,H)*view.span/tall,
@@ -314,7 +316,12 @@
   }
   /* On phone the model shows through a small window over the film: tell the canvas where that window is. */
   function placeDelivery() {
-    const r = inset.getBoundingClientRect(), b = box.getBoundingClientRect(), on = phone.matches && r.width>0;
+    const b = box.getBoundingClientRect();
+    if (narrow) {   // the small window sits on the picture's lower left corner: say where that is
+      const p = document.querySelector(".ov-d-picture").getBoundingClientRect();
+      box.style.setProperty("--film-l",(p.left-b.left).toFixed(1)+"px"); box.style.setProperty("--film-b",(b.bottom-p.bottom).toFixed(1)+"px");
+    }
+    const r = inset.getBoundingClientRect(), on = small() && r.width>0;
     const sides = on ? {"--it":r.top-b.top, "--il":r.left-b.left, "--ir":b.right-r.right, "--ib":b.bottom-r.bottom} : {"--it":0, "--il":0, "--ir":0, "--ib":0};
     for (const [key,value] of Object.entries(sides)) box.style.setProperty(key,value.toFixed(1)+"px");
   }
@@ -452,7 +459,7 @@
   function placeField() {
     const b = fieldBox();
     for (const [key,value] of Object.entries({"--fl":b.left, "--ft":b.top, "--fw":b.width, "--fh":b.height})) field.style.setProperty(key,value.toFixed(1)+"px");
-    const labels = $("plan-labels"); if (labels) labels.setAttribute("font-size",(clamp(8.6/b.scale,.03,.11)*1000).toFixed(0));
+    const labels = $("plan-labels"); if (labels) { labels.setAttribute("font-size",(clamp(8.6/b.scale,.03,.11)*1000).toFixed(0)); labels.classList.toggle("is-tight",b.width<480); }
     plan.style.setProperty("--dot",(2.2/b.scale*1000).toFixed(1));
     return fieldView();
   }
@@ -593,6 +600,7 @@
     // The scene 2 scrubber is laid along the foot of the stage from its text panel, so it needs the stage's sides.
     const b = box.getBoundingClientRect();
     root.style.setProperty("--stage-l",b.left.toFixed(1)+"px"); root.style.setProperty("--stage-r",(root.clientWidth-b.right).toFixed(1)+"px");
+    narrow = !phone.matches && b.width<680; body.classList.toggle("is-narrow2",narrow);
   }
   let queued = false;
   function watch() {

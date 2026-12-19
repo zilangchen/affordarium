@@ -36,8 +36,8 @@ html:has(.overview) {--bar:101px; --stage-h:calc(100svh - var(--bar)); scroll-sn
 .ov-flat-notes[hidden] {display:none;}
 .overview .ov-flat-notes a {font-size:.88rem; font-weight:700; color:var(--blue-figure); text-underline-offset:3px;}
 .ov-status[hidden], .overview:not([data-scene="1"]):not([data-scene="4"]) .ov-status {display:none;}
-@media (min-width:701px) {.overview.is-flat .ov-d-film {right:auto; left:50%; transform:translate(-50%,-54%);}}
-@media (max-width:700px) {.ov-flat-notes {left:var(--gutter); top:8px; max-width:none; right:var(--gutter); gap:2px 14px; padding-bottom:6px;} .overview .ov-flat-notes a {font-size:.74rem;}}
+@media (min-width:701px) and (orientation:landscape), (min-width:1001px) {.overview.is-flat .ov-d-film {right:auto; left:50%; transform:translate(-50%,-54%);}}
+@media (max-width:700px), (max-width:1000px) and (orientation:portrait) {.ov-flat-notes {left:var(--gutter); top:8px; max-width:none; right:var(--gutter); gap:2px 14px; padding-bottom:6px;} .overview .ov-flat-notes a {font-size:.74rem;}}
 .ov-still {object-fit:contain; transform:translateX(-42px); transition:opacity .3s ease;}
 .ov-stage canvas {opacity:0; transition:opacity .3s ease, clip-path .6s cubic-bezier(.2,.7,.2,1); outline:none; clip-path:inset(0 0 0 0 round 0px);}
 .ov-stage.is-live canvas {opacity:1;}
@@ -97,7 +97,13 @@ html:not(:lang(zh)) .overview .ov-panel[data-scene="3"] h2 {text-wrap:wrap; max-
 .ov-task.is-miss, .ov-task.is-miss .ov-task-pts, .ov-task.is-miss:hover {color:var(--amber);}
 .ov-task:has(input:focus-visible) {outline:3px solid var(--focus); outline-offset:2px;}
 .ov-line a {font-weight:700; color:var(--text); text-underline-offset:3px; white-space:nowrap;}
-@media (min-width:701px) and (max-height:800px) { .ov-task {padding-block:7px;} }
+/* Short windows in the two-column frame: a tighter text column, so no line is cut by the fold. */
+@media (min-width:701px) and (orientation:landscape) and (max-height:800px), (min-width:1001px) and (max-height:800px) {
+  .ov-panel {padding-top:20px;}
+  .overview .ov-panel h2 {font-size:3rem;}
+  .ov-task {padding-block:4px;}
+  .ov-line + .ov-line {display:none;}
+}
 
 /* ---- scene 2: the real film in front of the car, the gripper keyed to it, one scrubber for both */
 .ov-vh {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
@@ -133,7 +139,7 @@ html:not(:lang(zh)) .overview .ov-panel[data-scene="3"] h2 {text-wrap:wrap; max-
 .ov-track i {position:absolute; top:calc(50% - 6px); width:1px; height:12px; background:var(--text);}
 .ov-track input:focus-visible ~ u {outline:3px solid var(--focus); outline-offset:3px;}
 .ov-time {min-width:5.2em; font:500 .75rem/1 var(--mono); color:var(--quiet); text-align:right; font-variant-numeric:tabular-nums;}
-@media (min-width:701px) {
+@media (min-width:701px) and (orientation:landscape), (min-width:1001px) {
   /* The scrubber belongs to the text panel (reading order) and lies along the foot of the pinned stage. */
   .overview .ov-panel[data-scene="2"] .ov-text {position:relative; z-index:6; transform:none!important;}   /* a transform here would take the fixed scrubber with it */
   .ov-scrub {position:fixed; left:var(--stage-l,50%); right:calc(var(--stage-r,0px) + 84px); bottom:30px; margin:0; pointer-events:none;}
@@ -166,7 +172,7 @@ html:not(:lang(zh)) .overview .ov-panel[data-scene="3"] h2 {text-wrap:wrap; max-
 .ov-caption-top {top:24px; bottom:auto;}
 .ov-view {position:absolute; right:112px; top:16px; margin:0; background:var(--page); pointer-events:auto;}
 .ov-view[hidden] {display:none;}
-@media (min-width:701px) {.ov-seg.ov-view {margin-top:0;}}
+@media (min-width:701px) and (orientation:landscape), (min-width:1001px) {.ov-seg.ov-view {margin-top:0;}}
 .ov-film {position:absolute; left:calc(var(--fl) + var(--fw) * .19); top:calc(var(--ft) + var(--fh) / 2); width:calc(var(--fw) * .62); aspect-ratio:16 / 9; transform:translateY(-50%); margin:0; border:1px solid var(--rule); border-radius:4px; overflow:hidden; background:#0e1524; pointer-events:auto;}
 .ov-film video {display:block; width:100%; height:100%; object-fit:cover;}
 .ov-tag {position:absolute; left:10px; top:10px; z-index:1; padding:4px 7px; border-radius:2px; background:var(--penn-red); color:#fff; font:600 .6rem/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; pointer-events:none;}
@@ -293,8 +299,27 @@ html:not(:lang(zh)) .overview .ov-panel[data-scene="3"] h2 {text-wrap:wrap; max-
 .ov-player-note {margin:12px 0 0; font-size:.84rem; color:var(--quiet);}
 .ov-team {margin-top:clamp(40px,7vh,80px); font-size:.86rem; line-height:1.6; color:var(--quiet);}
 
+/* Where the stage is too narrow for the car beside the film (under 680 px), scene 2 shows the film alone in the middle,
+   with the model in a small window on it, as on a phone. scenes.js sets is-narrow2 and tells where the picture lies. */
+.overview.is-narrow2 .ov-delivery {z-index:-1;}
+.overview.is-narrow2 .ov-d-film {right:auto; left:50%; transform:translate(-50%,-54%); z-index:auto;}
+.overview.is-narrow2 .ov-d-cap {display:none;}
+.overview.is-narrow2 .ov-d-inset {display:block; position:absolute; left:calc(var(--film-l,0px) + 10px); bottom:calc(var(--film-b,0px) + 10px); z-index:1; width:100px; height:100px; border:1px solid var(--rule); border-radius:4px; background:var(--page);}
+.overview.is-narrow2 .ov-d-side {left:calc(var(--film-l,0px) + 120px); top:auto; bottom:calc(var(--film-b,0px) + 10px); z-index:1; max-width:none; padding:7px 10px; border-radius:3px; background:rgba(14,21,36,.82);}
+.overview.is-narrow2 .ov-d-reads {gap:3px 9px;}
+.overview.is-narrow2 .ov-d-reads dt {font-size:.6rem; color:#c8ccd5;}
+.overview.is-narrow2 .ov-d-reads dd {font-size:.6rem; color:#fff;}
+.overview.is-narrow2[data-scene="2"] .ov-stage canvas {clip-path:inset(var(--it,0px) var(--ir,0px) var(--ib,0px) var(--il,0px) round 4px);}
+/* The plan's inner labels need room: under 480 px the path would run through them. */
+.pl-labels.is-tight text:nth-child(-n+4) {display:none;}
+/* Scene 3 in a narrower window: the rail's current entry keeps its short line, clear of the plan's right-hand label. */
+@media (min-width:701px) and (max-width:1300px) and (orientation:landscape), (min-width:1001px) and (max-width:1300px) {
+  .overview[data-scene="3"] .ov-rail a[aria-current="true"]::after {width:14px;}
+}
+/* A portrait tablet takes the phone frame; its text column does not run the full width. */
+@media (min-width:701px) and (max-width:1000px) and (orientation:portrait) {.ov-text {max-width:620px;}}
 /* Tablet: text takes five of twelve columns. */
-@media (max-width:1000px) and (min-width:701px) {
+@media (max-width:1000px) and (min-width:701px) and (orientation:landscape) {
   .ov-panel {padding-right:20px;}
   .ov-results {grid-template-columns:1fr;}
   .overview .ov-results a, .overview .ov-results a + a {display:flex; align-items:baseline; gap:12px; border-left:0; padding:12px 0; border-bottom:1px solid var(--rule);}
@@ -302,7 +327,7 @@ html:not(:lang(zh)) .overview .ov-panel[data-scene="3"] h2 {text-wrap:wrap; max-
   .ov-caption {left:16px;}
 }
 /* Phone: the stage is pinned under the header at 46% of the height; panels scroll beneath it. */
-@media (max-width:700px) {
+@media (max-width:700px), (max-width:1000px) and (orientation:portrait) {
   html:has(.overview) {--bar:55px; --stage-h:46svh; scroll-snap-type:none;}
   .overview .ov {grid-template-columns:minmax(0,1fr); grid-template-rows:var(--stage-h); padding-inline:var(--gutter);}
   .ov-stage {grid-column:1; grid-row:1 / span 5; z-index:5; background:var(--page); border-bottom:1px solid var(--rule); margin-inline:calc(var(--gutter) * -1); width:auto;}
@@ -366,6 +391,14 @@ html:not(:lang(zh)) .overview .ov-panel[data-scene="3"] h2 {text-wrap:wrap; max-
   .ov-reads dt {font-size:.54rem;}
   .ov-reads dd {margin-top:7px; font-size:1.05rem;}
   .ov-seg span {min-height:36px;}
+}
+/* Short windows in the two-column frame: scene 5 on one screen. */
+@media (min-width:701px) and (orientation:landscape) and (max-height:800px), (min-width:1001px) and (max-height:800px) {
+  .ov-doors {padding-top:40px;}
+  .overview .ov-doors h2 {font-size:3rem;}
+  .ov-door-list {margin-top:24px;}
+  .overview .ov-door-list a {padding-block:14px;}
+  .ov-door-list strong {font-size:2.4rem;}
 }
 @media (prefers-reduced-motion:reduce) {
   html:has(.overview) {scroll-snap-type:none;}
