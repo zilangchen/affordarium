@@ -191,7 +191,7 @@
 </section>
 <section class="pipeline-band"><div class="container vision-section">
 <div class="section-heading"><h2 id="perception-title">从相机到轮子</h2><p>相机板找到方块，把框发给主控板，主控板把它换算成目标并开过去。</p></div>
-<ol class="sensor-path"><li><h3>拍照</h3><p>相机拍一张 240 × 240 的小图，并在上面运行识别模型。</p></li><li><h3>发送检测框</h3><p>它通过一根短线把方块的位置和大小发给主控板。超过四分之一秒的框会被丢掉。</p></li><li><h3>驱动小车</h3><p>主控板把框换算成地上的位置，把爪子开过去。</p><a href="simulation.zh.html#pickup">看仿真夹取</a></li></ol>
+<ol class="sensor-path"><li><h3>拍照</h3><p>相机拍一张 240 × 240 的小图，并在上面运行识别模型。</p></li><li><h3>发送检测框</h3><p>它通过一根短线把方块的位置和大小发给主控板。超过四分之一秒的框会被丢掉。</p></li><li><h3>驱动小车</h3><p>主控板把框换算成地上的位置，把爪子开过去。</p><a href="simulation-studies.zh.html#pickup">看仿真夹取</a></li></ol>
 <div class="results-line" id="navigation-replay">
 <div><h3>小车瞄的方向对吗？</h3><p>用最初的默认设置时，偏到一侧的方块全都算到了另一侧。改用按尺量照片拟合的设置后，八个全对。</p></div>
 <table><caption>预测左右和卷尺一致 · 主机数据包回放</caption><thead><tr><th scope="col">标定</th><th scope="col">11 月 30 日 Pico</th><th scope="col">12 月 1 日 Pico</th></tr></thead><tbody><tr><th scope="row">固件默认</th><td>0 / 8</td><td>0 / 8</td></tr><tr><th scope="row">照片标定</th><td>8 / 8</td><td>8 / 8</td></tr></tbody></table>

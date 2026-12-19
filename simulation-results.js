@@ -278,7 +278,8 @@
     }
     selectCell("pickup:1");
   }
-  setup().catch(() => {
+  // The studies live on simulation-studies.html; each part runs only on the page that holds its blocks.
+  if ($("matrix-table")) setup().catch(() => {
     $("matrix-message").textContent = "The interactive table could not be loaded. ";
     const link = document.createElement("a");
     link.href = dataRoot + "matrix.json";
@@ -286,12 +287,12 @@
     $("matrix-message").append(link);
     document.querySelector(".matrix-layout").hidden = true;
   });
-  courses().catch(() => {
+  if (document.querySelector("[data-course]")) courses().catch(() => {
     for (const figure of document.querySelectorAll("[data-course]")) {
       figure.textContent = "The trajectory could not be loaded. The run data are available below.";
     }
   });
-  rampPaths().catch(() => {
+  if (document.querySelector(".ramp-plot svg")) rampPaths().catch(() => {
     document.querySelector(".ramp-plot figcaption").textContent="The trajectory figure could not be loaded. The plotted coordinates are available in the matched run data below.";
   });
 })();

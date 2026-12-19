@@ -16,9 +16,10 @@
   <script src="electronics.js?v=9e9c7761a8c3" defer></script>
 <link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
   <link rel="stylesheet" href="site.css?v=8345f2e54aed">
+  <link rel="stylesheet" href="sections.css?v=b0f289951db1">
   <link rel="stylesheet" href="theme/dark.css?v=089ff39a9243">
 </head>
-<body class="electronics-page rail-fixed has-subbar">
+<body class="electronics-page rail-fixed has-subbar section-page">
   <a class="skip-link" href="#content">Skip to content</a>
   <div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory, University of Pennsylvania"></a></div></div>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
@@ -34,342 +35,224 @@
   </nav></details></div>
 </div></header>
 <script defer src="navigation.js?v=7889c5ba0c22"></script>
+<script defer src="sections.js?v=536bba687112"></script>
 <nav class="robot-tabs group-tabs" aria-label="Robot pages"><div class="wrap"><a href="robot.html">At a glance</a><a href="fabrication.html">Mechanical</a><a href="electronics.html" aria-current="page">Electronics</a><a href="vision.html">Vision</a><a href="field.html">Navigation</a></div></nav>
-<aside class="rail-nav" aria-label="On this page"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#boards">Two boards</a><a href="#i2c">Wiring tree</a><a href="#range">Range sensors</a><a href="#drive">Motor drive</a><a href="#tophat">Top Hat</a><a href="#localization">Vive localization</a><a href="#beacon">IR beacon</a><a href="#software">Firmware</a><a href="#history">Development history</a></nav></aside>
+<aside aria-label="On this page" class="rail-nav"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#boards">Two boards</a><a href="#i2c">Wiring tree</a><a href="#sensors">Sensors</a><a href="#motion">Drive and referee link</a><a class="rail-band" href="#deeper">Go deeper</a><a class="rail-band" href="#history">Earlier versions</a><a class="rail-band" href="#files">Files</a></nav></aside>
 <div class="rail-mobile"><details><summary>Two boards</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 
   <main id="content">
-    <header class="wrap page-head split" id="top">
-      <div><p class="page-kicker">Robot system</p>
-        <h1>Electronics and control</h1>
-        <p class="page-lead">One ESP32-S3 board drives the robot. A second one sits in the gripper, looks for cubes and tells the first where they are.</p></div>
-      <figure class="cover-figure">
-          <div class="annotated-photo">
-            <img src="media/photos/camera-front.jpg" alt="Front view of R6 with the black camera board mounted below the wired electronics decks and mecanum wheels on either side." fetchpriority="high" width="1920" height="1440">
-            <a class="photo-key hat-key" href="#tophat"><span>Top Hat</span></a>
-            <a class="photo-key camera-key" href="#camera"><span>Gripper camera</span></a>
-            <a class="photo-key range-key" href="#range"><span>Forward ToF</span></a>
-          </div>
-          <figcaption><span>Front assembly · Team photograph · <time datetime="2026-11-29">29 November 2026</time></span><a href="media/photos/camera-front.jpg">Full photograph</a></figcaption>
-        </figure>
-    </header>
+<header class="wrap page-head split" id="top">
+<div><p class="page-kicker">Robot · Electronics</p>
+<h1>Electronics and control</h1>
+<p class="page-lead">One ESP32-S3 board drives the robot. A second one sits in the gripper, looks for cubes and tells the first where they are.</p><ul class="lead-facts"><li><a href="#boards"><b>2</b><span>ESP32-S3 boards</span></a></li><li><a href="#range"><b>6</b><span>Laser range sensors</span></a></li><li><a href="#software"><b>100 Hz</b><span>Control loop</span></a></li></ul></div>
+<figure class="cover-figure">
+<div class="annotated-photo">
+<img alt="Front view of R6 with the black camera board mounted below the wired electronics decks and mecanum wheels on either side." fetchpriority="high" height="1440" src="media/photos/camera-front.jpg" width="1920"/>
+<a class="photo-key hat-key" href="#tophat"><span>Top Hat</span></a>
+<a class="photo-key camera-key" href="#camera"><span>Gripper camera</span></a>
+<a class="photo-key range-key" href="#range"><span>Forward ToF</span></a>
+</div>
+<figcaption><span>Front assembly · Team photograph · <time datetime="2026-11-29">29 November 2026</time></span><a href="media/photos/camera-front.jpg">Full photograph</a></figcaption>
+</figure>
+</header>
+<section aria-labelledby="boards-title" class="wrap board-section" id="boards">
+<div class="ch-head"><p class="ch-num">01 / 04</p><h2 id="boards-title">Two boards, so the wheels never wait for the camera</h2></div>
+<p class="section-intro">A camera check took about 1.2 seconds in early tests. In that time the controller has about 120 wheel updates to make. A separate board runs the detector and sends the boxes back over <a href="#i2c">I²C</a>.</p>
+<div class="board-pair">
+<article aria-labelledby="controller-title" class="board" id="controller">
+<h3 id="controller-title">Motion controller</h3>
+<p class="role">YD-ESP32-S3 N16R8 · main board</p>
+<p>Reads the wheels, range sensors and optical inputs, drives the motors and serves the phone controls.</p>
+<figure class="guide-figure board-portrait">
+<a href="hardware-guide/controller-bench.jpg"><img alt="The team's loose ESP32-S3 board, showing the N16R8 metal shield, reset and boot buttons, and two USB-C ports." height="660" loading="lazy" src="hardware-guide/controller-bench.jpg" width="880"/></a>
+<figcaption>Team bench photograph · <time datetime="2026-11-03">3 November</time> · Before installation</figcaption>
+</figure>
 
-    <section id="boards" class="wrap board-section" aria-labelledby="boards-title">
-      <h2 id="boards-title">Two <span class="chip-model">ESP32-S3</span> boards</h2>
-      <p class="section-intro">A camera check took about 1.2 seconds in early tests. In that time the controller has about 120 wheel updates to make. A separate board runs the detector and sends the boxes back over <a href="#i2c">I²C</a>.</p>
-      <div class="board-pair">
-        <article id="controller" class="board" aria-labelledby="controller-title">
-          <h3 id="controller-title">Motion controller</h3>
-          <p class="role">YD-ESP32-S3 N16R8 · main board</p>
-          <p>Reads the wheels, range sensors and optical inputs, drives the motors and serves the phone controls.</p>
-          <figure class="guide-figure board-portrait">
-            <a href="hardware-guide/controller-bench.jpg"><img src="hardware-guide/controller-bench.jpg" alt="The team's loose ESP32-S3 board, showing the N16R8 metal shield, reset and boot buttons, and two USB-C ports." width="880" height="660" loading="lazy"></a>
-            <figcaption>Team bench photograph · <time datetime="2026-11-03">3 November</time> · Before installation</figcaption>
-          </figure>
-          <details class="fold" id="controller-specs">
-            <summary>Controller schematic and pin map</summary>
-            <div class="fold-body">
-              <p>The board has 16 MB of flash and 8 MB of PSRAM. Its CH343 USB–UART port remains available with the R6 harness connected.</p>
-              <figure class="reference-thumb"><a href="media/electronics/controller.png" aria-label="Open the manufacturer's YD-ESP32-S3 board reference"><img src="media/electronics/controller.png" alt="VCC-GND manufacturer's illustration of the development board." width="78" height="72" loading="lazy"></a><figcaption>Manufacturer reference<br><a href="media/electronics/controller.png">VCC-GND development board</a></figcaption></figure>
-              <div class="resource-links">
-                <a href="https://github.com/vcc-gnd/YD-ESP32-S3/blob/b4ac4d60d1845a554bbbc7c97806ccb97cf08941/5-public-YD-ESP32-S3-Hardware%20info/YD-ESP32-S3-SCH-V1.4.pdf">Manufacturer schematic v1.4</a>
-                <a href="https://github.com/vcc-gnd/YD-ESP32-S3/blob/b4ac4d60d1845a554bbbc7c97806ccb97cf08941/5-public-YD-ESP32-S3-Hardware%20info/ESP32-S3-size-pcb-ad.PcbDoc">Altium board outline</a>
+</article>
+<article aria-labelledby="camera-title" class="board" id="camera">
+<h3 id="camera-title">Gripper camera</h3>
+<p class="role">ESP32S3-CAM N8R8 · gripper camera</p>
+<p>Tilts with the gripper, runs the <a href="vision.html#models">Sophie V3</a> detector and sends the main board a box around each cube it finds.</p>
+<figure class="guide-figure board-portrait">
+<a href="media/photos/camera-front.jpg"><img alt="The camera lens, ESP32S3-CAM marking and wired connector on R6's forward assembly." height="660" loading="lazy" src="hardware-guide/gripper-camera.jpg" width="880"/></a>
+<figcaption>Team photograph · <time datetime="2026-11-29">29 November</time> · Mounted on R6</figcaption>
+</figure>
 
+</article>
+</div>
+</section>
+<section aria-labelledby="i2c-title" class="connection-band" id="i2c">
+<div class="wrap wire-layout">
+<div class="ch-head"><p class="ch-num">02 / 04</p><h2 id="i2c-title">One shared wire for the sensors, a separate one for the referee</h2></div>
+<p class="section-intro">Most sensors share one data wire. The referee’s Top Hat board has its own. The light sensors, wheel encoders and servos plug straight into the main board.</p>
+<div aria-label="Wired connections from the motion controller" class="connection-tree">
+<div class="tree-root">Motion controller <span>YD-ESP32-S3</span></div>
+<ul class="tree-branches">
+<li>
+<h3>Sensor I²C</h3><p class="tree-port">GPIO8 / 9 · 100 kHz</p>
+<ul class="tree-nodes">
+<li><a href="#camera">Gripper camera</a> <span>0x52</span></li>
+<li><a href="#range">Six range sensors</a> <span>0x30–0x35</span></li>
+<li><strong>MCP23017</strong> <span>0x27 on R6</span>
+<ul class="expander-outputs"><li>Port A → motor direction</li><li>Port B → six XSHUT lines</li></ul>
+</li>
+</ul>
+</li>
+<li>
+<h3>Referee I²C</h3><p class="tree-port">GPIO5 / 6 · 40 kHz</p>
+<ul class="tree-nodes"><li><a href="#tophat">Top Hat</a> <span>0x28</span><p>Separate battery, common signal ground.</p></li></ul>
+</li>
+<li>
+<h3>Optical inputs</h3><p class="tree-port">Direct GPIO · pulse timing</p>
+<ul class="tree-nodes">
+<li><a href="#localization">Vive 0 / Vive 1</a> <span>GPIO17 / 20</span></li>
+<li><a href="#beacon">IR beacon</a> <span>GPIO18</span></li>
+</ul>
+</li>
+<li>
+<h3>Motion I/O</h3><p class="tree-port">Direct GPIO · drive and servos</p>
+<ul class="tree-nodes">
+<li><a href="#drive">D24A motor driver</a><p>Four PWM outputs and a shared standby. Four encoder pairs return to the controller.</p></li>
+<li><strong>Four servos</strong><p>Two jaws, gripper tilt and the tackle paddle.</p></li>
+</ul>
+</li>
+</ul>
+</div>
 
+</div>
+</section>
+<section class="wrap chapter" id="sensors"><div class="ch-head"><p class="ch-num">03 / 04</p><h2>Three kinds of sensor: walls, position, beacon</h2></div><div class="strip three"><article class="strip-card" id="range"><figure class="guide-figure"><a href="media/photos/gallery/front-tof.jpg"><img alt="The front of the car: the camera board, and below it the two forward range sensors in their black mounts." height="1000" loading="lazy" src="media/photos/gallery/front-tof.jpg" width="1500"/></a><figcaption>The two forward sensors sit under the camera board · <time datetime="2026-11-29">29 November</time></figcaption></figure><h3>Six range sensors</h3><p class="system-intro">Six laser distance sensors. Two face forward. Two on each side measure the walls beside the wheels.</p><p>See where they sit in the <a href="fabrication.html?cad=v5&amp;part=tof200c-range-sensor-fe419d2&amp;instance=all&amp;view=locate#assembly">3D assembly</a>, or <a href="field-replay/?t=37">watch all six readings during a real sideways drive</a>.</p></article><article class="strip-card" id="localization"><figure class="guide-figure"><a href="media/photos/gallery/vive-receiver.jpg"><img alt="A hand-soldered Vive receiver on perfboard: the small light sensor at the bottom left and an eight-pin amplifier chip in the middle, with a few resistors around it." height="1000" loading="lazy" src="media/photos/gallery/vive-receiver.jpg" width="1500"/></a><figcaption>One of the two receiver boards · light sensor at the bottom left</figcaption></figure><h3><span id="vive">Vive localization</span></h3><p class="system-intro">Two receivers time the sweeps of light from the Vive base stations. In V12.4 the car checks this pose against wheel travel and the walls. <a href="field.html#competition-fit">See the competition calibration</a>.</p></article><article class="strip-card" id="beacon"><figure class="guide-figure">
+<a href="hardware-guide/beacon-lab4-board.jpg"><img alt="Our hand-soldered beacon receiver: the black phototransistor, a dual op-amp and white jumper wires on perfboard." height="510" loading="lazy" src="media/photos/gallery/beacon-receiver.jpg" width="765"/></a>
+<figcaption>Our hand-soldered beacon receiver</figcaption>
+</figure><h3>IR beacon</h3><p class="system-intro">Our hand-soldered receiver distinguishes 25 Hz for the low basket from 662 Hz for the high basket. A cube scores five points in the indicated basket and one point in the other. <a href="field.html#decision">Would you still climb with 40 seconds left?</a></p></article></div></section><section class="wrap chapter" id="motion"><div class="ch-head"><p class="ch-num">04 / 04</p><h2>Four driven wheels, and a referee that can stop them</h2></div><div class="strip two"><article class="strip-card" id="drive"><figure class="guide-figure drive-plate">
+<a href="media/photos/drive-bench.jpg"><img alt="Four wheel and gearmotor assemblies arranged around the D24A driver with their encoder cables connected." height="1440" loading="lazy" src="media/photos/drive-bench.jpg" width="1920"/></a>
+<figcaption>Drivetrain bench · Team photograph · <time datetime="2026-11-03">3 November</time></figcaption>
+</figure><h3>Motor drive</h3><p class="system-intro">Four MG513 geared motors turn four mecanum wheels. One D24A board powers all four, and each wheel has its own magnetic encoder.</p><p><a href="field-replay/?t=37">Watch the four wheel speeds during a real sideways drive</a>.</p></article><article class="strip-card" id="tophat"><figure class="guide-figure">
+<a href="media/photos/top-deck.jpg"><img alt="Illuminated red ring and fasteners on the team's Top Hat at the top of a development build." height="640" loading="lazy" src="hardware-guide/tophat-bench.jpg" width="800"/></a>
+<figcaption>Powered Top Hat · Development build · <time datetime="2026-11-17">17 November</time></figcaption>
+</figure><h3>Top Hat</h3><p class="system-intro">In competition, the Top Hat reports remaining stamina points (SP). A valid zero stops the drive. A missed read leaves the balance unknown. <a href="real-car.html#competition">See what happened during play</a>.</p></article></div></section><section aria-labelledby="deeper-title" class="wrap band band-deep" id="deeper"><div class="band-head"><span class="band-kicker">Go deeper</span><span class="band-title"><strong aria-level="2" id="deeper-title" role="heading">Measurements, pin maps and protocols</strong><span class="band-intro">Everything that supports the four chapters above. Each row opens in place.</span></span></div><div class="deep-list"><details class="deep-row" id="software"><summary><span class="deep-tag">Firmware</span><span class="deep-text"><strong>A 100 Hz control loop on core 1</strong><span>V12.4, PlatformIO for the controller, ESP-IDF 5.5.2 for the camera.</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><p class="system-intro">The competition controller runs a 100 Hz control loop on core 1. Each cycle turns the requested motion into four wheel speeds, then corrects each one using its encoder. Core 0 handles the watchdog and Top Hat.</p><p>V12.4 uses PlatformIO for the controller and ESP-IDF 5.5.2 for the Sophie V3 camera project. <a href="docs.html#competition-build">Follow a command from the phone to the wheels</a>.</p><details class="fold" id="firmware-specs">
+<summary>November build commands · both boards on PlatformIO</summary>
+<div class="fold-body">
+<div class="firmware-row">
+<div><h3>Motion controller</h3><p><code>firmware/controller/</code></p></div>
+<pre aria-label="Build the R6 motion controller"><code>pio run -e r6_car</code></pre>
+</div>
+<div class="firmware-row">
+<div><h3>Gripper camera</h3><p><code>firmware/camera/</code></p></div>
+<pre aria-label="Build the R6 gripper camera"><code>pio run -e r6_car_camera</code></pre>
+</div>
+<p class="source-line"><a href="vision.html">Camera measurements and detection</a></p>
+</div>
+</details></div></details><details class="deep-row" id="controller-specs"><summary><span class="deep-tag">Motion controller</span><span class="deep-text"><strong>Controller schematic and pin map</strong><span>16 MB flash, 8 MB PSRAM, and the manufacturer schematic.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<p>The board has 16 MB of flash and 8 MB of PSRAM. Its CH343 USB–UART port remains available with the R6 harness connected.</p>
+<figure class="reference-thumb"><a aria-label="Open the manufacturer's YD-ESP32-S3 board reference" href="media/electronics/controller.png"><img alt="VCC-GND manufacturer's illustration of the development board." height="72" loading="lazy" src="media/electronics/controller.png" width="78"/></a><figcaption>Manufacturer reference<br/><a href="media/electronics/controller.png">VCC-GND development board</a></figcaption></figure>
+<div class="resource-links">
+<a href="https://github.com/vcc-gnd/YD-ESP32-S3/blob/b4ac4d60d1845a554bbbc7c97806ccb97cf08941/5-public-YD-ESP32-S3-Hardware%20info/YD-ESP32-S3-SCH-V1.4.pdf">Manufacturer schematic v1.4</a>
+<a href="https://github.com/vcc-gnd/YD-ESP32-S3/blob/b4ac4d60d1845a554bbbc7c97806ccb97cf08941/5-public-YD-ESP32-S3-Hardware%20info/ESP32-S3-size-pcb-ad.PcbDoc">Altium board outline</a>
+</div>
+</div></details><details class="deep-row" id="camera-specs"><summary><span class="deep-tag">Gripper camera</span><span class="deep-text"><strong>Camera schematic, frame format and photograph</strong><span>The 23-byte request, the frame format and the board schematic.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<p>The camera board has 8 MB of flash and 8 MB of PSRAM. The competition controller sends a 23-byte request identifying the shot and the gripper pose. It checks both before using the 32-byte reply pages. <a href="vision.html#competition-vision">See why the pose matters</a>. The schematic and November firmware references below document the earlier setup.</p>
+<p>The team photographed the mounted camera on 29 November 2026. The <a href="media/electronics/camera.jpg">product photograph</a> and component record identify the OV3660 marking. <a href="media/photos/sources.json">Photograph source</a></p>
+<div class="resource-links">
+<a href="media/electronics/camera-schematic.pdf">Camera board schematic (PDF)</a>
+</div>
+</div></details><details class="deep-row" id="i2c-specs"><summary><span class="deep-tag">Wiring tree</span><span class="deep-text"><strong>Bus speeds, addresses and wiring</strong><span>Sensor bus at 100 kHz, referee bus at 40 kHz, every address.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<dl class="signal-list">
+<div><dt>Sensor bus · 100 kHz</dt><dd>Controller GPIO8 (SDA) and GPIO9 (SCL) connect to the camera at <code>0x52</code>, six VL53L0X units at <code>0x30–0x35</code> and the MCP23017 at <code>0x27</code> on this car. The camera end uses GPIO47 (SDA) and GPIO48 (SCL).</dd></div>
+<div><dt>Referee bus · 40 kHz</dt><dd>Controller GPIO5 (SDA) and GPIO6 (SCL) go to the Top Hat at <code>0x28</code>. The course battery powers this board separately. The grounds are connected.</dd></div>
+</dl>
+<p class="resource-links"><a href="development.html#i2c-timing">Read the shared-bus timing case</a></p>
+</div></details><details class="deep-row" id="range-specs"><summary><span class="deep-tag">Range sensors</span><span class="deep-text"><strong>VL53L0X installation and recorded traces</strong><span>One XSHUT line per sensor, and the six recorded traces.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<p>Each VL53L0X has its own XSHUT line on the expander so the controller can assign six addresses at startup. The saved v4 CAD assembly shows three ToF modules and suppresses the gripper. The parked 29 November sweep records all six electrical channels on the car.</p>
+<div class="resource-links"><a href="field.html#tof">Explore the six recorded traces</a><a href="development.html#wheel-clearance">The left-rear mount and wheel clearance</a></div>
+</div></details><details class="deep-row" id="vive-specs"><summary><span class="deep-tag">Vive</span><span class="deep-text"><strong>November receiver wiring, pilot modes and calibration</strong><span>The 22 calibration spots, receiver wiring and pilot modes.</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><p>Each receiver is a small board we soldered by hand. A light sensor catches the sweep, and an amplifier chip turns that faint flash into a clean pulse the controller can time.</p>
+<figure class="guide-figure survey-art"><div class="survey-pair">
+<a aria-label="Explore the twenty-two stationary survey poses" href="field.html#survey"><img alt="Four corners provided the fit. The centre, H1 and H2 supplied the held-out poses on the 3.60 by 1.45 metre field." height="232" loading="lazy" src="hardware-guide/vive-field.svg" width="400"/></a>
+<a aria-label="Enlarge the fitted receiver positions" href="hardware-guide/vive-installation.svg"><img alt="Fitted Vive positions on the measured chassis footprint: GPIO17 at front right and GPIO20 at rear left, separated by 232.7 millimetres." height="232" loading="lazy" src="hardware-guide/vive-installation.svg" width="230"/></a>
+</div><figcaption>Left: the 22 spots where the car stood still to calibrate. Right: where the two receivers sit on the car · <time datetime="2026-11-28">28 November</time></figcaption></figure>
+<p>The receivers sit at the same height and send lighthouse pulses to GPIO17 and GPIO20. The decoder timestamps each axis, and the field calibration maps the pair to a pose. Visual–inertial odometry (VIO) is a different method that combines camera and IMU measurements. The recorded R6 field calibration uses Vive.</p>
+<p>In the course receiver design, a photodiode feeds a high-pass filter and gain stage. A comparator produces the digital edges the controller times. MEAM 5100 Lecture 21 shows a teaching build on slide 30 and the signal stages on slide 31. The component inventory for R6’s two installed receiver boards is incomplete. <a href="hardware-guide/sources.json">Receiver reference and survey sources</a>.</p>
+<p>On level ground the pilot steers from Vive. If the initial fix is missing, an entered start pose can seed the estimate after 1.3 seconds. Wheel speeds and wall ranges can then carry the estimate at reduced speed. On the ramp or deck the pilot can follow the outer wall while both flank sensors agree with the predicted wall distance within 10 cm. Elsewhere on the elevated strip, including the approach to the open edge, it waits for Vive.</p>
+<details class="pilot-settings" id="pilot-modes"><summary>Pilot behavior and test scope · 30 November</summary>
+<p>The <span lang="zh-Hans">自主任务</span> tab starts a task from its card and accepts point targets on the map. By default the car stops after 1.6 seconds without a phone heartbeat. An optional mode lets a task continue with the phone off under the car’s own time, fault and match-SP limits. Automatic restart after a recoverable sensor-bus interruption still requires the open task page. The guide records host and board-test results. Vehicle trials of these modes remain pending.</p>
+<p>The 30 November firmware adds a separate recovery for the opening task. If a reset preserves RTC memory during the opening’s 30-second window, the controller can recover the command and replan after regaining Vive and start permission. STOP, expiry and the movement check can cancel recovery. A sensor-bus interruption still requires the task page for a restart. A host test ran the firmware through a simulated reset. Recovery after a voltage drop on R6 remains unmeasured.</p>
+<p>The pilot can estimate speed using three encoders. The current car configuration requires four, and a missing wheel signal stops the drive.</p>
+</details>
+<aside class="field-record" id="vive-calibration">
+<h3>On-car field calibration</h3>
+<p>On 28 November 2026 the team recorded 22 stationary poses on the 3.60 × 1.45 m field. Six poses were held out from the fit.</p>
+<dl>
+<div><dt>Maximum held-out position error</dt><dd>4.9 cm</dd></div>
+<div><dt>Maximum reported heading error</dt><dd>2.1°</dd></div>
+<div><dt>Fitted receiver spacing</dt><dd>232.7 mm</dd></div>
+</dl>
+<div class="resource-links"><a href="field.html#survey">Explore all 22 poses</a></div>
+</aside>
+</div></details><details class="deep-row" id="beacon-specs"><summary><span class="deep-tag">IR beacon</span><span class="deep-text"><strong>Receiver circuit and frequency decoding</strong><span>From phototransistor to a digital pulse, with the circuit.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<figure class="guide-figure circuit-plate fold-figure">
+<a href="hardware-guide/beacon-lab4-circuit.pdf"><img alt="Team circuit diagram tracing the LTR4206E through two TLV272 stages to the digital output." height="508" loading="lazy" src="hardware-guide/beacon-lab4-circuit.png" width="1080"/></a>
+<figcaption><a href="hardware-guide/beacon-lab4-circuit.pdf">Open the full circuit (PDF)</a> · Team report, <time datetime="2026-11-13">13 November</time></figcaption>
+</figure>
+<h3>From light to a digital pulse</h3>
+<p>The R6 parts list specifies an LTR-4206E phototransistor and TLV272 conditioning circuit based on the team’s Lab 2 receiver. R6 calls for 3.3 V digital logic at GPIO18. The integration guide lists a check of the output level and polarity at that pin.</p>
+<p>The soldered Lab 4.2 receiver used 3.3 V rails. Its phone display classified a 40.0 ms pulse period as 25 Hz and a 1.51 ms period as 662 Hz. Those readings came from the earlier vehicle. The R6 wiring table assigns the receiver output to GPIO18.</p>
+<p class="resource-links"><a href="hardware-guide/sources.json">Photograph and circuit sources</a></p>
+<h3>From pulse to tone</h3>
+<p>The input interrupt timestamps rising edges. The decoder looks for four fresh, consistent observations before reporting the 25 Hz or 662 Hz band. Ambiguous and missing signals retain their own states.</p>
+<p class="resource-links"><a href="#beacon-lab">Lab 2 prototype and bench measurements</a></p>
+</div></details><details class="deep-row" id="drive-specs"><summary><span class="deep-tag">Motor drive</span><span class="deep-text"><strong>Drive board, feedback and wheel pinout</strong><span>75 mm wheels, 30:1 motors, two TB6612FNG bridges, pinout.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<p>Each wheel is 75 mm in diameter. Each 12 V motor has a 30:1 reduction and a GMR encoder. The D24A carrier has two TB6612FNG dual H-bridges.</p>
+<p>The ESP32-S3 sends four PWM outputs and reads four A/B encoder pairs. The MCP23017 sets eight direction lines. A shared standby line on GPIO16 enables the motor driver.</p>
+<table class="wheel-table" id="wheel-pinout">
+<caption>Motor sockets on this car</caption>
+<thead><tr><th scope="col">Wheel</th><th scope="col">D24A</th><th scope="col">PWM GPIO</th></tr></thead>
+<tbody>
+<tr><th scope="row">Front left</th><td>C</td><td>39</td></tr>
+<tr><th scope="row">Front right</th><td>B</td><td>10</td></tr>
+<tr><th scope="row">Rear left</th><td>D</td><td>1</td></tr>
+<tr><th scope="row">Rear right</th><td>A</td><td>4</td></tr>
+</tbody>
+</table>
+<aside aria-label="Motor and driver product references" class="component-references">
+<figure class="reference-thumb"><a href="media/electronics/drive.jpg"><img alt="D24A product reference with labeled control headers." height="72" loading="lazy" src="media/electronics/drive.jpg" width="78"/></a><figcaption>D24A vendor reference<br/><a href="media/electronics/drive.jpg">Pinout</a></figcaption></figure>
+<figure class="reference-thumb"><a href="media/electronics/motor.jpg"><img alt="MG513 supplier dimension drawing." height="72" loading="lazy" src="media/electronics/motor.jpg" width="78"/></a><figcaption>MG513 supplier reference<br/><a href="media/electronics/motor.jpg">Dimensions</a></figcaption></figure>
+</aside>
+</div></details><details class="deep-row" id="hat-specs"><summary><span class="deep-tag">Top Hat</span><span class="deep-text"><strong>Referee protocol, power and sources</strong><span>The 500 ms traffic check, power and the J1 pinout.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<p>The course supplies the board and its onboard firmware. The vehicle-side driver checks the completed wireless-traffic window every 500 ms, reports the count when available and reads the current SP byte.</p>
+<p>Practice starts with the SP stop rule disabled for manual and autonomous driving. A driver can enable it from the control page. The pilot’s match panel enables the rule on entry and restores the practice setting on exit.</p>
+<p>J1 carries SDA, SCL and ground. The removable board also connects to the course whisker switch. The wiring guide identifies the separate power supply and I²C bus.</p>
+<figure class="reference-thumb"><a href="media/electronics/tophat.png"><img alt="Course reference photograph labeling the Top Hat J1 bus connections." height="72" loading="lazy" src="media/electronics/tophat.png" width="78"/></a><figcaption>Course PCB reference<br/><a href="media/electronics/tophat.png">Top Hat J1 pinout</a></figcaption></figure>
+<div class="resource-links">
+<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/i2c.html">ESP32-S3 I²C reference</a>
+</div>
+</div></details></div></section>
 
-              </div>
-            </div>
-          </details>
-        </article>
-        <article id="camera" class="board" aria-labelledby="camera-title">
-          <h3 id="camera-title">Gripper camera</h3>
-          <p class="role">ESP32S3-CAM N8R8 · gripper camera</p>
-          <p>Tilts with the gripper, runs the <a href="vision.html#models">Sophie V3</a> detector and sends the main board a box around each cube it finds.</p>
-          <figure class="guide-figure board-portrait">
-            <a href="media/photos/camera-front.jpg"><img src="hardware-guide/gripper-camera.jpg" alt="The camera lens, ESP32S3-CAM marking and wired connector on R6's forward assembly." width="880" height="660" loading="lazy"></a>
-            <figcaption>Team photograph · <time datetime="2026-11-29">29 November</time> · Mounted on R6</figcaption>
-          </figure>
-          <details class="fold" id="camera-specs">
-            <summary>Camera schematic, frame format and photograph</summary>
-            <div class="fold-body">
-              <p>The camera board has 8 MB of flash and 8 MB of PSRAM. The competition controller sends a 23-byte request identifying the shot and the gripper pose. It checks both before using the 32-byte reply pages. <a href="vision.html#competition-vision">See why the pose matters</a>. The schematic and November firmware references below document the earlier setup.</p>
-              <p>The team photographed the mounted camera on 29 November 2026. The <a href="media/electronics/camera.jpg">product photograph</a> and component record identify the OV3660 marking. <a href="media/photos/sources.json">Photograph source</a></p>
-              <div class="resource-links">
-                <a href="media/electronics/camera-schematic.pdf">Camera board schematic (PDF)</a>
-
-
-
-
-
-
-              </div>
-            </div>
-          </details>
-        </article>
-      </div>
-    </section>
-
-
-
-    <section class="connection-band" id="i2c" aria-labelledby="i2c-title">
-      <div class="wrap wire-layout">
-        <h2 id="i2c-title">Wiring tree</h2>
-        <p class="section-intro">Most sensors share one data wire. The referee’s Top Hat board has its own. The light sensors, wheel encoders and servos plug straight into the main board.</p>
-        <div class="connection-tree" aria-label="Wired connections from the motion controller">
-          <div class="tree-root">Motion controller <span>YD-ESP32-S3</span></div>
-          <ul class="tree-branches">
-            <li>
-              <h3>Sensor I²C</h3><p class="tree-port">GPIO8 / 9 · 100 kHz</p>
-              <ul class="tree-nodes">
-                <li><a href="#camera">Gripper camera</a> <span>0x52</span></li>
-                <li><a href="#range">Six range sensors</a> <span>0x30–0x35</span></li>
-                <li><strong>MCP23017</strong> <span>0x27 on R6</span>
-                  <ul class="expander-outputs"><li>Port A → motor direction</li><li>Port B → six XSHUT lines</li></ul>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <h3>Referee I²C</h3><p class="tree-port">GPIO5 / 6 · 40 kHz</p>
-              <ul class="tree-nodes"><li><a href="#tophat">Top Hat</a> <span>0x28</span><p>Separate battery, common signal ground.</p></li></ul>
-            </li>
-            <li>
-              <h3>Optical inputs</h3><p class="tree-port">Direct GPIO · pulse timing</p>
-              <ul class="tree-nodes">
-                <li><a href="#localization">Vive 0 / Vive 1</a> <span>GPIO17 / 20</span></li>
-                <li><a href="#beacon">IR beacon</a> <span>GPIO18</span></li>
-              </ul>
-            </li>
-            <li>
-              <h3>Motion I/O</h3><p class="tree-port">Direct GPIO · drive and servos</p>
-              <ul class="tree-nodes">
-                <li><a href="#drive">D24A motor driver</a><p>Four PWM outputs and a shared standby. Four encoder pairs return to the controller.</p></li>
-                <li><strong>Four servos</strong><p>Two jaws, gripper tilt and the tackle paddle.</p></li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-      <details class="fold" id="i2c-specs">
-        <summary>Bus speeds, addresses and wiring</summary>
-        <div class="fold-body">
-          <dl class="signal-list">
-            <div><dt>Sensor bus · 100 kHz</dt><dd>Controller GPIO8 (SDA) and GPIO9 (SCL) connect to the camera at <code>0x52</code>, six VL53L0X units at <code>0x30–0x35</code> and the MCP23017 at <code>0x27</code> on this car. The camera end uses GPIO47 (SDA) and GPIO48 (SCL).</dd></div>
-            <div><dt>Referee bus · 40 kHz</dt><dd>Controller GPIO5 (SDA) and GPIO6 (SCL) go to the Top Hat at <code>0x28</code>. The course battery powers this board separately. The grounds are connected.</dd></div>
-          </dl>
-          <p class="resource-links"><a href="development.html#i2c-timing">Read the shared-bus timing case</a></p>
-        </div>
-      </details>
-      </div>
-    </section>
-
-<div class="wrap sys-rows">
-      <section id="range" class="system sys-row" aria-labelledby="range-title">
-        <div class="sys-text">
-          <h2 id="range-title">Six range sensors</h2>
-          <p class="system-intro">Six laser distance sensors. Two face forward. Two on each side measure the walls beside the wheels.</p>
-          <p>See where they sit in the <a href="fabrication.html?cad=v5&amp;part=tof200c-range-sensor-fe419d2&amp;instance=all&amp;view=locate#assembly">3D assembly</a>, or <a href="field-replay/?t=37">watch all six readings during a real sideways drive</a>.</p>
-        </div>
-        <div class="sys-media">
-          <figure class="guide-figure"><a href="media/photos/gallery/front-tof.jpg"><img src="media/photos/gallery/front-tof.jpg" width="1500" height="1000" loading="lazy" alt="The front of the car: the camera board, and below it the two forward range sensors in their black mounts."></a><figcaption>The two forward sensors sit under the camera board · <time datetime="2026-11-29">29 November</time></figcaption></figure>
-        </div>
-        <details class="fold" id="range-specs">
-              <summary>VL53L0X installation and recorded traces</summary>
-              <div class="fold-body">
-                <p>Each VL53L0X has its own XSHUT line on the expander so the controller can assign six addresses at startup. The saved v4 CAD assembly shows three ToF modules and suppresses the gripper. The parked 29 November sweep records all six electrical channels on the car.</p>
-                <div class="resource-links"><a href="field.html#tof">Explore the six recorded traces</a><a href="development.html#wheel-clearance">The left-rear mount and wheel clearance</a></div>
-              </div>
-            </details>
-      </section>
-      <section id="drive" class="system sys-row" aria-labelledby="drive-title">
-        <div class="sys-text">
-          <h2 id="drive-title">Motor drive</h2>
-          <p class="system-intro">Four MG513 geared motors turn four mecanum wheels. One D24A board powers all four, and each wheel has its own magnetic encoder.</p>
-          <p><a href="field-replay/?t=37">Watch the four wheel speeds during a real sideways drive</a>.</p>
-        </div>
-        <div class="sys-media">
-          <figure class="guide-figure drive-plate">
-              <a href="media/photos/drive-bench.jpg"><img src="media/photos/drive-bench.jpg" alt="Four wheel and gearmotor assemblies arranged around the D24A driver with their encoder cables connected." width="1920" height="1440" loading="lazy"></a>
-              <figcaption>Drivetrain bench · Team photograph · <time datetime="2026-11-03">3 November</time></figcaption>
-            </figure>
-        </div>
-        <details class="fold" id="drive-specs">
-              <summary>Drive board, feedback and wheel pinout</summary>
-              <div class="fold-body">
-                <p>Each wheel is 75 mm in diameter. Each 12 V motor has a 30:1 reduction and a GMR encoder. The D24A carrier has two TB6612FNG dual H-bridges.</p>
-                <p>The ESP32-S3 sends four PWM outputs and reads four A/B encoder pairs. The MCP23017 sets eight direction lines. A shared standby line on GPIO16 enables the motor driver.</p>
-                <table class="wheel-table" id="wheel-pinout">
-                  <caption>Motor sockets on this car</caption>
-                  <thead><tr><th scope="col">Wheel</th><th scope="col">D24A</th><th scope="col">PWM GPIO</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row">Front left</th><td>C</td><td>39</td></tr>
-                    <tr><th scope="row">Front right</th><td>B</td><td>10</td></tr>
-                    <tr><th scope="row">Rear left</th><td>D</td><td>1</td></tr>
-                    <tr><th scope="row">Rear right</th><td>A</td><td>4</td></tr>
-                  </tbody>
-                </table>
-
-                <aside class="component-references" aria-label="Motor and driver product references">
-                  <figure class="reference-thumb"><a href="media/electronics/drive.jpg"><img src="media/electronics/drive.jpg" alt="D24A product reference with labeled control headers." loading="lazy" width="78" height="72"></a><figcaption>D24A vendor reference<br><a href="media/electronics/drive.jpg">Pinout</a></figcaption></figure>
-                  <figure class="reference-thumb"><a href="media/electronics/motor.jpg"><img src="media/electronics/motor.jpg" alt="MG513 supplier dimension drawing." loading="lazy" width="78" height="72"></a><figcaption>MG513 supplier reference<br><a href="media/electronics/motor.jpg">Dimensions</a></figcaption></figure>
-                </aside>
-              </div>
-            </details>
-      </section>
-      <section id="tophat" class="system sys-row" aria-labelledby="hat-title">
-        <div class="sys-text">
-          <h2 id="hat-title">Top Hat</h2>
-          <p class="system-intro">In competition, the Top Hat reports remaining stamina points (SP). A valid zero stops the drive. A missed read leaves the balance unknown. <a href="real-car.html#competition">See what happened during play</a>.</p>
-
-        </div>
-        <div class="sys-media">
-          <figure class="guide-figure">
-            <a href="media/photos/top-deck.jpg"><img src="hardware-guide/tophat-bench.jpg" alt="Illuminated red ring and fasteners on the team's Top Hat at the top of a development build." width="800" height="640" loading="lazy"></a>
-            <figcaption>Powered Top Hat · Development build · <time datetime="2026-11-17">17 November</time></figcaption>
-          </figure>
-        </div>
-        <details class="fold" id="hat-specs">
-          <summary>Referee protocol, power and sources</summary>
-          <div class="fold-body">
-            <p>The course supplies the board and its onboard firmware. The vehicle-side driver checks the completed wireless-traffic window every 500 ms, reports the count when available and reads the current SP byte.</p>
-            <p>Practice starts with the SP stop rule disabled for manual and autonomous driving. A driver can enable it from the control page. The pilot’s match panel enables the rule on entry and restores the practice setting on exit.</p>
-            <p>J1 carries SDA, SCL and ground. The removable board also connects to the course whisker switch. The wiring guide identifies the separate power supply and I²C bus.</p>
-            <figure class="reference-thumb"><a href="media/electronics/tophat.png"><img src="media/electronics/tophat.png" alt="Course reference photograph labeling the Top Hat J1 bus connections." loading="lazy" width="78" height="72"></a><figcaption>Course PCB reference<br><a href="media/electronics/tophat.png">Top Hat J1 pinout</a></figcaption></figure>
-            <div class="resource-links">
+<section aria-labelledby="electronics-history-title" class="wrap history band band-earlier" id="history">
 
 
 
 
 
-              <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/i2c.html">ESP32-S3 I²C reference</a>
-            </div>
 
-          </div>
-        </details>
-      </section>
-      <section id="localization" class="system sys-row diagram-row" aria-labelledby="localization-title">
-        <div class="sys-text">
-          <h2 id="localization-title"><span id="vive">Vive localization</span></h2>
-          <p class="system-intro">Two receivers time the sweeps of light from the Vive base stations. In V12.4 the car checks this pose against wheel travel and the walls. <a href="field.html#competition-fit">See the competition calibration</a>.</p>
-          <p>Each receiver is a small board we soldered by hand. A light sensor catches the sweep, and an amplifier chip turns that faint flash into a clean pulse the controller can time.</p>
 
-        </div>
-        <div class="sys-media">
-          <figure class="guide-figure"><a href="media/photos/gallery/vive-receiver.jpg"><img src="media/photos/gallery/vive-receiver.jpg" width="1500" height="1000" loading="lazy" alt="A hand-soldered Vive receiver on perfboard: the small light sensor at the bottom left and an eight-pin amplifier chip in the middle, with a few resistors around it."></a><figcaption>One of the two receiver boards · light sensor at the bottom left</figcaption></figure>
-        </div>
-        <details class="fold" id="vive-specs">
-          <summary>November receiver wiring, pilot modes and calibration</summary>
-          <div class="fold-body">
-            <figure class="guide-figure survey-art"><div class="survey-pair">
-            <a href="field.html#survey" aria-label="Explore the twenty-two stationary survey poses"><img src="hardware-guide/vive-field.svg" alt="Four corners provided the fit. The centre, H1 and H2 supplied the held-out poses on the 3.60 by 1.45 metre field." width="400" height="232" loading="lazy"></a>
-            <a href="hardware-guide/vive-installation.svg" aria-label="Enlarge the fitted receiver positions"><img src="hardware-guide/vive-installation.svg" alt="Fitted Vive positions on the measured chassis footprint: GPIO17 at front right and GPIO20 at rear left, separated by 232.7 millimetres." width="230" height="232" loading="lazy"></a>
-          </div><figcaption>Left: the 22 spots where the car stood still to calibrate. Right: where the two receivers sit on the car · <time datetime="2026-11-28">28 November</time></figcaption></figure>
-            <p>The receivers sit at the same height and send lighthouse pulses to GPIO17 and GPIO20. The decoder timestamps each axis, and the field calibration maps the pair to a pose. Visual–inertial odometry (VIO) is a different method that combines camera and IMU measurements. The recorded R6 field calibration uses Vive.</p>
-            <p>In the course receiver design, a photodiode feeds a high-pass filter and gain stage. A comparator produces the digital edges the controller times. MEAM 5100 Lecture 21 shows a teaching build on slide 30 and the signal stages on slide 31. The component inventory for R6’s two installed receiver boards is incomplete. <a href="hardware-guide/sources.json">Receiver reference and survey sources</a>.</p>
-            <p>On level ground the pilot steers from Vive. If the initial fix is missing, an entered start pose can seed the estimate after 1.3 seconds. Wheel speeds and wall ranges can then carry the estimate at reduced speed. On the ramp or deck the pilot can follow the outer wall while both flank sensors agree with the predicted wall distance within 10 cm. Elsewhere on the elevated strip, including the approach to the open edge, it waits for Vive.</p>
-            <details class="pilot-settings" id="pilot-modes"><summary>Pilot behavior and test scope · 30 November</summary>
-              <p>The <span lang="zh-Hans">自主任务</span> tab starts a task from its card and accepts point targets on the map. By default the car stops after 1.6 seconds without a phone heartbeat. An optional mode lets a task continue with the phone off under the car’s own time, fault and match-SP limits. Automatic restart after a recoverable sensor-bus interruption still requires the open task page. The guide records host and board-test results. Vehicle trials of these modes remain pending.</p>
-              <p>The 30 November firmware adds a separate recovery for the opening task. If a reset preserves RTC memory during the opening’s 30-second window, the controller can recover the command and replan after regaining Vive and start permission. STOP, expiry and the movement check can cancel recovery. A sensor-bus interruption still requires the task page for a restart. A host test ran the firmware through a simulated reset. Recovery after a voltage drop on R6 remains unmeasured.</p>
-
-              <p>The pilot can estimate speed using three encoders. The current car configuration requires four, and a missing wheel signal stops the drive.</p>
-            </details>
-
-            <aside class="field-record" id="vive-calibration">
-              <h3>On-car field calibration</h3>
-              <p>On 28 November 2026 the team recorded 22 stationary poses on the 3.60 × 1.45 m field. Six poses were held out from the fit.</p>
-              <dl>
-                <div><dt>Maximum held-out position error</dt><dd>4.9 cm</dd></div>
-                <div><dt>Maximum reported heading error</dt><dd>2.1°</dd></div>
-                <div><dt>Fitted receiver spacing</dt><dd>232.7 mm</dd></div>
-              </dl>
-              <div class="resource-links"><a href="field.html#survey">Explore all 22 poses</a></div>
-            </aside>
-          </div>
-        </details>
-      </section>
-      <section id="beacon" class="system sys-row" aria-labelledby="beacon-title">
-        <div class="sys-text">
-          <h2 id="beacon-title">IR beacon</h2>
-          <p class="system-intro">Our hand-soldered receiver distinguishes 25 Hz for the low basket from 662 Hz for the high basket. A cube scores five points in the indicated basket and one point in the other. <a href="field.html#decision">Would you still climb with 40 seconds left?</a></p>
-
-        </div>
-        <div class="sys-media">
-          <figure class="guide-figure">
-            <a href="hardware-guide/beacon-lab4-board.jpg"><img src="media/photos/gallery/beacon-receiver.jpg" alt="Our hand-soldered beacon receiver: the black phototransistor, a dual op-amp and white jumper wires on perfboard." width="765" height="510" loading="lazy"></a>
-            <figcaption>Our hand-soldered beacon receiver</figcaption>
-          </figure>
-        </div>
-        <details class="fold" id="beacon-specs">
-          <summary>Receiver circuit and frequency decoding</summary>
-          <div class="fold-body">
-            <figure class="guide-figure circuit-plate fold-figure">
-            <a href="hardware-guide/beacon-lab4-circuit.pdf"><img src="hardware-guide/beacon-lab4-circuit.png" alt="Team circuit diagram tracing the LTR4206E through two TLV272 stages to the digital output." width="1080" height="508" loading="lazy"></a>
-            <figcaption><a href="hardware-guide/beacon-lab4-circuit.pdf">Open the full circuit (PDF)</a> · Team report, <time datetime="2026-11-13">13 November</time></figcaption>
-          </figure>
-            <h3>From light to a digital pulse</h3>
-            <p>The R6 parts list specifies an LTR-4206E phototransistor and TLV272 conditioning circuit based on the team’s Lab 2 receiver. R6 calls for 3.3 V digital logic at GPIO18. The integration guide lists a check of the output level and polarity at that pin.</p>
-
-            <p>The soldered Lab 4.2 receiver used 3.3 V rails. Its phone display classified a 40.0 ms pulse period as 25 Hz and a 1.51 ms period as 662 Hz. Those readings came from the earlier vehicle. The R6 wiring table assigns the receiver output to GPIO18.</p>
-            <p class="resource-links"><a href="hardware-guide/sources.json">Photograph and circuit sources</a></p>
-            <h3>From pulse to tone</h3>
-            <p>The input interrupt timestamps rising edges. The decoder looks for four fresh, consistent observations before reporting the 25 Hz or 662 Hz band. Ambiguous and missing signals retain their own states.</p>
-
-            <p class="resource-links"><a href="#beacon-lab">Lab 2 prototype and bench measurements</a></p>
-          </div>
-        </details>
-      </section>
-    </div>
-
-    <section id="software" class="soft-band" aria-labelledby="software-title">
-      <div class="wrap soft-grid">
-        <h2 id="software-title">Firmware</h2>
-        <div>
-          <p class="system-intro">The competition controller runs a 100 Hz control loop on core 1. Each cycle turns the requested motion into four wheel speeds, then corrects each one using its encoder. Core 0 handles the watchdog and Top Hat.</p>
-          <p>V12.4 uses PlatformIO for the controller and ESP-IDF 5.5.2 for the Sophie V3 camera project. <a href="docs.html#competition-build">Follow a command from the phone to the wheels</a>.</p>
-          <details class="fold" id="firmware-specs">
-            <summary>November build commands · both boards on PlatformIO</summary>
-            <div class="fold-body">
-              <div class="firmware-row">
-                <div><h3>Motion controller</h3><p><code>firmware/controller/</code></p></div>
-                <pre aria-label="Build the R6 motion controller"><code>pio run -e r6_car</code></pre>
-
-              </div>
-              <div class="firmware-row">
-                <div><h3>Gripper camera</h3><p><code>firmware/camera/</code></p></div>
-                <pre aria-label="Build the R6 gripper camera"><code>pio run -e r6_car_camera</code></pre>
-
-              </div>
-              <p class="source-line"><a href="vision.html">Camera measurements and detection</a></p>
-
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-    <section class="wrap history" id="history" aria-labelledby="electronics-history-title">
-      <h2 id="electronics-history-title">Development history</h2>
-      <p class="section-intro">Earlier bench configurations and receiver tests. <a href="robot.html#history">Browse the project history</a> or <a href="hardware-guide/sources.json">inspect the photograph crops and diagram sources</a>.</p>
-      <details class="fold archive-entry" id="drive-bench"><summary>3 November 2026 · Four motors on the bench</summary><figure><a class="plate" href="media/photos/drive-bench.jpg"><img src="media/photos/drive-bench.jpg" alt="Four wheel motors and the D24A drive board laid out on the team bench." loading="lazy" width="1920" height="1440"></a><figcaption>Team photograph from drivetrain development. <a href="media/photos/sources.json">Photograph record</a></figcaption></figure></details>
-      <details class="fold archive-entry" id="controller-bench"><summary>16 November 2026 · Controller wiring checks</summary><figure><a class="plate" href="media/photos/wiring.jpg"><img src="media/photos/wiring.jpg" alt="Motion controller and wiring during the team's bench integration checks." loading="lazy" width="1440" height="1920"></a><figcaption>Team photograph during harness integration. <a href="media/photos/sources.json">Photograph record</a></figcaption></figure></details>
-      <details class="fold archive-entry" id="hat-bench"><summary>17 November 2026 · Top Hat on the upper deck</summary><figure><a class="plate" href="media/photos/top-deck.jpg"><img src="media/photos/top-deck.jpg" alt="Upper electronics deck with its illuminated ring and connected harness during development." loading="lazy" width="1440" height="1920"></a><figcaption>Team photograph of the powered upper deck. <a href="media/photos/sources.json">Photograph record</a></figcaption></figure></details>
-      <details class="fold archive-entry camera-trace" id="camera-path"><summary>30 November 2026 · Tracing one camera photo to the wheels</summary>
-        <div class="exposure-path-grid">
-        <a class="exposure-original" href="vision.html?frame=2026-11-30-19176#explorer"><img src="vision/frames/2026-11-30-19176.jpg" width="240" height="240" loading="lazy" alt="Gripper camera exposure 19176 showing the white cube on the competition floor."><span>Open field frame #19176 ↗</span></a>
-        <ol>
-          <li><strong>Camera exposure</strong><p>The cube sat 33 cm ahead and 3.5 cm to the car’s left when the camera took this small 240 × 240 photo.</p></li>
-          <li><strong>Wired target report</strong><p>The color rule the car used then found no cube in this photo, so the main board had nothing to drive to.</p></li>
-          <li><strong>Navigation replay</strong><p>When we fed it a hand-drawn box instead, the main board put the cube on the right, not the left. That is how we found the mirrored image.</p></li>
-        </ol>
-      </div>
-      <div class="resource-links"><a href="development.html#camera-handedness">Read the debugging journal</a><a href="vision.html#camera-fit">Explore the camera geometry</a><a href="vision.html#model-check">Compare the host models</a></div>
-      </details>
-      <details class="fold archive-entry" id="beacon-lab"><summary>Lab 2 · Infrared receiver bench reference</summary>
-        <p>The team’s Lab 2 report records an indoor test beyond 1.5 m with the transmitter set to 662 Hz. At TLV272 pin 1, channel 2 measured 658 Hz, a 1.520 ms period and an output reaching about 4.88 V. The R6 input specification calls for a separately verified 3.3 V digital signal at GPIO18. <a href="media/photos/beacon-sources.json">Lab 2 figure sources</a></p>
-        <div class="bench-pictures">
-          <figure><a class="plate" href="media/photos/beacon-lab2-schematic.png" aria-label="Open the team receiver prototype schematic"><img src="media/photos/beacon-lab2-schematic.png" alt="Team Lab 2 circuit schematic for the infrared receiver, with its high-pass, gain and comparator stages." loading="lazy" width="1800" height="638"></a><figcaption>Team schematic for the Lab 2 receiver prototype.</figcaption></figure>
-          <figure><a class="plate" href="media/photos/beacon-lab2-scope.jpg" aria-label="Open the team's measured oscilloscope capture"><img src="media/photos/beacon-lab2-scope.jpg" alt="Lab 2 oscilloscope photograph of channel 2 at TLV272 pin 1 in the 662 Hz transmitter test." loading="lazy" width="1800" height="1350"></a><figcaption>Prototype oscilloscope photograph, Lab 2 report figure 7.</figcaption></figure>
-        </div>
-      </details>
-    </section>
-  </main>
+<details class="band-fold"><summary class="band-head"><span class="band-kicker">Earlier versions</span><span class="band-title"><strong aria-level="2" id="electronics-history-title" role="heading">Bench builds and receiver tests</strong><span class="band-intro">Four dated records from 3 to 30 November, and the Lab 2 bench reference.</span></span><i aria-hidden="true"></i></summary><div class="band-body"><p class="section-intro">Earlier bench configurations and receiver tests. <a href="robot.html#history">Browse the project history</a> or <a href="hardware-guide/sources.json">inspect the photograph crops and diagram sources</a>.</p><details class="fold archive-entry" id="drive-bench"><summary>3 November 2026 · Four motors on the bench</summary><figure><a class="plate" href="media/photos/drive-bench.jpg"><img alt="Four wheel motors and the D24A drive board laid out on the team bench." height="1440" loading="lazy" src="media/photos/drive-bench.jpg" width="1920"/></a><figcaption>Team photograph from drivetrain development. <a href="media/photos/sources.json">Photograph record</a></figcaption></figure></details><details class="fold archive-entry" id="controller-bench"><summary>16 November 2026 · Controller wiring checks</summary><figure><a class="plate" href="media/photos/wiring.jpg"><img alt="Motion controller and wiring during the team's bench integration checks." height="1920" loading="lazy" src="media/photos/wiring.jpg" width="1440"/></a><figcaption>Team photograph during harness integration. <a href="media/photos/sources.json">Photograph record</a></figcaption></figure></details><details class="fold archive-entry" id="hat-bench"><summary>17 November 2026 · Top Hat on the upper deck</summary><figure><a class="plate" href="media/photos/top-deck.jpg"><img alt="Upper electronics deck with its illuminated ring and connected harness during development." height="1920" loading="lazy" src="media/photos/top-deck.jpg" width="1440"/></a><figcaption>Team photograph of the powered upper deck. <a href="media/photos/sources.json">Photograph record</a></figcaption></figure></details><details class="fold archive-entry camera-trace" id="camera-path"><summary>30 November 2026 · Tracing one camera photo to the wheels</summary>
+<div class="exposure-path-grid">
+<a class="exposure-original" href="vision.html?frame=2026-11-30-19176#explorer"><img alt="Gripper camera exposure 19176 showing the white cube on the competition floor." height="240" loading="lazy" src="vision/frames/2026-11-30-19176.jpg" width="240"/><span>Open field frame #19176 ↗</span></a>
+<ol>
+<li><strong>Camera exposure</strong><p>The cube sat 33 cm ahead and 3.5 cm to the car’s left when the camera took this small 240 × 240 photo.</p></li>
+<li><strong>Wired target report</strong><p>The color rule the car used then found no cube in this photo, so the main board had nothing to drive to.</p></li>
+<li><strong>Navigation replay</strong><p>When we fed it a hand-drawn box instead, the main board put the cube on the right, not the left. That is how we found the mirrored image.</p></li>
+</ol>
+</div>
+<div class="resource-links"><a href="development.html#camera-handedness">Read the debugging journal</a><a href="vision.html#camera-fit">Explore the camera geometry</a><a href="vision.html#model-check">Compare the host models</a></div>
+</details><details class="fold archive-entry" id="beacon-lab"><summary>Lab 2 · Infrared receiver bench reference</summary>
+<p>The team’s Lab 2 report records an indoor test beyond 1.5 m with the transmitter set to 662 Hz. At TLV272 pin 1, channel 2 measured 658 Hz, a 1.520 ms period and an output reaching about 4.88 V. The R6 input specification calls for a separately verified 3.3 V digital signal at GPIO18. <a href="media/photos/beacon-sources.json">Lab 2 figure sources</a></p>
+<div class="bench-pictures">
+<figure><a aria-label="Open the team receiver prototype schematic" class="plate" href="media/photos/beacon-lab2-schematic.png"><img alt="Team Lab 2 circuit schematic for the infrared receiver, with its high-pass, gain and comparator stages." height="638" loading="lazy" src="media/photos/beacon-lab2-schematic.png" width="1800"/></a><figcaption>Team schematic for the Lab 2 receiver prototype.</figcaption></figure>
+<figure><a aria-label="Open the team's measured oscilloscope capture" class="plate" href="media/photos/beacon-lab2-scope.jpg"><img alt="Lab 2 oscilloscope photograph of channel 2 at TLV272 pin 1 in the 662 Hz transmitter test." height="1350" loading="lazy" src="media/photos/beacon-lab2-scope.jpg" width="1800"/></a><figcaption>Prototype oscilloscope photograph, Lab 2 report figure 7.</figcaption></figure>
+</div>
+</details></div></details></section><section aria-labelledby="files-title" class="wrap band band-files" id="files"><div class="band-head"><span class="band-kicker">Files</span><span class="band-title"><strong aria-level="2" id="files-title" role="heading">Schematics and source records</strong><span class="band-intro">The files this page cites most. Everything else is in the Source library.</span></span></div><ul class="file-list"><li><a href="media/electronics/camera-schematic.pdf"><strong>Camera board schematic</strong><span>PDF</span><i aria-hidden="true">↓</i></a></li><li><a href="hardware-guide/beacon-lab4-circuit.pdf"><strong>Beacon receiver circuit, team report of 13 November</strong><span>PDF</span><i aria-hidden="true">↓</i></a></li><li><a href="media/electronics/controller.png"><strong>Controller board reference</strong><span>PNG</span><i aria-hidden="true">↓</i></a></li><li><a href="media/electronics/tophat.png"><strong>Top Hat J1 pinout</strong><span>PNG</span><i aria-hidden="true">↓</i></a></li><li><a href="hardware-guide/sources.json"><strong>Receiver reference and survey sources</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li></ul><p class="file-more"><a href="library.html?group=design">All design files in the Source library →</a></p></section><div class="wrap pager-wrap"><nav aria-label="Reading order" class="pager"><a href="fabrication.html" rel="prev"><span>← Previous</span><strong>Mechanical</strong><em>Chassis, gripper and CAD</em></a><a href="vision.html" rel="next"><span>Next →</span><strong>Vision</strong><em>Cube detector and camera</em></a></nav></div>
+</main>
   <footer><div class="container footer-inner"><p>Zilang Chen, Xi Chen &amp; Hengrun Zhao</p><a href="index.html">Affordarium project home</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a></div></footer>
 </body>
 </html>

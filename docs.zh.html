@@ -80,11 +80,11 @@
 <li>回到记录面板，等这趟完成后用<strong lang="zh">导出本趟</strong>导出。把启动和运行编号对上导出文件，再检查每个分块的 CRC、序号和样本数。每个名义 10 毫秒的控制周期对应四个目标轮速和四个编码器速度。</li>
 </ol><p class="doc-links"><a download="" href="field-replay/telemetry.json">公开遥测</a><a href="field-replay/source.json">记录的通道和校验和</a></p></details>
 </article>
-<article id="score-a-run"><h3>给一次 MuJoCo 夹取计分</h3><p>播放 <a href="simulation.zh.html#pickup">L1，种子 1</a>。控制器在 14.36 秒停下，裁判等一秒仿真时间后检查哪块方块还在爪里。<a download="" href="experiments/pickup-pilot/telemetry.json">公开的帧和图像</a>覆盖这两个事件。</p>
+<article id="score-a-run"><h3>给一次 MuJoCo 夹取计分</h3><p>播放 <a href="simulation-studies.zh.html#pickup">L1，种子 1</a>。控制器在 14.36 秒停下，裁判等一秒仿真时间后检查哪块方块还在爪里。<a download="" href="experiments/pickup-pilot/telemetry.json">公开的帧和图像</a>覆盖这两个事件。</p>
 <details class="doc-extra"><summary>复现控制器和裁判的检查</summary><p>下载<a download="" href="experiments/pickup-pilot/record_pickup.py">回放脚本</a>。在带有固定版本仿真器、固件、模型和计分存档的开发克隆里运行下面的命令。脚本会先校验输入的哈希，再把结果和存档的种子对比。渲染还需要 FFmpeg 和可用的 MuJoCo 图形后端。</p>
 <pre><code>python record_pickup.py --repository . --build build/pickup-inputs --check-only
 python record_pickup.py --repository . --build build/pickup-inputs --output build/pickup-film</code></pre>
-<p class="doc-links"><a href="experiments/pickup-pilot/source.json">确切版本和模型</a><a href="simulation.zh.html#scores">全部 35 种任务和难度组合</a><a download="" href="simulation-results/matrix.json">下载计分矩阵</a></p></details>
+<p class="doc-links"><a href="experiments/pickup-pilot/source.json">确切版本和模型</a><a href="simulation-studies.zh.html#scores">全部 35 种任务和难度组合</a><a download="" href="simulation-results/matrix.json">下载计分矩阵</a></p></details>
 </article>
 <article id="camera-batch"><h3>检查一张夹爪相机样本</h3><p>打开<a href="vision.zh.html#explorer">场地图库</a>，在同一张图像上对比人工标注的方块和记录的主检测框。模型对比展示了 INT8 量化后结果怎样变化。</p>
 <details class="doc-extra"><summary>记录一份可对比的场地样本</summary><p>车停着不动，相机保持找块姿势。从车的参考点量前向距离，从中线量向左的距离。先拍一张空场，再分别把方块放在左、中、右。比较方向之前，先对上原始像素、数据包序号和控制器接收时间。分配到拟合或验证时，同一次摆放放在一起。</p><p class="doc-links"><a href="vision.zh.html#model-check">对比模型输出</a><a href="development.zh.html#camera-handedness">为什么方向很重要</a></p></details>
@@ -92,7 +92,7 @@ python record_pickup.py --repository . --build build/pickup-inputs --output buil
 <details class="doc-extra"><summary>离线打开整个网站</summary><p>下载公开的网站仓库并解压。在有 <code>index.html</code>的目录里运行 <code>python3 serve_preview.py . --port 8000</code>。用支持 WebGL 2 的浏览器打开 <code>http://127.0.0.1:8000/</code> 。自带的服务器支持在视频里拖动进度。</p></details>
 </section>
 <section class="chapter" id="source"><h2>运行网站</h2>
-<p>任何人都可以<a href="simulation.zh.html#pickup">观看自主夹取视频</a>、<a href="library.zh.html#source">下载 v5 整车和最终夹爪文件</a>，或者<a href="https://github.com/zilangchen/affordarium">在本地运行这个公开网站</a>。</p>
+<p>任何人都可以<a href="simulation-studies.zh.html#pickup">观看自主夹取视频</a>、<a href="library.zh.html#source">下载 v5 整车和最终夹爪文件</a>，或者<a href="https://github.com/zilangchen/affordarium">在本地运行这个公开网站</a>。</p>
 <p><strong class="doc-label">在本地运行网站</strong>安装 Git 和 Python 3 后运行以下命令。打开<a href="http://127.0.0.1:8000/">本地网站</a>，就能试驾或查看回放。</p>
 <pre><code>git clone https://github.com/zilangchen/affordarium.git
 cd affordarium

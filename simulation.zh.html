@@ -9,11 +9,12 @@
 <link data-lang="zh" href="simulation.zh.html" hreflang="zh-CN" rel="alternate"/>
 <link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="styles.css?v=f722190a85cd" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="simulation-results.css?v=90b34eac4841" rel="stylesheet"/>
-<script defer="" src="pilot-player.js?v=28c5bd17f553"></script><link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script><script defer="" src="sim-live-embed.js?v=c6e16ba7300d"></script><script defer="" src="simulation-results.js?v=72ec7840650a"></script>
+<link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script><script defer="" src="sim-live-embed.js?v=c6e16ba7300d"></script>
 <link href="site.css?v=8345f2e54aed" rel="stylesheet"/>
+<link href="sections.css?v=b0f289951db1" rel="stylesheet"/>
 <link href="theme/dark.css?v=089ff39a9243" rel="stylesheet"/>
 <link href="finals.css?v=8cb9fb9c5c3b" rel="stylesheet"/>
-</head><body class="results-page"><a class="skip-link" href="#main">跳到正文</a>
+</head><body class="results-page section-page rail-fixed has-subbar"><a class="skip-link" href="#main">跳到正文</a>
 <div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></div></div>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><img alt="" class="r6-mark" height="25" src="brand/r6-mark.svg" width="31"/>Affordarium</a>
@@ -28,317 +29,76 @@
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=7889c5ba0c22"></script>
+<script defer="" src="sections.js?v=536bba687112"></script>
 <nav aria-label="结果各页" class="robot-tabs group-tabs"><div class="wrap"><a href="real-car.zh.html">实车运行</a><a aria-current="page" href="simulation.zh.html">仿真</a><a href="simulation.zh.html#live">试驾</a></div></nav>
-<div class="rail-layout">
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#live">自己开小车</a><a href="#tasks">七项任务一览</a><a class="rail-sub" href="#task-points">1 · 三个点</a><a class="rail-sub" href="#task-lap">2 · 沿墙一圈</a><a class="rail-sub" href="#task-low">3 · 低篮</a><a class="rail-sub" href="#task-high">4 · 高篮</a><a class="rail-sub" href="#task-beacon-read">5 · 读信标</a><a class="rail-sub" href="#task-beacon-goal">6 · 按信标投篮</a><a class="rail-sub" href="#task-cubes">7 · 找三块</a><a href="#match">整场比赛</a><a href="#three-timeline">三块任务的进展</a><a href="#release">上车前把关</a><a href="#on-car">实车运行</a><a href="#earlier">早期研究</a></nav></aside>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#live">试驾</a><a href="#tasks">七项任务一览</a><a href="#three-timeline">找三块</a><a href="#release">上车前把关</a><a class="rail-band" href="#deeper">深入了解</a><a class="rail-band" href="#earlier">之前的版本</a><a class="rail-band" href="#files">文件</a></nav></aside>
 <div class="rail-mobile"><details><summary>七项任务一览</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main class="results-wrap rail-main" id="main">
-<header class="page-head" id="top">
-<p class="page-kicker">仿真</p><h1>仿真结果</h1>
-<p class="page-lead">我们在 MuJoCo 里重建了场地，让两版控制器从相同的起点出发。你可以先自己开一圈，再对照 12 月的测试和实车验收。</p>
-</header>
-<section aria-labelledby="live-heading" class="results-section sim-live-section" id="live">
-<div class="result-heading"><h2 id="live-heading">在网页里自己开小车</h2><p>这是我们跑了几千局测试用的同一套仿真：同样的场地、小车、轮子和电机模型，直接在你的浏览器里运行。用屏幕上的摇杆或键盘开车，把夹爪放到方块上方，合爪，再抬起来。</p></div>
-<div class="sim-live-frame" data-src="sim-live/index.html">
+<header class="page-head lead-band" id="top"><div class="lead-split"><div class="lead-text">
+<p class="page-kicker">结果 · 仿真</p><h1>仿真结果</h1>
+<p class="page-lead">这块 MuJoCo 场地上跑的，就是我们做过几千次测试的那辆仿真车，轮子和电机都一样。先自己开一开，再看七项任务的影片和每项 300 次的上车前把关。</p><ul class="lead-facts"><li><a href="#tasks"><b>7</b><span>项任务有影片</span></a></li><li><a href="#release"><b>300</b><span>每项任务的运行次数</span></a></li><li><a href="#release"><b>300 次中 292 次</b><span>沿墙一圈跑完</span></a></li></ul>
+</div><div class="lead-visual" id="live"><div class="sim-live-frame" data-src="sim-live/index.html">
 <img alt="实时仿真画面：小车夹着方块停在场地上，旁边是夹爪相机、测距读数和场地小地图" class="sim-live-poster" height="820" src="media/sim-live/poster.jpg?v=fc7a87e6daa3" width="1400"/>
 <button class="sim-live-start" type="button"><span aria-hidden="true" class="sim-live-play"></span><span>启动仿真</span><small>第一次加载约 18 MB</small></button>
-</div>
-<p class="sim-live-note"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 开车， <kbd>Q</kbd> <kbd>E</kbd> 转向， <kbd>J</kbd> <kbd>K</kbd> 开爪和合爪。 <a href="sim-live/index.html" rel="noopener" target="_blank">全屏打开 ↗</a></p>
-</section>
-<section aria-labelledby="tasks-heading" class="results-section task-overview" id="tasks">
-<div class="result-heading"><h2 id="tasks-heading">七项任务一览</h2><p>这些录像用 12 月 5 日的控制器演示七项任务和一场完整比赛。后来的比赛版本是 V12.4。点击卡片看录像，展开下方的记录还能看到更早的版本。</p></div>
-<ul class="task-grid"><li class="task-card"><a href="#task-points"><img alt="" height="240" loading="lazy" src="simulation-results/iterations/thumbs/points.jpg?v=97d3485b2a3f" width="560"/><span class="task-card-body"><span class="task-num">任务 1 · 9 分</span><span class="task-title">到达三个 Vive 点</span><span class="iteration-status is-done">3/3 · 18.2 秒</span></span></a></li><li class="task-card"><a href="#task-lap"><img alt="" height="240" loading="lazy" src="simulation-results/iterations/thumbs/lap.jpg?v=ff518c64c17d" width="560"/><span class="task-card-body"><span class="task-num">任务 2 · 10 分</span><span class="task-title">沿墙绕场一圈</span><span class="iteration-status is-done">跑完一圈 · 52.4 秒</span></span></a></li><li class="task-card"><a href="#task-low"><img alt="" height="240" loading="lazy" src="simulation-results/iterations/thumbs/low.jpg?v=a1ebf739459f" width="560"/><span class="task-card-body"><span class="task-num">任务 3 · 3 分</span><span class="task-title">低篮投块</span><span class="iteration-status is-done">投进 · 15.4 秒</span></span></a></li><li class="task-card"><a href="#task-high"><img alt="" height="240" loading="lazy" src="simulation-results/iterations/thumbs/high.jpg?v=19b5e32b7d92" width="560"/><span class="task-card-body"><span class="task-num">任务 4 · 3 分</span><span class="task-title">高篮投块</span><span class="iteration-status is-done">投进 · 21.1 秒</span></span></a></li><li class="task-card"><a href="#task-beacon-read"><img alt="" height="240" loading="lazy" src="simulation-results/iterations/thumbs/beacon-read.jpg?v=34ab45967f01" width="560"/><span class="task-card-body"><span class="task-num">任务 5 · 3 分</span><span class="task-title">找到并读取信标</span><span class="iteration-status is-done">读到 · 8.8 秒</span></span></a></li><li class="task-card"><a href="#task-beacon-goal"><img alt="" height="240" loading="lazy" src="simulation-results/iterations/thumbs/beacon-goal.jpg?v=c36b443842ff" width="560"/><span class="task-card-body"><span class="task-num">任务 6 · 4 分</span><span class="task-title">按信标投有效篮</span><span class="iteration-status is-done">投进 · 41.6 秒</span></span></a></li><li class="task-card"><a href="#task-cubes"><img alt="" height="240" loading="lazy" src="simulation-results/iterations/thumbs/cubes.jpg?v=dcde95eae4df" width="560"/><span class="task-card-body"><span class="task-num">任务 7 · 12 分</span><span class="task-title">自主找块投放三次</span><span class="iteration-status is-done">3/3 · 92.0 秒</span></span></a></li><li class="task-card task-card-wide"><a href="#match"><img alt="" height="240" loading="lazy" src="simulation-results/iterations/thumbs/match.jpg?v=6751785aa53d" width="560"/><span class="task-card-body"><span class="task-num">七项合在一起</span><span class="task-title">三分钟整场比赛</span><span class="iteration-status is-done">进 3 块 · 180 秒</span></span></a></li><li class="task-card task-card-wide task-card-car"><a href="real-car.zh.html"><span aria-hidden="true" class="task-card-art"></span><span class="task-card-body"><span class="task-num">真实场地，12 月 4 日</span><span class="task-title">实车第一次跑任务</span><span class="iteration-status">13 次有记录</span></span></a></li></ul>
-<details class="method-note iteration-key"><summary>怎么看视频里的面板</summary><p>左上是整个场地，车上六束测距画成光线。右上是一台始终朝同一世界方向的相机，原地转向也看得清。它下面是控制器当前阶段、行驶指令、测距读数和阶段记录。左下的小地图画出车身、轮子和夹爪，每束测距标出毫米读数，虚线表示没有回波。除标题另有说明外，视频按仿真时间每秒 25 帧播放。</p></details>
-</section>
-<section aria-labelledby="task-points-heading" class="results-section task-section" id="task-points">
-<div class="result-heading"><div><p class="task-kicker">任务 1 · 9 分</p><h2 id="task-points-heading">到达三个 Vive 点</h2></div><p>裁判指定场上三个点，车靠 Vive 定位和测距依次开到每个点。</p></div>
-<article class="iteration-feature" id="points-2026-12-05-showcase">
-<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h3>桶贴墙时到达三个点</h3></div><span class="iteration-status is-done">3/3 · 18.2 秒</span></header>
+</div><p class="sim-live-note"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 开车， <kbd>Q</kbd> <kbd>E</kbd> 转向， <kbd>J</kbd> <kbd>K</kbd> 开爪和合爪。 <a href="sim-live/index.html" rel="noopener" target="_blank">全屏打开 ↗</a></p></div></div></header>
+<section aria-labelledby="tasks-heading" class="results-section task-overview chapter" id="tasks">
+<div class="ch-head"><p class="ch-num">01 / 03</p><h2 id="tasks-heading">七项任务加一整场比赛，各一段影片</h2><p class="ch-intro">每段影片都用 12 月 5 日的控制程序重放一项任务。后来的参赛版本是 V12.4。</p></div>
+<div aria-label="任务影片" class="task-tabs" role="tablist"><button aria-selected="false" data-task="task-points" role="tab" type="button"><span class="tt-num">任务 1 · 9 分</span><strong>三个目标点</strong><span class="tt-res">3/3 · 18.2 秒</span></button><button aria-selected="true" data-task="task-lap" role="tab" type="button"><span class="tt-num">任务 2 · 10 分</span><strong>沿墙一圈</strong><span class="tt-res">跑完一圈 · 52.4 秒</span></button><button aria-selected="false" data-task="task-low" role="tab" type="button"><span class="tt-num">任务 3 · 3 分</span><strong>低篮</strong><span class="tt-res">投进 · 15.4 秒</span></button><button aria-selected="false" data-task="task-high" role="tab" type="button"><span class="tt-num">任务 4 · 3 分</span><strong>高篮</strong><span class="tt-res">投进 · 21.1 秒</span></button><button aria-selected="false" data-task="task-beacon-read" role="tab" type="button"><span class="tt-num">任务 5 · 3 分</span><strong>读信标</strong><span class="tt-res">读到 · 8.8 秒</span></button><button aria-selected="false" data-task="task-beacon-goal" role="tab" type="button"><span class="tt-num">任务 6 · 4 分</span><strong>按信标投篮</strong><span class="tt-res">投进 · 41.6 秒</span></button><button aria-selected="false" data-task="task-cubes" role="tab" type="button"><span class="tt-num">任务 7 · 12 分</span><strong>找三块</strong><span class="tt-res">3/3 · 92.0 秒</span></button><button aria-selected="false" data-task="match" role="tab" type="button"><span class="tt-num">全部任务连起来</span><strong>整场比赛</strong><span class="tt-res">进 3 块 · 180 秒</span></button></div><div class="task-panels"><div class="task-panel" hidden="" id="task-points" role="tabpanel"><article class="iteration-feature" id="points-2026-12-05-showcase">
+<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h3>桶贴墙时到达三个点</h3></div><span class="iteration-status is-done">3/3 · 18.2 秒</span></header><p class="task-desc">裁判指定场上三个点，车靠 Vive 定位和测距依次开到每个点。</p>
 <video aria-label="上车版本到达三个 Vive 点的 MuJoCo 仿真" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/points-blue-s0.jpg?v=ce1b3c9a8173" preload="metadata" width="1600"><source src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/points-blue-s0.mp4?v=fea52ce230fd" type="video/mp4"/><a href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/points-blue-s0.mp4?v=fea52ce230fd">下载视频</a></video>
 <div class="iteration-notes"><div><p>小车 18.2 秒到齐三个点，没有碰到任何东西。这个布局下 8 次全部到齐。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/points-blue-s0.mp4?v=fea52ce230fd">视频 ↓</a></div></div></div>
-</article>
-<details class="iteration-history"><summary>之前的版本 <span>1</span></summary><ol class="iteration-list">
-<li class="iteration-compact" id="points-2026-12-04-level4"><figure><video aria-label="MuJoCo 仿真：在有立柱和散落方块的梯度场上到三个点" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-04-beacon-and-points/three-points-level4.jpg?v=4edcd91e5a89" preload="none" width="1600"><source src="simulation-results/iterations/2026-12-04-beacon-and-points/three-points-level4.mp4?v=bf1977dd76e8" type="video/mp4"/><a href="simulation-results/iterations/2026-12-04-beacon-and-points/three-points-level4.mp4?v=bf1977dd76e8">下载视频</a></video></figure><div><p class="iteration-meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time> · 控制器 <code>267b5c4</code> · 梯度场第 4 级，种子 0 · 红方起步</p><h4>障碍很多的场地上到三个点</h4><span class="iteration-status is-done">3/3 · 60.6 秒</span><p>有立柱和散落方块挡路时，小车 60.6 秒到齐三个点，蹭墙 5 次。再之前的版本在同一场地上驱动报错，一个点也没到。</p><p>在障碍更少的简单场地上，更早的一个版本用了 21.3 秒，没有碰撞。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-04-beacon-and-points/three-points-level4.mp4?v=bf1977dd76e8">下载短片 ↓</a></div></div></li>
-</ol></details>
-</section>
-<section aria-labelledby="task-lap-heading" class="results-section task-section" id="task-lap">
-<div class="result-heading"><div><p class="task-kicker">任务 2 · 10 分</p><h2 id="task-lap-heading">沿墙绕场一圈</h2></div><p>绕场一圈（含坡道），右侧贴墙走，绕过贴墙摆放的桶。</p></div>
-<article class="iteration-feature" id="lap-2026-12-05-showcase">
-<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 红方起步</p><h3>桶贴墙时沿墙跑一圈</h3></div><span class="iteration-status is-done">跑完一圈 · 52.4 秒</span></header>
+</article><p class="task-earlier"><a href="simulation-studies.zh.html#task-points">这项任务还有 1 个之前的版本 →</a></p></div><div class="task-panel" id="task-lap" role="tabpanel"><article class="iteration-feature" id="lap-2026-12-05-showcase">
+<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 红方起步</p><h3>桶贴墙时沿墙跑一圈</h3></div><span class="iteration-status is-done">跑完一圈 · 52.4 秒</span></header><p class="task-desc">绕场一圈（含坡道），右侧贴墙走，绕过贴墙摆放的桶。</p>
 <video aria-label="上车版本沿墙绕场、过坡道的 MuJoCo 仿真" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/lap-red-s0.jpg?v=f295932c5967" preload="metadata" width="1600"><source src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/lap-red-s0.mp4?v=d57c1326b3fe" type="video/mp4"/><a href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/lap-red-s0.mp4?v=d57c1326b3fe">下载视频</a></video>
 <div class="iteration-notes"><div><p>包括坡道在内跑完一整圈，绕过三个桶，用时 52.4 秒，没有碰撞。这个布局下 8 次都跑完了。</p><p>12 月 4 日实车跑了四次沿墙，完成一次，用时 62.7 秒。见<a href="real-car.zh.html">实车运行</a>。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/lap-red-s0.mp4?v=d57c1326b3fe">视频 ↓</a></div></div></div>
-</article>
-<details class="iteration-history"><summary>之前的版本 <span>2</span></summary><ol class="iteration-list">
-<li class="iteration-compact" id="lap-2026-12-04-diagonal"><figure><video aria-label="MuJoCo 仿真：沿墙一圈过坡道，斜着绕过三只桶" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-04-wall-lap-diagonal/red-ramp.jpg?v=18911504cc62" preload="none" width="1600"><source src="simulation-results/iterations/2026-12-04-wall-lap-diagonal/red-ramp.mp4?v=e97f715446bd" type="video/mp4"/><a href="simulation-results/iterations/2026-12-04-wall-lap-diagonal/red-ramp.mp4?v=e97f715446bd">下载视频</a></video></figure><div><p class="iteration-meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time> · 沿墙控制器 <code>4025e7c</code> · 三桶贴墙 · 红方起步</p><h4>斜着绕过每只桶</h4><span class="iteration-status is-done">跑完一圈 · 零接触</span><p>车不再直接横移，而是斜着绕出去，右侧测距一看不到桶就切回墙边。转角时边走边转，到坡脚先贴外墙对正再上坡。</p><p>视频里红方这趟 41.3 秒；蓝方 43.6 秒，红方走平地路线 39.2 秒，全部零接触，坡道路线比下面的横移版快 3.5 到 6.7 秒。</p><p>12 月 4 日实车跑了四次沿墙，完成一次，用时 62.7 秒。见<a href="real-car.zh.html">实车运行</a>。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-04-wall-lap-diagonal/red-ramp.mp4?v=e97f715446bd">视频 ↓</a></div></div></li>
-<li class="iteration-compact" id="lap-2026-12-04-sidestep"><figure><video aria-label="MuJoCo 仿真：早一版沿墙，横移绕桶" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-04-wall-lap-sidestep/red-start.jpg?v=4c358cd4ba73" preload="none" width="1600"><source src="simulation-results/iterations/2026-12-04-wall-lap-sidestep/red-start.mp4?v=e354e8ac09c9" type="video/mp4"/><a href="simulation-results/iterations/2026-12-04-wall-lap-sidestep/red-start.mp4?v=e354e8ac09c9">下载视频</a></video></figure><div><p class="iteration-meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time> · 控制器 <code>0b8f5e9</code></p><h4>横移绕桶</h4><span class="iteration-status is-done">跑完一圈 · 零接触</span><p>第一版能跑完的沿墙。车头沿墙，遇到前方障碍就直接横移绕开再移回：红方 48.0 秒、蓝方 47.1 秒，零接触。每次横移都会离墙很远。</p></div></li>
-</ol></details>
-</section>
-<section aria-labelledby="task-low-heading" class="results-section task-section" id="task-low">
-<div class="result-heading"><div><p class="task-kicker">任务 3 · 3 分</p><h2 id="task-low-heading">低篮投块</h2></div><p>带着预装的方块开到端墙上的低篮缺口，松爪放进去。</p></div>
-<article class="iteration-feature" id="low-2026-12-05-showcase">
-<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h3>把方块送进低篮</h3></div><span class="iteration-status is-done">投进 · 15.4 秒</span></header>
+</article><p class="task-earlier"><a href="simulation-studies.zh.html#task-lap">这项任务还有 2 个之前的版本 →</a></p></div><div class="task-panel" hidden="" id="task-low" role="tabpanel"><article class="iteration-feature" id="low-2026-12-05-showcase">
+<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h3>把方块送进低篮</h3></div><span class="iteration-status is-done">投进 · 15.4 秒</span></header><p class="task-desc">带着预装的方块开到端墙上的低篮缺口，松爪放进去。</p>
 <video aria-label="上车版本向低篮投块的 MuJoCo 仿真" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/lowgoal-blue-s3.jpg?v=b8177fd383c5" preload="metadata" width="1600"><source src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/lowgoal-blue-s3.mp4?v=a0fc6807826f" type="video/mp4"/><a href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/lowgoal-blue-s3.mp4?v=a0fc6807826f">下载视频</a></video>
 <div class="iteration-notes"><div><p>小车把方块带到低篮，15.4 秒松爪。车头只碰到篮口缺口，这是允许的。8 次全部投进。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/lowgoal-blue-s3.mp4?v=a0fc6807826f">视频 ↓</a></div></div></div>
-</article>
-<details class="iteration-history"><summary>之前的版本 <span>1</span></summary><ol class="iteration-list">
-<li class="iteration-compact" id="low-2026-12-05-corner"><figure><video aria-label="MuJoCo 仿真：墙角放长桶时把预装方块送进低篮" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-05-corner-pail/low-basket.jpg?v=0e471defa8f2" preload="none" width="1600"><source src="simulation-results/iterations/2026-12-05-corner-pail/low-basket.mp4?v=c2e34f610c72" type="video/mp4"/><a href="simulation-results/iterations/2026-12-05-corner-pail/low-basket.mp4?v=c2e34f610c72">下载视频</a></video></figure><div><p class="iteration-meta"><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 控制器 <code>39ac26a</code>，上车版 · 墙角长桶布局 · 红方起步</p><h4>绕过墙角长桶投进低篮</h4><span class="iteration-status is-done">投进 · 13.6 秒</span><p>大蓝桶转 90° 放在墙角，车带块开到低篮，13.6 秒松爪投进，顶端墙 3 次。这一版行进时把夹爪收拢上抬到车身里。</p><p>第一个从每个起点都能投进的版本，在空场上用 8.2 到 12.4 秒；在十种障碍布局下 120 次投进 87 次。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-05-corner-pail/low-basket.mp4?v=c2e34f610c72">下载短片 ↓</a></div></div></li>
-</ol></details>
-</section>
-<section aria-labelledby="task-high-heading" class="results-section task-section" id="task-high">
-<div class="result-heading"><div><p class="task-kicker">任务 4 · 3 分</p><h2 id="task-high-heading">高篮投块</h2></div><p>带着预装方块上坡，投进高台上两个高篮之一。</p></div>
-<article class="iteration-feature" id="high-2026-12-05-showcase">
-<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h3>上坡道送进高篮</h3></div><span class="iteration-status is-done">投进 · 21.1 秒</span></header>
+</article><p class="task-earlier"><a href="simulation-studies.zh.html#task-low">这项任务还有 1 个之前的版本 →</a></p></div><div class="task-panel" hidden="" id="task-high" role="tabpanel"><article class="iteration-feature" id="high-2026-12-05-showcase">
+<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h3>上坡道送进高篮</h3></div><span class="iteration-status is-done">投进 · 21.1 秒</span></header><p class="task-desc">带着预装方块上坡，投进高台上两个高篮之一。</p>
 <video aria-label="上车版本向高篮投块的 MuJoCo 仿真" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/highgoal-blue-s0.jpg?v=02ad7a0b82e6" preload="metadata" width="1600"><source src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/highgoal-blue-s0.mp4?v=cafd25ffe6f0" type="video/mp4"/><a href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/highgoal-blue-s0.mp4?v=cafd25ffe6f0">下载视频</a></video>
 <div class="iteration-notes"><div><p>小车爬上坡道，21.1 秒把方块推进高篮。推的时候碰了一次护栏，这是我们允许的。8 次全部投进。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/highgoal-blue-s0.mp4?v=cafd25ffe6f0">视频 ↓</a></div></div></div>
-</article>
-<details class="iteration-history"><summary>之前的版本 <span>1</span></summary><ol class="iteration-list">
-<li class="iteration-compact" id="high-2026-12-05-corner"><figure><video aria-label="MuJoCo 仿真：墙角放长桶时把预装方块送进高篮" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-05-corner-pail/high-basket.jpg?v=8ac50da96714" preload="none" width="1600"><source src="simulation-results/iterations/2026-12-05-corner-pail/high-basket.mp4?v=82de18ac9cc6" type="video/mp4"/><a href="simulation-results/iterations/2026-12-05-corner-pail/high-basket.mp4?v=82de18ac9cc6">下载视频</a></video></figure><div><p class="iteration-meta"><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 控制器 <code>39ac26a</code>，上车版 · 长桶在东墙角 · 红方起步</p><h4>长桶在另一角，上坡投高篮</h4><span class="iteration-status is-done">投进 · 19.5 秒</span><p>车上坡，在台边放下方块，再推进高篮，19.5 秒投进。推块时碰护栏横条 3 次，因为推块必须贴着台边，这种接触我们允许；碰护栏其他部位都算碰撞。</p><p>在空场上，更早的一个版本四种起点和篮子组合都投进了，用时 17.0 到 18.7 秒；在十种障碍布局下 120 次全进。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-05-corner-pail/high-basket.mp4?v=82de18ac9cc6">下载短片 ↓</a></div></div></li>
-</ol></details>
-</section>
-<section aria-labelledby="task-beacon-read-heading" class="results-section task-section" id="task-beacon-read">
-<div class="result-heading"><div><p class="task-kicker">任务 5 · 3 分</p><h2 id="task-beacon-read-heading">找到并读取信标</h2></div><p>找到场上的红外信标，读出它发的频率。</p></div>
-<article class="iteration-feature" id="beacon-read-2026-12-05-showcase">
-<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h3>找到信标并读出频率</h3></div><span class="iteration-status is-done">读到 · 8.8 秒</span></header>
+</article><p class="task-earlier"><a href="simulation-studies.zh.html#task-high">这项任务还有 1 个之前的版本 →</a></p></div><div class="task-panel" hidden="" id="task-beacon-read" role="tabpanel"><article class="iteration-feature" id="beacon-read-2026-12-05-showcase">
+<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h3>找到信标并读出频率</h3></div><span class="iteration-status is-done">读到 · 8.8 秒</span></header><p class="task-desc">找到场上的红外信标，读出它发的频率。</p>
 <video aria-label="上车版本读信标的 MuJoCo 仿真" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/beaconread-blue-s3.jpg?v=70c835d436d2" preload="metadata" width="1600"><source src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/beaconread-blue-s3.mp4?v=dc0bf2b6121a" type="video/mp4"/><a href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/beaconread-blue-s3.mp4?v=dc0bf2b6121a">下载视频</a></video>
 <div class="iteration-notes"><div><p>小车找到信标，8.8 秒读出 662 Hz，没有碰撞。8 次全部读对。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/beaconread-blue-s3.mp4?v=dc0bf2b6121a">视频 ↓</a></div></div></div>
-</article>
-<details class="iteration-history"><summary>之前的版本 <span>1</span></summary><ol class="iteration-list">
-<li class="iteration-compact" id="beacon-2026-12-04-read"><figure><video aria-label="MuJoCo 仿真：开到信标前读频率" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-read.jpg?v=385ef9c809d5" preload="none" width="1600"><source src="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-read.mp4?v=67ec7d8941e7" type="video/mp4"/><a href="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-read.mp4?v=67ec7d8941e7">下载视频</a></video></figure><div><p class="iteration-meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time> · 控制器 <code>ae2d22e</code> · 红方起步</p><h4>开到信标前读频率</h4><span class="iteration-status is-done">读到 · 8.9 秒</span><p>车开到信标前，8.9 秒读出频率，零接触。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-read.mp4?v=67ec7d8941e7">下载短片 ↓</a></div></div></li>
-</ol></details>
-</section>
-<section aria-labelledby="task-beacon-goal-heading" class="results-section task-section" id="task-beacon-goal">
-<div class="result-heading"><div><p class="task-kicker">任务 6 · 4 分</p><h2 id="task-beacon-goal-heading">按信标投有效篮</h2></div><p>先读信标，再投到频率指定的篮子：662 Hz 投高篮，25 Hz 投低篮。</p></div>
-<article class="iteration-feature" id="beacon-goal-2026-12-05-662">
-<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h3>662 Hz：读信标后投高篮</h3></div><span class="iteration-status is-done">投进 · 41.6 秒</span></header>
+</article><p class="task-earlier"><a href="simulation-studies.zh.html#task-beacon-read">这项任务还有 1 个之前的版本 →</a></p></div><div class="task-panel" hidden="" id="task-beacon-goal" role="tabpanel"><article class="iteration-feature" id="beacon-goal-2026-12-05-662">
+<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h3>662 Hz：读信标后投高篮</h3></div><span class="iteration-status is-done">投进 · 41.6 秒</span></header><p class="task-desc">先读信标，再投到频率指定的篮子：662 Hz 投高篮，25 Hz 投低篮。</p>
 <video aria-label="上车版本读到 662 Hz 并投进高篮的 MuJoCo 仿真" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/beacongoal662-blue-s3.jpg?v=7e4b2a493ea7" preload="metadata" width="1600"><source src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/beacongoal662-blue-s3.mp4?v=d3aaf535f45d" type="video/mp4"/><a href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/beacongoal662-blue-s3.mp4?v=d3aaf535f45d">下载视频</a></video>
 <div class="iteration-notes"><div><p>小车读到 662 Hz，爬上平台，41.6 秒把方块推进高篮，碰了一次允许的护栏，另有一次轻擦。两种频率合计 12 次全部投进了对的篮子。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/beacongoal662-blue-s3.mp4?v=d3aaf535f45d">视频 ↓</a></div></div></div>
-</article>
-<details class="iteration-history"><summary>另一个频率 <span>1</span></summary><ol class="iteration-list">
+</article><details class="iteration-history"><summary>另一个频率 <span>1</span></summary><ol class="iteration-list">
 <li class="iteration-compact" id="beacon-goal-2026-12-05-25"><figure><video aria-label="上车版本读到 25 Hz 并投进低篮的 MuJoCo 仿真" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/beacongoal25-blue-s2.jpg?v=8c0bb7531531" preload="none" width="1600"><source src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/beacongoal25-blue-s2.mp4?v=3ffa49fb3552" type="video/mp4"/><a href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/beacongoal25-blue-s2.mp4?v=3ffa49fb3552">下载视频</a></video></figure><div><p class="iteration-meta"><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h4>25 Hz：投低篮</h4><span class="iteration-status is-done">投进 · 21.0 秒</span><p>读到 25 Hz 时小车改去低篮，21.0 秒投进。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/beacongoal25-blue-s2.mp4?v=3ffa49fb3552">视频 ↓</a></div></div></li>
-</ol></details>
-<details class="iteration-history"><summary>之前的版本 <span>2</span></summary><ol class="iteration-list">
-<li class="iteration-compact" id="beacon-2026-12-04-high"><figure><video aria-label="MuJoCo 仿真：读到 662 Hz 后把方块送进高篮" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-high.jpg?v=032033ffa296" preload="none" width="1600"><source src="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-high.mp4?v=c7e288de61e9" type="video/mp4"/><a href="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-high.mp4?v=c7e288de61e9">下载视频</a></video></figure><div><p class="iteration-meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time> · 控制器 <code>ae2d22e</code> · 662 Hz · 红方起步</p><h4>662 Hz：读信标后投高篮</h4><span class="iteration-status is-done">投进 · 35.8 秒</span><p>车带着预装方块到信标前读到 662 Hz，上高台把块推进篮，35.8 秒投进。推块时夹爪碰护栏 3 次（允许），其他没碰。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-high.mp4?v=c7e288de61e9">下载短片 ↓</a></div></div></li>
-<li class="iteration-compact" id="beacon-2026-12-04-low"><figure><video aria-label="MuJoCo 仿真：读到 25 Hz 后把方块送进低篮" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-low.jpg?v=98b4fb9cdf6e" preload="none" width="1600"><source src="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-low.mp4?v=8d8bf9bd3bda" type="video/mp4"/><a href="simulation-results/iterations/2026-12-04-beacon-and-points/beacon-low.mp4?v=8d8bf9bd3bda">下载视频</a></video></figure><div><p class="iteration-meta"><time datetime="2026-12-04">2026 年 12 月 4 日</time> · 控制器 <code>ae2d22e</code> · 25 Hz</p><h4>25 Hz：投低篮</h4><span class="iteration-status is-done">投进 · 17.6 秒</span><p>信标改成 25 Hz，同一版控制器把块送进低篮，17.6 秒投进，松爪前顶端墙 5 次。</p></div></li>
-</ol></details>
-</section>
-<section aria-labelledby="task-cubes-heading" class="results-section task-section" id="task-cubes">
-<div class="result-heading"><div><p class="task-kicker">任务 7 · 12 分</p><h2 id="task-cubes-heading">自主找块投放三次</h2></div><p>用夹爪相机找场上散落的方块，夹起来投篮，一共三次。</p></div>
-<article class="iteration-feature" id="cubes-2026-12-05-showcase">
-<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h3>三个方块都投进低篮</h3></div><span class="iteration-status is-done">3/3 · 92.0 秒</span></header>
+</ol></details><p class="task-earlier"><a href="simulation-studies.zh.html#task-beacon-goal">这项任务还有 2 个之前的版本 →</a></p></div><div class="task-panel" hidden="" id="task-cubes" role="tabpanel"><article class="iteration-feature" id="cubes-2026-12-05-showcase">
+<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h3>三个方块都投进低篮</h3></div><span class="iteration-status is-done">3/3 · 92.0 秒</span></header><p class="task-desc">用夹爪相机找场上散落的方块，夹起来投篮，一共三次。</p>
 <video aria-label="上车版本找三个散落方块并投进的 MuJoCo 仿真" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/cubes-blue-s1.jpg?v=dd2a1f269efd" preload="metadata" width="1600"><source src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/cubes-blue-s1.mp4?v=7ac1070c43af" type="video/mp4"/><a href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/cubes-blue-s1.mp4?v=7ac1070c43af">下载视频</a></video>
 <div class="iteration-notes"><div><p>92.0 秒时三个方块都进了低篮，比比赛规定的 90 秒略长，只碰到篮口缺口。这是表现较好的一次：8 次里只有 2 次在 95 秒时限内三块全进，其余投进一到两块。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/cubes-blue-s1.mp4?v=7ac1070c43af">视频 ↓</a></div></div></div>
-</article>
-<details class="iteration-history"><summary>之前的版本 <span>1</span></summary><ol class="iteration-list">
-<li class="iteration-compact" id="cubes-2026-12-05-corner"><figure><video aria-label="MuJoCo 仿真：墙角放长桶时找到并投进三块方块，1.5 倍速" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-05-corner-pail/three-cubes.jpg?v=112057c7778e" preload="none" width="1600"><source src="simulation-results/iterations/2026-12-05-corner-pail/three-cubes.mp4?v=b43763879e2e" type="video/mp4"/><a href="simulation-results/iterations/2026-12-05-corner-pail/three-cubes.mp4?v=b43763879e2e">下载视频</a></video></figure><div><p class="iteration-meta"><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 控制器 <code>39ac26a</code>，上车版 · 墙角长桶布局 · 1.5 倍速</p><h4>墙角长桶布局下三块全进</h4><span class="iteration-status is-done">3/3 · 73 秒</span><p>73 秒时三个方块全部投进，蹭墙 9 次。桶贴墙时，更早的一个版本也三块全进，用时 68 秒。再之前的版本进了两块。</p><p>单次夹取从相机第一次框到方块、到裁判判定的全过程，见下面的<a href="#pickup">夹取研究</a>。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-05-corner-pail/three-cubes.mp4?v=b43763879e2e">下载短片 ↓</a></div></div></li>
-</ol></details>
-</section>
-<section aria-labelledby="match-heading" class="results-section task-section" id="match">
-<div class="result-heading"><div><h2 id="match-heading">整场比赛</h2></div><p>七项任务串成一场三分钟比赛：车自己取块、读信标、能投哪就投哪。</p></div>
-<article class="iteration-feature" id="match-2026-12-05-showcase">
-<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h3>低篮一次、高篮两次</h3></div><span class="iteration-status is-done">进 3 块 · 180 秒</span></header>
+</article><p class="task-earlier"><a href="simulation-studies.zh.html#task-cubes">这项任务还有 1 个之前的版本 →</a></p></div><div class="task-panel" hidden="" id="match" role="tabpanel"><article class="iteration-feature" id="match-2026-12-05-showcase">
+<header class="iteration-head"><div><p><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 上车版本 <code>7e4e12b2</code> · 三个桶随机贴墙 · 蓝方起步</p><h3>低篮一次、高篮两次</h3></div><span class="iteration-status is-done">进 3 块 · 180 秒</span></header><p class="task-desc">七项任务串成一场三分钟比赛：车自己取块、读信标、能投哪就投哪。</p>
 <video aria-label="上车版本打完三分钟整场比赛的 MuJoCo 仿真，两倍速播放" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg?v=43f687edc63b" preload="metadata" width="1600"><source src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.mp4?v=d57485e715ee" type="video/mp4"/><a href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.mp4?v=d57485e715ee">下载视频</a></video>
 <div class="iteration-notes"><div><p>整整三分钟里，小车低篮进一块、高篮进两块。碰了一次篮口缺口，推块时碰了三次护栏，另有两次轻擦。6 次都得了分。视频是两倍速。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.mp4?v=d57485e715ee">视频 ↓</a></div></div></div>
-</article>
-<details class="iteration-history"><summary>之前的版本 <span>1</span></summary><ol class="iteration-list">
-<li class="iteration-compact" id="match-2026-12-05-corner"><figure><video aria-label="MuJoCo 仿真：墙角放长桶的整场 180 秒比赛，2 倍速" controls="" height="900" playsinline="" poster="simulation-results/iterations/2026-12-05-corner-pail/match.jpg?v=85578250b7a1" preload="none" width="1600"><source src="simulation-results/iterations/2026-12-05-corner-pail/match.mp4?v=1e7830d5e485" type="video/mp4"/><a href="simulation-results/iterations/2026-12-05-corner-pail/match.mp4?v=1e7830d5e485">下载视频</a></video></figure><div><p class="iteration-meta"><time datetime="2026-12-05">2026 年 12 月 5 日</time> · 控制器 <code>39ac26a</code>，上车版 · 墙角长桶布局 · 662 Hz · 2 倍速</p><h4>三分钟进三块</h4><span class="iteration-status is-done">进 3 块 · 180 秒</span><p>整场 180 秒低篮进 1 块、高篮进 2 块，没有中途放弃任务。蹭墙 20 次，没碰桶；推块进高篮时碰护栏横条 7 次（允许）。和障碍物的接触总共 0.73 秒。</p><p>桶贴墙时，12 月 4 日装上车的版本同样投进这三块，没有碰信标和护栏。更早的一个版本进了两块，碰护栏 106 次。</p><div class="result-links"><a download="" href="simulation-results/iterations/2026-12-05-corner-pail/match.mp4?v=1e7830d5e485">下载短片 ↓</a></div></div></li>
-</ol></details>
-</section>
-<section aria-labelledby="progress-title" class="results-section" id="three-timeline">
-<div class="result-heading"><h2 id="progress-title">90 秒，三个方块</h2><p>验收时，方块必须在 90 秒内通过篮口。下面三次运行的条件各不相同。</p></div>
+</article><p class="task-earlier"><a href="simulation-studies.zh.html#match">这项任务还有 1 个之前的版本 →</a></p></div></div></section>
+<section aria-labelledby="progress-title" class="results-section chapter" id="three-timeline">
+<div class="ch-head"><p class="ch-num">02 / 03</p><h2 id="progress-title">90 秒，三个方块</h2><p class="ch-intro">验收时，方块必须在 90 秒内通过篮口。下面三次运行的条件各不相同。</p></div>
 <ol class="match-lines">
 <li><span>12 月 4 日 · 实车</span><strong>51 秒</strong><span>R6 在寻找方块时卡住了。</span></li>
 <li><span>12 月 5 日 · MuJoCo</span><strong>92 秒</strong><span><a href="#task-cubes">第三块进篮时已经超时两秒。</a></span></li>
 <li><span>12 月 10 日 · 验收</span><strong>12/12</strong><span><a href="real-car.zh.html#three-cubes">90 秒内三块全进。</a></span></li>
 </ol>
-<div class="result-heading group-story"><h3>哪些起点反而更难了？</h3><p>12 月 6 日，我们用两版控制器跑了相同的 300 个起点，每种 Vive 条件各 100 个，场上没有对手。新版多完成了 49 个旧版没完成的起点，却丢了 32 个旧版能完成的起点，合计多完成 17 次。</p></div>
-<p class="film-note">仅比较三块任务 · 6db3fec9 与 2fc0de3b · 日志未记录仿真器版本。下方的发布前测试是另一批实验。</p>
-<div class="result-heading group-story" id="traffic-test"><h3>五辆车，十个方块</h3><p>验收后，我们用两个随机种子，分别从场地两侧出发。6175379f、V12.0 和 V12.1 的路线完全相同，每版四场仿真合计 20 分。其他车只移动、不取块，仿真里的夹爪运输角度也固定不变，因此无法判断抬高夹爪能否帮助小车通过拥堵区域。</p></div>
-<details class="more" id="learned-navigation"><summary>为什么保留原来的导航</summary><p>在另一组强化学习实验中，12 个布局各交换一次红蓝方，合计 24 场仿真，每场另有五辆车。原控制器（1847e348）共得 121 分。只让模型调整运动得 103 分，只让它选择取哪个方块得 120 分，两者一起用得 86 分。学习策略没有装上实车。</p></details>
-<a class="final-link" href="development.zh.html#traffic">中场发生了什么</a>
 </section>
-<section aria-labelledby="release-heading" class="results-section" id="release">
-<div class="result-heading"><h2 id="release-heading">上车前把关</h2><p>12 月 6 日发布前，我们在标准场地上为每项任务跑了 300 次仿真。三个桶随机贴墙，两版使用相同的 300 个布局。第二版当天下午装上了实车。<a href="real-car.zh.html#films">看实车录像</a>。</p></div>
+<section aria-labelledby="release-heading" class="results-section chapter" id="release">
+<div class="ch-head"><p class="ch-num">03 / 03</p><h2 id="release-heading">上车前把关：每项任务跑 300 次</h2><p class="ch-intro">12 月 6 日发布前，我们在标准场地上为每项任务跑了 300 次仿真。三个桶随机贴墙，两版使用相同的 300 个布局。第二版当天下午装上了实车。<a href="real-car.zh.html#films">看实车录像</a>。</p></div>
 <figure class="release-chart">
 <div class="rc-legend"><span class="rc-key v1">第一版（12 月 6 日上午）</span><span class="rc-key v2">第二版，12 月 6 日下午</span></div>
 <div aria-hidden="true" class="rc-head"><span></span><span class="rc-axis"><span style="left:0%">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></span><span></span></div>
 <ol class="rc-rows"><li class="rc-row" tabindex="0"><a class="rc-name" href="#task-points">到达三个 Vive 点</a><span aria-hidden="true" class="rc-track"><span class="rc-line" style="left:100.0%;width:0.0%"></span><span class="rc-dot v1" style="left:100.0%"></span><span class="rc-dot v2" style="left:100.0%"></span></span><span class="rc-val">300 局全过 · 没变</span><span class="rc-tip" role="tooltip">第一版：300 局过 300（100%）· 第二版：300 局过 300（100%）</span></li><li class="rc-row" tabindex="0"><a class="rc-name" href="#task-lap">沿墙一圈</a><span aria-hidden="true" class="rc-track"><span class="rc-line" style="left:96.3%;width:1.0%"></span><span class="rc-dot v1" style="left:96.3%"></span><span class="rc-dot v2" style="left:97.3%"></span></span><span class="rc-val">300 局过 292 · 原来 289</span><span class="rc-tip" role="tooltip">第一版：300 局过 289（96.3%）· 第二版：300 局过 292（97.3%）</span></li><li class="rc-row" tabindex="0"><a class="rc-name" href="#task-low">低篮</a><span aria-hidden="true" class="rc-track"><span class="rc-line" style="left:99.3%;width:0.0%"></span><span class="rc-dot v1" style="left:99.3%"></span><span class="rc-dot v2" style="left:99.3%"></span></span><span class="rc-val">300 局过 298 · 没变</span><span class="rc-tip" role="tooltip">第一版：300 局过 298（99.3%）· 第二版：300 局过 298（99.3%）</span></li><li class="rc-row" tabindex="0"><a class="rc-name" href="#task-high">高篮</a><span aria-hidden="true" class="rc-track"><span class="rc-line" style="left:99.7%;width:0.29999999999999716%"></span><span class="rc-dot v1" style="left:99.7%"></span><span class="rc-dot v2" style="left:100.0%"></span></span><span class="rc-val">300 局全过 · 原来 299</span><span class="rc-tip" role="tooltip">第一版：300 局过 299（99.7%）· 第二版：300 局过 300（100%）</span></li><li class="rc-row" tabindex="0"><a class="rc-name" href="#task-beacon-read">读信标</a><span aria-hidden="true" class="rc-track"><span class="rc-line" style="left:100.0%;width:0.0%"></span><span class="rc-dot v1" style="left:100.0%"></span><span class="rc-dot v2" style="left:100.0%"></span></span><span class="rc-val">每局都过 · 没变</span><span class="rc-tip" role="tooltip">第一版：每局都过 · 第二版：每局都过</span></li><li class="rc-row" tabindex="0"><a class="rc-name" href="#task-beacon-goal">按信标投篮</a><span aria-hidden="true" class="rc-track"><span class="rc-line" style="left:99.0%;width:0.0%"></span><span class="rc-dot v1" style="left:99.0%"></span><span class="rc-dot v2" style="left:99.0%"></span></span><span class="rc-val">300 局过 297 · 没变</span><span class="rc-tip" role="tooltip">第一版：300 局过 297（99%）· 第二版：300 局过 297（99%）</span></li><li class="rc-row" tabindex="0"><a class="rc-name" href="#task-cubes">三个方块，开局爪里先夹一块</a><span aria-hidden="true" class="rc-track"><span class="rc-line" style="left:84.0%;width:5.299999999999997%"></span><span class="rc-dot v1" style="left:84.0%"></span><span class="rc-dot v2" style="left:89.3%"></span></span><span class="rc-val">300 局过 268 · 原来 252</span><span class="rc-tip" role="tooltip">第一版：300 局过 252（84%）· 第二版：300 局过 268（89.3%）</span></li><li class="rc-row" tabindex="0"><a class="rc-name" href="#task-cubes">三个方块，开局爪里是空的</a><span aria-hidden="true" class="rc-track"><span class="rc-line" style="left:34.0%;width:26.299999999999997%"></span><span class="rc-dot v1" style="left:34.0%"></span><span class="rc-dot v2" style="left:60.3%"></span></span><span class="rc-val">300 局过 181 · 原来 102</span><span class="rc-tip" role="tooltip">第一版：300 局过 102（34%）· 第二版：300 局过 181（60.3%）</span></li></ol>
 <figcaption>图里是按时做完任务的局数占比。三个方块那两行，要 90 秒内三块全投进才算过。</figcaption>
 </figure>
-<details class="more"><summary>全部数字（有 Vive 和没 Vive）</summary>
+</section><section aria-labelledby="deeper-title" class="results-section band band-deep" id="deeper"><div class="band-head"><span class="band-kicker">深入了解</span><span class="band-title"><strong aria-level="2" id="deeper-title" role="heading">方法说明和对比</strong><span class="band-intro">上面三章的依据。点开任意一行，就地展开。</span></span></div><div class="deep-list"><details class="deep-row" id="film-panels"><summary><span class="deep-tag">任务影片</span><span class="deep-text"><strong>怎么看视频里的面板</strong><span>影片里四个画面各自显示什么。</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><p>左上是整个场地，车上六束测距画成光线。右上是一台始终朝同一世界方向的相机，原地转向也看得清。它下面是控制器当前阶段、行驶指令、测距读数和阶段记录。左下的小地图画出车身、轮子和夹爪，每束测距标出毫米读数，虚线表示没有回波。除标题另有说明外，视频按仿真时间每秒 25 帧播放。</p></div></details><details class="deep-row" id="starts"><summary><span class="deep-tag">12 月 6 日</span><span class="deep-text"><strong>哪些起点反而更难了？</strong><span>重放 300 个起点：49 个变好，32 个变差，总共多完成 17 次。</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><p>12 月 6 日，我们用两版控制器跑了相同的 300 个起点，每种 Vive 条件各 100 个，场上没有对手。新版多完成了 49 个旧版没完成的起点，却丢了 32 个旧版能完成的起点，合计多完成 17 次。</p><p class="film-note">仅比较三块任务 · 6db3fec9 与 2fc0de3b · 日志未记录仿真器版本。下方的发布前测试是另一批实验。</p></div></details><details class="deep-row" id="traffic-test"><summary><span class="deep-tag">验收之后</span><span class="deep-text"><strong>五辆车，十个方块</strong><span>三种控制程序走出完全相同的路线：四场各得 20 分。</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><p>验收后，我们用两个随机种子，分别从场地两侧出发。6175379f、V12.0 和 V12.1 的路线完全相同，每版四场仿真合计 20 分。其他车只移动、不取块，仿真里的夹爪运输角度也固定不变，因此无法判断抬高夹爪能否帮助小车通过拥堵区域。</p><a class="final-link" href="development.zh.html#traffic">中场发生了什么</a></div></details><details class="deep-row" id="learned-navigation"><summary><span class="deep-tag">学习实验</span><span class="deep-text"><strong>为什么保留原来的导航</strong><span>24 场仿真比赛：原来的控制程序得 121 分。</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><p>在另一组强化学习实验中，12 个布局各交换一次红蓝方，合计 24 场仿真，每场另有五辆车。原控制器（1847e348）共得 121 分。只让模型调整运动得 103 分，只让它选择取哪个方块得 120 分，两者一起用得 86 分。学习策略没有装上实车。</p></div></details><details class="deep-row" id="release-table"><summary><span class="deep-tag">12 月 6 日</span><span class="deep-text"><strong>全部数字（有 Vive 和没 Vive）</strong><span>十三行：两个发布版本，三种 Vive 条件。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
 <div class="table-scroll"><table class="release-table"><thead><tr><th scope="col">任务</th><th scope="col">Vive</th><th scope="col">第一版</th><th scope="col">第二版</th></tr></thead><tbody><tr><th scope="row">到达三个 Vive 点</th><td>Vive 正常</td><td>300 局过 300</td><td>300 局过 300</td></tr><tr><th scope="row">沿墙一圈</th><td>Vive 正常</td><td>300 局过 289</td><td>300 局过 292</td></tr><tr><th scope="row">低篮</th><td>Vive 正常</td><td>300 局过 298</td><td>300 局过 298</td></tr><tr><th scope="row">低篮</th><td>没有 Vive</td><td>300 局过 299</td><td>300 局过 299</td></tr><tr><th scope="row">低篮</th><td>Vive 时有时无</td><td>150 局过 150</td><td>150 局过 150</td></tr><tr><th scope="row">高篮</th><td>Vive 正常</td><td>300 局过 299</td><td>300 局过 300</td></tr><tr><th scope="row">读信标</th><td>Vive 正常</td><td>每局都过</td><td>每局都过</td></tr><tr><th scope="row">按信标投篮</th><td>Vive 正常</td><td>300 局过 297</td><td>300 局过 297</td></tr><tr><th scope="row">按信标投篮</th><td>没有 Vive</td><td>300 局过 277</td><td>300 局过 277</td></tr><tr><th scope="row">按信标投篮</th><td>Vive 时有时无</td><td>150 局过 147</td><td>150 局过 147</td></tr><tr><th scope="row">三个方块，开局爪里先夹一块</th><td>Vive 正常</td><td>300 局过 252</td><td>300 局过 268</td></tr><tr><th scope="row">三个方块，开局爪里是空的</th><td>Vive 正常</td><td>300 局过 102</td><td>300 局过 181</td></tr><tr><th scope="row">三个方块，开局爪里是空的</th><td>Vive 时有时无</td><td>150 局过 54</td><td>150 局过 93</td></tr></tbody></table></div>
 <p>低篮和按信标投篮这两项，第二版和第一版逐局结果一样。把关时有两处改动让部分局变差，第二版前已经撤掉。</p>
-</details>
-</section>
-<section aria-labelledby="on-car-heading" class="results-section" id="on-car">
-<div class="result-heading"><h2 id="on-car-heading">实车运行</h2><p>观看 12 月 13 日的高篮实拍，对照验收结果与早期实车日志。</p></div>
-<a class="real-car-link" href="real-car.zh.html"><img alt="实车夹着方块上坡道，开向高篮。" height="720" loading="lazy" src="media/real-car/2026-12/high-basket.jpg" width="1280"/><span><strong>实车运行</strong><small>比赛、验收与现场录像</small></span><span aria-hidden="true">→</span></a>
-</section>
-<section aria-labelledby="earlier-heading" class="results-section archive" id="earlier">
-<div class="result-heading"><h2 id="earlier-heading">早期研究</h2><p>12 月 1 日到 3 日在早期固件上做的研究。上面的任务视频已经取代了它们，但背后的数据仍然有效，点开即可查看。</p></div>
-<details class="archive-study" data-archive="pickup"><summary><span class="archive-title">一次自主夹取</span><span class="archive-sub">12 月 1 日 · 相机引导夹取，逐帧回放</span></summary>
-<section aria-labelledby="pickup-heading" id="pickup">
-<h2 class="result-subhead" id="pickup-heading">一次自主夹取</h2>
-<figure class="pilot-player" data-view="both" id="pilot-player">
-<div class="pilot-head"><span>MuJoCo <b>夹取 · L1 · 种子 1</b></span>
-<div aria-label="视频视角" class="pilot-views" hidden="" role="group">
-<button aria-pressed="true" data-view="both" type="button">两个都看</button><button aria-pressed="false" data-view="camera" type="button">相机</button><button aria-pressed="false" data-view="field" type="button">场地</button>
-</div>
-</div>
-<div class="pilot-screen">
-<div aria-hidden="true" class="pilot-view-labels"><span>夹爪相机</span><span>场地视角</span></div>
-<video aria-label="MuJoCo 里的自主夹取，左边是检测用图像，右边是场地相机" controls="" height="720" id="pilot-video" muted="" playsinline="" poster="experiments/pickup-pilot/poster.jpg" preload="metadata" width="1440">
-<source src="experiments/pickup-pilot/pickup.mp4" type="video/mp4"/>
-<a href="experiments/pickup-pilot/pickup.mp4">下载夹取视频</a>
-</video>
-</div>
-<div class="pilot-transport" hidden="">
-<button aria-controls="pilot-video" data-play="" type="button">播放</button>
-<input aria-label="夹取视频画面" data-seek="" max="1" min="0" step="1" type="range" value="0"/>
-<output aria-label="视频时间" data-clock=""></output>
-</div>
-<div class="pilot-board" hidden="">
-<div class="pilot-moment"><p>Pilot 指令</p><strong data-phase=""></strong><div aria-label="跳到记录的事件" class="pilot-events" role="group"></div></div>
-<div class="pilot-instruments">
-<dl><div><dt>车身速度</dt><dd data-speed=""></dd></div><div><dt>夹指角度 · 左</dt><dd data-jaw=""></dd></div><div><dt>夹爪俯仰</dt><dd data-pitch=""></dd></div><div><dt>方块离地高度</dt><dd data-clearance=""></dd></div></dl>
-<p class="pilot-front"><span>前方 ToF · 左 / 右</span> <strong data-range=""></strong></p>
-<p class="pilot-verdict" data-verdict=""></p>
-<div class="pilot-plot"><p>全程方块离地高度 <span data-scale=""></span></p><svg aria-label="Cube underside height above the floor, with the selected frame marked" preserveaspectratio="none" role="img" viewbox="0 0 320 46"><path data-line=""></path><line data-cursor="" y1="0" y2="46"></line></svg></div>
-<details class="pilot-tofs"><summary>全部六个测距传感器</summary><dl data-ranges=""></dl><p>距离很近时，仿真的传感器噪声可能让读数低于零，pilot 会跳过这些读数。“无回波”表示光线没有返回。</p></details>
-</div>
-</div>
-<figcaption>左边是 4 Hz 相机图像和 Pico 检测框，右边是从场地看同一局。控制器停下后，物理裁判检查方块。</figcaption>
-<details class="pilot-source"><summary>曝光时间和下载</summary><p data-exposure="">逐帧数据里包含曝光和送达时间戳。</p><p>这一局送来的 16 个检测框全都贴着图像边缘。合爪指令发出时，最新一包数据里没有检测框。最终计分依据方块是否在夹爪之间并离开地面。</p>
-<div class="result-links"><a download="" href="experiments/pickup-pilot/pickup.mp4">视频 ↓</a><a download="" href="experiments/pickup-pilot/telemetry.json">逐帧和曝光数据 ↓</a><a href="experiments/pickup-pilot/source.json">运行记录 ↗</a></div>
-</details>
-<p data-player-error="" hidden="" role="status"></p>
-</figure>
-</section>
-</details>
-<details class="archive-study" data-archive="field-tasks"><summary><span class="archive-title">绕场与高篮</span><span class="archive-sub">12 月 1 日 · 固件 828e805 的沿墙和信标视频</span></summary>
-<section aria-labelledby="course-heading" class="results-section" id="field-tasks">
-<div class="result-heading"><h2 id="course-heading">绕场与高篮</h2><p>旁观相机跟着计分器看到的同一辆车。播放任一段，或点一个章节，看车在那一刻在场上的位置。</p></div>
-<div class="course-cinema">
-<article class="course-film" data-film="lap" id="lap-film">
-<header class="film-title"><div><p>沿墙一圈 · L1 / 种子 1</p><h3>过坡道再回家</h3></div><strong>47.26 <small>秒</small></strong></header>
-<video aria-label="MuJoCo 场地视频：沿墙一圈的全部四段" controls="" height="720" playsinline="" poster="simulation-results/films/lap.jpg" preload="metadata" width="1280">
-<source src="simulation-results/films/lap.mp4" type="video/mp4"/>
-<a href="simulation-results/films/lap.mp4">下载沿墙一圈视频</a>
-</video>
-<div aria-label="沿墙章节" class="film-chapters"></div>
-<dl aria-label="当前沿墙测量值" class="film-readings" hidden=""><div><dt>仿真时间</dt><dd data-sim-time="">—</dd></div><div><dt>车身高度</dt><dd data-film-a="">—</dd></div><div><dt>速度</dt><dd data-film-b="">—</dd></div></dl>
-<div class="film-evidence"><div><p>车绕过远端、上坡、穿过高台回家。24 个空场起点全部完成且没有记录到接触，中位用时 47.71 秒。</p>
-<div class="result-links"><a data-cell="lap:1" href="#scores">查看这 24 圈</a><a download="" href="simulation-results/films/lap.json">逐帧数据 ↓</a><a download="" href="simulation-results/films/lap.mp4">视频 ↓</a></div>
-</div><figure data-course="lap"></figure></div>
-</article>
-<article class="course-film" data-film="beacon-goal" id="beacon-film">
-<header class="film-title"><div><p>信标到篮子 · L1 / 种子 1</p><h3>从红外信号到高篮</h3></div><strong>662 <small>Hz</small></strong></header>
-<video aria-label="MuJoCo 场地视频：预装方块落进高篮" controls="" height="720" playsinline="" poster="simulation-results/films/beacon-goal.jpg" preload="metadata" width="1280">
-<source src="simulation-results/films/beacon-goal.mp4" type="video/mp4"/>
-<a href="simulation-results/films/beacon-goal.mp4">下载信标视频</a>
-</video>
-<div aria-label="投篮章节" class="film-chapters"></div>
-<dl aria-label="当前投篮测量值" class="film-readings" hidden=""><div><dt>仿真时间</dt><dd data-sim-time="">—</dd></div><div><dt>红外输入</dt><dd data-film-a="">—</dd></div><div><dt>方块中心高度</dt><dd data-film-b="">—</dd></div></dl>
-<div class="film-evidence"><div><p>方块一开始夹在爪间。车读信标、开上高台，把方块推过护栏。控制器在 48.76 秒停下。静置 1.50 秒后，方块中心在蓝色篮子里离地 28 毫米。</p>
-<div class="result-links"><a data-cell="beacon_goal:1" href="#scores">查看这 24 次投篮</a><a download="" href="simulation-results/films/beacon-goal.json">逐帧数据 ↓</a><a download="" href="simulation-results/films/beacon-goal.mp4">视频 ↓</a></div>
-</div><figure data-course="beacon_goal"></figure></div>
-</article>
-</div>
-<details class="method-note"><summary>视频时间、场景和计分</summary><p>两段视频都按实时每秒 25 帧播放。车载代码在物理仿真器里运行。旁观视角从仿真器读车身位姿和方块高度，以及送进接收接口的频率。结尾短暂停留，让最终计分状态留在画面上。单独的 20 Hz 路径在控制器停止时结束。</p>
-<p>种子 1 完成沿墙四段后回到起点。24 个 L1 沿墙里最慢的一圈用了 52.11 秒。在单独的信标任务里，种子 1 最终停在 (2.102, 0.872, 0.028) 米。信标任务五个难度共 120 局，有 88 局到达了信标指定的目标。</p>
-<div class="result-links"><a download="" href="simulation-results/course-traces.json">两条 20 Hz 轨迹 ↓</a></div>
-</details>
-</section>
-</details>
-<details class="archive-study" data-archive="scores"><summary><span class="archive-title">成功率统计</span><span class="archive-sub">12 月 2 日 · 各任务和难度共 840 局计分</span></summary>
-<section aria-labelledby="scores-heading" class="results-section" id="scores">
-<div class="result-heading"><h2 id="scores-heading">成功率统计</h2><p>12 月 1 日的 pilot 在 840 次仿真试验中完成了 <strong>625 次</strong>。主分支基线在同样的任务和种子网格上完成 <strong>186 次</strong>。点一个格子查看它的 24 局。</p></div>
-<div class="matrix-layout">
-<div class="matrix-side"><div id="matrix-table"></div>
-<p class="matrix-key">每个格子是 24 局中的完成数。L1 是空场，后面的难度依次加入信标、散落方块、两根立柱，最后是两辆移动的车。每项任务还会摆放自己的测试物体。</p></div>
-<article aria-labelledby="cell-title" class="cell-detail">
-<p class="cell-level" id="cell-level"></p><h3 id="cell-title">各种子结果</h3>
-<p id="cell-score"></p><p id="cell-rule"></p>
-<label class="run-select">查看一个种子 <select id="result-seed"></select></label>
-<p aria-live="polite" id="seed-outcome"></p><p id="seed-contact"></p><div class="result-links" id="cell-links"></div>
-</article>
-</div>
-<div id="matrix-message" role="status"></div>
-<details class="method-note"><summary>计分规则、基线和数据</summary><p>计分器看任务终点：投篮试验看方块最终停的位置，夹取看夹爪间的离地高度和位置。基线没有夹取任务，并且在携带的方块挡住前方测距光束时会停止投篮，这些情况也计入它的分母。</p>
-<p>场地和坡道按卷尺实测建模。轮子响应按手动驾驶日志拟合。质量、滚子摩擦和相机延迟是模型假设。每局最多 120 秒仿真时间。夹取使用 11 月 28 日的 Pico 检测模型。</p>
-<div class="result-links"><a download="" href="simulation-results/matrix.json">下载所有随机种子的测试结果 ↓</a></div>
-</details>
-<noscript><p>交互表格需要 JavaScript。<a href="simulation-results/matrix.json">打开完整的种子结果。</a></p></noscript>
-</section>
-</details>
-<details class="archive-study" data-archive="ramp-study"><summary><span class="archive-title">上坡前先对正</span><span class="archive-sub">上坡方式对比实验</span></summary>
-<section aria-labelledby="ramp-heading" class="results-section" id="ramp-study">
-<div class="result-heading"><h2 id="ramp-heading">上坡前先对正</h2><p>在同样 60 个仿真起点上，先在平地上短暂对正，能让整个车身第一次就越过坡顶。原来没过的 11 次全都是斜着起步的。</p></div>
-<div class="ramp-comparison">
-<figure class="ramp-plot"><svg aria-labelledby="ramp-chart-title ramp-chart-desc" role="img" viewbox="0 0 540 260"><title id="ramp-chart-title">Distance from the ramp center during one oblique approach</title><desc id="ramp-chart-desc">Three recorded paths from the same red-end start, initially twenty degrees off the uphill heading.</desc></svg>
-<figcaption>红方端、起始角 −20°、种子 17。阴影是斜坡。竖直方向放大了横向位移。</figcaption>
-</figure>
-<div><table class="geometry-table ramp-table"><caption>第一次干净上坡，每种各 60 个匹配起点</caption><thead><tr><th scope="col">上坡方式</th><th scope="col">干净上坡</th></tr></thead><tbody>
-<tr><th scope="row"><i class="ramp-key original"></i>原 pilot</th><td>49 / 60</td></tr>
-<tr><th scope="row"><i class="ramp-key aligned"></i>先在平地对正</th><td>60 / 60</td></tr>
-<tr><th scope="row"><i class="ramp-key corrected"></i>对正并在坡上修方向</th><td>60 / 60</td></tr>
-</tbody></table>
-<p>左图这一局，原方式往回溜了 43.7 毫米。先对正在坡脚多花 1.49 秒，但不再回溜。</p></div>
-</div>
-<details class="method-note"><summary>传感器读数不一致时会怎样？</summary><p>给后方朝外的测距故意加 +70 毫米偏差，只做对正时 6 个起点全部碰撞。加上坡上修正后，6 次都停下并超时，没有接触。后来加的光学兜底在 6 个留出起点里完成了 2 个，其中最大回溜 247 毫米。</p>
-<p>空车从两端以 0°、±10°、±20° 起步，配三种横向偏移和两个噪声种子。干净上坡要求车尾越过坡顶、零接触且轮子不脱离、只进坡一次、回溜不超过 20 毫米、连续卡住不到一秒。这些试验用的是主机仿真器，实车坡道上的制动和抓地还需要实测。</p>
-<div class="result-links"><a download="" href="simulation-results/field-comparisons.json">配对试验与绘图坐标 ↓</a></div>
-</details>
-<details class="method-note"><summary>预装方块能从两端穿过低篮口吗？</summary><p>另一个 L1 测试把起点镜像到场地另一侧。从红方起步，方块中心在 33.481 秒穿过蓝方开口；从蓝方起步，在 34.199 秒穿过红方开口。两次方块中心都在 128 毫米宽的缺口内、40 毫米门槛之上穿过，然后停在远端之外。</p>
-<p>每局用种子 1，起步时已装好一块方块。12 月 1 日的开发记录用的是控制器版本 31827b6。</p>
-<div class="result-links"><a download="" href="simulation-results/field-comparisons.json">过坡坐标 ↓</a></div>
-</details>
-</section>
-</details>
-<details class="archive-study" data-archive="grip-check"><summary><span class="archive-title">夹不稳的时候</span><span class="archive-sub">夹取容差和相机标定实验</span></summary>
-<section aria-labelledby="grip-heading" class="results-section" id="grip-check">
-<div class="result-heading"><h2 id="grip-heading">夹不稳的时候</h2><p>重放同一个种子能固定起始场景，暴露单次成功夹取看不到的失败。</p></div>
-<div class="grip-experiment"><h3>同一块方块，两种停车容差</h3>
-<p>在 L3 种子 13，两局在 3.18 秒静置之后第一次出现分歧。接近终点位置的一点差别，让夹爪落到了不同姿态。</p>
-<div class="grip-pair"><div><span>上一版 pilot</span><b>20.06 秒</b><p>结束时夹住了方块。</p></div><div><span>矩阵 pilot</span><b>56.62 秒</b><p>两次合爪（14.66 秒和 35.81 秒）后卡住。</p></div></div>
-<p>120 次试验里夹取成功从 91 次降到 84 次。记录定位到了运动第一次出现差别的地方，夹不住的确切原因还没查明。</p><a download="" href="simulation-results/pickup-regression.json">下载两局 ↓</a>
-</div>
-<details class="method-note"><summary>用 11 月 30 日相机模型的第二次测试</summary><p>11 月 30 日的 Pico FP32 模型使用场地图像方向、250 毫秒曝光周期和建模的 100 毫秒数据延迟。加上一道前方测距检查后，120 次试验里有 12 次实际夹住了指定方块，而 pilot 报告完成 0 次。这个实验改了相机和夹取逻辑，分母单独计算。</p>
-<p>种子 4 上，额外检查压住了一次误报成功。种子 7 上，倒车时方块和夹爪一起移动了约 249 毫米，但随后两个前方 ToF 都没了回波。在仿真里，额外检查也压住了这次真实夹住后的抬升。</p>
-<div class="result-links"><a download="" href="simulation-results/camera-grip-study.json">各随机种子的抓取结果 ↓</a></div>
-</details>
-<article class="grip-experiment" id="grip-geometry">
-<h3>车夹的是对的方块吗？</h3>
-<p>仿真器能在夹爪抬起后识别每一块方块。在同样 120 个起点、用 11 月 30 日相机的条件下，改变控制器检查夹取的方式得到下面的结果。</p>
-<div class="grip-pair"><div><span>前方测距检查</span><b>12 / 120</b><p>夹住了目标，但控制器一次也没报告完成。</p></div><div><span>抬起并静置检查</span><b>22 / 120</b><p>夹住了目标。控制器报告完成 18 次，全都是正确的方块。</p></div></div>
-<details class="method-note"><summary>相机标定改了之后有什么变化？</summary>
-<p>另一个实验改变了 pilot 把图像坐标换算成前向和横向距离的方式。每一行都在两个场地难度上各用同样 24 个起点。</p>
-<table class="geometry-table"><caption>结束时爪里是指定方块的试验数</caption><thead><tr><th scope="col">相机标定</th><th scope="col">L1</th><th scope="col">L3</th></tr></thead><tbody>
-<tr data-calibration="vehicle"><th scope="row">车上设置</th><td>5 / 24</td><td>5 / 24</td></tr>
-<tr data-calibration="lateral"><th scope="row">改横向距离</th><td>6 / 24</td><td>6 / 24</td></tr>
-<tr data-calibration="forward"><th scope="row">改前向距离</th><td>0 / 24</td><td>0 / 24</td></tr>
-<tr data-calibration="photo"><th scope="row">两个都改</th><td>0 / 24</td><td>0 / 24</td></tr>
-</tbody></table>
-<figure class="geometry-example">
-<svg aria-labelledby="close-plot-title close-plot-desc" role="img" viewbox="0 0 310 214">
-<title id="close-plot-title">Where was the target when the jaws started to close?</title>
-<desc id="close-plot-desc">Level one, seed seven. With the sideways fit the cube was 1 mm ahead and 13 mm right of the jaw center. With the forward fit it was 50 mm ahead and 42 mm right.</desc>
-<path d="M52 30H178V180 M52 177H91V180" fill="none" stroke="#9a9faa" stroke-dasharray="3 4"></path>
-<path d="M52 15V180H218" fill="none" stroke="#5d6679"></path>
-<g fill="#3b4762" font-size="11"><text text-anchor="end" x="47" y="34">50 mm</text><text x="56" y="14">Forward</text><text text-anchor="end" x="216" y="197">Right</text><text text-anchor="end" x="48" y="198">Jaws</text></g>
-<circle cx="52" cy="180" fill="#19253e" r="3"></circle>
-<circle cx="91" cy="177" data-fit="lateral" fill="#163476" r="5"></circle><text fill="#162c5c" font-size="12" x="96" y="165">Sideways fit</text>
-<rect data-fit="forward" fill="#ac2020" height="10" width="10" x="173" y="25"></rect><text fill="#871b1b" font-size="12" x="187" y="34">Forward fit</text>
-</svg>
-<figcaption>L1 种子 7 第一次合爪。按横向拟合，目标在爪中心前方 1 毫米、右侧 13 毫米；按前向拟合则在前方 50 毫米、右侧 42 毫米。两个轴用同一比例。</figcaption>
-</figure>
-<p>在 L3 种子 12，只改横向时控制器在 73.86 秒报告成功，但爪里夹的是 1 号方块，指定的 2 号方块还在地上。</p>
-<div class="result-links"><a download="" href="simulation-results/pickup-geometry.json">下载配对的种子结果 ↓</a></div>
-</details>
-</article>
-</section>
-</details>
-</section>
+</div></details></div></section>
+<section aria-labelledby="earlier-heading" class="results-section band band-earlier" id="earlier"><a class="band-head" href="simulation-studies.zh.html"><span class="band-kicker">之前的版本</span><span class="band-title"><strong aria-level="2" id="earlier-heading" role="heading">五项早期研究和十段旧的任务影片</strong><span class="band-intro">12 月 1 日到 5 日的工作，包括坡道和夹取实验。它们有单独的一页。</span></span><i aria-hidden="true" class="go">→</i></a></section><section aria-labelledby="files-title" class="results-section band band-files" id="files"><div class="band-head"><span class="band-kicker">文件</span><span class="band-title"><strong aria-level="2" id="files-title" role="heading">本页背后的运行数据</strong><span class="band-intro">本页最常引用的数据文件。其余都在资料库。</span></span></div><ul class="file-list"><li><a href="simulation-results/matrix.json"><strong>全部种子的结果</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="simulation-results/course-traces.json"><strong>两条 20 Hz 轨迹：沿墙一圈和按信标投篮</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="simulation-results/films/lap.json"><strong>沿墙一圈影片的逐帧数据</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="simulation-results/films/beacon-goal.json"><strong>按信标投篮影片的逐帧数据</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="simulation-results/field-comparisons.json"><strong>配对的运行和图中的坐标</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li></ul><p class="file-more"><a href="library.zh.html?group=simulation">资料库里的全部仿真数据 →</a></p></section><nav aria-label="阅读顺序" class="pager"><a href="real-car.zh.html" rel="prev"><span>← 上一页</span><strong>实车运行</strong><em>比赛、验收与现场录像</em></a><a href="development.zh.html" rel="next"><span>下一页 →</span><strong>开发日志</strong><em>哪里出了问题，我们学到了什么，又改了什么</em></a></nav>
 </main>
-</div>
 <footer class="results-footer"><div class="results-wrap"><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a href="field-replay/?t=26">在场地上回放实车 ↗</a></div></footer>
 <script defer="" src="i18n/live.zh.js?v=dec61040bcb4"></script></body></html>
