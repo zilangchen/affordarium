@@ -777,6 +777,13 @@
       $("drag-hint").hidden = turned;
     });
   }
+  /* A phone can take the 3D context away (another app in front, memory running short). The car would
+     vanish for good, so the stage goes flat, exactly as when 3D never started. */
+  canvas.addEventListener("stage-lost",() => {
+    if (!live) return;
+    live = false; clearTimeout(turnTimer); hotspots.hidden = true; box.classList.remove("is-live");
+    flatten(); offerTour();
+  });
   const idle = globalThis.requestIdleCallback || (f => setTimeout(f,200));
   if (document.readyState==="complete") idle(start); else addEventListener("load",() => idle(start,{timeout:1200}));
 
