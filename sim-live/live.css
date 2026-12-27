@@ -84,3 +84,4 @@ kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: 1px 
   #pad { padding: 6px; max-width: 62%; }
   #pad button { padding: 7px 6px; font-size: 12px; }
 }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

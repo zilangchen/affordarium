@@ -91,8 +91,14 @@ details p { margin-top: 10px; }
   nav a { font-size:.84rem; }
   .footer-inner {display:block;}
   .footer-inner p+p {margin-top:10px;}
+  /* two links side by side had no space between them once the footer stacks (Navigation) */
+  .footer-inner > a:not(.school-footer) {display:block; width:fit-content;}
+  .footer-inner > a + a:not(.school-footer) {margin-top:10px;}
 }
 
 .school-footer {display:inline-block;flex-shrink:0;margin-block:6px;}
 .school-footer img {display:block;width:118px;height:auto;}
 @media(max-width:540px){.school-footer{display:block;width:fit-content;margin-top:14px;}}
+
+/* iPhone Safari enlarges text on its own when the phone is turned on its side; keep the sizes the sheets set */
+html {-webkit-text-size-adjust:100%; text-size-adjust:100%;}

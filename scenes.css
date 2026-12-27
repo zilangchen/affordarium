@@ -305,6 +305,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .ov-player-close {min-height:36px; padding:0 14px; border:1px solid var(--penn-blue); border-radius:999px; background:none; color:var(--penn-blue); font:inherit; font-size:.9rem; font-weight:700; cursor:pointer;}
 .ov-player-close:hover {background:var(--fill); color:#fff;}
 .ov-player video {display:block; width:100%; height:auto; max-height:calc(100svh - 300px); aspect-ratio:16 / 9; border-radius:4px; background:#0e1524;}
+@media (max-height:560px) {.ov-player video {max-height:calc(100svh - 150px);}}   /* a phone on its side: the film was 90 px high; the chapter list scrolls below it */
 .ov-player-chapters {display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); column-gap:24px; margin-top:14px; border-top:1px solid var(--rule);}
 .ov-player-chapters button {display:flex; align-items:baseline; gap:12px; min-height:40px; padding:8px 0; border:0; border-bottom:1px solid var(--rule); background:none; color:var(--text); font:inherit; font-size:.95rem; font-weight:700; letter-spacing:-.01em; text-align:left; cursor:pointer;}
 .ov-player-chapters button .ov-mono {font-weight:400; letter-spacing:.04em; color:var(--penn-red);}
