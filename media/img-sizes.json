@@ -1,0 +1,1493 @@
+{
+ "index": {
+  "brand/r6-mark.svg||1": {
+   "390": 25,
+   "1024": 31,
+   "1440": 31
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|1": {
+   "390": 0,
+   "1024": 0,
+   "1440": 129
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|1": {
+   "390": 0,
+   "1024": 0,
+   "1440": 307
+  },
+  "vehicle-v5/stills/hero.webp||1": {
+   "390": 390,
+   "1024": 573,
+   "1440": 806
+  }
+ },
+ "robot": {
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|1": {
+   "390": 99,
+   "1024": 123,
+   "1440": 0
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|1": {
+   "390": 153,
+   "1024": 153,
+   "1440": 0
+  },
+  "brand/r6-mark.svg||1": {
+   "390": 25,
+   "1024": 31,
+   "1440": 31
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 129
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 307
+  },
+  "media/finals/r6.jpg|R6 with the white Top Hat over its black decks, exposed wiring and four mecanum wheels.|1": {
+   "390": 354,
+   "1024": 482,
+   "1440": 543
+  },
+  "media/photos/gallery/car-front.jpg|The finished car from the front: jaws, camera board, black acrylic decks and mecanum wheels.|1": {
+   "390": 112,
+   "1024": 459,
+   "1440": 250
+  },
+  "media/photos/camera-front.jpg|The real camera board and wiring on the front of the chassis.|1": {
+   "390": 112,
+   "1024": 459,
+   "1440": 250
+  },
+  "vision/field-selection.jpg|Six full exposures from the robot's gripper camera.|1": {
+   "390": 112,
+   "1024": 459,
+   "1440": 250
+  },
+  "media/photos/field-corner.jpg|The robot beside a surveyed corner on the competition field.|1": {
+   "390": 112,
+   "1024": 229,
+   "1440": 125
+  },
+  "media/photos/field-layout.jpg|The car seen across the field with the ramp and a loose cube.|1": {
+   "390": 112,
+   "1024": 229,
+   "1440": 125
+  },
+  "media/photos/drive-bench.jpg|The four motors and mecanum wheels laid out on a bench.|1": {
+   "390": 354,
+   "1024": 298,
+   "1440": 335
+  },
+  "media/photos/gallery/car-on-field.jpg|The car on the course field, with a Vive base station on its stand at the left.|1": {
+   "390": 354,
+   "1024": 298,
+   "1440": 335
+  },
+  "media/photos/gallery/car-and-cube.jpg|The car with a white foam cube on the floor in front of its jaws.|1": {
+   "390": 354,
+   "1024": 298,
+   "1440": 335
+  },
+  "media/photos/real-car/cube-lifted.jpg|The car on the field holding a cube lifted off the floor in its gripper.|1": {
+   "390": 354,
+   "1024": 298,
+   "1440": 335
+  },
+  "media/photos/gallery/beacon-receiver.jpg|Our hand-soldered infrared receiver board: a phototransistor, an amplifier chip, resistors and white jumper wires on perfboard.|1": {
+   "390": 354,
+   "1024": 298,
+   "1440": 335
+  },
+  "media/photos/real-car/high-basket-scored.jpg|A cube sitting in the red high basket, just pushed in by the car on the deck above.|1": {
+   "390": 354,
+   "1024": 298,
+   "1440": 335
+  },
+  "media/photos/drive-bench.jpg|Four motors and mecanum wheels on the bench.|1": {
+   "390": 105,
+   "1024": 210,
+   "1440": 206
+  },
+  "media/photos/top-deck.jpg|A lit Top Hat on an early deck.|1": {
+   "390": 105,
+   "1024": 210,
+   "1440": 206
+  },
+  "media/photos/gripper.jpg|Open jaws during gripper development.|1": {
+   "390": 105,
+   "1024": 210,
+   "1440": 206
+  }
+ },
+ "fabrication": {
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|1": {
+   "390": 99,
+   "1024": 123,
+   "1440": 0
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|1": {
+   "390": 153,
+   "1024": 153,
+   "1440": 0
+  },
+  "brand/r6-mark.svg||1": {
+   "390": 25,
+   "1024": 31,
+   "1440": 31
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 129
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 307
+  },
+  "vehicle-v5/assembly.jpg|The installed gripper and camera on the front of the black acrylic v5 vehicle.|1": {
+   "390": 0,
+   "1024": 0,
+   "1440": 0
+  },
+  "media/photos/gallery/gripper-raised.jpg|The finished gripper raised at the front of the car, with the camera board between the two black jaws.|1": {
+   "390": 354,
+   "1024": 620,
+   "1440": 707
+  },
+  "media/photos/gallery/gripper-open-front.jpg|The car from the front on the field, jaws open wide on both sides of the camera.|1": {
+   "390": 171,
+   "1024": 310,
+   "1440": 353
+  },
+  "media/photos/gallery/gripper-side.jpg|Side view of the car showing the jaws reaching past the front wheels.|1": {
+   "390": 171,
+   "1024": 310,
+   "1440": 353
+  },
+  "media/photos/gallery/decks-three-quarter.jpg|The car on the field seen from above at an angle, showing the three stacked black acrylic decks.|1": {
+   "390": 354,
+   "1024": 429,
+   "1440": 484
+  },
+  "fabrication/part-views/base1.png|Lower chassis deck.|1": {
+   "390": 160,
+   "1024": 222,
+   "1440": 257
+  },
+  "fabrication/part-views/base2.png|Middle chassis deck.|1": {
+   "390": 160,
+   "1024": 222,
+   "1440": 257
+  },
+  "fabrication/part-views/base3.png|Upper chassis deck.|1": {
+   "390": 160,
+   "1024": 222,
+   "1440": 257
+  },
+  "fabrication/part-views/tof_base_front.png|Front range-sensor mount.|1": {
+   "390": 160,
+   "1024": 222,
+   "1440": 257
+  },
+  "fabrication/part-views/tof_base.png|Side range-sensor mount.|1": {
+   "390": 160,
+   "1024": 222,
+   "1440": 257
+  },
+  "fabrication/part-views/cam_base.png|Camera mounting base.|1": {
+   "390": 160,
+   "1024": 222,
+   "1440": 257
+  },
+  "fabrication/part-views/tophat_base.png|Top Hat mounting base.|1": {
+   "390": 160,
+   "1024": 222,
+   "1440": 257
+  },
+  "fabrication/part-views/fingertip.png|Fingertip of the gripper packaged with v4.|1": {
+   "390": 160,
+   "1024": 222,
+   "1440": 257
+  },
+  "fabrication/part-views/gripper_base.png|Base of the gripper packaged with v4.|1": {
+   "390": 160,
+   "1024": 222,
+   "1440": 257
+  },
+  "media/photos/bench-side.jpg|23 November side view of the chassis on the workbench.|1": {
+   "390": 139,
+   "1024": 185,
+   "1440": 185
+  },
+  "media/photos/gripper.jpg|23 November bench build with its jaws open.|1": {
+   "390": 139,
+   "1024": 185,
+   "1440": 185
+  },
+  "fabrication/gripper/sheet-preview.svg|Earlier twelve-piece MDF gripper nesting diagram.|1": {
+   "390": 305,
+   "1024": 239,
+   "1440": 284
+  },
+  "fabrication/chassis/P01-preview.svg|P01 cut profile|1": {
+   "390": 148,
+   "1024": 205,
+   "1440": 245
+  },
+  "fabrication/chassis/P02-preview.svg|P02 cut profile|1": {
+   "390": 148,
+   "1024": 205,
+   "1440": 245
+  },
+  "fabrication/chassis/P03-preview.svg|P03 cut profile|1": {
+   "390": 148,
+   "1024": 205,
+   "1440": 245
+  },
+  "fabrication/chassis/P04-preview.svg|P04 cut profile|1": {
+   "390": 148,
+   "1024": 205,
+   "1440": 245
+  },
+  "fabrication/chassis/P05-preview.svg|P05 cut profile|1": {
+   "390": 148,
+   "1024": 205,
+   "1440": 245
+  },
+  "fabrication/chassis/P06-preview.svg|P06 cut profile|1": {
+   "390": 148,
+   "1024": 205,
+   "1440": 245
+  },
+  "fabrication/chassis/P07-preview.svg|P07 cut profile|1": {
+   "390": 148,
+   "1024": 205,
+   "1440": 245
+  },
+  "fabrication/chassis/P08-preview.svg|P08 cut profile|1": {
+   "390": 148,
+   "1024": 205,
+   "1440": 245
+  },
+  "fabrication/chassis/P09-preview.svg|P09 cut profile|1": {
+   "390": 148,
+   "1024": 205,
+   "1440": 245
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|3": {
+   "390": 118,
+   "1024": 118,
+   "1440": 118
+  }
+ },
+ "electronics": {
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|1": {
+   "390": 99,
+   "1024": 123,
+   "1440": 0
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|1": {
+   "390": 153,
+   "1024": 153,
+   "1440": 0
+  },
+  "brand/r6-mark.svg||1": {
+   "390": 25,
+   "1024": 31,
+   "1440": 31
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 129
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 307
+  },
+  "media/photos/camera-front.jpg|Front view of R6 with the black camera board mounted below the wired electronics decks and mecanum wheels on either side.|1": {
+   "390": 354,
+   "1024": 482,
+   "1440": 543
+  },
+  "hardware-guide/controller-bench.jpg|The team's loose ESP32-S3 board, showing the N16R8 metal shield, reset and boot buttons, and two USB-C ports.|1": {
+   "390": 104,
+   "1024": 445,
+   "1440": 500
+  },
+  "hardware-guide/gripper-camera.jpg|The camera lens, ESP32S3-CAM marking and wired connector on R6's forward assembly.|1": {
+   "390": 104,
+   "1024": 445,
+   "1440": 500
+  },
+  "media/photos/gallery/front-tof.jpg|The front of the car: the camera board, and below it the two forward range sensors in their black mounts.|1": {
+   "390": 112,
+   "1024": 298,
+   "1440": 335
+  },
+  "media/photos/gallery/vive-receiver.jpg|A hand-soldered Vive receiver on perfboard: the small light sensor at the bottom left and an eight-pin amplifier chip in the middle, with a few resistors around it.|1": {
+   "390": 112,
+   "1024": 298,
+   "1440": 335
+  },
+  "media/photos/gallery/beacon-receiver.jpg|Our hand-soldered beacon receiver: the black phototransistor, a dual op-amp and white jumper wires on perfboard.|1": {
+   "390": 112,
+   "1024": 298,
+   "1440": 335
+  },
+  "media/photos/drive-bench.jpg|Four wheel and gearmotor assemblies arranged around the D24A driver with their encoder cables connected.|1": {
+   "390": 112,
+   "1024": 459,
+   "1440": 519
+  },
+  "hardware-guide/tophat-bench.jpg|Illuminated red ring and fasteners on the team's Top Hat at the top of a development build.|1": {
+   "390": 112,
+   "1024": 459,
+   "1440": 519
+  },
+  "media/electronics/controller.png|VCC-GND manufacturer's illustration of the development board.|1": {
+   "390": 78,
+   "1024": 78,
+   "1440": 78
+  },
+  "hardware-guide/vive-field.svg|Four corners provided the fit. The center, H1 and H2 supplied the held-out poses on the 3.60 by 1.45 meter field.|1": {
+   "390": 354,
+   "1024": 444,
+   "1440": 527
+  },
+  "hardware-guide/vive-installation.svg|Fitted Vive positions on the measured chassis footprint: GPIO17 at front right and GPIO20 at rear left, separated by 232.7 millimeters.|1": {
+   "390": 230,
+   "1024": 256,
+   "1440": 303
+  },
+  "hardware-guide/beacon-lab4-circuit.png|Team circuit diagram tracing the LTR4206E through two TLV272 stages to the digital output.|1": {
+   "390": 354,
+   "1024": 640,
+   "1440": 640
+  },
+  "media/electronics/drive.jpg|D24A product reference with labeled control headers.|1": {
+   "390": 78,
+   "1024": 78,
+   "1440": 78
+  },
+  "media/electronics/motor.jpg|MG513 supplier dimension drawing.|1": {
+   "390": 78,
+   "1024": 78,
+   "1440": 78
+  },
+  "media/electronics/tophat.png|Course reference photograph labeling the Top Hat J1 bus connections.|1": {
+   "390": 78,
+   "1024": 78,
+   "1440": 78
+  },
+  "media/photos/drive-bench.jpg|Four wheel motors and the D24A drive board laid out on the team bench.|1": {
+   "390": 354,
+   "1024": 750,
+   "1440": 880
+  },
+  "media/photos/wiring.jpg|Motion controller and wiring during the team's bench integration checks.|1": {
+   "390": 354,
+   "1024": 750,
+   "1440": 880
+  },
+  "media/photos/top-deck.jpg|Upper electronics deck with its illuminated ring and connected harness during development.|1": {
+   "390": 354,
+   "1024": 750,
+   "1440": 880
+  },
+  "vision/frames/2026-11-30-19176.jpg|Gripper camera exposure 19176 showing the white cube on the competition floor.|1": {
+   "390": 300,
+   "1024": 206,
+   "1440": 243
+  },
+  "media/photos/beacon-lab2-schematic.png|Team Lab 2 circuit schematic for the infrared receiver, with its high-pass, gain and comparator stages.|1": {
+   "390": 354,
+   "1024": 368,
+   "1440": 433
+  },
+  "media/photos/beacon-lab2-scope.jpg|Lab 2 oscilloscope photograph of channel 2 at TLV272 pin 1 in the 662 Hz transmitter test.|1": {
+   "390": 354,
+   "1024": 368,
+   "1440": 433
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|3": {
+   "390": 118,
+   "1024": 118,
+   "1440": 118
+  }
+ },
+ "vision": {
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|1": {
+   "390": 99,
+   "1024": 123,
+   "1440": 0
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|1": {
+   "390": 153,
+   "1024": 153,
+   "1440": 0
+  },
+  "brand/r6-mark.svg||1": {
+   "390": 25,
+   "1024": 31,
+   "1440": 31
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 129
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 307
+  },
+  "vision/frames/2026-12-01-30320.png|Gripper camera, exposure 30320, white cube with a beacon.|1": {
+   "390": 356,
+   "1024": 492,
+   "1440": 511
+  },
+  "vision/frames/2026-11-26-9180.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-26-9189.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-26-15742.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-26-15753.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-26-21162.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-26-21625.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-26-21663.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-26-21671.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-26-25375.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-26-26054.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 58
+  },
+  "vision/frames/2026-11-26-29777.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-26-29786.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-26-35646.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-26-36298.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-6477.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-6942.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-8195.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-8531.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-12348.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-12536.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-14406.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-15083.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-15715.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-15991.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-16789.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-17059.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-19322.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-19616.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-20189.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-20835.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-24954.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-26682.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-26959.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-28657.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-28-29403.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 58
+  },
+  "vision/frames/2026-11-30-6995.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-7189.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-11578.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-14044.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-7689.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-8062.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-8423.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-8570.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-15312.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-15421.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-15990.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-16113.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-17986.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-18137.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-19176.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-19404.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-19883.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-19963.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-20673.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-20722.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-22296.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-22374.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-25049.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-11-30-25156.jpg||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-28895.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-28959.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-29338.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-29437.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-27958.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-28249.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-30320.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 58
+  },
+  "vision/frames/2026-12-01-30332.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-30409.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 60
+  },
+  "vision/frames/2026-12-01-30752.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-30762.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-30895.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 59
+  },
+  "vision/frames/2026-12-01-8081.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-8223.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-5502.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-5634.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-7126.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-7220.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-7492.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-7609.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-8552.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-8694.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-8992.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-9089.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-9752.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-9843.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-10172.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-10235.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-10545.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-10608.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-10942.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-10952.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-10970.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-11203.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-11233.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-11242.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-16406.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-16416.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-16426.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-16532.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-16542.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-17112.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-17122.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-17132.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-17533.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-17543.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-17553.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-17689.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-19552.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-19564.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-19576.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-20423.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-20433.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "vision/frames/2026-12-01-20445.png||1": {
+   "390": 57,
+   "1024": 57,
+   "1440": 57
+  },
+  "media/vision/lift-check/held-1.jpg|Lifted jaws holding a cube: the white cube fills the bottom of the frame under the ceiling lights.|1": {
+   "390": 171,
+   "1024": 227,
+   "1440": 259
+  },
+  "media/vision/lift-check/held-2.jpg|Another held cube seen from the lifted gripper camera, ceiling light above.|1": {
+   "390": 171,
+   "1024": 227,
+   "1440": 259
+  },
+  "media/vision/lift-check/held-3.jpg|Held cube at a third spot, ceiling duct above.|1": {
+   "390": 171,
+   "1024": 227,
+   "1440": 259
+  },
+  "media/vision/lift-check/held-4.jpg|Held cube at a fourth spot.|1": {
+   "390": 171,
+   "1024": 227,
+   "1440": 259
+  },
+  "media/vision/lift-check/empty-1.jpg|Empty lifted jaws: only the ceiling and a light are in view.|1": {
+   "390": 171,
+   "1024": 227,
+   "1440": 259
+  },
+  "media/vision/lift-check/empty-2.jpg|Empty jaws at another spot: ceiling pipes and a light.|1": {
+   "390": 171,
+   "1024": 227,
+   "1440": 259
+  },
+  "media/vision/lift-check/empty-3.jpg|Empty jaws: ceiling beam, light and a hanging cable reel.|1": {
+   "390": 171,
+   "1024": 227,
+   "1440": 259
+  },
+  "media/vision/lift-check/empty-4.jpg|Empty jaws: ceiling, a duct and a pipe.|1": {
+   "390": 171,
+   "1024": 227,
+   "1440": 259
+  },
+  "media/vision/lift-check/team.png|The three of us smiling up at the gripper camera, one holding a laptop, in the lab.|1": {
+   "390": 320,
+   "1024": 300,
+   "1440": 300
+  },
+  "vision/frames/2026-11-30-25156.jpg|Exposure 25156 showing multiple cubes, 28 November detector overlay.|1": {
+   "390": 146,
+   "1024": 283,
+   "1440": 337
+  },
+  "vision/frames/2026-11-30-25156.jpg|Exposure 25156 showing multiple cubes, 30 November detector overlay.|1": {
+   "390": 146,
+   "1024": 283,
+   "1440": 337
+  },
+  "vision/frames/2026-11-26-29777.jpg|26 November calibration photo with the cube centered at 200 mm.|1": {
+   "390": 146,
+   "1024": 283,
+   "1440": 380
+  },
+  "vision/frames/2026-11-26-25375.jpg|Same camera and cube at 400 mm.|1": {
+   "390": 146,
+   "1024": 283,
+   "1440": 380
+  },
+  "vision/frames/2026-11-26-29777.jpg|Calibration exposure 29777, cube 200 mm forward.|1": {
+   "390": 322,
+   "1024": 298,
+   "1440": 397
+  },
+  "vision/frames/2026-11-26-35646.jpg|Cube on the car's left appears on the right of the older image.|1": {
+   "390": 155,
+   "1024": 143,
+   "1440": 192
+  },
+  "vision/frames/2026-11-30-7689.jpg|Cube on the car's left appears on the left of the 30 November image.|1": {
+   "390": 155,
+   "1024": 143,
+   "1440": 192
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|3": {
+   "390": 118,
+   "1024": 118,
+   "1440": 118
+  }
+ },
+ "field": {
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|1": {
+   "390": 99,
+   "1024": 123,
+   "1440": 0
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|1": {
+   "390": 153,
+   "1024": 153,
+   "1440": 0
+  },
+  "brand/r6-mark.svg||1": {
+   "390": 25,
+   "1024": 31,
+   "1440": 31
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 129
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 307
+  },
+  "media/real-car/2026-12/wall-lap.jpg|The real car following the outer wall during a lap.|1": {
+   "390": 354,
+   "1024": 459,
+   "1440": 519
+  },
+  "media/photos/real-car/past-obstacle.jpg|The real car passing a box set out as an obstacle beside the wall.|1": {
+   "390": 354,
+   "1024": 459,
+   "1440": 519
+  },
+  "media/real-car/2026-12/cube-hunt.jpg|The real car searching the field for a cube.|1": {
+   "390": 354,
+   "1024": 459,
+   "1440": 519
+  },
+  "simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg|A simulated full match on the course field.|1": {
+   "390": 354,
+   "1024": 459,
+   "1440": 519
+  },
+  "media/photos/field-corner.jpg|The car beside the wooden wall at a corner of the field.|1": {
+   "390": 170,
+   "1024": 299,
+   "1440": 343
+  },
+  "media/photos/drive-bench.jpg|The four motors and mecanum wheels laid out on a bench.|1": {
+   "390": 170,
+   "1024": 299,
+   "1440": 343
+  },
+  "media/photos/gallery/car-on-field.jpg|The car on the course field, with a Vive base station on its stand at the left.|1": {
+   "390": 170,
+   "1024": 299,
+   "1440": 343
+  },
+  "media/photos/field-corner.jpg|Team photograph of R6 beside the wooden laboratory field boundary.|1": {
+   "390": 680,
+   "1024": 680,
+   "1440": 680
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|3": {
+   "390": 118,
+   "1024": 118,
+   "1440": 118
+  }
+ },
+ "real-car": {
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|1": {
+   "390": 99,
+   "1024": 123,
+   "1440": 0
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|1": {
+   "390": 153,
+   "1024": 153,
+   "1440": 0
+  },
+  "brand/r6-mark.svg||1": {
+   "390": 25,
+   "1024": 31,
+   "1440": 31
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 129
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 307
+  },
+  "media/photos/gallery/front-tof.jpg|The two forward range sensors under the camera board.|1": {
+   "390": 170,
+   "1024": 299,
+   "1440": 343
+  },
+  "media/photos/gallery/vive-receiver.jpg|One of the two Vive receiver boards we soldered.|1": {
+   "390": 170,
+   "1024": 299,
+   "1440": 343
+  },
+  "simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg|A simulated full match on the course field.|1": {
+   "390": 170,
+   "1024": 299,
+   "1440": 343
+  },
+  "media/photos/real-car/car-top-6dec.jpg|The car from above on 6 December, gripper down at the front.|1": {
+   "390": 168,
+   "1024": 223,
+   "1440": 267
+  },
+  "media/photos/real-car/cube-lifted.jpg|The car holding a cube in its raised gripper.|1": {
+   "390": 168,
+   "1024": 223,
+   "1440": 267
+  },
+  "media/photos/real-car/high-basket-carry.jpg|The car on the ramp deck carrying a cube toward the high basket.|1": {
+   "390": 168,
+   "1024": 223,
+   "1440": 267
+  },
+  "media/photos/real-car/high-basket-scored.jpg|A cube dropping into the red high basket from the ramp deck.|1": {
+   "390": 168,
+   "1024": 223,
+   "1440": 267
+  },
+  "media/photos/real-car/car-ramp-6dec.jpg|The car climbing the ramp.|1": {
+   "390": 168,
+   "1024": 223,
+   "1440": 267
+  },
+  "media/photos/gallery/car-at-baskets.jpg|The car in front of the baskets at the end of the field.|1": {
+   "390": 168,
+   "1024": 223,
+   "1440": 267
+  },
+  "simulation-results/on-car/2026-12-04/low-goal-path.svg|Top-down field with the car's path from the west end to the east end wall, then a tangle of short moves at the wall. Solid where the car had a pose, dashed where it had none.|1": {
+   "390": 354,
+   "1024": 426,
+   "1440": 495
+  },
+  "brand/penn-engineering.png|Penn Engineering|1": {
+   "390": 118,
+   "1024": 118,
+   "1440": 118
+  }
+ },
+ "simulation": {
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|1": {
+   "390": 99,
+   "1024": 123,
+   "1440": 0
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|1": {
+   "390": 153,
+   "1024": 153,
+   "1440": 0
+  },
+  "brand/r6-mark.svg||1": {
+   "390": 25,
+   "1024": 31,
+   "1440": 31
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 129
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 307
+  },
+  "media/sim-live/poster.jpg|The live simulator: the car on the field holding a cube, with its gripper camera, range sensors and field map beside it|1": {
+   "390": 354,
+   "1024": 503,
+   "1440": 567
+  },
+  "brand/penn-engineering.png|Penn Engineering|1": {
+   "390": 118,
+   "1024": 118,
+   "1440": 118
+  }
+ },
+ "simulation-studies": {
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|1": {
+   "390": 99,
+   "1024": 123,
+   "1440": 0
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|1": {
+   "390": 153,
+   "1024": 153,
+   "1440": 0
+  },
+  "brand/r6-mark.svg||1": {
+   "390": 25,
+   "1024": 31,
+   "1440": 31
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 129
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 307
+  },
+  "brand/penn-engineering.png|Penn Engineering|1": {
+   "390": 118,
+   "1024": 118,
+   "1440": 118
+  }
+ },
+ "development": {
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|1": {
+   "390": 99,
+   "1024": 123,
+   "1440": 0
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|1": {
+   "390": 153,
+   "1024": 153,
+   "1440": 0
+  },
+  "brand/r6-mark.svg||1": {
+   "390": 25,
+   "1024": 31,
+   "1440": 31
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 129
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 307
+  },
+  "media/finals/r6.jpg|The final R6 chassis with exposed wheel rollers, front jaws and wiring.|1": {
+   "390": 330,
+   "1024": 339,
+   "1440": 375
+  },
+  "media/photos/drive-bench.jpg|Four separate mecanum wheels and their motor leads on the team’s bench with the drive board.|1": {
+   "390": 0,
+   "1024": 0,
+   "1440": 0
+  },
+  "vision/frames/2026-11-26-35646.jpg|Exposure 35646, with a white cube near the right edge of the original gripper-camera image.|1": {
+   "390": 0,
+   "1024": 0,
+   "1440": 0
+  },
+  "media/photos/camera-front.jpg|The team’s 29 November photograph of the camera installed at the front of R6.|1": {
+   "390": 0,
+   "1024": 0,
+   "1440": 0
+  },
+  "simulation/frame-006200.png|The final simulated gripper-camera image from the center pickup replay.|1": {
+   "390": 0,
+   "1024": 0,
+   "1440": 0
+  },
+  "simulation-results/on-car/2026-12-04/low-goal-path.svg|Top-down field with the car's own estimated path from the west end to the east end wall, solid where it had a pose and dashed where it had none.|1": {
+   "390": 330,
+   "1024": 360,
+   "1440": 394
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|3": {
+   "390": 118,
+   "1024": 118,
+   "1440": 118
+  }
+ },
+ "docs": {
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|1": {
+   "390": 99,
+   "1024": 123,
+   "1440": 0
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|1": {
+   "390": 153,
+   "1024": 153,
+   "1440": 0
+  },
+  "brand/r6-mark.svg||1": {
+   "390": 25,
+   "1024": 31,
+   "1440": 31
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 129
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 307
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|3": {
+   "390": 118,
+   "1024": 118,
+   "1440": 118
+  }
+ },
+ "docs-archive": {
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|1": {
+   "390": 99,
+   "1024": 123,
+   "1440": 0
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|1": {
+   "390": 153,
+   "1024": 153,
+   "1440": 0
+  },
+  "brand/r6-mark.svg||1": {
+   "390": 25,
+   "1024": 31,
+   "1440": 31
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 129
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 307
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|3": {
+   "390": 118,
+   "1024": 118,
+   "1440": 118
+  }
+ },
+ "library": {
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|1": {
+   "390": 99,
+   "1024": 123,
+   "1440": 0
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|1": {
+   "390": 153,
+   "1024": 153,
+   "1440": 0
+  },
+  "brand/r6-mark.svg||1": {
+   "390": 25,
+   "1024": 31,
+   "1440": 31
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 129
+  },
+  "brand/grasp-wordmark.svg|GRASP Laboratory, University of Pennsylvania|2": {
+   "390": 0,
+   "1024": 0,
+   "1440": 307
+  },
+  "simulation/frame-000000.png|Simulated gripper-camera exposure at 0.0 seconds.|1": {
+   "390": 240,
+   "1024": 156,
+   "1440": 183
+  },
+  "brand/penn-engineering.png|Penn Engineering, University of Pennsylvania|3": {
+   "390": 118,
+   "1024": 118,
+   "1440": 118
+  }
+ }
+}

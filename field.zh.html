@@ -11,18 +11,18 @@
 <link data-lang="zh" href="field.zh.html" hreflang="zh-CN" rel="alternate"/>
 <link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/>
 <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
-<link href="styles.css?v=f1edf10efb50" rel="stylesheet"/>
-<link href="home.css?v=8b192c233f97" rel="stylesheet"/>
-<link href="field.css?v=8f5081ad8b58" rel="stylesheet"/>
+<link href="styles.css?v=cd2a19840a46" rel="stylesheet"/>
+<link href="home.css?v=2f356dc33547" rel="stylesheet"/>
+<link href="field.css?v=d919d12f6a2c" rel="stylesheet"/>
 <script defer="" src="data/field-atlas.js?v=f3c891bab72d"></script>
 <script defer="" src="field.js?v=df49791ad3b6"></script>
 <script defer="" src="field-ramp.js?v=dc4c889fd769"></script>
-<link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=3c996e7f1c7f" rel="stylesheet"/>
-<link href="sections.css?v=d6702cc33995" rel="stylesheet"/>
-<link href="theme/dark.css?v=7af3f6597f3f" rel="stylesheet"/>
-<link href="finals.css?v=8972da841aec" rel="stylesheet"/>
-<script defer="" src="finals.js?v=31dbc61949b1"></script>
+<link href="page-rail.css?v=7c5f9475b6d7" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
+<link href="site.css?v=aaf1f48e1fc0" rel="stylesheet"/>
+<link href="sections.css?v=8f271c2ec182" rel="stylesheet"/>
+<link href="theme/dark.css?v=6176b6c005f8" rel="stylesheet"/>
+<link href="finals.css?v=4a9ee7245f0a" rel="stylesheet"/>
+<script defer="" src="finals.js?v=1c2592042443"></script>
 </head>
 <body class="atlas rail-fixed has-subbar section-page">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -40,7 +40,7 @@
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=7889c5ba0c22"></script>
-<script defer="" src="sections.js?v=0926e7f5d25b"></script>
+<script defer="" src="sections.js?v=056ba221089d"></script>
 <nav aria-label="机器人各页" class="robot-tabs group-tabs"><div class="wrap"><a href="robot.zh.html">一览</a><a href="fabrication.zh.html">机械</a><a href="electronics.zh.html">电子</a><a href="vision.zh.html">视觉</a><a aria-current="page" href="field.zh.html">导航</a></div></nav>
 <aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#decision">上坡决策</a><a href="#decide">往哪走</a><a href="#now">在哪里</a><a href="#competition-fit">比赛场地标定</a><a class="rail-band" href="#deeper">深入了解</a><a class="rail-band" href="#history">之前的版本</a><a class="rail-band" href="#files">文件</a></nav></aside>
 <div class="rail-mobile"><details><summary>上坡决策</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
@@ -83,10 +83,10 @@
 <div class="ch-head"><p class="ch-num">02 / 04</p><h2 id="decide-title">小车怎么决定往哪走</h2><div><p class="measurement-date">整场比赛策略 · V12.4</p></div>
 <p class="ch-intro">即使高篮值 5 分，还剩 40 秒时，R6 也可能选低篮。它先估算开到坡道需要多久，再加上爬坡和投放的时间，还要留出 3 秒余量。<a href="#decision">换五个起点试试</a>。</p></div>
 <ul class="ability-grid four">
-<li><a href="simulation.zh.html#tasks"><img alt="实车沿着外墙跑一圈。" height="720" loading="lazy" src="media/real-car/2026-12/wall-lap.jpg" width="1280"/><h3>每项任务一套流程</h3><p>沿墙一圈贴着外墙走，离墙保持在 8 厘米左右以内。投篮任务先对准篮口，再把方块推进去。找方块任务用夹爪相机在场地上扫一遍。</p></a></li>
-<li><a href="#tof"><img alt="实车经过墙边当作障碍摆放的箱子。" height="720" loading="lazy" src="media/photos/real-car/past-obstacle.jpg" width="1280"/><h3>绕开障碍</h3><p>贴墙的桶旁边通常有空间让车横移。但在场地中央，对手和散落的方块可能同时堵住两侧。</p></a></li>
-<li><a href="real-car.zh.html"><img alt="实车在场地上找方块。" height="720" loading="lazy" src="media/real-car/2026-12/cube-hunt.jpg" width="1280"/><h3>卡住的时候</h3><p>坡口被堵后，如果高篮仍然有效，而且再试一次后还来得及投低篮，R6 可以重试。两次爬坡失败后，自动模式就不再尝试高篮。</p></a></li>
-<li><a href="simulation.zh.html#release"><img alt="在比赛场地上仿真的一整场比赛。" height="900" loading="lazy" src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg?v=43f687edc63b" width="1600"/><h3>先在仿真里试</h3><p>我们让早期版本的主控在相同的仿真场地上对照运行。300 局对照在验收前完成，上面的比赛决策来自另一组 V12.4 测试。</p></a></li>
+<li><a href="simulation.zh.html#tasks"><img alt="实车沿着外墙跑一圈。" height="720" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 45vw, 519px" src="media/real-car/2026-12/wall-lap.jpg" srcset="media/real-car/2026-12/wall-lap-480w.jpg 480w, media/real-car/2026-12/wall-lap-800w.jpg 800w, media/real-car/2026-12/wall-lap.jpg 1280w" width="1280"/><h3>每项任务一套流程</h3><p>沿墙一圈贴着外墙走，离墙保持在 8 厘米左右以内。投篮任务先对准篮口，再把方块推进去。找方块任务用夹爪相机在场地上扫一遍。</p></a></li>
+<li><a href="#tof"><img alt="实车经过墙边当作障碍摆放的箱子。" height="720" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 45vw, 519px" src="media/photos/real-car/past-obstacle.jpg" srcset="media/photos/real-car/past-obstacle-480w.jpg 480w, media/photos/real-car/past-obstacle-800w.jpg 800w, media/photos/real-car/past-obstacle.jpg 1280w" width="1280"/><h3>绕开障碍</h3><p>贴墙的桶旁边通常有空间让车横移。但在场地中央，对手和散落的方块可能同时堵住两侧。</p></a></li>
+<li><a href="real-car.zh.html"><img alt="实车在场地上找方块。" height="720" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 45vw, 519px" src="media/real-car/2026-12/cube-hunt.jpg" srcset="media/real-car/2026-12/cube-hunt-480w.jpg 480w, media/real-car/2026-12/cube-hunt-800w.jpg 800w, media/real-car/2026-12/cube-hunt.jpg 1280w" width="1280"/><h3>卡住的时候</h3><p>坡口被堵后，如果高篮仍然有效，而且再试一次后还来得及投低篮，R6 可以重试。两次爬坡失败后，自动模式就不再尝试高篮。</p></a></li>
+<li><a href="simulation.zh.html#release"><img alt="在比赛场地上仿真的一整场比赛。" height="900" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 45vw, 519px" src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg?v=43f687edc63b" srcset="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0-480w.jpg 480w, simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0-800w.jpg 800w, simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0-1200w.jpg 1200w, simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg 1600w" width="1600"/><h3>先在仿真里试</h3><p>我们让早期版本的主控在相同的仿真场地上对照运行。300 局对照在验收前完成，上面的比赛决策来自另一组 V12.4 测试。</p></a></li>
 </ul>
 </section>
 <p class="container" hidden="" id="atlas-error" role="alert"></p>
@@ -95,9 +95,9 @@
 <div class="ch-head"><p class="ch-num">03 / 04</p><h2 id="now-title">小车怎么知道自己在哪</h2><div><p class="measurement-date">轮子行程、墙距与 Vive · V12.4</p></div>
 <p class="ch-intro">小车先根据轮子转过的距离预测位置和朝向。两个侧面传感器看到同一面直墙时，就能修正离墙距离和车身夹角。接下来的 300 毫秒内，主控保留这次修正，其他方向仍可用 Vive 校正。</p></div>
 <ul class="ability-grid">
-<li><a href="#tof"><img alt="小车停在场地一角的木墙旁边。" height="1920" loading="lazy" src="media/photos/field-corner.jpg" width="1440"/><h3>墙</h3><p>即使暂时接收不到基站扫光，直墙也能当作参照。两个距离读数能帮助区分车身横移和转向。</p></a></li>
-<li><a href="electronics.zh.html#drive"><img alt="四个电机和麦克纳姆轮摆在工作台上。" height="1440" loading="lazy" src="media/photos/drive-bench.jpg" width="1920"/><h3>轮子计数</h3><p>在两次读墙之间，小车靠数轮子转了多少。自由行驶时它和 Vive 相差不到 1%；推东西时轮子打滑就会漂。</p></a></li>
-<li><a href="#survey"><img alt="场地上的小车，左边立着 Vive 基站。" height="900" loading="lazy" src="media/photos/gallery/car-on-field.jpg" width="1200"/><h3>Vive 只作核对</h3><p>实车上 Vive 大约三分之二的时间有位置，行驶中常常断掉，最长约一秒。只有它和轮子、墙一致了一段时间之后，小车才更相信它。</p></a></li>
+<li><a href="#tof"><img alt="小车停在场地一角的木墙旁边。" height="1920" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 30vw, 343px" src="media/photos/field-corner.jpg" srcset="media/photos/field-corner-480w.jpg 480w, media/photos/field-corner-800w.jpg 800w, media/photos/field-corner.jpg 1440w" width="1440"/><h3>墙</h3><p>即使暂时接收不到基站扫光，直墙也能当作参照。两个距离读数能帮助区分车身横移和转向。</p></a></li>
+<li><a href="electronics.zh.html#drive"><img alt="四个电机和麦克纳姆轮摆在工作台上。" height="1440" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 30vw, 343px" src="media/photos/drive-bench.jpg" srcset="media/photos/drive-bench-480w.jpg 480w, media/photos/drive-bench-800w.jpg 800w, media/photos/drive-bench-1200w.jpg 1200w, media/photos/drive-bench.jpg 1920w" width="1920"/><h3>轮子计数</h3><p>在两次读墙之间，小车靠数轮子转了多少。自由行驶时它和 Vive 相差不到 1%；推东西时轮子打滑就会漂。</p></a></li>
+<li><a href="#survey"><img alt="场地上的小车，左边立着 Vive 基站。" height="900" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 30vw, 343px" src="media/photos/gallery/car-on-field.jpg" srcset="media/photos/gallery/car-on-field-480w.jpg 480w, media/photos/gallery/car-on-field-800w.jpg 800w, media/photos/gallery/car-on-field.jpg 1200w" width="1200"/><h3>Vive 只作核对</h3><p>实车上 Vive 大约三分之二的时间有位置，行驶中常常断掉，最长约一秒。只有它和轮子、墙一致了一段时间之后，小车才更相信它。</p></a></li>
 </ul>
 </section>
 <section aria-labelledby="competition-fit-title" class="container atlas-section chapter" id="competition-fit">
@@ -229,9 +229,9 @@
 <p class="map-help">回放使用仿真车身每 10 毫秒一步的位置。CSV 里也有控制器估计的位姿。</p>
 <div class="record-links"><a download="" href="experiments/path-gentle-arc.csv">下载全部 1,295 个采样</a><a href="experiments/path-record.json">运行记录和复现命令</a><a href="docs.zh.html#navigation-updates">导航软件说明</a></div>
 </details>
-<details><summary>2026 年 11 月 29 日 · 车在场地边界</summary><figure><a href="media/photos/field-corner.jpg"><img alt="R6 停在实验室木质场地边界旁的团队照片。" height="440" loading="lazy" src="media/photos/field-corner.jpg" width="680"/></a><figcaption>开发期间停在木质墙角旁的车。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details>
+<details><summary>2026 年 11 月 29 日 · 车在场地边界</summary><figure><a href="media/photos/field-corner.jpg"><img alt="R6 停在实验室木质场地边界旁的团队照片。" height="440" loading="lazy" sizes="(max-width:600px) 175vw, (max-width:1180px) 67vw, 680px" src="media/photos/field-corner.jpg" srcset="media/photos/field-corner-480w.jpg 480w, media/photos/field-corner-800w.jpg 800w, media/photos/field-corner.jpg 1440w" width="680"/></a><figcaption>开发期间停在木质墙角旁的车。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details>
 </div></details></section><section aria-labelledby="files-title" class="container atlas-section band band-files" id="files"><div class="band-head"><span class="band-kicker">文件</span><span class="band-title"><strong aria-level="2" id="files-title" role="heading">测量数据</strong><span class="band-intro">本页最常引用的文件。其余都在资料库。</span></span></div><ul class="file-list"><li><a href="evidence/last-delivery.csv"><strong>全部 20 次最后送块的决策</strong><span>CSV</span><i aria-hidden="true">↓</i></a></li><li><a href="data/vive-stationary.json"><strong>静止时的 Vive 测量</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="experiments/field-layout.json"><strong>实测的场地尺寸</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="data/tof-bench.json"><strong>测距传感器的六条工作台曲线</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="field-replay/blue-to-red.json"><strong>过坡记录，蓝方到红方</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="experiments/path-gentle-arc.csv"><strong>手画路线，全部 1,295 个采样点</strong><span>CSV</span><i aria-hidden="true">↓</i></a></li></ul><p class="file-more"><a href="library.zh.html?group=field">资料库里的全部场地实测 →</a></p></section><div class="container atlas-section pager-wrap"><nav aria-label="阅读顺序" class="pager"><a href="vision.zh.html" rel="prev"><span>← 上一页</span><strong>视觉</strong><em>方块识别模型和相机</em></a><a href="real-car.zh.html" rel="next"><span>下一页 →</span><strong>实车运行</strong><em>比赛、验收与现场录像</em></a></nav></div>
 </main>
 <footer><div class="container footer-inner"><a href="electronics.zh.html#localization">Vive 接线和电子</a><a href="index.zh.html">Affordarium 项目首页</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer>
-<script defer="" src="i18n/live.zh.js?v=220a032b3d02"></script></body>
+<script defer="" src="i18n/live.zh.js?v=cd64c5a09bba"></script></body>
 </html>

@@ -10,7 +10,7 @@
 .lead-facts a{display:block;text-decoration:none;color:inherit}
 .lead-facts b{display:block;font-size:var(--t-heading);line-height:1.1;letter-spacing:-.035em;font-weight:700;color:var(--pb);white-space:nowrap}
 .lead-facts span{display:block;margin-top:5px;font:600 var(--t-label)/1.35 var(--site-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--site-quiet)}
-.lead-facts a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (hover:hover) {.lead-facts a:hover b {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
 .lead-band{max-width:none!important}
 .lead-split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(24px,3.6vw,56px);align-items:center}
 .lead-split h1{font-size:clamp(2.6rem,4.6vw,4.4rem)}
@@ -47,7 +47,7 @@
 .band-head i.go{width:auto;height:auto;border:0;transform:none;font-style:normal;color:var(--pb)}
 .band-fold[open] > summary i{transform:translateY(2px) rotate(-135deg)}
 summary.band-head,a.band-head{cursor:pointer}
-summary.band-head:hover strong,a.band-head:hover strong{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (hover:hover) {summary.band-head:hover strong, a.band-head:hover strong {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
 .band-earlier .band-head{border-top:1px solid var(--site-rule);border-bottom:1px solid var(--site-rule)}
 .band-earlier .band-kicker,.band-earlier .band-title strong{color:var(--site-quiet)}
 .band-earlier .band-title strong{font-weight:600;font-size:var(--t-sub);line-height:1.22;letter-spacing:-.025em}
@@ -67,7 +67,7 @@ summary.band-head:hover strong,a.band-head:hover strong{text-decoration:underlin
 .deep-row i{margin-right:3px;justify-self:end;align-self:center;width:9px;height:9px;border-right:1.5px solid var(--pb);border-bottom:1.5px solid var(--pb);transform:translateY(-3px) rotate(45deg);transition:transform .18s}
 .deep-row[open] > summary i{transform:translateY(2px) rotate(-135deg)}
 .deep-row i.go{width:auto;height:auto;border:0;transform:none;font-style:normal;color:var(--pb)}
-.deep-row > summary:hover strong,a.deep-row:hover strong{color:var(--pb);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media (hover:hover) {.deep-row > summary:hover strong, a.deep-row:hover strong {color:var(--pb);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}}
 .deep-row.quiet strong,a.deep-row.quiet strong{font-weight:600;font-size:.95rem;color:var(--site-quiet)}
 .deep-body{padding:4px 44px 26px 192px;max-width:1120px}
 .deep-body > :first-child{margin-top:0}
@@ -79,7 +79,7 @@ summary.band-head:hover strong,a.band-head:hover strong{text-decoration:underlin
 .file-list a strong{grid-column:2;grid-row:1;font-size:var(--t-body);letter-spacing:-.02em;font-weight:600}
 .file-list a span{grid-column:1;grid-row:1;font:600 var(--t-label)/1.5 var(--site-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--site-quiet)}
 .file-list a i{grid-column:3;justify-self:end;font-style:normal;color:var(--pb)}
-.file-list a:hover strong{color:var(--pb);text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover) {.file-list a:hover strong {color:var(--pb);text-decoration:underline;text-underline-offset:3px}}
 .file-more{margin:14px 0 0;padding-left:192px;font-size:var(--t-body)}
 .file-more a{color:var(--pb);font-weight:650;text-underline-offset:4px}
 /* pager */
@@ -90,7 +90,7 @@ summary.band-head:hover strong,a.band-head:hover strong{text-decoration:underlin
 .pager span{font:600 var(--t-label)/1.4 var(--site-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--site-quiet)}
 .pager strong{font-size:var(--t-heading);line-height:1.15;letter-spacing:-.035em;color:var(--pb)}
 .pager em{font-style:normal;font-size:var(--t-body);color:var(--site-quiet)}
-.pager a:hover strong{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (hover:hover) {.pager a:hover strong {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
 /* rail: band entries are quieter and set apart */
 #chapter-rail a.rail-band{font-size:.86em;color:var(--site-quiet)}
 #chapter-rail a.rail-band:first-of-type{margin-top:12px}
@@ -102,7 +102,7 @@ summary.band-head:hover strong,a.band-head:hover strong{text-decoration:underlin
 .task-tabs .tt-res{font-size:var(--t-small);color:var(--site-quiet);white-space:nowrap}
 .task-tabs button[aria-selected=true]{border-top-color:var(--pb)}
 .task-tabs button[aria-selected=true] strong{color:var(--pb)}
-.task-tabs button:hover strong{color:var(--pb)}
+@media (hover:hover) {.task-tabs button:hover strong {color:var(--pb)}}
 .task-tabs button:focus-visible{outline:2px solid var(--pb);outline-offset:2px}
 .task-panel[hidden]{display:none}
 .task-panel .iteration-feature{margin:0;padding:0;border:0}
@@ -262,7 +262,7 @@ summary.band-head:hover strong,a.band-head:hover strong{text-decoration:underlin
 .start-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 22px}
 .start-links a{display:grid;gap:4px;align-content:start;text-decoration:none;color:var(--site-quiet);font-size:var(--t-body);line-height:1.4}
 .start-links a .journey-name{font-weight:700;font-size:var(--t-body);letter-spacing:-.02em;line-height:1.25;color:var(--pb)}
-.start-links a:hover .journey-name{text-decoration:underline}
+@media (hover:hover) {.start-links a:hover .journey-name {text-decoration:underline}}
 .section-page .lead-story .ch-num{margin:0 0 10px}
 .section-page .time-band .ch-num{margin:0 0 8px}
 .section-page .journal-layout .band,.section-page main > .band{margin-top:0}
@@ -481,3 +481,17 @@ html .orbit-start,html .orbit-tools button,html .orbit-status{font-size:var(--t-
 .section-page > footer,.section-page > footer a,.section-page > footer .wrap,.section-page > footer p{font-size:var(--t-small)}
 /* ---- controls: Small text, at least 36 px to press on desktop ---- */
 .section-page main button:not(.hotspot):not([class*=key]),.section-page main select,.section-page main input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:36px;box-sizing:border-box}
+
+/* ==== Phone pass 1 (round 02) ==== */
+/* iPhone Safari zooms the page, and stays zoomed, when a field under 16 px takes focus */
+@media (max-width:900px), (max-height:500px) and (orientation:landscape), (pointer:coarse){
+  .section-page main input:not([type=range]):not([type=checkbox]):not([type=radio]),.section-page main select,.section-page main textarea{font-size:16px !important}
+}
+/* At a glance, four systems on a phone: one card a row, picture on the left (Design T2) */
+@media (max-width:600px){
+  .section-page #systems .atlas-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .section-page #systems .tile{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:14px;align-content:start}
+  .section-page #systems .tile-image{grid-row:1 / span 2}
+  .section-page #systems .tile-image img{aspect-ratio:1;width:112px;height:112px}
+  .section-page #systems .tile-heading{align-self:end}
+}

@@ -8,13 +8,13 @@
 <title>实车与比赛 · Affordarium</title><link data-lang="en" href="real-car.zh.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="real-car.zh.html" hreflang="zh-CN" rel="alternate"/>
 <link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="styles.css?v=f1edf10efb50" rel="stylesheet"/><link href="home.css?v=8b192c233f97" rel="stylesheet"/><link href="simulation-results.css?v=c761c88bbf65" rel="stylesheet"/>
-<link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
-<link href="site.css?v=3c996e7f1c7f" rel="stylesheet"/>
-<link href="sections.css?v=d6702cc33995" rel="stylesheet"/>
-<link href="theme/dark.css?v=7af3f6597f3f" rel="stylesheet"/>
-<link href="finals.css?v=8972da841aec" rel="stylesheet"/>
-<script defer="" src="finals.js?v=31dbc61949b1"></script>
+<link href="styles.css?v=cd2a19840a46" rel="stylesheet"/><link href="home.css?v=2f356dc33547" rel="stylesheet"/><link href="simulation-results.css?v=c8d86090a5e6" rel="stylesheet"/>
+<link href="page-rail.css?v=7c5f9475b6d7" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
+<link href="site.css?v=aaf1f48e1fc0" rel="stylesheet"/>
+<link href="sections.css?v=8f271c2ec182" rel="stylesheet"/>
+<link href="theme/dark.css?v=6176b6c005f8" rel="stylesheet"/>
+<link href="finals.css?v=4a9ee7245f0a" rel="stylesheet"/>
+<script defer="" src="finals.js?v=1c2592042443"></script>
 </head><body class="results-page real-car-page section-page rail-fixed has-subbar"><a class="skip-link" href="#main">跳到正文</a>
 <div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></div></div>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
@@ -30,7 +30,7 @@
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=7889c5ba0c22"></script>
-<script defer="" src="sections.js?v=0926e7f5d25b"></script>
+<script defer="" src="sections.js?v=056ba221089d"></script>
 <nav aria-label="结果各页" class="robot-tabs group-tabs"><div class="wrap"><a aria-current="page" href="real-car.zh.html">实车运行</a><a href="simulation.zh.html">仿真</a><a href="simulation.zh.html#live">试驾</a></div></nav>
 <aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#checkoff">验收</a><a href="#competition">比赛</a><a href="#day-films">四个视角</a><a href="#lessons">经验</a><a class="rail-band" href="#deeper">深入了解</a><a class="rail-band" href="#first-runs">之前的版本</a><a class="rail-band" href="#files">文件</a></nav></aside>
 <div class="rail-mobile"><details><summary>验收</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
@@ -39,7 +39,7 @@
 <p class="page-kicker">结果 · 实车</p>
 <h1>实车与比赛</h1><p class="page-lead">12 月 10 日验收，R6 拿到 65 分中的 56 分。最终比赛的后两场，它各有一次把方块投进有效高篮，也就是信标当时指定、值 5 分的那个篮。</p><ul class="lead-facts"><li><a href="#checkoff"><b>56/65</b><span>验收得分</span></a></li><li><a href="#three-cubes"><b>12/12</b><span>90 秒找三块</span></a></li><li><a href="#competition"><b>2</b><span>次有效高篮</span></a></li></ul>
 </div><div class="lead-visual"><section aria-labelledby="climb-title" class="high-replay" id="high-run">
-<video aria-label="R6 举起方块，爬上坡道，再从横杆下把方块推进红色高篮" controls="" height="1280" id="climb" playsinline="" poster="media/finals/high.jpg" preload="metadata" width="720"><source src="media/finals/high.mp4" type="video/mp4"/></video>
+<video aria-label="R6 举起方块，爬上坡道，再从横杆下把方块推进红色高篮" controls="" height="1280" id="climb" playsinline="" poster="media/finals/high.jpg" preload="none" width="720"><source src="media/finals/high.mp4" type="video/mp4"/></video>
 <div class="climb-copy">
 <h2 id="climb-title">从横杆下推进去</h2>
 <p>夹爪能把方块举上坡道，却没法夹着它一起穿过横杆下方的空隙。R6 把方块放在平台上，后退，再把它推过去。</p>
@@ -94,15 +94,15 @@
 <section aria-labelledby="lessons-heading" class="results-section chapter" id="lessons">
 <div class="ch-head"><p class="ch-num">04 / 04</p><h2 id="lessons-heading">实车教会我们的事</h2><p class="ch-intro">每次实车运行都拿来和仿真对照，发现的差别再改进仿真和代码。</p></div>
 <ul class="ability-grid">
-<li><a href="field.zh.html#now"><img alt="相机板下面朝前的两个测距传感器。" height="1000" loading="lazy" src="media/photos/gallery/front-tof.jpg" width="1500"/><h3>测距传感器会看到地板</h3><p>旁边没东西时，车尾两侧的传感器会在 17–25 厘米处读到地板。现在车只在同侧另一个传感器也同意时才采用这种读数。</p></a></li>
-<li><a href="field.zh.html#survey"><img alt="我们自己焊的两块 Vive 接收板之一。" height="1000" loading="lazy" src="media/photos/gallery/vive-receiver.jpg" width="1500"/><h3>开动时 Vive 会掉线</h3><p>Vive 大约三分之二的更新能给出位置，有时会消失一秒甚至更久。车靠轮子计数和到墙的距离继续走，等 Vive 和它们对得上了才重新采用。</p></a></li>
-<li><a href="simulation.zh.html#release"><img alt="在比赛场地上仿真的一整场比赛。" height="900" loading="lazy" src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg?v=43f687edc63b" width="1600"/><h3>再放回仿真</h3><p>仿真现在按真实传感器的读法重放读数，只在仿真里管用的改动在上车前就能发现。</p></a></li>
+<li><a href="field.zh.html#now"><img alt="相机板下面朝前的两个测距传感器。" height="1000" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 30vw, 343px" src="media/photos/gallery/front-tof.jpg" srcset="media/photos/gallery/front-tof-480w.jpg 480w, media/photos/gallery/front-tof-800w.jpg 800w, media/photos/gallery/front-tof-1200w.jpg 1200w, media/photos/gallery/front-tof.jpg 1500w" width="1500"/><h3>测距传感器会看到地板</h3><p>旁边没东西时，车尾两侧的传感器会在 17–25 厘米处读到地板。现在车只在同侧另一个传感器也同意时才采用这种读数。</p></a></li>
+<li><a href="field.zh.html#survey"><img alt="我们自己焊的两块 Vive 接收板之一。" height="1000" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 30vw, 343px" src="media/photos/gallery/vive-receiver.jpg" srcset="media/photos/gallery/vive-receiver-480w.jpg 480w, media/photos/gallery/vive-receiver-800w.jpg 800w, media/photos/gallery/vive-receiver-1200w.jpg 1200w, media/photos/gallery/vive-receiver.jpg 1500w" width="1500"/><h3>开动时 Vive 会掉线</h3><p>Vive 大约三分之二的更新能给出位置，有时会消失一秒甚至更久。车靠轮子计数和到墙的距离继续走，等 Vive 和它们对得上了才重新采用。</p></a></li>
+<li><a href="simulation.zh.html#release"><img alt="在比赛场地上仿真的一整场比赛。" height="900" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 30vw, 343px" src="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg?v=43f687edc63b" srcset="simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0-480w.jpg 480w, simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0-800w.jpg 800w, simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0-1200w.jpg 1200w, simulation-results/iterations/2026-12-05-showcase-7e4e12b2/match-blue-s0.jpg 1600w" width="1600"/><h3>再放回仿真</h3><p>仿真现在按真实传感器的读法重放读数，只在仿真里管用的改动在上车前就能发现。</p></a></li>
 </ul>
 </section><section aria-labelledby="deeper-title" class="results-section band band-deep" id="deeper"><div class="band-head"><span class="band-kicker">深入了解</span><span class="band-title"><strong aria-level="2" id="deeper-title" role="heading">更早的影片、照片和比赛</strong><span class="band-intro">上面四章的依据。点开任意一行，就地展开。</span></span></div><div class="deep-list"><details class="deep-row" id="films"><summary><span class="deep-tag">12 月 6 日</span><span class="deep-text"><strong>第二个发布版本的场地影片</strong><span>83 秒把地上的方块送进高篮，另有三段影片。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
 <div class="result-heading"><p>第二版 12 月 6 日下午在真实场地上的运行，已去掉声音。</p></div>
 <article class="iteration-feature" id="real-high-basket">
 <header class="iteration-head"><div><p>12 月 6 日 · 实车 · 第二版</p><h3>从地上夹起方块，送进高篮</h3></div><span class="iteration-status is-done">投进 · 83 秒</span></header>
-<video aria-label="实车夹起方块、开上坡道、把方块推进红色高篮" controls="" height="720" playsinline="" poster="media/real-car/2026-12/high-basket.jpg" preload="metadata" width="1280"><source src="media/real-car/2026-12/high-basket.mp4" type="video/mp4"/><a href="media/real-car/2026-12/high-basket.mp4">下载视频</a></video>
+<video aria-label="实车夹起方块、开上坡道、把方块推进红色高篮" controls="" height="720" playsinline="" poster="media/real-car/2026-12/high-basket.jpg" preload="none" width="1280"><source src="media/real-car/2026-12/high-basket.mp4" type="video/mp4"/><a href="media/real-car/2026-12/high-basket.mp4">下载视频</a></video>
 <div class="iteration-notes"><div><p>小车在地上夹起方块，带着它开上坡道，在平台边放下，再把它推进下面的红色篮子。</p></div></div>
 </article>
 <ul class="real-films">
@@ -113,12 +113,12 @@
 </div></details><details class="deep-row" id="photos"><summary><span class="deep-tag">照片</span><span class="deep-text"><strong>同一批运行的照片</strong><span>六张照片：12 月 6 日的车、抬爪、坡道和篮筐。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
 <div class="result-heading"><p>同几次运行的截图，以及场地上的小车。</p></div>
 <ul class="real-photos">
-<li><figure><img alt="12 月 6 日俯拍的小车，夹爪放低在车头。" height="510" loading="lazy" src="media/photos/real-car/car-top-6dec.jpg" width="680"/><figcaption>12 月 6 日的小车</figcaption></figure></li>
-<li><figure><img alt="小车抬起夹爪，夹着一个方块。" height="510" loading="lazy" src="media/photos/real-car/cube-lifted.jpg" width="680"/><figcaption>从地上夹起方块</figcaption></figure></li>
-<li><figure><img alt="小车在坡道平台上夹着方块开向高篮。" height="720" loading="lazy" src="media/photos/real-car/high-basket-carry.jpg" width="960"/><figcaption>夹着方块上坡</figcaption></figure></li>
-<li><figure><img alt="方块从坡道平台落进红色高篮。" height="720" loading="lazy" src="media/photos/real-car/high-basket-scored.jpg" width="960"/><figcaption>投进高篮</figcaption></figure></li>
+<li><figure><img alt="12 月 6 日俯拍的小车，夹爪放低在车头。" height="510" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 22vw, 267px" src="media/photos/real-car/car-top-6dec.jpg" srcset="media/photos/real-car/car-top-6dec-480w.jpg 480w, media/photos/real-car/car-top-6dec.jpg 680w" width="680"/><figcaption>12 月 6 日的小车</figcaption></figure></li>
+<li><figure><img alt="小车抬起夹爪，夹着一个方块。" height="510" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 22vw, 267px" src="media/photos/real-car/cube-lifted.jpg" srcset="media/photos/real-car/cube-lifted-480w.jpg 480w, media/photos/real-car/cube-lifted.jpg 680w" width="680"/><figcaption>从地上夹起方块</figcaption></figure></li>
+<li><figure><img alt="小车在坡道平台上夹着方块开向高篮。" height="720" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 22vw, 267px" src="media/photos/real-car/high-basket-carry.jpg" srcset="media/photos/real-car/high-basket-carry-480w.jpg 480w, media/photos/real-car/high-basket-carry.jpg 960w" width="960"/><figcaption>夹着方块上坡</figcaption></figure></li>
+<li><figure><img alt="方块从坡道平台落进红色高篮。" height="720" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 22vw, 267px" src="media/photos/real-car/high-basket-scored.jpg" srcset="media/photos/real-car/high-basket-scored-480w.jpg 480w, media/photos/real-car/high-basket-scored.jpg 960w" width="960"/><figcaption>投进高篮</figcaption></figure></li>
 <li><figure><img alt="小车正在爬坡。" height="450" loading="lazy" src="media/photos/real-car/car-ramp-6dec.jpg" width="600"/><figcaption>在坡道上</figcaption></figure></li>
-<li><figure><img alt="小车停在场地尽头的篮子前。" height="900" loading="lazy" src="media/photos/gallery/car-at-baskets.jpg" width="1200"/><figcaption>在篮子前</figcaption></figure></li>
+<li><figure><img alt="小车停在场地尽头的篮子前。" height="900" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 22vw, 267px" src="media/photos/gallery/car-at-baskets.jpg" srcset="media/photos/gallery/car-at-baskets-480w.jpg 480w, media/photos/gallery/car-at-baskets-800w.jpg 800w, media/photos/gallery/car-at-baskets.jpg 1200w" width="1200"/><figcaption>在篮子前</figcaption></figure></li>
 </ul>
 </div></details><details class="deep-row" id="group-matches"><summary><span class="deep-tag">分组赛</span><span class="deep-text"><strong>之前的分组赛</strong><span>三场比赛，一次电源线被卷住，一次漏掉 Top Hat 重置。</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><p>三场分组赛中，散落的方块和其他车有时会把 R6 两边都堵住。手动操控能帮忙，但可用时间有限。还有一次车轮卷到了电源线，另一次漏掉 Top Hat 重置，导致我们读不到剩余体力值。</p><a class="final-link" href="development.zh.html#traffic">查看团队的工程复盘</a></div></details></div></section><section aria-labelledby="first-runs-title" class="results-section band band-earlier" id="first-runs"><details class="band-fold"><summary class="band-head"><span class="band-kicker">之前的版本</span><span class="band-title"><strong aria-level="2" id="first-runs-title" role="heading">第一次实车运行，12 月 4 日</strong><span class="band-intro">小车第一次在真实场地上自己跑任务，数据取自车上自己存的记录。</span></span><i aria-hidden="true"></i></summary><div class="band-body">
 <div class="result-heading"></div>
@@ -151,4 +151,4 @@
 </div></details></section><section aria-labelledby="files-title" class="results-section band band-files" id="files"><div class="band-head"><span class="band-kicker">文件</span><span class="band-title"><strong aria-level="2" id="files-title" role="heading">影片和记录</strong><span class="band-intro">本页最常引用的文件。其余都在资料库。</span></span></div><ul class="file-list"><li><a href="media/finals/high.mp4"><strong>从横杆下推进去的那次上坡，24 秒</strong><span>MP4</span><i aria-hidden="true">↓</i></a></li><li><a href="evidence/competition.md"><strong>12 月 13 日的拍摄记录和测试笔记</strong><span>MD</span><i aria-hidden="true">↓</i></a></li><li><a href="media/real-car/2026-12/high-basket.mp4"><strong>从地面到高篮，12 月 6 日</strong><span>MP4</span><i aria-hidden="true">↓</i></a></li><li><a href="simulation-results/on-car/2026-12-04/low-goal-track.json"><strong>12 月 4 日低篮运行的 20 Hz 轨迹</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li></ul><p class="file-more"><a href="library.zh.html?group=media">资料库里的全部视频与字幕 →</a></p></section><div class="results-section pager-wrap"><nav aria-label="阅读顺序" class="pager"><a href="field.zh.html" rel="prev"><span>← 上一页</span><strong>导航</strong><em>决定往哪走，知道自己在哪</em></a><a href="simulation.zh.html" rel="next"><span>下一页 →</span><strong>仿真</strong><em>七项任务的影片、上车前把关和在线仿真器</em></a></nav></div>
 </main>
 <footer class="results-footer"><div class="results-wrap"><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a href="field-replay/?t=26">在场地上回放实车 ↗</a></div></footer>
-<script defer="" src="i18n/live.zh.js?v=220a032b3d02"></script></body></html>
+<script defer="" src="i18n/live.zh.js?v=cd64c5a09bba"></script></body></html>

@@ -69,6 +69,9 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("Accept-Ranges", "bytes")
+        # A preview must show the file as it is now: without this a browser guesses how long
+        # its saved copy stays fresh and shows the page from before the last update.
+        self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
     def copyfile(self, source, outputfile):

@@ -219,6 +219,8 @@
       showInspector();
     },
     loading(){source=null;sourceFile=null;preview=null;slide.disabled=true;showInspector();},
+    /* The light mesh on a phone is one welded shape: it cannot be pulled apart, so the slider reads closed. */
+    light(){slide.disabled=true;slide.value="0";output.value="0%";},
     ready(name,scene,raw) {
       if(name==="vehicle" && (scene.nodes.length!==index.nodeNames.length ||
          scene.nodes.some((n,i)=>n.name!==index.nodeNames[i] || n.id!==i))) {
@@ -227,6 +229,7 @@
       source=scene;sourceFile=name==="vehicle"?raw:null;showInspector();redraw();
     },
     view(){return preview;},
+    wanted(){return !!chosen;},   // a part is chosen, so the viewer needs the full model
     pick(id) {
       const hit=nodeParts.get(id);
       if(hit) selectPart(hit.part,hit.number,"locate");

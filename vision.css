@@ -39,8 +39,8 @@ figcaption .photo-legend { display:inline-flex; align-items:center; gap:7px; }
 .scene-buttons button,.layer-buttons button,.strip-nav button,.browse-tools button { cursor:pointer; }
 .scene-buttons button,.layer-buttons button { min-height:38px; border:1px solid #011f5b; padding:6px 12px; border-radius:999px; background:#ffffff; color:#011f5b; font-weight:600; transition:background-color .15s ease,color .15s ease; font-size:var(--t-small); line-height:1.2; }
 .scene-buttons button[aria-pressed=true] { color:#ffffff; border-color:#011f5b; background:#011f5b; }
-.scene-buttons button:hover,.layer-buttons button:hover { background:#e6ebf5; }
-.scene-buttons button[aria-pressed=true]:hover,.layer-buttons button[aria-pressed=true]:hover { background:#0a2b70; }
+@media (hover:hover) {.scene-buttons button:hover, .layer-buttons button:hover { background:#e6ebf5; }}
+@media (hover:hover) {.scene-buttons button[aria-pressed=true]:hover, .layer-buttons button[aria-pressed=true]:hover { background:#0a2b70; }}
 .frame-notes h3 { font-size:var(--t-heading);line-height:1.15;letter-spacing:-.035em; margin:20px 0 2px; }
 .meta { color:#5c5c5c; font-size:var(--t-small); }
 .layer-field,.backend-options { padding:0; border:0; min-width:0; margin:13px 0 0; }

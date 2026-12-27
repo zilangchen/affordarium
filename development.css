@@ -95,7 +95,7 @@
 }
 .timeline span { color: var(--muted); font-size:var(--t-small); }
 .timeline strong { font-size:var(--t-small); font-weight: 700; }
-.timeline a:hover { color: #2c2c2c; }
+@media (hover:hover) {.timeline a:hover { color: #2c2c2c; }}
 .timeline a[aria-current="step"] { color: #333333; border-bottom-color: currentColor; }
 .timeline a[aria-current="step"] span { color: inherit; }
 .timeline a:focus-visible { z-index: 1; outline-offset: -3px; }
@@ -234,7 +234,7 @@
 .journal-latest h2.page-kicker {margin:0 0 10px;font:600 .69rem/1.4 var(--site-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--site-leaf);}
 .journal-latest .journey-list {border-top:1px solid var(--rule);}
 .journal-latest .journey-list a {display:grid;grid-template-columns:minmax(140px,.84fr) minmax(180px,1.18fr) auto;gap:20px;padding:13px 2px 13px 0;align-items:baseline;border-bottom:1px solid var(--rule);text-decoration:none;transition:color .2s,background .2s;}
-.journal-latest .journey-list a:hover {background:#e8ebf2;}
+@media (hover:hover) {.journal-latest .journey-list a:hover {background:#e8ebf2;}}
 .journal-latest .journey-name {font-weight:700;font-size:clamp(1.05rem,1.3vw,1.25rem);letter-spacing:-.025em;}
 .journal-latest .journey-list a span:nth-child(2) {font-size:.94rem;line-height:1.45;color:var(--quiet);}
 .journal-latest .journey-list i {font-style:normal;}

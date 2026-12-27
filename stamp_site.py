@@ -38,6 +38,8 @@ GITHUB = '<a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>'
 ALWAYS = {"stage.js", "scenes.js", "scenes.css", "scenes-night.css", "theme/dark.css"}
 
 
+OWN_HEADER = ["sim-live/index.html"]
+
 def link(label, href, current, cls=""):
     return '<a%s href="%s"%s>%s</a>' % (' class="%s"' % cls if cls else "", href, ' aria-current="page"' if current else "", label)
 
@@ -95,7 +97,22 @@ def hashes(text):
         if not (m.group(3) or path in ALWAYS) or not os.path.isfile(os.path.join(ROOT, path)):
             return m.group(0)
         return '%s="%s?v=%s"' % (m.group(1), path, digest(path))
-    return re.sub(r'\b(src|href|poster)="([^"?#:]+)(\?v=[0-9a-f]+)?"', one, text)
+    text = re.sub(r'\b(src|href|poster)="([^"?#:]+)(\?v=[0-9a-f]+)?"', one, text)
+
+    # Every local style sheet and script a page loads is stamped, whether or not it had a value before:
+    # an unstamped sheet leaves a returning visitor with the old styles after an update.
+    return loads(text)
+
+
+def loads(text, folder=""):
+    def loaded(m):
+        def each(a):
+            path = a.group(2)
+            if not path.endswith((".css", ".js")) or not os.path.isfile(os.path.join(ROOT, folder, path)):
+                return a.group(0)
+            return '%s="%s?v=%s"' % (a.group(1), path, digest(os.path.join(folder, path)))
+        return re.sub(r'\b(src|href)="([^"?#:]+)(\?v=[0-9a-f]+)?"', each, m.group(0))
+    return re.sub(r'<(?:link\b[^>]*rel="stylesheet"[^>]*|script\b[^>]*)>', loaded, text)
 
 
 def main():
@@ -110,6 +127,15 @@ def main():
         after = hashes(header(before, name + ".html", tabs))
         if after != before:
             stale.append(name + ".html")
+            if not check:
+                with open(path, "w", encoding="utf8") as f:
+                    f.write(after)
+    for name in OWN_HEADER:   # pages with their own header: only the sheets and scripts they load are stamped
+        path = os.path.join(ROOT, name)
+        before = open(path, encoding="utf8").read()
+        after = loads(before, os.path.dirname(name))
+        if after != before:
+            stale.append(name)
             if not check:
                 with open(path, "w", encoding="utf8") as f:
                     f.write(after)

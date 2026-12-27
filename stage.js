@@ -626,6 +626,8 @@
       });
     }
     canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); scene = null; pickTarget = null; gl = null; canvas.dispatchEvent(new CustomEvent("stage-lost")); });
+    // The browser hands the context back empty (the phone returns to the tab): the page loads the model again.
+    canvas.addEventListener("webglcontextrestored", () => canvas.dispatchEvent(new CustomEvent("stage-restored")));
     new ResizeObserver(schedule).observe(canvas);
     document.addEventListener("affordarium-theme", schedule);
     return stage;

@@ -81,7 +81,8 @@
   border-radius: 100%;
   box-shadow: 0 0 0 2px #1d273d;
 }
-.photo-key:hover span, .photo-key:focus-visible span { color: #242424; background: #cdd8f1; }
+.photo-key:focus-visible span { color: #242424; background: #cdd8f1; }
+@media (hover:hover) {.photo-key:hover span { color: #242424; background: #cdd8f1; }}
 .photo-key:focus-visible { outline-color: white; }
 .hat-key { left: 44.5%; top: 22.1%; flex-direction: row-reverse; transform: translate(-100%, -50%); }
 .camera-key { left: 57.8%; top: 58.7%; transform: translateY(-50%); }
@@ -159,7 +160,7 @@
               linear-gradient(currentColor, currentColor) center/1px 8px no-repeat;
 }
 .fold[open] > summary::after { background: linear-gradient(currentColor, currentColor) center/8px 1px no-repeat; }
-.fold > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover:hover) {.fold > summary:hover { text-decoration: underline; text-underline-offset: 3px; }}
 .fold-body { margin-top: 6px; padding: 14px 0 14px clamp(10px, 1.1vw, 19px); border-left: 2px solid var(--line); }
 .fold-body > p:first-child, .fold-body > .resource-links:first-child { margin-top: 0; }
 .fold-body p, .fold-body dd { color: var(--muted); font-size: .96rem; line-height: 1.52; }

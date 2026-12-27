@@ -147,7 +147,7 @@
 .cad-versions a,.fab-spots button {color:#3f3f3f;background:#f0f2f6;border:1px solid #b3b9c7;border-radius:4px;text-decoration:none;cursor:pointer;}
 .cad-versions a {padding:7px 13px;font-size:var(--t-body);font-weight:650;}
 .cad-versions a[aria-current="page"],.fab-spots button[aria-pressed="true"] {background:#1a2e59;border-color:#1a2e59;color:#fff;}
-.cad-versions a:hover,.fab-spots button:hover {border-color:#19346d;}
+@media (hover:hover) {.cad-versions a:hover, .fab-spots button:hover {border-color:#19346d;}}
 .fab-spots {margin-bottom:17px;padding-bottom:14px;border-bottom:1px solid #c6cad4;}
 .fab-spots[hidden],.fab-coordinate[hidden] {display:none;}
 .fab-spots>span {display:block;font-size:var(--t-small);color:#565656;font-weight:650;margin:8px 0 4px;}
@@ -201,3 +201,8 @@
 .jaw-play { flex:none; min-height:32px; padding:0 13px; border:1px solid #9da5b7; border-radius:999px; background:#f7f8fb; font:inherit; font-size:var(--t-small); font-weight:700; color:#2a2a2a; cursor:pointer; }
 .jaw-play[aria-pressed="true"] { background:#011f5b; color:#f4f4f4; border-color:#0d2048; }
 .tilt-bar output { flex:none; min-width:3.2em; font:600 var(--t-small)/1 var(--site-mono, monospace); color:#2a2a2a; text-align:right; }
+
+/* Phones open the inspector from the Overview's light mesh; this asks for the full CAD model (orbit.js) */
+html .fabrication #orbit-full {top:10px;left:10px;bottom:auto;padding:8px 12px;min-height:44px;background:#f1f3f7e6;}
+
+.fabrication #fab-explode:disabled,.fabrication #fab-explode:disabled + output {opacity:.4;}   /* nothing to pull apart yet */

@@ -20,7 +20,7 @@
 }
 .atlas :where(main) select { max-width: 100%; }
 .atlas :where(main) button { cursor: pointer; }
-.atlas :where(main) button:hover { border-color: var(--blue); }
+@media (hover:hover) {.atlas :where(main) button:hover { border-color: var(--blue); }}
 .map-columns { display: grid; grid-template-columns: minmax(0,2.25fr) minmax(230px,1fr); gap: clamp(18px,3vw,40px); align-items: start; }
 .map-wrapper, .pose-card { min-width: 0; }
 .atlas canvas { display: block; width: 100%; max-width: 100%; }

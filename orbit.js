@@ -19,7 +19,14 @@
     description: document.getElementById("model-description").textContent
   };
   let gl, program, scene, pending, pickTarget, sequence = 0;
-  let chosen = "vehicle", mounted = null, request;
+  let chosen = "vehicle", mounted = null, request, fetching = null;
+  // On a phone, or where the visitor asked to save data, the vehicle opens from the Overview's light mesh
+  // (3.8 MB, every outer part) and the full CAD model (18 MB, every part for the inspector) waits to be asked for.
+  const fullButton = document.getElementById("orbit-full");
+  const asked = new URLSearchParams(location.search);
+  const liteUrl = explorer && fullButton && /vehicle-v5\/assembly\.glb/.test(urls.vehicle) ? shell.dataset.liteUrl : null;   // the light mesh is the v5 car
+  const small = matchMedia("(max-width:900px), (max-height:500px) and (orientation:landscape), (pointer:coarse)");
+  let full = !liteUrl || !(small.matches || (navigator.connection && navigator.connection.saveData)) || asked.has("part") || asked.has("full");
   let yaw, pitch, zoom, panX = 0, panY = 0, panMode = false;
   let jawAngle = 0;
   // The two jaws share one CAD node. Each half turns about its MG90D shaft (metres, vehicle frame).
@@ -161,6 +168,7 @@
   }
   function upload({doc,bin}) {
     const buffers=[], geometries=[], vaos=[];
+    const kinds={5120:Int8Array,5121:Uint8Array,5122:Int16Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array};
     const min=[Infinity,Infinity,Infinity], max=[-Infinity,-Infinity,-Infinity];
     try {
       const indices = new Set(doc.meshes.flatMap(mesh =>
@@ -181,9 +189,10 @@
           const vao=gl.createVertexArray();vaos.push(vao);gl.bindVertexArray(vao);
           for(const [slot,name] of ["POSITION","NORMAL"].entries()) {
             const acc=doc.accessors[prim.attributes[name]],view=doc.bufferViews[acc.bufferView];
-            if(acc.type!=="VEC3"||acc.componentType!==gl.FLOAT) throw Error("Unsupported CAD vertex attributes.");
+            // The light mesh stores positions as 16-bit and normals as 8-bit integers (KHR_mesh_quantization).
+            if(acc.type!=="VEC3"||!kinds[acc.componentType]) throw Error("Unsupported CAD vertex attributes.");
             gl.bindBuffer(gl.ARRAY_BUFFER,buffers[acc.bufferView]);gl.enableVertexAttribArray(slot);
-            gl.vertexAttribPointer(slot,3,gl.FLOAT,false,view.byteStride||0,acc.byteOffset||0);
+            gl.vertexAttribPointer(slot,3,acc.componentType,!!acc.normalized,view.byteStride||0,acc.byteOffset||0);
           }
           const index=doc.accessors[prim.indices];
           gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buffers[index.bufferView]);
@@ -196,9 +205,14 @@
       function readAccessor(id) {
         const acc=doc.accessors[id], view=doc.bufferViews[acc.bufferView];
         const start=bin.byteOffset+(view.byteOffset||0)+(acc.byteOffset||0), width=acc.type==="VEC3"?3:1;
-        const Kind=acc.componentType===gl.FLOAT?Float32Array:acc.componentType===gl.UNSIGNED_INT?Uint32Array:Uint16Array;
-        if(view.byteStride && view.byteStride!==width*Kind.BYTES_PER_ELEMENT) throw Error("Unsupported interleaved CAD data.");
-        return new Kind(bin.buffer.slice(start,start+acc.count*width*Kind.BYTES_PER_ELEMENT));
+        const Kind=kinds[acc.componentType];
+        if(!Kind) throw Error("Unsupported CAD data.");
+        const size=width*Kind.BYTES_PER_ELEMENT, stride=view.byteStride||size;
+        if(stride===size) return new Kind(bin.buffer.slice(start,start+acc.count*size));
+        const out=new Kind(acc.count*width), data=new DataView(bin.buffer,start);   // interleaved: one element a stride
+        const get={Float32Array:"getFloat32",Uint32Array:"getUint32",Uint16Array:"getUint16",Int16Array:"getInt16",Int8Array:"getInt8",Uint8Array:"getUint8"}[Kind.name];
+        for(let i=0;i<acc.count;i++) for(let k=0;k<width;k++) out[i*width+k]=data[get](i*stride+k*Kind.BYTES_PER_ELEMENT,true);
+        return out;
       }
       function splitJaws(node,matrix) {
         const halves={left:[],right:[]};
@@ -217,7 +231,7 @@
             for(const [slot,name] of ["POSITION","NORMAL"].entries()) {
               const acc=doc.accessors[prim.attributes[name]],view=doc.bufferViews[acc.bufferView];
               gl.bindBuffer(gl.ARRAY_BUFFER,buffers[acc.bufferView]);gl.enableVertexAttribArray(slot);
-              gl.vertexAttribPointer(slot,3,gl.FLOAT,false,view.byteStride||0,acc.byteOffset||0);
+              gl.vertexAttribPointer(slot,3,acc.componentType,!!acc.normalized,view.byteStride||0,acc.byteOffset||0);
             }
             const element=gl.createBuffer();buffers.push(element);
             gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,element);
@@ -375,34 +389,41 @@
       options.find(button=>button.dataset.model===name).textContent+" · final gripper · original STEP coordinates";
   }
   async function openModel() {
-    const name=chosen;
-    if (mounted===name && scene && !request && !canvas.hidden) return;
+    const name=chosen, lite=name==="vehicle" && !full, want=lite?"lite":name;
+    if (mounted===want && scene && !request && !canvas.hidden) return;
+    if (request && fetching===want) return;
+    const keep=mounted==="lite" && want==="vehicle" && scene && !canvas.hidden;   // the light model stays up while the full one comes
     const id=++sequence;
     if (request) request.abort();
-    request=new AbortController();
+    request=new AbortController(); fetching=want;
     const signal=request.signal;
     shell.setAttribute("aria-busy","true");
     explorer?.loading();
-    delete canvas.dataset.model;
-    controls.hidden=true; canvas.hidden=true; poster.hidden=name!=="vehicle"; retry.hidden=true;
-    status.textContent="Loading "+(name==="vehicle"?"the saved assembly":name.replaceAll("_"," "))+"…";
+    if (fullButton) fullButton.hidden=true;
+    if (!keep) { delete canvas.dataset.model; controls.hidden=true; canvas.hidden=true; poster.hidden=name!=="vehicle"; }
+    retry.hidden=true;
+    status.textContent=keep?"Loading the full model…":"Loading "+(name==="vehicle"?"the saved assembly":name.replaceAll("_"," "))+"…";
     try {
       if (!gl) initialize();
-      const response=await fetch(urls[name],{signal});
+      const response=await fetch(lite?liteUrl:urls[name],{signal});
       if (!response.ok) throw Error("The browser mesh could not be loaded.");
       const bytes=await response.arrayBuffer();
       if (id!==sequence) return;
       const raw=readGlb(bytes),next=upload(raw);
-      try { explorer?.ready(name,next,raw); } catch(error) { release(next); throw error; }
-      release(scene); scene=next; mounted=name; canvas.dataset.model=name;
+      if (!lite) try { explorer?.ready(name,next,raw); } catch(error) { release(next); throw error; }
+      release(scene); scene=next; mounted=want; canvas.dataset.model=name;
       poster.hidden=true; canvas.hidden=false; controls.hidden=false;
-      reset(); status.textContent="";
+      if (!keep) reset(); else schedule();
+      status.textContent="";
+      if (fullButton) fullButton.hidden=!lite;
+      if (lite) explorer.light?.();
+      if (lite && explorer.wanted?.()) queueMicrotask(loadFull);   // a part was chosen while the light model was on its way
     } catch (error) {
       if (id!==sequence) return;
-      release(scene); scene=null; mounted=null; retry.hidden=false;
+      release(scene); scene=null; mounted=null; retry.hidden=false; canvas.hidden=true; controls.hidden=true;
       status.textContent=location.protocol==="file:"?"Serve this preview over local HTTP to explore in 3D.":error.message;
     } finally {
-      if (id===sequence) { request=null; shell.setAttribute("aria-busy","false"); }
+      if (id===sequence) { request=null; fetching=null; shell.setAttribute("aria-busy","false"); }
     }
   }
   function select(name,updateUrl) {
@@ -416,7 +437,9 @@
     }
     openModel();
   }
-  explorer?.connect({select:name=>select(name,false),load:openModel,redraw:schedule,reset});
+  function loadFull() { full=true; return openModel(); }
+  explorer?.connect({select:name=>select(name,false),load:loadFull,redraw:schedule,reset});
+  fullButton?.addEventListener("click",loadFull);
   options.forEach(button=>button.addEventListener("click",e=>{
     if(button.tagName==="A" && (e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)) return;
     e.preventDefault();select(button.dataset.model,true);
@@ -494,6 +517,7 @@
     if(id>0 && id<=scene.nodes.length && pixel[2]===(pixel[0]^pixel[1]^97)) explorer.pick(id-1);
   };
   canvas.onlostpointercapture=e=>pointers.delete(e.pointerId);
+  canvas.onpointercancel=e=>pointers.delete(e.pointerId);   // the browser took the drag to scroll the page
   canvas.onkeydown=e=>{
     const actions={ArrowLeft:()=>e.shiftKey?pan(-20,0):orbit(-.15,0),
       ArrowRight:()=>e.shiftKey?pan(20,0):orbit(.15,0),ArrowUp:()=>e.shiftKey?pan(0,-20):orbit(0,.12),
@@ -504,7 +528,8 @@
   canvas.addEventListener("webglcontextlost",e=>{
     e.preventDefault(); ++sequence;
     if (request) request.abort();
-    request=null; mounted=null; scene=null; pickTarget=null;gl=null; pointers.clear();
+    request=null; fetching=null; mounted=null; scene=null; pickTarget=null;gl=null; pointers.clear();
+    if (fullButton) fullButton.hidden=true;
     explorer?.loading();
     delete canvas.dataset.model; shell.setAttribute("aria-busy","false");
     poster.hidden=chosen!=="vehicle"; canvas.hidden=true; controls.hidden=true;

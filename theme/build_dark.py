@@ -236,7 +236,7 @@ TAIL = """
 /* Hand-kept, last: the current page tab gets a clear blue tint at night. */
 :root[data-theme="dark"] .project-nav .main-links > a[aria-current="page"],:root[data-theme="dark"] .robot-tabs a[aria-current="page"]{background:rgba(110,150,240,.24);color:#ffffff;}
 :root[data-theme="dark"]{--penn-blue:#3d62a3;}
-:root[data-theme="dark"] .project-nav .main-links > a:hover,:root[data-theme="dark"] .robot-tabs a:hover{background:rgba(110,150,240,.13);color:#ffffff;}
+@media (hover:hover){:root[data-theme="dark"] .project-nav .main-links > a:hover,:root[data-theme="dark"] .robot-tabs a:hover{background:rgba(110,150,240,.13);color:#ffffff;}}
 """
 
 

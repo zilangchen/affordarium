@@ -11,13 +11,13 @@
 <link data-lang="zh" href="fabrication.zh.html" hreflang="zh-CN" rel="alternate"/>
 <link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/>
 <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
-<link href="styles.css?v=f1edf10efb50" rel="stylesheet"/>
-<link href="home.css?v=8b192c233f97" rel="stylesheet"/>
-<link href="fabrication.css?v=27c89be2a562" rel="stylesheet"/>
-<link href="sections.css?v=d6702cc33995" rel="stylesheet"/>
-<link href="theme/dark.css?v=7af3f6597f3f" rel="stylesheet"/>
-<script defer="" src="fabrication-glb.js?v=e5c24ad30deb"></script><script defer="" src="fabrication.js?v=ef635c8cb84a"></script><script defer="" src="orbit.js?v=cccf305d66f2"></script>
-<link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><link href="site.css?v=3c996e7f1c7f" rel="stylesheet"/>
+<link href="styles.css?v=cd2a19840a46" rel="stylesheet"/>
+<link href="home.css?v=2f356dc33547" rel="stylesheet"/>
+<link href="fabrication.css?v=16e51960425e" rel="stylesheet"/>
+<link href="sections.css?v=8f271c2ec182" rel="stylesheet"/>
+<link href="theme/dark.css?v=6176b6c005f8" rel="stylesheet"/>
+<script defer="" src="fabrication-glb.js?v=e5c24ad30deb"></script><script defer="" src="fabrication.js?v=467f14aef6b2"></script><script defer="" src="orbit.js?v=8306d0f89f51"></script>
+<link href="page-rail.css?v=7c5f9475b6d7" rel="stylesheet"/><link href="site.css?v=aaf1f48e1fc0" rel="stylesheet"/>
 <script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
 </head>
 <body class="fabrication rail-fixed has-subbar section-page">
@@ -36,7 +36,7 @@
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=7889c5ba0c22"></script>
-<script defer="" src="sections.js?v=0926e7f5d25b"></script>
+<script defer="" src="sections.js?v=056ba221089d"></script>
 <nav aria-label="机器人各页" class="robot-tabs group-tabs"><div class="wrap"><a href="robot.zh.html">一览</a><a aria-current="page" href="fabrication.zh.html">机械</a><a href="electronics.zh.html">电子</a><a href="vision.zh.html">视觉</a><a href="field.zh.html">导航</a></div></nav>
 <aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#assembly">三维装配</a><a href="#gripper">最终夹爪</a><a href="#decks">底盘层板</a><a class="rail-band" href="#deeper">深入了解</a><a class="rail-band" href="#history">之前的版本</a><a class="rail-band" href="#files">文件</a></nav></aside>
 <div class="rail-mobile"><details><summary>三维装配</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
@@ -54,10 +54,11 @@
 </nav>
 <div class="workbench">
 <div class="workbench-graphic">
-<div class="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=0fa8079319bc" id="orbit-shell">
-<img alt="黑色亚克力 v5 车头部已装好的夹爪和相机。" class="orbit-poster" height="1080" src="vehicle-v5/assembly.jpg?v=05150198bebd" width="1920"/>
+<div class="orbit-shell" data-lite-url="vehicle-v5/assembly-lite.glb" data-vehicle-url="vehicle-v5/assembly.glb?v=0fa8079319bc" id="orbit-shell">
+<img alt="黑色亚克力 v5 车头部已装好的夹爪和相机。" class="orbit-poster" height="1080" sizes="(max-width:600px) 100vw, (max-width:1180px) 50vw, 600px" src="vehicle-v5/assembly.jpg?v=05150198bebd" srcset="vehicle-v5/assembly-480w.jpg 480w, vehicle-v5/assembly-800w.jpg 800w, vehicle-v5/assembly-1200w.jpg 1200w, vehicle-v5/assembly.jpg 1920w" width="1920"/>
 <canvas aria-label="三维装配体。拖动或方向键旋转，Shift 加方向键平移，加减号缩放，Home 复位视角。" hidden="" id="orbit" tabindex="0"></canvas>
 <button class="orbit-start" hidden="" id="orbit-retry" type="button">重新加载三维</button>
+<button class="orbit-start orbit-full" hidden="" id="orbit-full" type="button">加载完整 CAD 模型 · 18 MB</button>
 <div class="orbit-tools" hidden=""><button aria-label="向左转" id="orbit-left" type="button">↶</button><button aria-label="向右转" id="orbit-right" type="button">↷</button><button aria-pressed="false" id="pan-mode" type="button">平移</button><button aria-label="放大" id="zoom-in" type="button">+</button><button aria-label="缩小" id="zoom-out" type="button">−</button><button id="orbit-reset" type="button">复位视角</button></div>
 <p class="orbit-status" id="orbit-status" role="status"></p>
 </div>
@@ -94,9 +95,9 @@
 <div class="ch-head"><p class="ch-num">01 / 02</p><h2 id="gripper-title">最终夹爪</h2>
 <p class="section-lead">两片夹爪夹住方块，一个大舵机让整个夹爪上下翻，相机装在两片夹爪中间，夹爪要夹哪里它就看着哪里。</p></div>
 <div class="gripper-photos">
-<figure class="gp-main"><a href="media/photos/gallery/gripper-raised.jpg"><img alt="做好的夹爪抬起在车头，相机板夹在两片黑色夹爪中间。" height="1500" loading="lazy" src="media/photos/gallery/gripper-raised.jpg" width="2000"/></a><figcaption>夹爪抬起，相机板在两片夹爪中间 · 11 月 23 日</figcaption></figure>
-<figure><a href="media/photos/gallery/gripper-open-front.jpg"><img alt="场地上从正前方看小车，夹爪张开在相机两侧。" height="1200" loading="lazy" src="media/photos/gallery/gripper-open-front.jpg" width="1600"/></a><figcaption>夹爪张开，正面 · 12 月 2 日</figcaption></figure>
-<figure><a href="media/photos/gallery/gripper-side.jpg"><img alt="小车侧面，夹爪伸出到前轮外面。" height="1200" loading="lazy" src="media/photos/gallery/gripper-side.jpg" width="1600"/></a><figcaption>从侧面看，夹爪伸出到前轮外面 · 11 月 23 日</figcaption></figure>
+<figure class="gp-main"><a href="media/photos/gallery/gripper-raised.jpg"><img alt="做好的夹爪抬起在车头，相机板夹在两片黑色夹爪中间。" height="1500" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 61vw, 707px" src="media/photos/gallery/gripper-raised.jpg" srcset="media/photos/gallery/gripper-raised-480w.jpg 480w, media/photos/gallery/gripper-raised-800w.jpg 800w, media/photos/gallery/gripper-raised-1200w.jpg 1200w, media/photos/gallery/gripper-raised.jpg 2000w" width="2000"/></a><figcaption>夹爪抬起，相机板在两片夹爪中间 · 11 月 23 日</figcaption></figure>
+<figure><a href="media/photos/gallery/gripper-open-front.jpg"><img alt="场地上从正前方看小车，夹爪张开在相机两侧。" height="1200" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 31vw, 353px" src="media/photos/gallery/gripper-open-front.jpg" srcset="media/photos/gallery/gripper-open-front-480w.jpg 480w, media/photos/gallery/gripper-open-front-800w.jpg 800w, media/photos/gallery/gripper-open-front-1200w.jpg 1200w, media/photos/gallery/gripper-open-front.jpg 1600w" width="1600"/></a><figcaption>夹爪张开，正面 · 12 月 2 日</figcaption></figure>
+<figure><a href="media/photos/gallery/gripper-side.jpg"><img alt="小车侧面，夹爪伸出到前轮外面。" height="1200" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 31vw, 353px" src="media/photos/gallery/gripper-side.jpg" srcset="media/photos/gallery/gripper-side-480w.jpg 480w, media/photos/gallery/gripper-side-800w.jpg 800w, media/photos/gallery/gripper-side-1200w.jpg 1200w, media/photos/gallery/gripper-side.jpg 1600w" width="1600"/></a><figcaption>从侧面看，夹爪伸出到前轮外面 · 11 月 23 日</figcaption></figure>
 </div>
 <ul class="gripper-facts">
 <li><strong>夹</strong><span>两个小舵机，每片夹爪一个。内侧的齿纹让方块不容易滑出来。</span></li>
@@ -111,7 +112,7 @@
 <article><h3>舵机架</h3><p>59 × 28 × 116 mm</p><a data-model="Servo_rack" href="?model=Servo_rack#assembly">三维查看</a> <a download="" href="fabrication/gripper-latest/Servo_rack.step">STEP</a></article></div>
 </section>
 <section aria-labelledby="vehicle-title" class="container fab-decks chapter chapter-lite" id="decks">
-<figure class="decks-photo"><a href="media/photos/gallery/decks-three-quarter.jpg"><img alt="从斜上方看场地上的小车，能看到叠起来的三层黑色亚克力板。" height="1200" loading="lazy" src="media/photos/gallery/decks-three-quarter.jpg" width="1600"/></a><figcaption>做好的小车上的三层板 · 12 月 2 日</figcaption></figure>
+<figure class="decks-photo"><a href="media/photos/gallery/decks-three-quarter.jpg"><img alt="从斜上方看场地上的小车，能看到叠起来的三层黑色亚克力板。" height="1200" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 42vw, 484px" src="media/photos/gallery/decks-three-quarter.jpg" srcset="media/photos/gallery/decks-three-quarter-480w.jpg 480w, media/photos/gallery/decks-three-quarter-800w.jpg 800w, media/photos/gallery/decks-three-quarter-1200w.jpg 1200w, media/photos/gallery/decks-three-quarter.jpg 1600w" width="1600"/></a><figcaption>做好的小车上的三层板 · 12 月 2 日</figcaption></figure>
 <div class="decks-text"><p class="ch-num">02 / 02</p><h2 id="vehicle-title">底盘层板</h2>
 <p>三层板都用 <strong>1/8 英寸（3.175 mm）黑色亚克力</strong>激光切割，用金属铜柱叠起来。</p>
 <ul class="deck-list"><li><strong>底层：</strong>四个电机和麦轮挂在下面。</li><li><strong>中层：</strong>各块电路板和大部分接线。</li><li><strong>顶层：</strong>充电宝和 Top Hat 裁判灯板。</li></ul>
@@ -148,8 +149,8 @@
 </details></li>
 <li><details id="bench-history"><summary><span>工作台照片</span><small>11 月 23 日 · 实物开发版本</small></summary>
 <p>这两张照片记录了 11 月 23 日的台架装配。团队确认早期车的层板材料是 1/8 英寸（3.175 毫米）MDF，最终的车用同样厚度的黑色亚克力。</p>
-<div class="bench-photos"><figure><a href="media/photos/bench-side.jpg"><img alt="11 月 23 日工作台上底盘的侧视图。" loading="lazy" src="media/photos/bench-side.jpg"/></a><figcaption>底盘和轮子，侧视。</figcaption></figure>
-<figure><a href="media/photos/gripper.jpg"><img alt="11 月 23 日台架版本，夹指张开。" loading="lazy" src="media/photos/gripper.jpg"/></a><figcaption>11 月 23 日版本上的夹指。</figcaption></figure></div>
+<div class="bench-photos"><figure><a href="media/photos/bench-side.jpg"><img alt="11 月 23 日工作台上底盘的侧视图。" loading="lazy" sizes="(max-width:600px) 36vw, (max-width:1180px) 19vw, 185px" src="media/photos/bench-side.jpg" srcset="media/photos/bench-side-480w.jpg 480w, media/photos/bench-side-800w.jpg 800w, media/photos/bench-side-1200w.jpg 1200w, media/photos/bench-side.jpg 1920w"/></a><figcaption>底盘和轮子，侧视。</figcaption></figure>
+<figure><a href="media/photos/gripper.jpg"><img alt="11 月 23 日台架版本，夹指张开。" loading="lazy" sizes="(max-width:600px) 36vw, (max-width:1180px) 19vw, 185px" src="media/photos/gripper.jpg" srcset="media/photos/gripper-480w.jpg 480w, media/photos/gripper-800w.jpg 800w, media/photos/gripper.jpg 1440w"/></a><figcaption>11 月 23 日版本上的夹指。</figcaption></figure></div>
 </details></li>
 <li><details id="vehicle-v3"><summary><span>整车装配 v3.0</span><small>11 月 14 日 · 早期整车存档</small></summary>
 <p>v3 早于本站展示的两版整车装配。可查看 <a href="fabrication.zh.html?cad=v4#assembly">v4</a> 或<a href="fabrication.zh.html?cad=v5#assembly">参赛版</a>。</p>
@@ -223,5 +224,5 @@
       });
     }
   </script>
-<script defer="" src="i18n/live.zh.js?v=220a032b3d02"></script></body>
+<script defer="" src="i18n/live.zh.js?v=cd64c5a09bba"></script></body>
 </html>

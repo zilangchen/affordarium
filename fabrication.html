@@ -10,13 +10,13 @@
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="fabrication.zh.html">
   <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml">
   <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
-  <link rel="stylesheet" href="styles.css?v=f1edf10efb50">
-  <link rel="stylesheet" href="home.css?v=8b192c233f97">
-  <link rel="stylesheet" href="fabrication.css?v=27c89be2a562">
-  <link rel="stylesheet" href="sections.css?v=d6702cc33995">
-  <link rel="stylesheet" href="theme/dark.css?v=7af3f6597f3f">
-  <script defer src="fabrication-glb.js?v=e5c24ad30deb"></script><script defer src="fabrication.js?v=ef635c8cb84a"></script><script defer src="orbit.js?v=cccf305d66f2"></script>
-  <link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><link rel="stylesheet" href="site.css?v=3c996e7f1c7f">
+  <link rel="stylesheet" href="styles.css?v=cd2a19840a46">
+  <link rel="stylesheet" href="home.css?v=2f356dc33547">
+  <link rel="stylesheet" href="fabrication.css?v=16e51960425e">
+  <link rel="stylesheet" href="sections.css?v=8f271c2ec182">
+  <link rel="stylesheet" href="theme/dark.css?v=6176b6c005f8">
+  <script defer src="fabrication-glb.js?v=e5c24ad30deb"></script><script defer src="fabrication.js?v=467f14aef6b2"></script><script defer src="orbit.js?v=8306d0f89f51"></script>
+  <link rel="stylesheet" href="page-rail.css?v=7c5f9475b6d7"><link rel="stylesheet" href="site.css?v=aaf1f48e1fc0">
 <script src="page-rail.js?v=0266c5fe1bcc" defer></script>
 </head>
 <body class="fabrication rail-fixed has-subbar section-page">
@@ -35,7 +35,7 @@
   </nav></details></div>
 </div></header>
 <script defer src="navigation.js?v=7889c5ba0c22"></script>
-<script defer src="sections.js?v=0926e7f5d25b"></script>
+<script defer src="sections.js?v=056ba221089d"></script>
 <nav class="robot-tabs group-tabs" aria-label="Robot pages"><div class="wrap"><a href="robot.html">At a glance</a><a href="fabrication.html" aria-current="page">Mechanical</a><a href="electronics.html">Electronics</a><a href="vision.html">Vision</a><a href="field.html">Navigation</a></div></nav>
 
 <aside aria-label="On this page" class="rail-nav"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#assembly">3D assembly</a><a href="#gripper">Final gripper</a><a href="#decks">Chassis decks</a><a class="rail-band" href="#deeper">Go deeper</a><a class="rail-band" href="#history">Earlier versions</a><a class="rail-band" href="#files">Files</a></nav></aside>
@@ -54,10 +54,11 @@
 </nav>
 <div class="workbench">
 <div class="workbench-graphic">
-<div class="orbit-shell" data-vehicle-url="vehicle-v5/assembly.glb?v=0fa8079319bc" id="orbit-shell">
-<img alt="The installed gripper and camera on the front of the black acrylic v5 vehicle." class="orbit-poster" height="1080" src="vehicle-v5/assembly.jpg?v=05150198bebd" width="1920"/>
+<div class="orbit-shell" data-lite-url="vehicle-v5/assembly-lite.glb" data-vehicle-url="vehicle-v5/assembly.glb?v=0fa8079319bc" id="orbit-shell">
+<img alt="The installed gripper and camera on the front of the black acrylic v5 vehicle." class="orbit-poster" height="1080" sizes="(max-width:600px) 100vw, (max-width:1180px) 50vw, 600px" src="vehicle-v5/assembly.jpg?v=05150198bebd" width="1920" srcset="vehicle-v5/assembly-480w.jpg 480w, vehicle-v5/assembly-800w.jpg 800w, vehicle-v5/assembly-1200w.jpg 1200w, vehicle-v5/assembly.jpg 1920w"/>
 <canvas aria-label="3D assembly. Drag or use arrow keys to rotate. Shift and arrow keys pan. Plus and minus zoom. Home resets the view." hidden="" id="orbit" tabindex="0"></canvas>
 <button class="orbit-start" hidden="" id="orbit-retry" type="button">Retry 3D</button>
+<button class="orbit-start orbit-full" hidden="" id="orbit-full" type="button">Load the full CAD model · 18 MB</button>
 <div class="orbit-tools" hidden=""><button aria-label="Rotate left" id="orbit-left" type="button">↶</button><button aria-label="Rotate right" id="orbit-right" type="button">↷</button><button aria-pressed="false" id="pan-mode" type="button">Pan</button><button aria-label="Zoom in" id="zoom-in" type="button">+</button><button aria-label="Zoom out" id="zoom-out" type="button">−</button><button id="orbit-reset" type="button">Reset view</button></div>
 <p class="orbit-status" id="orbit-status" role="status"></p>
 </div>
@@ -94,9 +95,9 @@
 <div class="ch-head"><p class="ch-num">01 / 02</p><h2 id="gripper-title">Final gripper</h2>
 <p class="section-lead">Two jaws close on the cube, one larger servo tips the whole gripper up and down, and the camera rides between the jaws so it always looks where they will close.</p></div>
 <div class="gripper-photos">
-<figure class="gp-main"><a href="media/photos/gallery/gripper-raised.jpg"><img alt="The finished gripper raised at the front of the car, with the camera board between the two black jaws." height="1500" loading="lazy" src="media/photos/gallery/gripper-raised.jpg" width="2000"/></a><figcaption>Gripper raised. The camera board sits between the jaws · 23 November</figcaption></figure>
-<figure><a href="media/photos/gallery/gripper-open-front.jpg"><img alt="The car from the front on the field, jaws open wide on both sides of the camera." height="1200" loading="lazy" src="media/photos/gallery/gripper-open-front.jpg" width="1600"/></a><figcaption>Jaws open, seen from the front · 2 December</figcaption></figure>
-<figure><a href="media/photos/gallery/gripper-side.jpg"><img alt="Side view of the car showing the jaws reaching past the front wheels." height="1200" loading="lazy" src="media/photos/gallery/gripper-side.jpg" width="1600"/></a><figcaption>From the side, the jaws reach past the front wheels · 23 November</figcaption></figure>
+<figure class="gp-main"><a href="media/photos/gallery/gripper-raised.jpg"><img alt="The finished gripper raised at the front of the car, with the camera board between the two black jaws." height="1500" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 61vw, 707px" src="media/photos/gallery/gripper-raised.jpg" width="2000" srcset="media/photos/gallery/gripper-raised-480w.jpg 480w, media/photos/gallery/gripper-raised-800w.jpg 800w, media/photos/gallery/gripper-raised-1200w.jpg 1200w, media/photos/gallery/gripper-raised.jpg 2000w"/></a><figcaption>Gripper raised. The camera board sits between the jaws · 23 November</figcaption></figure>
+<figure><a href="media/photos/gallery/gripper-open-front.jpg"><img alt="The car from the front on the field, jaws open wide on both sides of the camera." height="1200" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 31vw, 353px" src="media/photos/gallery/gripper-open-front.jpg" width="1600" srcset="media/photos/gallery/gripper-open-front-480w.jpg 480w, media/photos/gallery/gripper-open-front-800w.jpg 800w, media/photos/gallery/gripper-open-front-1200w.jpg 1200w, media/photos/gallery/gripper-open-front.jpg 1600w"/></a><figcaption>Jaws open, seen from the front · 2 December</figcaption></figure>
+<figure><a href="media/photos/gallery/gripper-side.jpg"><img alt="Side view of the car showing the jaws reaching past the front wheels." height="1200" loading="lazy" sizes="(max-width:600px) 44vw, (max-width:1180px) 31vw, 353px" src="media/photos/gallery/gripper-side.jpg" width="1600" srcset="media/photos/gallery/gripper-side-480w.jpg 480w, media/photos/gallery/gripper-side-800w.jpg 800w, media/photos/gallery/gripper-side-1200w.jpg 1200w, media/photos/gallery/gripper-side.jpg 1600w"/></a><figcaption>From the side, the jaws reach past the front wheels · 23 November</figcaption></figure>
 </div>
 <ul class="gripper-facts">
 <li><strong>Grip</strong><span>Two micro servos, one per jaw. The ridged inner faces keep the cube from sliding out.</span></li>
@@ -111,7 +112,7 @@
 <article><h3>Servo rack</h3><p>59 × 28 × 116 mm</p><a data-model="Servo_rack" href="?model=Servo_rack#assembly">View in 3D</a> <a download="" href="fabrication/gripper-latest/Servo_rack.step">STEP</a></article></div>
 </section>
 <section aria-labelledby="vehicle-title" class="container fab-decks chapter chapter-lite" id="decks">
-<figure class="decks-photo"><a href="media/photos/gallery/decks-three-quarter.jpg"><img alt="The car on the field seen from above at an angle, showing the three stacked black acrylic decks." height="1200" loading="lazy" src="media/photos/gallery/decks-three-quarter.jpg" width="1600"/></a><figcaption>The three decks on the finished car · 2 December</figcaption></figure>
+<figure class="decks-photo"><a href="media/photos/gallery/decks-three-quarter.jpg"><img alt="The car on the field seen from above at an angle, showing the three stacked black acrylic decks." height="1200" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 42vw, 484px" src="media/photos/gallery/decks-three-quarter.jpg" width="1600" srcset="media/photos/gallery/decks-three-quarter-480w.jpg 480w, media/photos/gallery/decks-three-quarter-800w.jpg 800w, media/photos/gallery/decks-three-quarter-1200w.jpg 1200w, media/photos/gallery/decks-three-quarter.jpg 1600w"/></a><figcaption>The three decks on the finished car · 2 December</figcaption></figure>
 <div class="decks-text"><p class="ch-num">02 / 02</p><h2 id="vehicle-title">Chassis decks</h2>
 <p>Three decks laser-cut from <strong>1/8 in (3.175 mm) black acrylic</strong>, stacked on metal standoffs.</p>
 <ul class="deck-list"><li><strong>Bottom:</strong> the four motors and mecanum wheels hang underneath.</li><li><strong>Middle:</strong> the boards and most of the wiring.</li><li><strong>Top:</strong> the battery pack and the Top Hat referee light.</li></ul>
@@ -148,8 +149,8 @@
 </details></li>
 <li><details id="bench-history"><summary><span>Workbench photographs</span><small>23 November · physical development build</small></summary>
 <p>These two photographs record the bench assembly on 23 November. The team identified the earlier vehicle deck material as 1/8 in (3.175 mm) MDF. The final vehicle uses black acrylic of the same thickness.</p>
-<div class="bench-photos"><figure><a href="media/photos/bench-side.jpg"><img alt="23 November side view of the chassis on the workbench." loading="lazy" src="media/photos/bench-side.jpg"/></a><figcaption>Chassis and wheels, side view.</figcaption></figure>
-<figure><a href="media/photos/gripper.jpg"><img alt="23 November bench build with its jaws open." loading="lazy" src="media/photos/gripper.jpg"/></a><figcaption>Jaws on the 23 November build.</figcaption></figure></div>
+<div class="bench-photos"><figure><a href="media/photos/bench-side.jpg"><img alt="23 November side view of the chassis on the workbench." loading="lazy" sizes="(max-width:600px) 36vw, (max-width:1180px) 19vw, 185px" src="media/photos/bench-side.jpg" srcset="media/photos/bench-side-480w.jpg 480w, media/photos/bench-side-800w.jpg 800w, media/photos/bench-side-1200w.jpg 1200w, media/photos/bench-side.jpg 1920w"/></a><figcaption>Chassis and wheels, side view.</figcaption></figure>
+<figure><a href="media/photos/gripper.jpg"><img alt="23 November bench build with its jaws open." loading="lazy" sizes="(max-width:600px) 36vw, (max-width:1180px) 19vw, 185px" src="media/photos/gripper.jpg" srcset="media/photos/gripper-480w.jpg 480w, media/photos/gripper-800w.jpg 800w, media/photos/gripper.jpg 1440w"/></a><figcaption>Jaws on the 23 November build.</figcaption></figure></div>
 </details></li>
 <li><details id="vehicle-v3"><summary><span>Vehicle assembly v3.0</span><small>14 November · earlier full-vehicle archive</small></summary>
 <p>The v3 archive predates the two public assemblies. Explore <a href="fabrication.html?cad=v4#assembly">v4</a> or <a href="fabrication.html?cad=v5#assembly">the competition model</a>.</p>

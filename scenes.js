@@ -755,12 +755,13 @@
   watch();
   land();
   const status = $("stage-status");
+  const modelUrl = query.get("model") || canvas.dataset.model || "vehicle-v5/assembly-lite.glb";
   async function start() {
     if (query.has("still-only") || navigator.connection?.saveData) { flatten(); return; }
     const opening = scene===1 && scrollY<40;
     try {
       if (query.has("no-webgl")) throw Error("3D switched off for a test");
-      await stage.load(query.get("model") || canvas.dataset.model || "vehicle-v5/assembly-lite.glb");
+      await stage.load(modelUrl);
     } catch (error) {
       flatten(); status.hidden = false;      // only a visitor who should have had 3D is told
       return;
@@ -781,8 +782,20 @@
      vanish for good, so the stage goes flat, exactly as when 3D never started. */
   canvas.addEventListener("stage-lost",() => {
     if (!live) return;
-    live = false; clearTimeout(turnTimer); hotspots.hidden = true; box.classList.remove("is-live");
+    live = false; lost = true; clearTimeout(turnTimer); hotspots.hidden = true; box.classList.remove("is-live");
     flatten(); offerTour();
+  });
+  /* When the context comes back it is empty. The model is read again (from the browser's cache) and the
+     stage leaves the stills; its values followed every scene change meanwhile, so the car is where it should be. */
+  let lost = false;
+  canvas.addEventListener("stage-restored",async () => {
+    if (!lost) return;
+    try { await stage.load(modelUrl); } catch (error) { return; }      // the stills stay
+    if (!lost) return;
+    lost = false; flat = false; live = true;
+    body.classList.remove("is-flat"); flatNotes.hidden = true; hotspots.hidden = false; box.classList.add("is-live");
+    if (scene===4) stage.highlight(GROUPS[group]);
+    syncFloor(); placeSpots(true); offerTour();
   });
   const idle = globalThis.requestIdleCallback || (f => setTimeout(f,200));
   if (document.readyState==="complete") idle(start); else addEventListener("load",() => idle(start,{timeout:1200}));

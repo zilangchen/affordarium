@@ -16,6 +16,7 @@ const ZH = {
   title: '实时场地仿真', follow: '跟随', free: '自由', top: '俯视', reset: '重置', gripcam: '夹爪相机', tof: 'ToF 测距',
   map: '场地', turnL: '⟲ 左转', turnR: '右转 ⟳', look: '看块', pick: '放低', carry: '抬起', stow: '收起', open: '张爪', close: '合爪',
   speed: '速度', howto: '怎么开', k1: '前进 / 后退', k2: '横移', k3: '转向', k4: '80%', ok: '开始',
+  touch: '拖动摇杆让车前进、后退和横移。“左转”和“右转”两个按钮让车转向，其余按钮控制夹爪的升降和开合。',
   about: '一切都在你的浏览器里运行：MuJoCo 物理引擎，用的是我们跑了上万局仿真的同一套场地、车、轮子和电机模型。试试把夹爪放低对准一个方块、合爪、再抬起来。',
   loadEngine: '载入物理引擎…', loadModel: '载入场地和车…', loadTex: '载入贴图…', ready: '准备好了',
   cube: '方块', held: '夹住了', empty: '爪里没有方块', jawcheck: '夹爪检查', seen: n => `看到 ${n} 个方块`, none: '视野里没有方块',

@@ -101,7 +101,10 @@
 
   /* 4. Simulation: pressing Start gives the simulator the full width of the lead. */
   var start = document.querySelector(".lead-visual .sim-live-start");
-  if (start) start.addEventListener("click", function () { var lead = document.querySelector(".lead-band"); if (lead) lead.classList.add("is-live"); });
+  if (start) start.addEventListener("click", function () {
+    if (matchMedia("(max-width:700px), (max-height:500px)").matches) return;   // the simulator opens as its own page there (sim-live-embed.js)
+    var lead = document.querySelector(".lead-band"); if (lead) lead.classList.add("is-live");
+  });
 
   /* 5. Source library: library.html?group=vision opens the search on that collection. */
   var group = new URLSearchParams(location.search).get("group"), scope = document.getElementById("scope");

@@ -43,8 +43,10 @@
   if (!film) return;
   const seeks = [...document.querySelectorAll("[data-seek]")];
   for (const link of seeks) link.addEventListener("click", () => {
-    film.currentTime = Number(link.dataset.seek);
-    film.play().catch(() => film.focus());
+    const go = () => { film.currentTime = Number(link.dataset.seek); film.play().catch(() => film.focus()); };
+    // the film loads nothing before it is asked for, so the first seek waits for its length
+    if (film.readyState >= 1) go();
+    else { film.addEventListener("loadedmetadata",go,{once:true}); film.load(); }
     if (matchMedia("(max-width: 720px)").matches) film.scrollIntoView({block:"center"});
   });
   film.addEventListener("timeupdate", () => {
