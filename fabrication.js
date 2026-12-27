@@ -41,6 +41,7 @@
   if (nodeParts.size !== index.nodeNames.length) throw Error("The parts index does not cover the vehicle.");
   const picker = byId("fab-type"), finder = byId("fab-find"), copies = byId("fab-instance");
   const slide = byId("fab-explode"), output = byId("fab-explode-value");
+  let lightNote = null;   // the sentence under the sliders, kept while the light mesh shows a truer one
   const whole = byId("fab-whole"), isolate = byId("fab-isolate"), locate = byId("fab-locate");
   let chosen = groups.get(params.get("part")) || null;
   let copy = params.get("instance") === "all" ? "all" : Number(params.get("instance") || 1) - 1;
@@ -220,12 +221,18 @@
     },
     loading(){source=null;sourceFile=null;preview=null;slide.disabled=true;showInspector();},
     /* The light mesh on a phone is one welded shape: it cannot be pulled apart, so the slider reads closed. */
-    light(){slide.disabled=true;slide.value="0";output.value="0%";},
+    light(){
+      slide.disabled=true;slide.value="0";output.value="full model only";output.classList.add("is-reason");
+      const note=document.querySelector(".explosion-note");
+      if(note && !lightNote) {lightNote=note.innerHTML;note.textContent="This is a lightweight copy of the model. Drag to rotate. To pull the layers apart, load the full CAD model.";}
+    },
     ready(name,scene,raw) {
       if(name==="vehicle" && (scene.nodes.length!==index.nodeNames.length ||
          scene.nodes.some((n,i)=>n.name!==index.nodeNames[i] || n.id!==i))) {
         throw Error("The source index and vehicle geometry reference different CAD instances.");
       }
+      if(lightNote) {document.querySelector(".explosion-note").innerHTML=lightNote;lightNote=null;}   // the full model is up: its own sentence is true again
+      output.classList.remove("is-reason");
       source=scene;sourceFile=name==="vehicle"?raw:null;showInspector();redraw();
     },
     view(){return preview;},

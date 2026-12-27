@@ -52,7 +52,8 @@ def five(page):
     kids = next(kids for name, _, kids in FIVE if name == tab)
     bar = ('<nav class="robot-tabs group-tabs" aria-label="%s pages"><div class="wrap">%s</div></nav>'
            % (tab, "".join(link(k, h, h == home) for k, h in kids))) if kids else ""
-    return main, "<details><summary>Menu</summary><nav aria-label=\"Mobile project navigation\">\n    %s%s\n  </nav></details>" % (mobile, GITHUB), bar
+    name = next((k for k, h in kids if h == home), tab)   # the page's name, printed in the phone's chapter bar
+    return main, "<details><summary>Menu</summary><nav aria-label=\"Mobile project navigation\">\n    %s%s\n  </nav></details>" % (mobile, GITHUB), bar, name
 
 
 def seven(page):
@@ -63,11 +64,14 @@ def seven(page):
     bar = ('<nav class="robot-tabs" aria-label="Robot systems"><div class="wrap">%s</div></nav>'
            % "".join(link(k, h, h == page) for k, h in SEVEN_ROBOT)) if page in robot else ""
     return main, "%s<details><summary>Menu</summary><nav aria-label=\"Mobile project navigation\">\n    %s%s\n  </nav></details>" % (
-        link("Docs", "docs.html", page == "docs.html"), mobile, GITHUB), bar
+        link("Docs", "docs.html", page == "docs.html"), mobile, GITHUB), bar, ""
 
 
 def header(text, page, tabs):
-    main, mobile, bar = (five if tabs == "five" else seven)(page)
+    main, mobile, bar, name = (five if tabs == "five" else seven)(page)
+    # On a phone the second bar is not shown, so the chapter bar names the page before the chapter.
+    text = re.sub(r'(<div class="rail-mobile">)(?:<span class="rm-page">[^<]*</span>)?(?=<details>)',
+                  lambda m: m.group(1) + ('<span class="rm-page">%s</span>' % name if name else ""), text, count=1)
     text, n = re.subn(r'(<nav class="main-links" aria-label="Project navigation">\n    ).*?(\n  </nav>)', lambda m: m.group(1) + main + m.group(2), text, count=1, flags=re.S)
     text, m = re.subn(r'(<div class="mobile-links">).*?(</div>\n</div></header>)', lambda m: m.group(1) + mobile + m.group(2), text, count=1, flags=re.S)
     if n != 1 or m != 1:

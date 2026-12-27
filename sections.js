@@ -91,6 +91,8 @@
       }
       if (node.matches("details") && !node.open) { node.open = true; changed = true; }
     }
+    var inner = el.querySelector(":scope > .band-fold, :scope > .group-fold");
+    if (inner && !inner.open && el.matches(".band-files, .old-group")) { inner.open = true; changed = true; }
     if (!changed) return;
     // the block has a place on the page only now
     var target = el.matches(".task-panel") ? el.closest("section") || el : el;
@@ -106,7 +108,87 @@
     var lead = document.querySelector(".lead-band"); if (lead) lead.classList.add("is-live");
   });
 
-  /* 5. Source library: library.html?group=vision opens the search on that collection. */
+  /* 5. Phones (Design, phone.md sections 4 and 5). The Files band and the older-film groups are folds:
+        open and inert on desktop, closed on a phone (the first film group stays open). */
+  var phone = matchMedia("(max-width:600px), (max-height:500px) and (orientation:landscape)");
+  var folds = [].slice.call(document.querySelectorAll(".band-files > .band-fold, .old-group > .group-fold"));
+  folds.forEach(function (fold) {
+    var count = fold.querySelector(".group-count"), intro = fold.querySelector(".band-intro"), n;
+    if (count) {
+      n = fold.querySelectorAll(".iteration-list > li").length;
+      count.textContent = n + (n === 1 ? " film" : " films");
+    } else if (intro && (n = fold.querySelectorAll(".file-list > li").length)) {
+      var files = document.createElement("span");
+      files.className = "band-count"; files.textContent = n + (n === 1 ? " file." : " files.");
+      intro.insertBefore(files, intro.firstChild);
+    }
+    fold.querySelector("summary").addEventListener("click", function (e) { if (!phone.matches) e.preventDefault(); });
+  });
+  function setFolds() {
+    var id = decodeURIComponent(location.hash.slice(1)), target = id && document.getElementById(id), first = true;
+    folds.forEach(function (fold) {
+      var group = fold.classList.contains("group-fold"), aimed = target && (target === fold.parentElement || fold.contains(target));
+      fold.open = !phone.matches || aimed || (group && first);
+      if (group) first = false;
+      fold.querySelector("summary").tabIndex = phone.matches ? 0 : -1;
+    });
+  }
+  if (folds.length) { setFolds(); phone.addEventListener("change", setFolds); }
+
+  /* Tables on a phone. A record table (class "stack") is one card a row and prints each cell's column name;
+     in the others a column of short values never wraps, and a table that still does not fit scrolls in its own frame. */
+  [].forEach.call(document.querySelectorAll("main table"), function (table) {
+    var heads = table.tHead && table.tHead.rows[0] ? [].map.call(table.tHead.rows[0].cells, function (c) { return c.textContent.trim(); }) : [];
+    var rows = [].concat.apply([], [].map.call(table.tBodies, function (b) { return [].slice.call(b.rows); }));
+    if (heads.length < 2 || !rows.length) return;
+    if (table.classList.contains("stack")) {
+      rows.forEach(function (row) {
+        [].forEach.call(row.cells, function (cell, i) {
+          if (!i) return;
+          var value = document.createElement("span");   // one box beside the name, so text and code stay on one line
+          while (cell.firstChild) value.appendChild(cell.firstChild);
+          cell.appendChild(value); cell.dataset.label = heads[i] || "";
+        });
+      });
+      return;
+    }
+    if (getComputedStyle(rows[0]).display !== "table-row") return;   // a list the site already arranges its own way
+    heads.forEach(function (head, i) {
+      var longest = Math.max.apply(null, rows.map(function (row) { return row.cells[i] ? row.cells[i].textContent.trim().length : 0; }));
+      if (longest <= 10) rows.forEach(function (row) { if (row.cells[i]) row.cells[i].dataset.nowrap = ""; });
+    });
+    if (!phone.matches || table.closest(".doc-table, .table-wide")) return;
+    var shut = [];
+    for (var d = table.closest("details"); d; d = d.parentElement.closest("details")) if (!d.open) { d.open = true; shut.push(d); }
+    if (table.scrollWidth > table.parentElement.clientWidth + 2) {
+      var frame = document.createElement("div");
+      frame.className = "table-wide"; table.parentNode.insertBefore(frame, table); frame.appendChild(table);
+    }
+    shut.forEach(function (d) { d.open = false; });
+  });
+
+  /* A link that is the only thing on its line is a 44 px target on a phone (the sheet sizes "a.alone" under 900 px).
+     Links inside a sentence are left alone; links side by side in a row of their own all count. */
+  [].forEach.call(document.querySelectorAll("main a[href]"), function (a) {
+    if (a.className || a.closest(".lead-facts, .pager, nav")) return;          // links with a class or a layout of their own have their own rule
+    if ([].some.call(a.children, function (c) { return !c.matches("[aria-hidden], code"); })) return;   // only plain text links
+    var nodes = a.parentElement.childNodes, i, node;
+    for (i = 0; i < nodes.length; i++) {
+      node = nodes[i];
+      if (node === a) continue;
+      if (node.nodeType === 3) { if (/[^\s.,;:。，；：、]/.test(node.nodeValue)) return; continue; }   // a full stop after the link is not a sentence
+      if (node.nodeType !== 1 || node.tagName === "A" || node.tagName === "BR") continue;
+      if (/^inline/.test(getComputedStyle(node).display)) return;
+    }
+    a.classList.add("alone");
+  });
+
+  /* A film's still is an 800 px copy in the markup, which is what a phone needs; a wide screen takes the full one. */
+  if (matchMedia("(min-width:901px)").matches) [].forEach.call(document.querySelectorAll("video[data-poster]"), function (film) {
+    film.poster = film.getAttribute("data-poster");
+  });
+
+  /* 6. Source library: library.html?group=vision opens the search on that collection. */
   var group = new URLSearchParams(location.search).get("group"), scope = document.getElementById("scope");
   if (group && scope && [].some.call(scope.options, function (option) { return option.value === group; })) {
     scope.value = group; scope.dispatchEvent(new Event("change", {bubbles: true}));

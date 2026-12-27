@@ -7,12 +7,12 @@
 <meta content="复现 R6 仿真，编译两块 ESP32-S3 板，按步骤完成整车调试和数据流程。" name="description"/>
 <link data-lang="en" href="docs.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="docs.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=cd2a19840a46" rel="stylesheet"/><link href="home.css?v=2f356dc33547" rel="stylesheet"/><link href="page-rail.css?v=7c5f9475b6d7" rel="stylesheet"/><link href="docs.css?v=92637c006d49" rel="stylesheet"/>
-<script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=cd2a19840a46" rel="stylesheet"/><link href="home.css?v=2f356dc33547" rel="stylesheet"/><link href="page-rail.css?v=a8fd9f9bef84" rel="stylesheet"/><link href="docs.css?v=92637c006d49" rel="stylesheet"/>
+<script defer="" src="page-rail.js?v=a93f61337b92"></script>
 <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
-<link href="site.css?v=aaf1f48e1fc0" rel="stylesheet"/>
-<link href="sections.css?v=8f271c2ec182" rel="stylesheet"/>
-<link href="theme/dark.css?v=c2ba28f45913" rel="stylesheet"/>
+<link href="site.css?v=7f52a3d8d5a8" rel="stylesheet"/>
+<link href="sections.css?v=69383dad7875" rel="stylesheet"/>
+<link href="theme/dark.css?v=09e70c078b90" rel="stylesheet"/>
 </head>
 <body class="docs-page section-page rail-fixed has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -29,11 +29,11 @@
 <a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a class="sub" href="robot.zh.html">一览</a><a class="sub" href="fabrication.zh.html">机械</a><a class="sub" href="electronics.zh.html">电子</a><a class="sub" href="vision.zh.html">视觉</a><a class="sub" href="field.zh.html">导航</a><a href="real-car.zh.html">结果</a><a class="sub" href="real-car.zh.html">实车运行</a><a class="sub" href="simulation.zh.html">仿真</a><a class="sub" href="simulation.zh.html#live">试驾</a><a href="development.zh.html">开发日志</a><a aria-current="page" href="docs.zh.html">资源</a><a aria-current="page" class="sub" href="docs.zh.html">文档</a><a class="sub" href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
-<script defer="" src="navigation.js?v=7889c5ba0c22"></script>
-<script defer="" src="sections.js?v=056ba221089d"></script>
+<script defer="" src="navigation.js?v=5a2b07fb7048"></script>
+<script defer="" src="sections.js?v=a2957192efb4"></script>
 <nav aria-label="资源各页" class="robot-tabs group-tabs"><div class="wrap"><a aria-current="page" href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a></div></nav>
 <aside aria-label="指南目录" class="rail-nav"><div class="rail-label">本指南</div><nav id="chapter-rail"><a href="#competition-build">参赛版本</a><a href="#field-workflows">实验</a><a href="#source">运行网站</a><a href="#assembly">装配</a><a class="rail-band" href="#deeper">深入了解</a><a class="rail-band" href="#versions">之前的版本</a><a class="rail-band" href="#files">文件</a></nav></aside>
-<div class="rail-mobile"><details><summary>参赛版本</summary><nav aria-label="指南章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
+<div class="rail-mobile"><span class="rm-page">文档</span><details><summary>参赛版本</summary><nav aria-label="指南章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main class="rail-main docs-content" id="main">
 <div class="docs-intro page-head" id="top"><p class="page-kicker">资源 · 文档</p><h1>文档</h1>
 <p class="page-lead">跟着一次送块，看参赛软件 V12.4 怎么工作。只要三条命令，就能在自己的电脑上运行本网站和里面的回放。</p><ul class="lead-facts"><li><a href="#competition-build"><b>V12.4</b><span>参赛版本</span></a></li><li><a href="#field-workflows"><b>3</b><span>个入门实验</span></a></li><li><a href="#source"><b>3</b><span>条命令运行网站</span></a></li></ul>
@@ -78,7 +78,7 @@ python3 serve_preview.py . --port 8000</code></pre>
 </section><section aria-labelledby="deeper-title" class="chapter band band-deep" id="deeper"><div class="band-head"><span class="band-kicker">深入了解</span><span class="band-title"><strong aria-level="2" id="deeper-title" role="heading">练习版本、数据采集和安装说明</strong><span class="band-intro">上面四章的依据。点开任意一行，就地展开。</span></span></div><div class="deep-list"><details class="deep-row" id="december-build"><summary><span class="deep-tag">12 月 5 日</span><span class="deep-text"><strong>12 月 5 日版的七项任务</strong><span>练习版本 7e4e12b2 的操作方法和超时规则。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
 <p>以下操作方法和超时规则对应 12 月 5 日的练习版本 7e4e12b2。后续版本调整了手机通信、比赛策略和场地标定。</p>
 <p><strong class="doc-label">启动任务</strong> 打开 <strong>自主任务</strong> 标签页。每张卡片都有自己的 <strong>开始任务</strong> 按钮。让页面保持在前台：最后一次心跳后 1.6 秒车会停下，离开这个标签页会发送 STOP。如果启动 1.3 秒后 Vive 还没有定位，车就用输入的 <strong>起步位置</strong> (<code>x,y,degrees</code>)，按轮速和测距以半速行驶。</p>
-<div class="doc-table"><table><thead><tr><th>课程任务</th><th>卡片 · 指令</th><th>自己结束的条件</th></tr></thead><tbody>
+<div class="doc-table"><table class="stack"><thead><tr><th>课程任务</th><th>卡片 · 指令</th><th>自己结束的条件</th></tr></thead><tbody>
 <tr><th>1 · 三个 Vive 点</th><td>三个 Vive 目标点 · <code>points</code></td><td>三个点都到达，或每个点用满 30 秒</td></tr>
 <tr><th>2 · 沿墙一圈</th><td>沿墙一圈 · <code>lap</code></td><td>回到本方墙。没有计时，按 STOP 结束。</td></tr>
 <tr><th>3 · 低篮</th><td>预装方块 → 低球门 · <code>low_goal</code></td><td>方块在端墙缺口里松开，车身贴着墙</td></tr>
@@ -138,7 +138,7 @@ pio --version</code></pre>
 <p>主分支版本 <code>4114d42f</code> 在下面这个标签页顶部加入了 pilot 面板： <strong>比赛</strong>。它的 30 秒锁定和三分钟停止由手机页面计时。原始指南记录了车上每次请求的 SP 开销还需要测量。存档页上的编译和回放检查适用于 <code>7c49d290</code>.</p>
 <p>最终的制作材料和已装零件经过团队确认。仿真结果、实际场地观察和离线检测器回放分开记录，每条记录都链接到它的原始输入，并说明它验证了什么。</p>
 <p class="doc-links"><a href="library.zh.html#source">机械设计下载与公开文件</a><a href="fabrication.zh.html#history">早期机械设计</a></p>
-</div></details></section><section aria-labelledby="files-title" class="chapter band band-files" id="files"><div class="band-head"><span class="band-kicker">文件</span><span class="band-title"><strong aria-level="2" id="files-title" role="heading">CAD 和记录</strong><span class="band-intro">本页最常引用的文件。其余都在资料库。</span></span></div><ul class="file-list"><li><a href="vehicle-v5/assembly.zip"><strong>v5 装配体，71 个文件</strong><span>ZIP</span><i aria-hidden="true">↓</i></a></li><li><a href="fabrication/gripper-latest/Jaws.step"><strong>夹指</strong><span>STEP</span><i aria-hidden="true">↓</i></a></li><li><a href="fabrication/gripper-latest/Gripper_body.step"><strong>夹爪主体</strong><span>STEP</span><i aria-hidden="true">↓</i></a></li><li><a href="fabrication/gripper-latest/Servo_rack.step"><strong>舵机齿条</strong><span>STEP</span><i aria-hidden="true">↓</i></a></li><li><a href="evidence/bom.csv"><strong>零件清单</strong><span>CSV</span><i aria-hidden="true">↓</i></a></li><li><a href="vehicle-v5/record.json"><strong>v5 装配体和表面处理记录</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li></ul><p class="file-more"><a href="library.zh.html">资料库里的全部公开文件 →</a></p></section><div class="chapter pager-wrap"><nav aria-label="阅读顺序" class="pager"><a href="development.zh.html" rel="prev"><span>← 上一页</span><strong>开发日志</strong><em>哪里出了问题，我们学到了什么，又改了什么</em></a><a href="library.zh.html" rel="next"><span>下一页 →</span><strong>资料库</strong><em>文件搜索和下载</em></a></nav></div>
+</div></details></section><section aria-labelledby="files-title" class="chapter band band-files" id="files"><details class="band-fold" open=""><summary class="band-head"><span class="band-kicker">文件</span><span class="band-title"><strong aria-level="2" id="files-title" role="heading">CAD 和记录</strong><span class="band-intro">本页最常引用的文件。其余都在资料库。</span></span><i aria-hidden="true"></i></summary><div class="band-body"><ul class="file-list"><li><a href="vehicle-v5/assembly.zip"><strong>v5 装配体，71 个文件</strong><span>ZIP</span><i aria-hidden="true">↓</i></a></li><li><a href="fabrication/gripper-latest/Jaws.step"><strong>夹指</strong><span>STEP</span><i aria-hidden="true">↓</i></a></li><li><a href="fabrication/gripper-latest/Gripper_body.step"><strong>夹爪主体</strong><span>STEP</span><i aria-hidden="true">↓</i></a></li><li><a href="fabrication/gripper-latest/Servo_rack.step"><strong>舵机齿条</strong><span>STEP</span><i aria-hidden="true">↓</i></a></li><li><a href="evidence/bom.csv"><strong>零件清单</strong><span>CSV</span><i aria-hidden="true">↓</i></a></li><li><a href="vehicle-v5/record.json"><strong>v5 装配体和表面处理记录</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li></ul><p class="file-more"><a href="library.zh.html">资料库里的全部公开文件 →</a></p></div></details></section><div class="chapter pager-wrap"><nav aria-label="阅读顺序" class="pager"><a href="development.zh.html" rel="prev"><span>← 上一页</span><strong>开发日志</strong><em>哪里出了问题，我们学到了什么，又改了什么</em></a><a href="library.zh.html" rel="next"><span>下一页 →</span><strong>资料库</strong><em>文件搜索和下载</em></a></nav></div>
 </main>
-<footer class="home-footer"><div class="wrap"><a href="index.zh.html">← 项目概览</a><a href="library.zh.html">工程资料库 →</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer>
-<script defer="" src="i18n/live.zh.js?v=cd64c5a09bba"></script></body></html>
+<footer class="home-footer"><div class="wrap"><a href="index.zh.html">← 项目概览</a><a href="library.zh.html">工程资料库 →</a><span class="foot-marks"><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="school-footer grasp-footer" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span></div></footer>
+<script defer="" src="i18n/live.zh.js?v=61ae9f3e8dd9"></script></body></html>

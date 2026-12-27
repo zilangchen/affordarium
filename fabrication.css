@@ -76,6 +76,7 @@
 .explode-bar label,.part-inspector label,.file-search { font-size:var(--t-small); font-weight:700; }
 .explode-bar input { min-width:38px; flex:1; accent-color:#142d63; cursor:pointer; height:26px; margin:0; }
 .explode-bar output { min-width:4ch; text-align:right; font-variant-numeric:tabular-nums; font-size:var(--t-body); }
+.explode-bar output.is-reason { flex:none; font-size:var(--t-small); color:#505050; white-space:nowrap; }
 .explosion-note,.workbench-caption,.bounds-caption { color:#505050; font-size:var(--t-small); line-height:1.45; }
 .explosion-note { padding:0 20px 11px; margin:0; }
 .workbench-caption { margin-top:9px; }

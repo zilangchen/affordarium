@@ -150,7 +150,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 /* ---- scene 2, Gripper: the real film in front of the car, the gripper keyed to it, one scrubber for both */
 .ov-delivery {position:absolute; inset:0; --dh:min(calc(100% - 122px), 640px); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .25s ease, visibility 0s .25s;}
 .overview[data-stage="gripper"] .ov-delivery {opacity:1; visibility:visible; transition:opacity .4s ease .3s, visibility 0s;}
-.ov-d-side {position:absolute; left:44px; top:24px; z-index:3; display:flex; flex-direction:column; gap:12px; max-width:215px;}
+.ov-d-side {position:absolute; left:44px; top:24px; z-index:3; display:flex; flex-direction:column; gap:12px; max-width:min(215px, var(--side-w,215px));}   /* never wider than the column beside the film */
 .ov-d-cap {margin:0; color:var(--quiet); line-height:1.5;}
 .ov-d-reads {display:grid; grid-template-columns:auto 1fr; gap:7px 16px; margin:0; align-items:baseline; font-family:var(--mono); text-transform:uppercase;}
 .ov-d-reads dt {font-size:var(--t-label); font-weight:600; letter-spacing:.1em; color:var(--quiet);}
@@ -364,7 +364,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .ov-real video, .ov-simfilm video {position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover;}
 .ov-simfilm {height:100%;}
 .ov-simfilm[hidden] {display:none;}
-.ov-pair-row {display:flex; align-items:center; gap:12px; min-height:40px;}
+.ov-pair-row {display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; min-height:40px;}
 .ov-playboth {display:inline-flex; align-items:center; gap:10px; flex:none; min-height:40px; padding:0 16px; border:0; border-radius:4px; background:var(--fill); color:#fff; font:inherit; font-size:var(--t-small); font-weight:700; cursor:pointer; transition:background-color .16s ease;}
 @media (hover:hover) {.ov-playboth:hover {background:#0a2f7a;}}
 .ov-playboth svg {order:2; width:11px; height:12px; fill:currentColor;}
@@ -377,12 +377,13 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .ov-speed button {min-width:40px; padding:0 10px;}
 .ov-clock {color:var(--blue-figure);}
 .ov-clock span {color:var(--quiet);}
-.ov-pair-cap {margin:0; color:var(--quiet); min-width:0;}
+.ov-pair-cap {margin:0; color:var(--quiet); min-width:0; max-width:100%;}
+#real-cap {flex:0 0 auto;}                                           /* takes its own line where it does not fit beside the controls */
 .ov-marks {display:flex; gap:6px;}
 .ov-marks button {display:grid; gap:3px; align-content:center; flex:0 1 auto; min-width:0; min-height:46px; padding:5px 9px; border:1px solid var(--rule); border-radius:3px; background:none; color:var(--text); font:inherit; text-align:left; cursor:pointer; transition:border-color .16s ease, color .16s ease;}
 .ov-marks button[hidden] {display:none;}
 .ov-marks button .ov-mono {font-weight:400; letter-spacing:.04em; color:var(--penn-red);}
-.ov-marks button b {font-size:var(--t-small); line-height:1.2; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.ov-marks button b {font-size:var(--t-small); line-height:1.2; letter-spacing:-.01em;}   /* a name is never cut: it takes two lines where one is too short */
 .ov-marks button[aria-current="true"] {border-color:var(--penn-blue); color:var(--blue-figure);}
 .ov-marks button[aria-current="true"] .ov-mono {color:var(--blue-figure);}
 @media (hover:hover) {.ov-marks button:hover {border-color:var(--penn-blue);}}
@@ -474,8 +475,11 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 /* ---- The phone frame. A narrow or upright screen: the stage is pinned under the header at 46% of the height and the
    panels scroll beneath it. A short screen on its side (further down) puts the same small stage on the right. */
 @media (max-width:700px), (max-width:1000px) and (orientation:portrait), (max-height:500px) and (orientation:landscape) {
-  html.overview-page {--bar:55px; --stage-h:46vh; scroll-snap-type:none;}
-  @supports (height:1svh) {html.overview-page {--stage-h:46svh;}}
+  /* The stage is 46% of the screen, at least 340 px (a phone with the browser's bars showing is about 664 px tall) and
+     never more than 58%. One height for all six scenes. Inside it everything stacks from the top; nothing is placed by a
+     share of the height. */
+  html.overview-page {--bar:55px; --stage-h:min(max(46vh, 340px), 58vh); --sw:100vw; --sg:var(--gutter); scroll-snap-type:none;}
+  @supports (height:1svh) {html.overview-page {--stage-h:min(max(46svh, 340px), 58svh);}}
   .overview .ov {grid-template-columns:minmax(0,1fr); grid-template-rows:var(--stage-h); padding-inline:var(--gutter);}
   .ov-stage {grid-column:1; grid-row:1 / span 6; z-index:5; background:var(--page); border-bottom:1px solid var(--rule); margin-inline:calc(var(--gutter) * -1); width:auto;}
   .ov-panel {grid-column:1; min-height:72vh; min-height:72svh; align-items:flex-start; padding:22px 0 40px; scroll-margin-top:var(--stage-h);}
@@ -484,13 +488,14 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .ov-lead, .ov-body {margin-top:14px;}
   .ov-byline {display:none;}
   .ov-actions {margin-top:18px;}
+  .ov-quiet, .ov-more {display:inline-flex; align-items:center; min-height:44px;}   /* a link alone on its row is a 44 px target (phone pass 2) */
   .ov-facts {grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:22px;}
   .ov-facts div:nth-child(n+3) {border-top:1px solid var(--rule); margin-top:12px;}
   .ov-switch button, .ov-picks button, .ov-pill, .ov-more, .overview .ov-sheet a {min-height:44px;}
   .ov-switch {margin-top:16px;}
   .ov-still {transform:none;}
   .ov-caption {left:var(--gutter); right:var(--gutter); bottom:8px;}
-  .ov-hint {bottom:30px;}
+  .ov-hint {bottom:calc(var(--hero-cap,17px) + 14px);}
   .ov-status {left:var(--gutter); bottom:28px;}
   .ov-rail {top:var(--bar); left:0; right:0; transform:none; flex-direction:row; align-items:stretch; gap:4px; padding:0 var(--gutter); z-index:25; margin-top:0;}
   .overview .ov-rail a {position:relative; flex:1; min-height:12px; display:block; color:#b9c0cf;}
@@ -520,7 +525,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .ov-time {grid-column:2; min-width:0; text-align:left;}
   .ov-chapters {max-width:none;}
   /* Wheels and Decks: the sketch stays on the stage; deck labels use the short notes */
-  .ov-wheels {right:10px; top:14px; width:128px; height:98px;}
+  .ov-wheels {right:30px; top:14px; width:128px; height:98px;}   /* the sideways arrow reaches 14 px past the sketch: it ends 16 px inside the edge */
   .ov-deck-note {display:none;}
   .ov-deck-short {display:inline;}
   /* Electrical: the card is a band under the picture */
@@ -535,21 +540,27 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .ov-see-thumbs span {position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
   .ov-see-thumbs button {min-height:44px;}
   .ov-see-cap {grid-row:2; align-self:end;}
+  /* the car sketch shows only where it fits whole between the frames and the caption */
+  .overview[data-stage="see"] .ov-stage.is-nocar canvas, .overview[data-stage="see"] .ov-stage.is-nocar .ov-sense {visibility:hidden;}
   .overview[data-stage="see"] .ov-caption[data-for~="see"] {display:none;}
   /* the plan and what stands under it */
-  .ov-caption-top {top:10px;}
-  .ov-reads {top:calc(var(--ft) + var(--fh) + 16px);}
+  .ov-caption-top {top:10px; bottom:auto;}
+  .overview[data-stage="decide"] .ov-caption-top {display:none;}      /* the planned-route label takes its place */
+  .ov-reads {top:calc(var(--ft) + var(--fh) + 8px);}
   .ov-reads div {padding:9px 16px 0 0;}
   .ov-reads div + div {padding-left:16px;}
   .ov-reads dd {margin-top:7px;}
-  .ov-route-label, .overview[data-call="low"] .ov-route-label {left:var(--fl); top:calc(var(--ft) - 10px); transform:translateY(-100%); letter-spacing:.05em;}
-  .ov-decide {top:calc(var(--ft) + var(--fh) + 14px); padding-top:10px;}
+  .ov-route-label, .overview[data-call="low"] .ov-route-label {left:var(--fl); top:calc(var(--ft) - 8px); transform:translateY(-100%); letter-spacing:.05em;}
+  .ov-decide {top:calc(var(--ft) + var(--fh) + 8px); padding-top:8px;}
   .ov-decide-call {margin-top:4px;}
   .ov-bar {margin-top:9px;}
   .ov-decide-figs {margin-top:8px; gap:2px 16px;}
   /* Ability: the film with Play and the speed on its corners, time chips beside it, the lower picture under it */
   .ov-pair {left:var(--gutter); right:var(--gutter); top:14px; bottom:6px; display:grid; align-items:stretch; align-content:start; grid-template-columns:minmax(0,1fr) 68px; grid-template-areas:"film clock" "film marks" "lower lower" "foot foot"; grid-template-rows:auto auto auto auto; gap:4px 10px;}
-  .ov-real, .overview[data-side="real"] .ov-real {grid-area:film; width:100%; align-self:start;}
+  /* Both: the film is as wide as its column, or less where the stage is short, so the plan under it stays whole. */
+  .ov-pair {--real-h:min(calc((var(--sw) - 2 * var(--sg) - 78px) * .5625), calc(var(--stage-h) - 196px));}
+  .ov-real {grid-area:film; width:calc(var(--real-h) * 16 / 9); max-width:100%; align-self:start;}
+  .overview[data-side="real"] .ov-real {grid-area:film; width:100%; align-self:start;}
   .ov-pair-row {display:contents;}
   .ov-playboth {grid-area:film; align-self:end; justify-self:start; z-index:2; margin:0 0 8px 8px; min-height:44px;}
   .ov-speed {grid-area:film; align-self:end; justify-self:end; z-index:2; margin:0 8px 8px 0; background:var(--page);}
@@ -560,9 +571,20 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .ov-marks button {min-height:44px; padding:0; justify-items:center;}
   .ov-marks button b {position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%);}
   .ov-lower, .overview[data-side="sim"] .ov-lower {grid-area:lower; width:100%; height:auto; aspect-ratio:3.6 / 1.45; margin-top:4px;}
-  .overview[data-lower="film"] .ov-lower, .overview[data-side="sim"][data-lower="film"] .ov-lower {width:100%; aspect-ratio:auto; height:clamp(120px, 38vw, 150px);}
+  .overview[data-lower="film"] .ov-lower {width:100%; aspect-ratio:auto; height:min(clamp(120px, 38vw, 150px), calc(var(--stage-h) - var(--real-h) - 76px));}
+  .overview[data-side="sim"][data-lower="film"] .ov-lower {width:100%; aspect-ratio:auto; height:clamp(120px, 38vw, 150px);}
   .ov-pair-foot, .overview[data-side="sim"] .ov-pair-foot {grid-area:foot; width:100%;}
-  .ov-clock span {display:none;}
+  .ov-pair-foot .ov-pair-cap {letter-spacing:.04em;}                  /* caption and clock share one line */
+  .ov-pair-foot .ov-clock {font-size:var(--t-small);}
+  /* "Play the full film" beside the speed control: two lines rather than a cut word */
+  .ov-playboth {max-width:calc(100% - 118px); white-space:normal; text-align:left; line-height:1.15;}
+  .overview[data-side="sim"] .ov-playboth {max-width:none;}
+  /* A short stage (under about 380 px): the film's clock goes onto the film's corner, so the three marks beside it are as tall as the film. */
+  @media (max-height:820px) {
+    .ov-pair {grid-template-areas:"film marks" "lower lower" "foot foot";}
+    .overview[data-side="real"] .ov-pair {grid-template-areas:"film marks";}
+    #real-clock {grid-area:film; align-self:start; justify-self:end; z-index:2; margin:6px 6px 0 0; padding:3px 6px; border-radius:3px; background:rgba(14,21,36,.82); color:#fff; line-height:1;}
+  }
   /* one side only: the picture takes the stage's width, Play and the speed stand under it */
   .overview[data-side="sim"] .ov-pair {grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"lower lower" "foot foot" "play speed";}
   .overview[data-side="sim"] .ov-playboth {grid-area:play; align-self:center; margin:4px 0 0;}
@@ -589,7 +611,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 /* ---- A phone on its side (a short, wide screen): the same small stage, pinned on the right at the screen's height,
    the text scrolling on the left. The header scrolls away above it; the six-segment line stays on top of the text. */
 @media (max-height:500px) and (orientation:landscape) {
-  html.overview-page {--stage-h:100vh; --stage-w:min(100vh, 50vw); scroll-padding-top:12px;}
+  html.overview-page {--stage-h:100vh; --stage-w:min(100vh, 50vw); --sw:var(--stage-w); --sg:18px; scroll-padding-top:12px;}
   @supports (height:1svh) {html.overview-page {--stage-h:100svh; --stage-w:min(100svh, 50vw);}}
   .overview .project-nav {position:static;}
   .overview .ov {grid-template-columns:minmax(0,1fr) var(--stage-w); grid-template-rows:none; padding-inline:max(var(--gutter), env(safe-area-inset-left)) env(safe-area-inset-right); column-gap:18px;}
@@ -598,7 +620,8 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .ov-panel[data-scene="1"] {grid-row:1;} .ov-panel[data-scene="2"] {grid-row:2;} .ov-panel[data-scene="3"] {grid-row:3;} .ov-panel[data-scene="4"] {grid-row:4;} .ov-panel[data-scene="5"] {grid-row:5;}
   .ov-rail {position:sticky; top:0; left:auto; right:auto; height:12px; margin:0 calc(var(--stage-w) + 18px + env(safe-area-inset-right)) -12px max(var(--gutter), env(safe-area-inset-left)); padding:0; background:var(--page);}
   .ov-caption, .ov-status {left:14px; right:14px;}
-  .ov-delivery, .ov-see, .ov-pair {padding-inline:0; left:14px; right:14px;}
+  .ov-delivery, .ov-see {padding-inline:0; left:14px; right:14px;}
+  .ov-pair {padding-inline:0; left:18px; right:18px;}                  /* the plan's outer labels need the 18 px */
   .ov-delivery {padding-inline:14px; left:0; right:0;}
   .ov-d-inset {left:24px;} .ov-d-side {left:134px;}
   .ov-sheet:not([hidden]) {padding-inline:14px;}

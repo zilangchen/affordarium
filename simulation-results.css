@@ -264,9 +264,10 @@
 .release-table thead th{font:600 var(--t-label)/1.4 var(--site-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--site-leaf);}
 .table-scroll{overflow-x:auto;}
 @media(max-width:720px){.rc-head{grid-template-columns:minmax(0,1fr) 8.6rem;gap:0 12px;}.rc-head>span:first-child{display:none;}.rc-row{grid-template-columns:minmax(0,1fr) 8.6rem;gap:0 12px;padding-top:6px;}.rc-name{grid-column:1/-1;padding:0;}.rc-track{grid-column:1;height:30px;margin-inline:8px;}.rc-val{grid-column:2;font-size:var(--t-small);}.rc-tip{left:0;white-space:normal;max-width:100%;overflow:visible;}}
-/* touch screens have no hover: each row's two results are printed under it */
-@media (hover:none),(pointer:coarse){.rc-tip{position:static;grid-column:1/-1;opacity:.76;margin:0;padding:0 8px 9px;border-radius:0;background:none;color:inherit;white-space:normal;max-width:none;overflow:visible;pointer-events:auto;}.rc-row:focus-visible {background:none;}
-@media (hover:hover) {.rc-row:hover {background:none;}}}
+/* touch screens have no hover. The row's own label ("292 of 300 · was 289") already gives both releases, so no tip is printed (Design P2). */
+@media (hover:none),(pointer:coarse){.rc-tip{display:none;}}
+/* phones: the scale shows 0, 50 and 100 %, the last right-aligned to its line (Design P3) */
+@media(max-width:720px){.rc-axis span:nth-child(2),.rc-axis span:nth-child(4){display:none;}.rc-axis span:last-child{left:auto !important;right:0;transform:none;}}
 
 /* Live simulator at the top of the page */
 .sim-live-section {border-top:0;margin-top:clamp(20px,3vw,36px);padding-top:0;}

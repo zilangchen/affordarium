@@ -6,12 +6,12 @@
   <meta name="description" content="How the team built, brought up, calibrated and tested the archived R6 build of 29 November, kept as a record beside the current documentation.">
   <link rel="alternate" data-lang="en" hreflang="en" href="docs-archive.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="docs-archive.zh.html">
-  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=cd2a19840a46"><link rel="stylesheet" href="home.css?v=2f356dc33547"><link rel="stylesheet" href="page-rail.css?v=7c5f9475b6d7"><link rel="stylesheet" href="docs.css?v=92637c006d49">
-  <script src="page-rail.js?v=0266c5fe1bcc" defer></script>
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=cd2a19840a46"><link rel="stylesheet" href="home.css?v=2f356dc33547"><link rel="stylesheet" href="page-rail.css?v=a8fd9f9bef84"><link rel="stylesheet" href="docs.css?v=92637c006d49">
+  <script src="page-rail.js?v=a93f61337b92" defer></script>
   <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
-  <link rel="stylesheet" href="site.css?v=aaf1f48e1fc0">
-  <link rel="stylesheet" href="sections.css?v=8f271c2ec182">
-  <link rel="stylesheet" href="theme/dark.css?v=c2ba28f45913">
+  <link rel="stylesheet" href="site.css?v=7f52a3d8d5a8">
+  <link rel="stylesheet" href="sections.css?v=69383dad7875">
+  <link rel="stylesheet" href="theme/dark.css?v=09e70c078b90">
 </head>
 <body class="docs-page section-page rail-fixed has-subbar">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,12 +28,12 @@
     <a href="index.html">Overview</a><a href="robot.html">Robot</a><a class="sub" href="robot.html">At a glance</a><a class="sub" href="fabrication.html">Mechanical</a><a class="sub" href="electronics.html">Electronics</a><a class="sub" href="vision.html">Vision</a><a class="sub" href="field.html">Navigation</a><a href="real-car.html">Results</a><a class="sub" href="real-car.html">Real car</a><a class="sub" href="simulation.html">Simulation</a><a class="sub" href="simulation.html#live">Drive it</a><a href="development.html">Journal</a><a href="docs.html" aria-current="page">Resources</a><a class="sub" href="docs.html" aria-current="page">Documentation</a><a class="sub" href="library.html">Source library</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
   </nav></details></div>
 </div></header>
-<script defer src="navigation.js?v=7889c5ba0c22"></script>
-<script defer src="sections.js?v=056ba221089d"></script>
+<script defer src="navigation.js?v=5a2b07fb7048"></script>
+<script defer src="sections.js?v=a2957192efb4"></script>
 <nav class="robot-tabs group-tabs" aria-label="Resources pages"><div class="wrap"><a href="docs.html" aria-current="page">Documentation</a><a href="library.html">Source library</a></div></nav>
 
   <aside aria-label="Guide contents" class="rail-nav"><div class="rail-label">In this guide</div><nav id="chapter-rail"><a href="#firmware">Build both boards</a><a href="#bringup">Bring up the robot</a><a href="#calibration">Calibrate</a><a href="#troubleshooting">Troubleshoot</a><a href="#simulation">Host replay</a></nav></aside>
-  <div class="rail-mobile"><details><summary>Build both boards</summary><nav aria-label="Guide chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
+  <div class="rail-mobile"><span class="rm-page">Documentation</span><details><summary>Build both boards</summary><nav aria-label="Guide chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
   <main class="rail-main docs-content" id="main">
 <div class="docs-intro page-head" id="top"><p class="page-kicker">Resources · Documentation · Archive</p><h1>Archived build, <span class="keep">29 November</span></h1>
 <p class="page-lead">The vehicle and host build examples on this page describe a separate engineering checkout. The public download contains the website and recorded outputs. It does not include the controller source or the course submission.</p><p class="back-link"><a href="docs.html">← Documentation</a></p>
@@ -43,7 +43,7 @@
 python3 -B tools/build/prepare_competition_platformio.py check-cache --revision 6
 pio run -d firmware/controller -e r6_car
 pio run -d firmware/camera -e r6_car_camera</code></pre>
-<div class="doc-table"><table><thead><tr><th>Board</th><th>PlatformIO target</th><th>Application to expect</th></tr></thead><tbody>
+<div class="doc-table"><table class="stack"><thead><tr><th>Board</th><th>PlatformIO target</th><th>Application to expect</th></tr></thead><tbody>
 <tr><th>Controller · ESP32-S3 N16R8</th><td><code>r6_car</code></td><td><code>firmware/controller/.pio/build/r6_car/firmware.bin</code></td></tr>
 <tr><th>Camera2 · ESP32-S3 N8R8</th><td><code>r6_car_camera</code></td><td><code>firmware/camera/.pio/build/r6_car_camera/firmware.bin</code></td></tr>
 </tbody></table></div>
@@ -90,5 +90,5 @@ pio device monitor --port "$R6_CONTROLLER_PORT" --baud 115200</code></pre>
 <p class="doc-links"><a href="library.html#simulation">Interactive centered host replay</a></p>
 </section><div class="chapter pager-wrap"><nav aria-label="Reading order" class="pager"><a href="docs.html" rel="prev"><span>← Previous</span><strong>Documentation</strong><em>The competition build, experiments and the website</em></a><a href="library.html" rel="next"><span>Next →</span><strong>Source library</strong><em>File search and downloads</em></a></nav></div>
 </main>
-  <footer class="home-footer"><div class="wrap"><a href="index.html">← Project overview</a><a href="library.html">Engineering library →</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a></div></footer>
+  <footer class="home-footer"><div class="wrap"><a href="index.html">← Project overview</a><a href="library.html">Engineering library →</a><span class="foot-marks"><a class="school-footer" href="https://www.engineering.upenn.edu/"><img src="brand/penn-engineering.png" width="380" height="130" alt="Penn Engineering, University of Pennsylvania"></a><a class="school-footer grasp-footer" href="https://www.grasp.upenn.edu/"><img src="brand/grasp-wordmark.svg" width="2162" height="282" alt="GRASP Laboratory, University of Pennsylvania"></a></span></div></footer>
 </body></html>

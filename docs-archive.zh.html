@@ -7,12 +7,12 @@
 <meta content="团队当时怎样构建、启动、标定和测试 11 月 29 日的 R6 历史构建，作为记录保留在现行文档旁边。" name="description"/>
 <link data-lang="en" href="docs-archive.zh.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="docs-archive.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=cd2a19840a46" rel="stylesheet"/><link href="home.css?v=2f356dc33547" rel="stylesheet"/><link href="page-rail.css?v=7c5f9475b6d7" rel="stylesheet"/><link href="docs.css?v=92637c006d49" rel="stylesheet"/>
-<script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=cd2a19840a46" rel="stylesheet"/><link href="home.css?v=2f356dc33547" rel="stylesheet"/><link href="page-rail.css?v=a8fd9f9bef84" rel="stylesheet"/><link href="docs.css?v=92637c006d49" rel="stylesheet"/>
+<script defer="" src="page-rail.js?v=a93f61337b92"></script>
 <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
-<link href="site.css?v=aaf1f48e1fc0" rel="stylesheet"/>
-<link href="sections.css?v=8f271c2ec182" rel="stylesheet"/>
-<link href="theme/dark.css?v=c2ba28f45913" rel="stylesheet"/>
+<link href="site.css?v=7f52a3d8d5a8" rel="stylesheet"/>
+<link href="sections.css?v=69383dad7875" rel="stylesheet"/>
+<link href="theme/dark.css?v=09e70c078b90" rel="stylesheet"/>
 </head>
 <body class="docs-page section-page rail-fixed has-subbar">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -29,11 +29,11 @@
 <a href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a class="sub" href="robot.zh.html">一览</a><a class="sub" href="fabrication.zh.html">机械</a><a class="sub" href="electronics.zh.html">电子</a><a class="sub" href="vision.zh.html">视觉</a><a class="sub" href="field.zh.html">导航</a><a href="real-car.zh.html">结果</a><a class="sub" href="real-car.zh.html">实车运行</a><a class="sub" href="simulation.zh.html">仿真</a><a class="sub" href="simulation.zh.html#live">试驾</a><a href="development.zh.html">开发日志</a><a aria-current="page" href="docs.zh.html">资源</a><a aria-current="page" class="sub" href="docs.zh.html">文档</a><a class="sub" href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
-<script defer="" src="navigation.js?v=7889c5ba0c22"></script>
-<script defer="" src="sections.js?v=056ba221089d"></script>
+<script defer="" src="navigation.js?v=5a2b07fb7048"></script>
+<script defer="" src="sections.js?v=a2957192efb4"></script>
 <nav aria-label="资源各页" class="robot-tabs group-tabs"><div class="wrap"><a aria-current="page" href="docs.zh.html">文档</a><a href="library.zh.html">资料库</a></div></nav>
 <aside aria-label="指南目录" class="rail-nav"><div class="rail-label">本指南</div><nav id="chapter-rail"><a href="#firmware">编译两块板</a><a href="#bringup">上电调试</a><a href="#calibration">标定</a><a href="#troubleshooting">故障排查</a><a href="#simulation">主机回放</a></nav></aside>
-<div class="rail-mobile"><details><summary>编译两块板</summary><nav aria-label="指南章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
+<div class="rail-mobile"><span class="rm-page">文档</span><details><summary>编译两块板</summary><nav aria-label="指南章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main class="rail-main docs-content" id="main">
 <div class="docs-intro page-head" id="top"><p class="page-kicker">资源 · 文档 · 存档</p><h1>历史构建，<span class="keep">11 月 29 日</span></h1>
 <p class="page-lead">本页的车载和主机构建示例，说的是另一份工程代码。公开下载的内容包括网站和记录下来的输出，不包括主控源码和课程提交材料。</p><p class="back-link"><a href="docs.zh.html">← 文档</a></p>
@@ -43,7 +43,7 @@
 python3 -B tools/build/prepare_competition_platformio.py check-cache --revision 6
 pio run -d firmware/controller -e r6_car
 pio run -d firmware/camera -e r6_car_camera</code></pre>
-<div class="doc-table"><table><thead><tr><th>电路板</th><th>PlatformIO 目标</th><th>预期的应用</th></tr></thead><tbody>
+<div class="doc-table"><table class="stack"><thead><tr><th>电路板</th><th>PlatformIO 目标</th><th>预期的应用</th></tr></thead><tbody>
 <tr><th>主控 · ESP32-S3 N16R8</th><td><code>r6_car</code></td><td><code>firmware/controller/.pio/build/r6_car/firmware.bin</code></td></tr>
 <tr><th>Camera2 · ESP32-S3 N8R8</th><td><code>r6_car_camera</code></td><td><code>firmware/camera/.pio/build/r6_car_camera/firmware.bin</code></td></tr>
 </tbody></table></div>
@@ -90,5 +90,5 @@ pio device monitor --port "$R6_CONTROLLER_PORT" --baud 115200</code></pre>
 <p class="doc-links"><a href="library.zh.html#simulation">交互回放居中抓取仿真</a></p>
 </section><div class="chapter pager-wrap"><nav aria-label="阅读顺序" class="pager"><a href="docs.zh.html" rel="prev"><span>← 上一页</span><strong>文档</strong><em>参赛版本、实验和网站</em></a><a href="library.zh.html" rel="next"><span>下一页 →</span><strong>资料库</strong><em>文件搜索和下载</em></a></nav></div>
 </main>
-<footer class="home-footer"><div class="wrap"><a href="index.zh.html">← 项目概览</a><a href="library.zh.html">工程资料库 →</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer>
-<script defer="" src="i18n/live.zh.js?v=cd64c5a09bba"></script></body></html>
+<footer class="home-footer"><div class="wrap"><a href="index.zh.html">← 项目概览</a><a href="library.zh.html">工程资料库 →</a><span class="foot-marks"><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="school-footer grasp-footer" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span></div></footer>
+<script defer="" src="i18n/live.zh.js?v=61ae9f3e8dd9"></script></body></html>

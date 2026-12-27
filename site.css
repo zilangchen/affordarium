@@ -326,3 +326,46 @@ section.chapter.drive-chapter {border-top:0;margin-top:0;}
 }
 .mobile-links nav a{font-size:var(--t-body)}
 .mobile-links nav a.sub{font-size:var(--t-small)}
+
+/* ==== Phone pass 2 (round 02; Design, phone.md section 2): two bars on a phone ====
+   The affiliation band leaves the top (the footer carries both marks), the header is 56 px with 44 px targets,
+   Search and the night switch are two buttons at the Menu's foot, and the Menu opens as a sheet across the screen. */
+.menu-tools,.grasp-footer,.school-footer.on-phone{display:none}
+.foot-marks{display:contents}
+@media (max-width:900px){
+  html .affil-bar{display:none}
+  .sitebar.project-nav{z-index:40}
+  .sitebar.project-nav .bar-inner{min-height:56px;gap:8px}
+  .sitebar.project-nav .brand{font-size:var(--t-sub);min-height:44px;display:inline-flex;align-items:center}
+  .sitebar.project-nav .search-open,.sitebar.project-nav .theme-toggle{display:none}
+  .sitebar.project-nav .site-search{position:static;margin-left:auto}
+  .sitebar.project-nav .search-panel{position:absolute;left:clamp(18px,4vw,70px);right:clamp(18px,4vw,70px);top:calc(100% + 6px);width:auto}
+  .sitebar.project-nav .lang-switch a{min-width:44px;min-height:44px;padding:0 8px;justify-content:center;box-sizing:border-box;font-size:var(--t-small)}
+  .sitebar.project-nav .mobile-links{position:static}
+  .sitebar.project-nav .mobile-links details{position:static}
+  .sitebar.project-nav .mobile-links summary{min-height:44px;padding:0 16px;font-size:var(--t-small);font-weight:700;box-sizing:border-box}
+  .sitebar.project-nav .mobile-links nav{position:absolute;left:0;right:0;top:100%;z-index:30;display:block;width:auto;min-width:0;max-width:none;max-height:calc(100vh - 56px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px clamp(18px,4vw,70px) 18px;border:0;border-top:1px solid var(--site-rule);border-bottom:1px solid var(--site-rule);border-radius:0;box-shadow:0 18px 30px #0e204622;background:var(--site-page)}
+  @supports (height:1svh){.sitebar.project-nav .mobile-links nav{max-height:calc(100svh - 56px)}}
+  .sitebar.project-nav .mobile-links nav a{display:flex;align-items:center;min-height:48px;margin:0;padding:0;border-top:1px solid var(--site-rule);font-size:var(--t-sub);font-weight:700;letter-spacing:-.02em}
+  .sitebar.project-nav .mobile-links nav a:first-child{border-top:0}
+  .sitebar.project-nav .mobile-links nav a.sub{min-height:44px;padding-left:20px;border-top:0;font-size:var(--t-body);font-weight:400;letter-spacing:0;color:inherit}
+  .sitebar.project-nav .mobile-links nav a.sub[aria-current="page"]{padding-left:17px;font-weight:700;color:#011f5b;box-shadow:inset 3px 0 0 #011f5b}
+  .menu-tools{display:flex;gap:10px;margin-top:12px;padding-top:14px;border-top:1px solid var(--site-rule)}
+  .menu-tools button{flex:1;min-height:44px;padding:0 12px;border:1px solid #b7bdca;border-radius:999px;background:transparent;font-family:inherit;font-size:var(--t-small);font-weight:700;line-height:1;color:inherit;cursor:pointer}
+  .menu-tools button:focus-visible{outline:2px solid #606f8e;outline-offset:2px}
+  /* the second bar folds into the Menu; the chapter bar names the page */
+  html .group-tabs{display:none}
+  /* both marks at the foot of the page */
+  .school-footer.on-phone,.grasp-footer{display:inline-flex;align-items:center;min-height:44px;margin-block:6px;vertical-align:middle}
+  .school-footer:not(.grasp-footer){display:inline-flex;align-items:center;min-height:44px;width:auto;vertical-align:middle}
+  .school-footer.grasp-footer{margin-left:14px;padding-left:14px;background:linear-gradient(#c2c6cf,#c2c6cf) left center / 1px 30px no-repeat}
+  .school-footer.grasp-footer img{width:auto;height:15px}
+  footer a:not(.school-footer){min-height:44px;min-width:44px;display:inline-flex;align-items:center}
+  html footer .school-footer{align-self:center;margin-block:6px}
+  footer .foot-marks{display:inline-flex;align-items:center;flex:none;margin-right:auto}
+  .home-footer .foot-marks{flex-basis:100%}   /* the two marks travel together, at the left where the footer spreads its items */
+}
+@media (max-height:500px) and (orientation:landscape){
+  .sitebar.project-nav .bar-inner{min-height:48px}
+  .sitebar.project-nav .mobile-links nav{max-height:calc(100vh - 48px)}
+}

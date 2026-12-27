@@ -10,6 +10,9 @@ the picture out at, measured at 390, 1024 and 1440 px and kept in media/img-size
     python3 media/build_small.py            make missing copies, rewrite the tags
     python3 media/build_small.py --check    say what would change, write nothing
 
+A film's still (the poster of a <video>) of 1000 px or more and 150 KB or more also gets an 800 px copy.
+The tag names the copy and keeps the full file in data-poster; sections.js gives a wide screen the full one.
+
 Run it from the repository root, before stamp_site.py and i18n/build_zh.py.
 """
 import json, math, os, re, sys
@@ -64,6 +67,31 @@ def sizes(page, key):
     return f"(max-width:600px) {a}, (max-width:1180px) {b}, {c}"
 
 
+def poster(match):
+    """A film's still: a phone gets an 800 px copy; the page's script gives a wide screen the full one (data-poster)."""
+    global changed
+    tag = match.group(0)
+    full = re.search(r'\bdata-poster="([^"?]+)', tag) or re.search(r'(?<![-\w])poster="([^"?]+)', tag)
+    if not full or not os.path.isfile(full.group(1)):
+        return tag
+    path = full.group(1)
+    with Image.open(path) as im:
+        if im.width < POSTER_MIN_WIDTH or os.path.getsize(path) < POSTER_MIN_BYTES:
+            return tag
+        small = os.path.splitext(path)[0] + "-800w.jpg"
+        if not os.path.isfile(small) and not CHECK:
+            pic = im.convert("RGB").resize((800, round(im.height * 800 / im.width)), Image.LANCZOS)
+            pic.save(small, "JPEG", quality=68, progressive=True, optimize=True, icc_profile=im.info.get("icc_profile"))
+    posters[path] = small
+    new = re.sub(r'\s(?:data-)?poster="[^"]*"', "", tag)
+    new = re.sub(r"\s*/?>$", "", new) + ' poster="%s" data-poster="%s">' % (small, path)
+    if new != tag:
+        changed += 1
+    return new
+
+
+POSTER_MIN_WIDTH, POSTER_MIN_BYTES = 1000, 150_000
+posters = {}
 changed = 0
 for page in PAGES:
     html = open(page + ".html", encoding="utf-8").read()
@@ -101,8 +129,12 @@ for page in PAGES:
         return new
 
     out = re.sub(r"<img\b[^>]*>", one, html)
+    out = re.sub(r"<video\b[^>]*>", poster, out)
     if out != html and not CHECK:
         open(page + ".html", "w", encoding="utf-8").write(out)
 
 small = sum(os.path.getsize(f) for files in made.values() for f, _ in files[:-1] if os.path.isfile(f))
+if posters:
+    kb = sum(os.path.getsize(f) for f in posters.values() if os.path.isfile(f)) // 1024
+    print(f"{len(posters)} film stills, 800 px copies ({kb} KB in all)")
 print(f"{len(made)} photographs, {sum(len(f) - 1 for f in made.values())} smaller copies ({small // 1024} KB), {changed} tags {'would change' if CHECK else 'changed'}")

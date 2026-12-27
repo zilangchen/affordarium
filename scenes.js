@@ -24,9 +24,9 @@
   const PARTS = {
     camera:{match:/^Camera-1@/},
     range:{match:/^TOF200C-/, anchor:/^TOF200C-5@/},
-    vive:{match:/^vive-/, anchor:/^vive-1@/},
+    vive:{match:/^vive-/, anchor:/^vive-1@/, offset:[-.012,.003,0]},                                   // on the receiver's face, clear of the post beside it
     beacon:{match:/^beacon_receiver/},
-    board:{match:/^(YD-ESP32-S3|ESP32_S3 GPIO)/, anchor:/^ESP32_S3 GPIO/, offset:[-.025,0,-.025]},   // the corner of the board the Top Hat does not cover
+    board:{match:/^(YD-ESP32-S3|ESP32_S3 GPIO)/, anchor:/^ESP32_S3 GPIO/, offset:[.035,0,-.005]},     // the edge of the blue board that shows beside the Top Hat stacked on it
     wheels:{match:/^motor assembly_/, anchor:/^motor assembly_right-1@.*\/75mm/},
     jaws:{match:/^(Gripper_body|Jaws-1@|MG90D|996R_Hron|Servo_rack|MG996R Servo Motor - 3D Model-3@)/, anchor:/^Jaws-1@/},
     deckTop:{match:/^base3-/}, deckMiddle:{match:/^base2-/}, deckBottom:{match:/^base1-/},
@@ -93,16 +93,18 @@
     if (mode==="ability") {
       const r = lower.getBoundingClientRect(), b = box.getBoundingClientRect();
       if (r.width>0 && r.height>0) {
-        const width = Math.min(r.width, r.height*ratio), height = width/ratio;
+        // Simulation only, desktop: the plan fills the stage's width, so it keeps 28 px each side for its outer labels, clear of the rail.
+        const inset = !phone.matches && body.dataset.side==="sim" ? 28 : 0;
+        const width = Math.min(r.width-2*inset, r.height*ratio), height = width/ratio;
         return {left:r.left-b.left+(r.width-width)/2, top:r.top-b.top+(r.height-height)/2, width, height, scale:width/FIELD.length};
       }
     }
-    const left = phone.matches ? gutter() : 30, right = phone.matches ? gutter() : 112;   // the rail and the right-hand label live in those 112 px
+    const left = phone.matches ? gutter()+3 : 30, right = phone.matches ? gutter()+3 : 112;   // the rail and the right-hand label live in those 112 px; on phones the side labels need 21
     let width = Math.max(120,W-left-right), height = width/ratio, x = left;
     const tallest = H*(phone.matches ? .5 : .72);
     if (height>tallest) { x += (width-tallest*ratio)/2; height = tallest; width = height*ratio; }
-    const middle = phone.matches ? (mode==="decide" ? .40 : .43) : (mode==="decide" ? .40 : .45);
-    const top = Math.max(phone.matches ? 62 : 56, H*middle-height/2);
+    // Phones: the plan stands right under the top caption (36 px) or the planned-route label (40 px), never at a share of the height.
+    const top = phone.matches ? (mode==="decide" ? 40 : 36) : Math.max(56, H*(mode==="decide" ? .40 : .45)-height/2);
     return {left:x, top, width, height, scale:width/FIELD.length};
   }
   /* The camera that lays the field into that box: straight down, north up. */
@@ -354,7 +356,7 @@
   /* The car of scene 3. While a card is open it sits 7 % left and 10 % lower at .8 scale (phone: 13 % higher), clear of the card. */
   function electricalView(open) {
     const view = carView(VIEWS.electrical), card = open && !sheet.hidden ? sheet.offsetHeight : 0;
-    if (phone.matches) return fitSense(view, {left:12, right:12, top:14, bottom:open ? Math.max(120,card+10) : 34});
+    if (phone.matches) return fitSense(view, {left:16, right:16, top:14, bottom:open ? Math.max(120,card+10) : 34});
     // the car and its sketch keep clear of the card (top left) and of the rail's label (right)
     return fitSense(view, {left:40, right:176, top:open ? Math.max(170,sheet.offsetTop+card+22) : 30, bottom:60});
   }
@@ -378,10 +380,17 @@
   // the far ends of the six beams and the two corners of the camera's fan
   const sensePoints = () => [...RANGE.map(([from,way]) => [from[0]+way[0]*REACH, from[1], from[2]+way[2]*REACH]),
     ...[-1,1].map(k => [CAMERA[0]+Math.sin(k*FAN.half)*FAN.reach, CAMERA[1], CAMERA[2]-Math.cos(k*FAN.half)*FAN.reach])];
-  /* The car of See: small, at the lower right, under the thumbnails. */
+  /* The car of See: small, at the lower right, under the thumbnails. On a phone it stands between the thumbnails and the
+     caption, and only where that band holds it whole (96 px); on a short stage See is the frames and the caption alone. */
   function seeView() {
     const view = carView(VIEWS.see), W = canvas.clientWidth, H = canvas.clientHeight;
-    const x = phone.matches ? W*.62 : (W-104)*.66, y = phone.matches ? H*.71 : H*.75;
+    let x = (W-104)*.66, y = H*.75, show = true;
+    if (phone.matches) {
+      const b = box.getBoundingClientRect(), above = $("see-thumbs").getBoundingClientRect().bottom-b.top, below = document.querySelector(".ov-see-cap").getBoundingClientRect().top-b.top;
+      const room = below-above-16;
+      show = room>=96; x = W*.62; y = above+8+room/2;
+    }
+    box.classList.toggle("is-nocar", !show);
     return {...view, size:view.size/(phone.matches ? .5 : .56), shiftX:(x-W/2)/(W/2), shiftY:-(y-H/2)/(H/2)};
   }
   // The six range sensors and the camera, in the car's CAD frame (metres; the car faces -z, x is its right side).
@@ -674,7 +683,7 @@
     L.push(`<rect class="pl-basket is-red" x="1410" y="${Y(930)}" width="205" height="130"/><rect class="pl-basket is-blue" x="2010" y="${Y(930)}" width="205" height="130"/>`);
     L.push(`<rect class="pl-dash" x="0" y="${Y(910)}" width="259" height="586"/><rect class="pl-dash" x="3341" y="${Y(973)}" width="259" height="617"/>`);
     L.push('<g class="pl-labels" id="plan-labels">');
-    L.push('<text x="860" y="315" text-anchor="middle">Ramp</text><text x="1812" y="315" text-anchor="middle">Deck</text><text x="2765" y="315" text-anchor="middle">Ramp</text>');
+    L.push('<text x="860" y="440" text-anchor="middle">Ramp</text><text x="1812" y="440" text-anchor="middle">Deck</text><text x="2765" y="440" text-anchor="middle">Ramp</text>');
     L.push(`<text class="pl-name-high" x="1812" y="${Y(930)+190}" text-anchor="middle">High baskets</text>`);
     L.push(`<text x="-96" y="${Y(725)}" text-anchor="middle" transform="rotate(-90 -96 ${Y(725)})">Low basket</text><text x="3696" y="${Y(725)}" text-anchor="middle" transform="rotate(90 3696 ${Y(725)})">Low basket</text>`);
     L.push(`<text x="130" y="${Y(324)+60}" text-anchor="middle">Start</text>`);
@@ -810,7 +819,7 @@
   /* What the repo holds for each task. `open` is the window a film opens on (seconds), `marks` its seek marks; both were
      read from the films to the second. A simulated side is a recorded path (drawn on the plan) or a film. */
   const TASKS = {
-    1:{real:{film:REAL+"wall-lap", length:60, open:[26,44], marks:[0,28,44]}, sim:{path:"lap"}},
+    1:{real:{film:REAL+"wall-lap", length:60, open:[26,44], marks:[0,28,44]}, sim:{path:"lap", open:"ramp", marks:["start","ramp",null]}},
     2:{real:{film:REAL+"high-basket", length:83.2, open:[63,81], marks:[20,63,74]}, sim:{film:SHOW+"highgoal-blue-s0", length:23.1}},
     3:{real:{film:REAL+"cube-hunt", length:116.2, open:[87,105], marks:[0,88,96]}, sim:{film:SHOW+"cubes-blue-s1", length:94, open:[10,28]}},
     4:{sim:{path:"beacon_goal"}},
@@ -821,6 +830,23 @@
     sim:{video:$("sim-video"), clock:$("sim-clock"), spec:null, bound:null, begun:false, held:false, at:0, running:false},
   };
   let task = 1, sideWish = "both", speed = 1, ticking = false, lastTick = 0;
+  const SECONDS = document.querySelector("#reads small")?.textContent || "s";       // the page's own word for the unit (秒 on the Chinese page)
+  /* Where a recorded path opens and where a seek mark puts it, in the run's own seconds. The film of the lap opens two
+     seconds before the car drives onto the ramp, so the path opens two seconds before its run does the same; the two
+     sides then show the same place when Play starts them. "start" is the start box. A mark the run has no place for is null. */
+  function pathTime(trace, place) {
+    if (place==="start" || !trace) return 0;
+    if (place==="ramp") { const on = trace.points.find(p => p.y>.93 && p.x>.39 && p.x<3.235); return on ? Math.max(0,on.t-2) : 0; }
+    return null;
+  }
+  const simTrace = () => { const sim = sides.sim; return sim.spec?.path ? traces?.[sim.spec.path] : null; };
+  /* Put the simulated path at a time of its run: the path is drawn up to there and the car stands on its end. */
+  function standSim(seconds) {
+    const sim = sides.sim, trace = simTrace(); if (!trace) return;
+    sim.at = clamp(seconds,0,trace.seconds);
+    if (mode==="ability" && planShown() && planWas) { if (sim.at>0) drawPath(trace, sim.at/trace.seconds*(trace.points.length-1)); else { clearPath(); stage.set({fx:trace.points[0].x, fy:trace.points[0].y, heading:trace.points[0].yaw}); } }
+    clocks();
+  }
   const sideNow = () => TASKS[task].real ? sideWish : "sim";
   function planShown() { return !!TASKS[task].sim.path && sideNow()!=="real"; }
   const word = (n,key) => document.querySelector(`#pair-words [data-task="${n}"] [data-k="${key}"]`)?.textContent || "";
@@ -861,7 +887,7 @@
     const real = sides.real, sim = sides.sim;
     if (real.spec) real.clock.textContent = stamp(real.begun ? real.video.currentTime : real.spec.open[0]);
     if (sim.spec?.film) sim.clock.textContent = stamp(sim.begun ? sim.video.currentTime : (sim.spec.open||[0])[0]);
-    else if (sim.spec?.path) { const trace = traces?.[sim.spec.path]; sim.clock.innerHTML = sim.at.toFixed(1)+(trace ? `<span> / ${trace.seconds.toFixed(1)}</span> s` : " s"); }
+    else if (sim.spec?.path) { const trace = traces?.[sim.spec.path]; sim.clock.innerHTML = sim.at.toFixed(1)+(trace ? `<span> / ${trace.seconds.toFixed(1)}</span> ` : " ")+SECONDS; }
   }
   /* One clock drives what plays: films are checked against their bounds, the path is drawn at true speed times the chosen rate. */
   function tick() {
@@ -901,15 +927,21 @@
         else { v.playbackRate = speed; v.play().catch(() => {}); }
       } else {
         const trace = traces?.[side.spec.path]; if (!trace) { loadTraces(); continue; }
-        if (full || side.at>=trace.seconds-.01) { side.at = 0; clearPath(); }
-        side.running = true;
+        if (full || side.at>=trace.seconds-.01) standSim(0);
+        side.begun = true; side.running = true;
       }
     }
     tick();
   }
   pairPlay.addEventListener("click",pressPlay);
   // A seek mark belongs to the real film: it plays on from its time with no end bound.
-  markButtons.forEach((button,i) => button.addEventListener("click",() => { const real = sides.real; if (real.spec) startFilm(real, real.spec.marks[i], null); }));
+  // Where the recorded run passes the same place (the start box, the ramp foot), the simulated side goes there too.
+  markButtons.forEach((button,i) => button.addEventListener("click",() => {
+    const real = sides.real, sim = sides.sim; if (!real.spec) return;
+    startFilm(real, real.spec.marks[i], null);
+    const there = shows("sim") && sim.spec?.path && sim.spec.marks ? pathTime(simTrace(), sim.spec.marks[i]) : null;
+    if (there!==null && simTrace()) { standSim(there); sim.begun = true; sim.running = true; tick(); }
+  }));
   for (const side of Object.values(sides)) {
     side.video.addEventListener("ended",() => { side.held = false; pairState(); });
     side.video.addEventListener("pause",pairState); side.video.addEventListener("play",() => { pairState(); tick(); });
@@ -921,7 +953,14 @@
   function layPair() {
     const W = canvas.clientWidth, H = canvas.clientHeight;
     if (phone.matches) { pair.style.removeProperty("--k"); return; }
-    pair.style.setProperty("--k",clamp(Math.min((H-196)/449,(W-134)/500),.55,1.9).toFixed(3));
+    let k = clamp(Math.min((H-196)/449,(W-134)/500),.55,1.9);
+    pair.style.setProperty("--k",k.toFixed(3));
+    // Where the mark names take two lines or the caption its own line, the pictures give up the height.
+    for (let i = 0; i<3 && mode==="ability"; i++) {
+      const over = Math.max(...[...pair.children].map(el => el.getBoundingClientRect().bottom))-pair.getBoundingClientRect().bottom;
+      if (over<=.5 || k<=.55) break;
+      k = Math.max(.55, k-(over+2)/449); pair.style.setProperty("--k",k.toFixed(3));
+    }
   }
   /* Set the pair for the chosen task and side: pictures, captions, marks, clocks. Nothing plays. */
   function armPair() {
@@ -932,9 +971,14 @@
     sideSwitch.show(side);
     setFilm(sides.real, side!=="sim" ? t.real : null);
     setFilm(sides.sim, side!=="real" && t.sim.film ? t.sim : null);
-    sides.sim.spec = side!=="real" ? t.sim : null; sides.sim.at = 0; sides.sim.running = false;
+    sides.sim.spec = side!=="real" ? t.sim : null; sides.sim.running = false;
+    if (!t.sim.film) sides.sim.begun = false;
+    sides.sim.at = pathTime(simTrace(), sides.sim.spec?.open) || 0;
     $("sim-box").hidden = !t.sim.film;
-    $("real-cap").textContent = word(task,"real"); $("sim-cap").textContent = word(task,"sim");
+    $("real-cap").textContent = word(task,"real");
+    // A recorded path's caption ends with the run's length; the clock beside it already reads "0.0 / 47.3 s", so the caption leaves it out.
+    const simWords = word(task,"sim"), cut = t.sim.path ? simWords.lastIndexOf(" · ") : -1;
+    $("sim-cap").textContent = cut>0 ? simWords.slice(0,cut) : simWords;
     sides.real.video.setAttribute("aria-labelledby","task-name-"+task); sides.sim.video.setAttribute("aria-labelledby","task-name-"+task);
     markButtons.forEach((button,i) => {
       button.hidden = !t.real; if (!t.real) return;
@@ -949,9 +993,11 @@
   /* The stage under the pair: the plan with the car at the start of the recorded path, or nothing (two films). */
   function stageForTask(previous, wasPlan) {
     if (!planShown()) { run++; planWas = false; return; }
-    const from = traces?.[TASKS[task].sim.path]?.points[0], pose = from ? {fx:from.x, fy:from.y, heading:from.yaw} : {...PARK};
+    const trace = traces?.[TASKS[task].sim.path], from = trace ? poseAt(trace, sides.sim.at/trace.seconds*(trace.points.length-1)) : null;
+    const pose = from ? {fx:from.x, fy:from.y, heading:from.yaw} : {...PARK};
     if (wasPlan===false) { planWas = false; previous = ""; }              // the plan was not showing: it is laid at once, under the fade
-    enterPlan(previous, () => { planWas = true; clocks(); }, pose);
+    // The recorded paths may still be on their way: the side takes its opening time once they are in.
+    enterPlan(previous, () => { planWas = true; loadTraces().then(() => { if (mode==="ability" && planShown() && !sides.sim.begun && !sides.sim.running) standSim(pathTime(simTrace(), sides.sim.spec?.open) || 0); }); clocks(); }, pose);
   }
   function enterAbility(previous) { armPair(); stageForTask(previous); }
   function pickTask(n) {
@@ -1027,6 +1073,8 @@
     const b = box.getBoundingClientRect();
     root.style.setProperty("--stage-l",b.left.toFixed(1)+"px"); root.style.setProperty("--stage-r",(root.clientWidth-b.right).toFixed(1)+"px");
     narrow = !phone.matches && b.width<680; body.classList.toggle("is-narrow2",narrow);
+    // "Drag to turn" stands above the hero caption however many lines the caption takes.
+    const heroCap = box.querySelector('.ov-caption[data-for="hero"]'); if (heroCap && heroCap.offsetHeight) box.style.setProperty("--hero-cap",heroCap.offsetHeight+"px");
   }
   let queued = false;
   /* The scene is read from where the panels stand, every time: on scroll, on load, when fonts arrive and when the stage
@@ -1075,7 +1123,7 @@
 
   /* ---- the tour: the visitor's own actions, pressed by a clock (spec rev 5, section 10). It moves to a scene, plays twelve
      seconds of the gripper film, chooses Wheels and Decks, lets the sensor sketch draw, chooses a camera frame, Locate and
-     Decide, and plays scene 5 at 4x; nothing else. Each step waits for the page to finish the one before (with a limit, so
+     Decide, and plays scene 5 at true speed; nothing else. Each step waits for the page to finish the one before (with a limit, so
      it cannot hang). Any input stops it, and the input still does what it would have done.
      Offered on the desktop frame with a live stage and motion allowed; ?tour=0 ships the plain Start link. */
   const tourButton = $("tour"), tourStop = $("tour-stop");
@@ -1099,8 +1147,6 @@
     touring = 0;
     tourStop.animate([{opacity:1},{opacity:0}],{duration:200}).finished.then(() => { if (!touring) tourStop.hidden = true; });
     offerTour(); tourSay(how);
-    // The tour chose 4x in scene 5; a visitor who takes over gets the true speed back unless the films are playing.
-    if (speed!==1 && !anyPlaying()) speeds.pick("1","tour");
     // Stopped on the way to the last scene by something that does not scroll: the page goes on to the nearer of the two scenes.
     if (tourGlide && how==="stopped" && by!=="wheel" && by!=="touchstart" && by!=="scroll")
       scrollTo({top:Math.abs(scrollY-tourGlide.from)<Math.abs(scrollY-tourGlide.to) ? tourGlide.from : tourGlide.to, behavior:"smooth"});
@@ -1179,20 +1225,20 @@
     if (!on() || !await hold(2500-since())) return;
     times.pick("35","tour"); await until(() => !on() || routeDone, 2500);
     if (!on() || !await hold(5500-since())) return;
-    // 8: Ability, task 1, both sides at 4x
+    // 8: Ability, task 1, both sides at true speed
     stepAt = performance.now();
     pickTask(1); sideSwitch.pick("both","tour");
     jump($("ability"));
     await settled(5);
     if (!on()) return;
-    speeds.pick("4","tour"); pressPlay();
+    speeds.pick("1","tour"); pressPlay();
     const real = sides.real.video, asked = performance.now();
     const ready = await until(() => !on() || real.readyState>=3 || !!real.error, 2500);
     if (!on()) return;
     // The real film did not come in time: the simulated side plays alone for six seconds.
     if (!await hold(ready && real.readyState>=3 ? 9000 : 6000-(performance.now()-asked))) return;
     // 9 and 10: both pause, the speed goes back to 1x, the stage is seen leaving, then the doors
-    pausePair(); speeds.pick("1","tour");
+    pausePair();
     const from = scrollY, to = Math.min(document.documentElement.scrollHeight-innerHeight, Math.round($("sections").getBoundingClientRect().top+scrollY-(header ? header.offsetHeight : 0)));
     tourGlide = {from, to};
     await new Promise(done => {
