@@ -1,5 +1,7 @@
 /* Overview scenes: one pinned stage, and a controller that moves it to each scene's state.
- * Scene changes are states, not scrubbing: crossing into a scene starts one eased move, and every value
+ * Six scenes (R6, Mechanical, Electrical, Algorithms, Ability, Sections); three of them hold views of their own,
+ * chosen with a switch. What stands on the stage is a "mode": hero, gripper, wheels, decks, electrical, see,
+ * locate, decide or ability. Changes are states, not scrubbing: a change starts one eased move, and every value
  * eases from wherever it is, so a fast scroll simply lands on the last state.
  */
 (() => {
@@ -10,9 +12,13 @@
   const body = document.body, box = document.getElementById("stage-box"), canvas = document.getElementById("stage");
   if (!box || !canvas || !globalThis.R6Stage) return;
   const query = new URLSearchParams(location.search);
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)"), phone = matchMedia("(max-width: 700px), (max-width: 1000px) and (orientation: portrait)");   // the phone frame; the same condition is in scenes.css
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  /* The phone frame: a narrow or upright screen (stage on top), or a short screen on its side (stage on the right).
+     Both use the small stage layouts. The same conditions are in scenes.css. */
+  const phone = matchMedia("(max-width: 700px), (max-width: 1000px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape)");
   const TAU = Math.PI*2, clamp = (v,a,b) => Math.max(a,Math.min(b,v));
   const $ = id => document.getElementById(id);
+  const saver = () => !!navigator.connection?.saveData;
 
   // Parts a visitor can point at: which CAD nodes belong to each, and which node carries the hotspot.
   const PARTS = {
@@ -21,22 +27,23 @@
     vive:{match:/^vive-/, anchor:/^vive-1@/},
     beacon:{match:/^beacon_receiver/},
     board:{match:/^(YD-ESP32-S3|ESP32_S3 GPIO)/, anchor:/^ESP32_S3 GPIO/, offset:[-.025,0,-.025]},   // the corner of the board the Top Hat does not cover
-    tophat:{match:/^(Tophat|tophat_)/, anchor:/^tophat_LED/},
     wheels:{match:/^motor assembly_/, anchor:/^motor assembly_right-1@.*\/75mm/},
     jaws:{match:/^(Gripper_body|Jaws-1@|MG90D|996R_Hron|Servo_rack|MG996R Servo Motor - 3D Model-3@)/, anchor:/^Jaws-1@/},
+    deckTop:{match:/^base3-/}, deckMiddle:{match:/^base2-/}, deckBottom:{match:/^base1-/},
   };
-  const GROUPS = {sense:["camera","range","vive","beacon"], decide:["board","tophat","camera"], act:["wheels","jaws"]};
+  const ELECTRONICS = ["camera","range","vive","beacon","board"];
   // Where the car waits on the field: the start of the recorded wall lap (simulation-results/course-traces.json).
   const PARK = {fx:.1315, fy:.7143, heading:-.0131};
   // Views are given relative to the car (yaw 0 looks at its back, the car faces -z) and turned into the field frame when used.
   const VIEWS = {
     // size is the base; the stage widens the view by 1 + .74 x explode, so an opening car keeps its outline.
     hero:{yaw:2.36, pitch:.40, size:.41, at:[.017,-.004,-.018]},
-    // Scene 2 is placed by deliveryView(): span is how many metres the reference picture of the spec is tall.
+    // The gripper view is placed by deliveryView(): span is how many metres the reference picture of the spec is tall.
     delivery:{yaw:4.46, pitch:.16, at:[0,.0199,-.0393], span:.2988},
-    sense:{yaw:2.2, pitch:.42, size:.42, at:[.018,.012,-.005], band:true},
-    decide:{yaw:2.52, pitch:.62, size:.42, at:[.024,.012,-.0125], band:true},
-    act:{yaw:1.9, pitch:.26, size:.42, at:[.003,.012,-.021], band:true},
+    wheels:{yaw:1.9, pitch:.26, size:.46, at:[.003,.012,-.021]},
+    decks:{yaw:2.2, pitch:.42, size:.42, at:[.018,.012,-.005]},
+    electrical:{yaw:2.2, pitch:.42, size:.42, at:[.018,.012,-.005]},
+    see:{yaw:2.2, pitch:.42, size:.42, at:[.018,.012,-.005]},
   };
   const FIELD = {length:3.6, width:1.45};
 
@@ -44,23 +51,27 @@
   const meter = query.has("meter");
   const stage = globalThis.R6Stage.create(canvas,{groups:PARTS, start:{...PARK, grow:.74}, measure:meter || query.has("measure"),
     antialias:query.get("aa")!=="0", maxPixelRatio:Number(query.get("ratio"))||2});
-  function carView(view) {
-    // Scene 4 keeps a band at the top of the stage for the call-out: the car sits in what is left, smaller on short windows.
-    const H = Math.max(1,canvas.clientHeight), band = view.band && !phone.matches;
-    const fit = band ? Math.max(1, .66*H/Math.max(120,H-206)) : 1;
-    return {yaw:view.yaw+stage.values.heading-Math.PI/2, pitch:view.pitch, size:view.size*fit,
-      shiftX:(view.shiftX||0)-railRoom(), shiftY:view.shiftY||0, ...point(stage.carPoint(view.at))};
-  }
   const point = p => ({tx:p[0], ty:p[1], tz:p[2]});
+  /* A named view of the car as stage values. The car is taken to stand at its parking place, where every car view shows it. */
+  function carView(view) {
+    return {yaw:view.yaw+PARK.heading-Math.PI/2, pitch:view.pitch, size:view.size,
+      shiftX:(view.shiftX||0)-railRoom(), shiftY:view.shiftY||0, ...point(parkPoint(view.at))};
+  }
+  // A point of the parked car in the world. The stage's own carPoint() follows the car, which may be elsewhere on the field.
+  function parkPoint(local) {
+    const keep = {fx:stage.values.fx, fy:stage.values.fy, heading:stage.values.heading};
+    Object.assign(stage.values,PARK); const p = stage.carPoint(local); Object.assign(stage.values,keep);
+    return p;
+  }
   /* The stage's safe rectangle: every part of the car stays inside it (the thin antenna on the Top Hat may cross the top).
      Zoom out if the outline is too big for it, then slide the view until nothing crosses an edge. */
   const ANTENNA = /^Tophat-1@/;
   function keepInside(view, pose={}, room={}) {
     const W = canvas.clientWidth, H = canvas.clientHeight;
-    const safe = phone.matches ? {left:18, right:18, top:8, bottom:34, ...room} : {left:44, right:96, top:24, bottom:56, ...room};
+    const safe = phone.matches ? {left:18, right:18, top:8, bottom:34, ...room} : {left:44, right:104, top:24, bottom:56, ...room};
     const out = {...view};
     for (let pass = 0; pass<3; pass++) {
-      const e = stage.extent({...out, ...pose}, ANTENNA);
+      const e = stage.extent({...PARK, ...out, ...pose}, ANTENNA);
       if (!e) break;
       const over = Math.max(e.width/(W-safe.left-safe.right), e.height/(H-safe.top-safe.bottom));
       if (over>1) { out.size *= over*1.01; continue; }
@@ -71,19 +82,29 @@
     }
     return out;
   }
-  // On desktop the scene rail stands at the right edge of the stage, so the car sits a little left of centre.
+  // On desktop the scene rail has the right 104 px of the stage to itself, so the car sits a little left of centre.
   const railRoom = () => phone.matches ? 0 : 84/Math.max(1,canvas.clientWidth);   // 42 px, the same shift the still has in CSS
-  /* Where the field plan lies on the stage, in CSS pixels of the canvas. */
+  const gutter = () => parseFloat(getComputedStyle($("ov")).paddingLeft) || 18;
+  /* Where the field plan lies on the stage, in CSS pixels of the canvas. In scene 5 the page's own layout says where
+     (the lower picture of the pair); in scene 4 the plan has the stage to itself. */
+  const lower = $("pair-lower");
   function fieldBox() {
-    const W = canvas.clientWidth, H = canvas.clientHeight;
+    const W = canvas.clientWidth, H = canvas.clientHeight, ratio = FIELD.length/FIELD.width;
+    if (mode==="ability") {
+      const r = lower.getBoundingClientRect(), b = box.getBoundingClientRect();
+      if (r.width>0 && r.height>0) {
+        const width = Math.min(r.width, r.height*ratio), height = width/ratio;
+        return {left:r.left-b.left+(r.width-width)/2, top:r.top-b.top+(r.height-height)/2, width, height, scale:width/FIELD.length};
+      }
+    }
     const left = phone.matches ? gutter() : 30, right = phone.matches ? gutter() : 112;   // the rail and the right-hand label live in those 112 px
-    let width = Math.max(120,W-left-right), height = width*FIELD.width/FIELD.length, x = left;
+    let width = Math.max(120,W-left-right), height = width/ratio, x = left;
     const tallest = H*(phone.matches ? .5 : .72);
-    if (height>tallest) { x += (width-tallest*FIELD.length/FIELD.width)/2; height = tallest; width = height*FIELD.length/FIELD.width; }
-    const top = phone.matches ? H*.43-height/2 : H*.45-height/2;
+    if (height>tallest) { x += (width-tallest*ratio)/2; height = tallest; width = height*ratio; }
+    const middle = phone.matches ? (mode==="decide" ? .40 : .43) : (mode==="decide" ? .40 : .45);
+    const top = Math.max(phone.matches ? 62 : 56, H*middle-height/2);
     return {left:x, top, width, height, scale:width/FIELD.length};
   }
-  const gutter = () => parseFloat(getComputedStyle($("ov")).paddingLeft) || 18;
   /* The camera that lays the field into that box: straight down, north up. */
   function fieldView() {
     const b = fieldBox(), W = canvas.clientWidth, H = canvas.clientHeight;
@@ -92,40 +113,46 @@
   }
 
   // ---- the floor: an SVG laid on the ground plane, moved with the camera every frame
-  const plane = $("floor-plane"), floorCar = $("floor-car"), floorRim = $("floor-rim");
+  const plane = $("floor-plane"), floorCar = $("floor-car"), floorRim = $("floor-rim"), floorGhost = $("floor-ghost");
+  const stand = (x,y,heading) => `translate(${x.toFixed(4)} ${y.toFixed(4)}) rotate(${(heading*180/Math.PI).toFixed(2)})`;
   function syncFloor() {
     const m = stage.ground(), v = stage.values;
     plane.setAttribute("transform","matrix("+m.map(n => n.toFixed(4)).join(" ")+")");
-    const stand = `translate(${v.fx.toFixed(4)} ${v.fy.toFixed(4)}) rotate(${(v.heading*180/Math.PI).toFixed(2)})`;
-    floorCar.setAttribute("transform",stand); floorRim.setAttribute("transform",stand);
-    floorCar.style.opacity = scene===2 ? "0" : String(clamp(1.6-v.size,0,1)*(1-.6*clamp(v.explode*1.8,0,1)));   // an opened car still stands on something
+    const at = stand(v.fx,v.fy,v.heading);
+    floorCar.setAttribute("transform",at); floorRim.setAttribute("transform",at);
+    floorCar.style.opacity = mode==="gripper" || mode==="see" ? "0" : String(clamp(1.6-v.size,0,1)*(1-.6*clamp(v.explode*1.8,0,1)));   // an opened car still stands on something
   }
 
-  // ---- scene state
-  let scene = 0, group = "sense", pinned = null, live = false, turned = false;
-  const openUp = $("open-up"), openUpValue = $("open-up-value");
-  const explodeAmount = () => Number(openUp.value)/100;
-  const spots = [...document.querySelectorAll(".hs")].map(el => ({el, part:el.dataset.part, groups:el.dataset.groups.split(" "),
-    dot:el.querySelector(".hs-dot"), note:el.querySelector(".hs-note")}));
-  const hotspots = $("hotspots"), sheet = $("sheet");
+  // ---- state: the scene, the view inside each scene that has views, and what stands on the stage
+  let scene = 0, mode = "", mech = "gripper", algo = "see", live = false, turned = false, flat = false;
+  const PLAN = new Set(["locate","decide"]);
+  const onPlan = name => PLAN.has(name) || (name==="ability" && planShown());
+  const modeOf = () => scene===1 ? "hero" : scene===2 ? mech : scene===3 ? "electrical" : scene===4 ? algo : scene===5 ? "ability" : mode || "hero";
 
-  /* Leaving the plan for a car view (section 3a): the car grows first, then the camera tilts, then the pose settles. */
+  /* Leaving the plan for a car view: the car grows first, then the camera tilts, then the pose settles. */
   function fromField(view, pose) {
-    stage.to({size:view.size, tx:view.tx, ty:view.ty, tz:view.tz, shiftX:view.shiftX, shiftY:view.shiftY}, 700);
+    stage.to({size:view.size, tx:view.tx, ty:view.ty, tz:view.tz, shiftX:view.shiftX, shiftY:view.shiftY, ...PARK}, 700);
     stage.to({yaw:view.yaw, pitch:view.pitch}, 600, {delay:300});
     stage.to(pose, 500, {delay:600});
   }
-  /* Without the 3D model the stage is flat: a rendered still for each car view, the film alone in scene 2,
+  /* Bring the car to a view: from the plan in three beats, from another car view in one move. */
+  function toCar(view, pose, previous, ms=700) {
+    if (onPlanWas(previous)) fromField(view,pose); else stage.to({...PARK, ...view, ...pose}, ms);
+  }
+  let planWas = false;
+  const onPlanWas = previous => planWas && !!previous;
+  /* Without the 3D model the stage is flat: a rendered still for each car view, the film alone in the gripper view,
      and a drawn car on the plan. Everything else on the page works the same. */
   const stillImage = $("still"), flatNotes = $("flat-notes");
-  let flat = false;
+  const STILL = {hero:"hero", wheels:"wheels", decks:"decks", electrical:"electrical"};
   function flatten() { flat = true; body.classList.add("is-flat"); flatStage(); syncFloor(); }
   function flatStage() {
     if (!flat) return;
-    const name = scene===4 ? "inside-"+group : "hero", src = stillImage.getAttribute("src").replace(/[^/]+\.webp$/, name+".webp");
+    const name = STILL[mode], src = stillImage.getAttribute("src").replace(/[^/]+\.webp$/, (name||"hero")+".webp");
     if (stillImage.getAttribute("src")!==src) stillImage.setAttribute("src",src);
-    flatNotes.hidden = scene!==4;
-    if (scene===4) flatNotes.innerHTML = spots.filter(spot => spot.groups.includes(group)).map(spot => {
+    body.classList.toggle("has-still", !!name);
+    flatNotes.hidden = mode!=="electrical";
+    if (mode==="electrical" && !flatNotes.childElementCount) flatNotes.innerHTML = spots.map(spot => {
       const link = spot.note.querySelector("a");
       return `<li><a href="${link.getAttribute("href")}">${spot.note.querySelector("h3").innerHTML}</a></li>`;
     }).join("");
@@ -134,103 +161,303 @@
   let turnTimer = 0;
   function turnLater(ms) {
     clearTimeout(turnTimer);
-    if (!reduced.matches && live) turnTimer = setTimeout(() => { if (scene===1) stage.turn(-TAU/40); }, ms);
+    if (!reduced.matches && live) turnTimer = setTimeout(() => { if (mode==="hero") stage.turn(-TAU/40); }, ms);
   }
+  const tween = (ms, delay, each) => {
+    const begin = performance.now()+delay;
+    const step = now => { const u = clamp((now-begin)/ms,0,1); each(u<.5 ? 2*u*u : 1-Math.pow(-2*u+2,2)/2); if (u<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const say = (holder,word) => { for (const el of holder.children) if (el.dataset.word) el.hidden = el.dataset.word!==word; };
+
+  /* A group of buttons of which one is pressed (aria-pressed). Left and right arrow keys move between them and choose. */
+  function choice(holder, key, onPick) {
+    const buttons = [...holder.querySelectorAll("button")];
+    const show = name => { for (const b of buttons) b.setAttribute("aria-pressed",String(b.dataset[key]===String(name))); };
+    const pick = (name, by) => { show(name); onPick(String(name), by); };
+    holder.addEventListener("click",e => { const b = e.target.closest("button"); if (b && holder.contains(b)) pick(b.dataset[key],"hand"); });
+    holder.addEventListener("keydown",e => {
+      const step = {ArrowLeft:-1, ArrowRight:1}[e.key], open = buttons.filter(b => !b.hidden && !b.disabled), i = open.indexOf(document.activeElement);
+      if (!step || i<0) return;
+      e.preventDefault();
+      const next = open[(i+step+open.length)%open.length]; next.focus({preventScroll:true}); pick(next.dataset[key],"hand");
+    });
+    return {show, pick, buttons};
+  }
+  /* The paragraph of the chosen view takes the place of the last one under a 150 ms fade. */
+  function showView(panel, name) {
+    for (const el of $(panel).querySelectorAll(".ov-views > [data-view]")) {
+      const on = el.dataset.view===name;
+      if (on && el.hidden && !reduced.matches) el.animate([{opacity:0},{opacity:1}],{duration:150});
+      el.hidden = !on;
+    }
+  }
+  // A view chosen by hand gets its address, so the link can be copied; the first view has the scene's own.
+  const ADDRESS = {wheels:"#mechanical-wheels", decks:"#mechanical-decks", locate:"#algorithms-locate", decide:"#algorithms-decide", gripper:"#mechanical", see:"#algorithms"};
+  const address = name => { try { history.replaceState(null,"",location.pathname+location.search+ADDRESS[name]); } catch (error) {} };
+
+  // ---- entering and leaving a mode
   const enter = {
-    1(previous) {
+    hero(previous) {
       stage.highlight(null).interactive(true);
       const pose = {explode:0, jaws:0, tilt:0}, view = keepInside(carView(VIEWS.hero), pose);
-      if (previous===3) fromField(view,pose); else stage.to({...view, ...pose});
-      turnLater((previous===3 ? 1300 : 700)+1200);
+      toCar(view,pose,previous);
+      turnLater((onPlanWas(previous) ? 1300 : 700)+1200);
     },
-    2(previous) {
-      stage.turn(0).highlight(["jaws","camera"]).interactive(false);
-      enterDelivery(previous);
+    gripper(previous) { stage.turn(0).highlight(["jaws","camera"]).interactive(false); enterDelivery(previous); },
+    wheels(previous) {
+      stage.turn(0).highlight(["wheels","jaws"]).interactive(false);
+      const pose = {explode:0, jaws:0, tilt:0};
+      toCar(wheelsView(),pose,previous,600);
+      const my = ++moveRun; moveDone = false;
+      setTimeout(() => { if (my===moveRun && mode==="wheels") playMove(move); }, reduced.matches ? 0 : onPlanWas(previous) ? 1250 : 750);
     },
-    3() {
-      stage.turn(0).highlight(null).interactive(false);
-      enterField();
+    decks(previous) {
+      stage.turn(0).highlight(null).interactive(true);
+      toCar(decksView(), {explode:explodeAmount(), jaws:0, tilt:0}, previous, 600);
     },
-    4(previous) {
-      stage.turn(0).interactive(true);
-      showGroup(group, true, previous===3);
+    electrical(previous) {
+      stage.turn(0).highlight(ELECTRONICS).interactive(true);
+      toCar(electricalView(false), {explode:0, jaws:0, tilt:0}, previous);
+      ringsAfter(onPlanWas(previous) ? 1300 : 900);
+      drawBeams(onPlanWas(previous) ? 1200 : 700);
     },
-    5() {},
+    see(previous) {
+      stage.turn(0).highlight(["camera"]).interactive(false);
+      toCar(seeView(), {explode:0, jaws:0, tilt:0}, previous, 600);
+      loadFrames(); drawBeams(onPlanWas(previous) ? 1200 : 600);
+    },
+    locate(previous) { stage.turn(0).highlight(null).interactive(false); enterPlan(previous, () => showLap(true)); },
+    decide(previous) { stage.turn(0).highlight(null).interactive(false); enterPlan(previous, showCall, DECIDE_FROM); },
+    ability(previous) { stage.turn(0).highlight(null).interactive(false); enterAbility(previous); },
   };
+  const leave = {
+    gripper() { leaveDelivery(); },
+    wheels() { moveRun++; floorGhost.classList.remove("is-on"); },
+    electrical() { release(false); note(null); clearTimeout(ringTimer); hotspots.classList.remove("is-ready"); },
+    locate() { run++; },
+    decide() { run++; },
+    ability() { run++; pausePair(); },
+  };
+  /* Put on the stage what the scene and its chosen view ask for. */
+  function setMode(force) {
+    const next = modeOf();
+    if (next===mode && !force) return;
+    const previous = mode;
+    if (previous && leave[previous]) leave[previous](next);
+    mode = next; body.dataset.stage = next;
+    hotspots.classList.toggle("is-on", next==="electrical");
+    // Reduced motion: the stage changes at once, under a short fade, with no travel.
+    if (reduced.matches && previous && live) canvas.animate([{opacity:0},{opacity:1}],{duration:150});
+    enter[next](previous);
+    planWas = onPlan(next); body.dataset.plan = planWas ? "on" : "off";
+    flatStage();
+  }
+  function setScene(next) {
+    if (next===scene) return;
+    scene = next;
+    body.dataset.scene = String(next);
+    for (const link of rail) {
+      if (link.hash===sceneHash[next-1]) link.setAttribute("aria-current","true"); else link.removeAttribute("aria-current");
+      link.classList.toggle("is-done", sceneHash.indexOf(link.hash)<next-1);
+    }
+    if (next===6) { pausePair(); reel.pause(); }
+    else setMode();
+    nearby();
+  }
+
+  // ---- scene 2, Wheels: a sketch from above, and the motion played once on the stage
+  const MOVES = {forward:{ahead:.16, right:0, turn:0}, sideways:{ahead:0, right:.16, turn:0}, turn:{ahead:0, right:0, turn:-Math.PI/2}};
+  const sketch = $("wheel-sketch");
+  let move = "sideways", moveRun = 0, moveDone = false;
+  const wheelsView = () => keepInside(carView(VIEWS.wheels), {}, phone.matches ? {top:8, bottom:40} : {top:40, bottom:70});
+  /* Which way each wheel spins (1 forward, -1 back): front left, front right, rear left, rear right. */
+  const SPIN = {forward:[1,1,1,1], sideways:[1,-1,-1,1], turn:[1,-1,1,-1]};
+  function drawSketch(name) {
+    const spin = SPIN[name], L = [];
+    const arrow = (x,y,up) => `<path class="sk-line" d="M${x} ${y+11*up}V${y-11*up}m-4 ${5*up} 4 ${-5*up} 4 ${5*up}"/>`;
+    L.push('<rect class="sk-line" x="65" y="32" width="40" height="66" rx="3"/><path class="sk-line" d="M73 32v-8M97 32v-8"/>');
+    [[48,34],[109,34],[48,66],[109,66]].forEach(([x,y],i) => {
+      const slant = i===0 || i===3 ? 1 : -1;
+      let hatch = ""; for (let k = -1; k<=4; k++) { const a = y+k*7; hatch += `M${x} ${a+(slant>0 ? 7 : 0)}L${x+13} ${a+(slant>0 ? 0 : 7)}`; }
+      L.push(`<clipPath id="sk-w${i}"><rect x="${x}" y="${y}" width="13" height="30" rx="2"/></clipPath><rect class="sk-wheel${spin[i]>0 ? " is-on" : ""}" x="${x}" y="${y}" width="13" height="30" rx="2"/><path class="sk-hatch" clip-path="url(#sk-w${i})" d="${hatch}"/>`);
+      L.push(arrow(i%2 ? 132 : 38, y+15, spin[i]));
+    });
+    if (name==="forward") L.push('<path class="sk-line sk-go" d="M85 18V2m-5 6 5-6 5 6"/>');
+    else if (name==="sideways") L.push('<path class="sk-line sk-go" d="M144 65h22m-6 -5 6 5-6 5"/>');
+    else L.push('<path class="sk-line sk-go" d="M52 20A40 40 0 0 1 118 20m-9 -2 9 2 1-9"/>');
+    sketch.innerHTML = L.join("");
+  }
+  function playMove(name) {
+    move = name; moves.show(name); drawSketch(name);
+    for (const caption of box.querySelectorAll('.ov-caption[data-for="wheels"]')) caption.hidden = caption.dataset.move!==name;
+    if (mode!=="wheels") return;
+    const my = ++moveRun, m = MOVES[name], h = PARK.heading; moveDone = false;
+    const there = {fx:PARK.fx+Math.cos(h)*m.ahead+Math.sin(h)*m.right, fy:PARK.fy+Math.sin(h)*m.ahead-Math.cos(h)*m.right, heading:h+m.turn};
+    floorGhost.setAttribute("transform",stand(there.fx,there.fy,there.heading)); floorGhost.classList.add("is-on");
+    if (reduced.matches || !live) { moveDone = true; return; }           // the sketch and the footprint say it; nothing travels
+    stage.set(PARK);
+    stage.to(there,1200).then(() => my===moveRun && new Promise(done => setTimeout(done,250)))
+      .then(() => my===moveRun && stage.to(PARK,800)).then(() => { if (my===moveRun) moveDone = true; });
+  }
+  const moves = choice($("wheel-picks"),"move",name => playMove(name));
+  drawSketch(move);
+
+  // ---- scene 2, Decks: the exploded view, three decks named beside it
+  const openUp = $("open-up"), openUpValue = $("open-up-value");
+  const explodeAmount = () => Number(openUp.value)/100;
+  const deckLabels = [...document.querySelectorAll("#deck-labels .ov-deck")], deckLines = [...document.querySelectorAll("#deck-lines line")];
+  const DECK = {top:"deckTop", middle:"deckMiddle", bottom:"deckBottom"};
+  function decksView() {
+    // Desktop: 5 % left of centre at .88 scale, so the labels have a clear column between the car and the rail.
+    // The view is fitted to the car fully opened, so it is the same view wherever the slider stands and never moves under it.
+    const view = carView(VIEWS.decks);
+    if (phone.matches) return keepInside({...view, shiftX:view.shiftX-.2}, {explode:1}, {right:118, bottom:30});
+    return keepInside({...view, size:view.size/.88, shiftX:view.shiftX-.1}, {explode:1}, {right:290, bottom:60});
+  }
+  function setExplode(percent, by) {
+    const text = Math.round(percent)+"%"; openUp.value = String(Math.round(percent));
+    openUpValue.textContent = text; openUp.setAttribute("aria-valuetext",text);
+    box.classList.toggle("is-named", percent>=50);
+    if (mode==="decks") { stage.set({explode:percent/100}); if (by==="hand") placeDecks(); }
+  }
+  openUp.addEventListener("input",() => setExplode(Number(openUp.value),"hand"));
+  setExplode(Number(openUp.value));
+  /* Each label stands to the right of its deck, on the level of the deck's edge, with a hairline between them. */
+  function placeDecks() {
+    if (mode!=="decks" || !live) return;
+    const W = canvas.clientWidth, origin = stage.carPoint([0,0,0]), rows = [];
+    for (const label of deckLabels) {
+      const part = stage.group(DECK[label.dataset.deck]); if (!part) return;
+      let edge = null;
+      for (const corner of [[.1,0,.09],[.1,0,-.09],[-.1,0,.09],[-.1,0,-.09]]) {
+        const c = stage.carPoint(corner), p = stage.project([part.point[0]+c[0]-origin[0], part.point[1], part.point[2]+c[2]-origin[2]]);
+        if (!edge || p.x>edge.x) edge = p;
+      }
+      rows.push({label, edge});
+    }
+    // The names stand in one column to the right of everything the opened car reaches, each on the level of its deck.
+    const gap = phone.matches ? 40 : 62, e = stage.extent(null, ANTENNA), clear = e ? W-e.right+14 : 0;
+    rows.forEach((row,i) => { row.y = i ? Math.max(row.edge.y, rows[i-1].y+gap) : row.edge.y; });
+    rows.forEach((row,i) => {
+      const wide = row.label.offsetWidth;
+      const x = Math.min(Math.max(row.edge.x+30, clear), W-(phone.matches ? 8 : 112)-wide);   // desktop: left of the scene rail and the tour's stop control
+      row.label.style.transform = `translate(${Math.round(x)}px,${Math.round(row.y-9)}px)`;   // whole pixels: the type stays sharp
+      const line = deckLines[i];
+      for (const [key,value] of Object.entries({x1:Math.min(row.edge.x+6,x-12), y1:row.y, x2:x-8, y2:row.y})) line.setAttribute(key,value.toFixed(1));
+    });
+  }
+
+  // ---- scene 3, Electrical: what the sensors look at, five hotspots, one card
+  const spots = [...document.querySelectorAll(".hs")].map(el => ({el, part:el.dataset.part, dot:el.querySelector(".hs-dot"), note:el.querySelector(".hs-note")}));
+  const hotspots = $("hotspots"), sheet = $("sheet"), senseBox = $("sense"), senseToggle = $("sense-toggle");
+  /* The car of scene 3. While a card is open it sits 7 % left and 10 % lower at .8 scale (phone: 13 % higher), clear of the card. */
+  function electricalView(open) {
+    const view = carView(VIEWS.electrical), card = open && !sheet.hidden ? sheet.offsetHeight : 0;
+    if (phone.matches) return fitSense(view, {left:12, right:12, top:14, bottom:open ? Math.max(120,card+10) : 34});
+    // the car and its sketch keep clear of the card (top left) and of the rail's label (right)
+    return fitSense(view, {left:40, right:176, top:open ? Math.max(170,sheet.offsetTop+card+22) : 30, bottom:60});
+  }
+  /* Fit the car together with the sketch of what it senses into a rectangle of the stage: smaller if it must be, then centred. */
+  function fitSense(view, safe) {
+    const W = canvas.clientWidth, H = canvas.clientHeight, out = {...view};
+    for (let pass = 0; pass<4; pass++) {
+      const e = stage.extent({...PARK, ...out, explode:0}, ANTENNA);
+      if (!e) break;
+      const keep = {...stage.values}; Object.assign(stage.values, PARK, out, {explode:0});
+      let x0 = e.left, x1 = W-e.right, y0 = e.top, y1 = H-e.bottom;
+      for (const local of sensePoints()) { const p = seen(local); x0 = Math.min(x0,p.x); x1 = Math.max(x1,p.x); y0 = Math.min(y0,p.y); y1 = Math.max(y1,p.y); }
+      Object.assign(stage.values, keep);
+      const over = Math.max((x1-x0)/(W-safe.left-safe.right), (y1-y0)/(H-safe.top-safe.bottom));
+      if (over>1.002 && pass<3) { out.size *= over*1.01; continue; }
+      out.shiftX += ((safe.left+W-safe.right)/2-(x0+x1)/2)/(W/2); out.shiftY -= ((safe.top+H-safe.bottom)/2-(y0+y1)/2)/(H/2);
+      break;
+    }
+    return out;
+  }
+  // the far ends of the six beams and the two corners of the camera's fan
+  const sensePoints = () => [...RANGE.map(([from,way]) => [from[0]+way[0]*REACH, from[1], from[2]+way[2]*REACH]),
+    ...[-1,1].map(k => [CAMERA[0]+Math.sin(k*FAN.half)*FAN.reach, CAMERA[1], CAMERA[2]-Math.cos(k*FAN.half)*FAN.reach])];
+  /* The car of See: small, at the lower right, under the thumbnails. */
+  function seeView() {
+    const view = carView(VIEWS.see), W = canvas.clientWidth, H = canvas.clientHeight;
+    const x = phone.matches ? W*.62 : (W-104)*.66, y = phone.matches ? H*.71 : H*.75;
+    return {...view, size:view.size/(phone.matches ? .5 : .56), shiftX:(x-W/2)/(W/2), shiftY:-(y-H/2)/(H/2)};
+  }
+  // The six range sensors and the camera, in the car's CAD frame (metres; the car faces -z, x is its right side).
+  const RANGE = [[[.038,-.046,-.107],[0,0,-1]], [[-.038,-.046,-.107],[0,0,-1]], [[.088,-.015,-.086],[1,0,0]], [[.088,-.015,.086],[1,0,0]],
+    [[-.088,-.015,-.086],[-1,0,0]], [[-.088,-.015,.086],[-1,0,0]]];
+  const CAMERA = [.008,.004,-.120], REACH = .11, FAN = {reach:.15, half:.5};
+  let senseOn = true, drawn = 1, senseRun = 0;
+  senseBox.innerHTML = '<path class="sn-fan" d=""/>'+RANGE.map(() => '<g class="sn-beam"><path d=""/><circle r="1.6"/><circle r="1.6"/></g>').join("");
+  const fanPath = senseBox.querySelector(".sn-fan"), beamParts = [...senseBox.querySelectorAll(".sn-beam")].map(g => ({line:g.querySelector("path"), dots:[...g.querySelectorAll("circle")]}));
+  const seen = local => stage.project(stage.carPoint(local));
+  const fix = p => p.x.toFixed(1)+" "+p.y.toFixed(1);
+  /* Draw the beams and the camera's field of view where the car now stands. `drawn` runs 0 to 1 on entry: beams first, then the fan. */
+  function placeSense() {
+    if ((mode!=="electrical" && mode!=="see") || !live) return;
+    const beams = clamp(drawn/.6,0,1), fan = clamp((drawn-.55)/.45,0,1);
+    RANGE.forEach(([from,way],i) => {
+      const along = k => [from[0]+way[0]*REACH*beams*k, from[1], from[2]+way[2]*REACH*beams*k];
+      const end = along(1), a = seen(from), b = seen(end), side = [way[2]*.022, 0, -way[0]*.022];
+      const t1 = seen([end[0]+side[0],end[1],end[2]+side[2]]), t2 = seen([end[0]-side[0],end[1],end[2]-side[2]]);
+      beamParts[i].line.setAttribute("d",`M${fix(a)}L${fix(b)}M${fix(t1)}L${fix(t2)}`);
+      beamParts[i].dots.forEach((dot,k) => { const p = seen(along((k+1)/3)); dot.setAttribute("cx",p.x.toFixed(1)); dot.setAttribute("cy",p.y.toFixed(1)); });
+    });
+    let d = "M"+fix(seen(CAMERA));
+    for (let k = -6; k<=6; k++) { const angle = k/6*FAN.half*fan; d += "L"+fix(seen([CAMERA[0]+Math.sin(angle)*FAN.reach, CAMERA[1], CAMERA[2]-Math.cos(angle)*FAN.reach])); }
+    fanPath.setAttribute("d",d+"Z"); fanPath.style.opacity = String(fan);
+  }
+  /* The sketch draws itself when the scene arrives, in 1.2 s, once the car has landed. */
+  function drawBeams(after) {
+    const my = ++senseRun;
+    if (reduced.matches || !live) { drawn = 1; placeSense(); return; }
+    drawn = 0; placeSense();
+    setTimeout(() => { if (my===senseRun) tween(1200,0,u => { if (my===senseRun) { drawn = u; placeSense(); } }); }, after);
+  }
+  function showSense(on) {
+    senseOn = on; senseToggle.setAttribute("aria-pressed",String(on)); say(senseToggle, on ? "hide" : "show");
+    box.classList.toggle("is-blind",!on);
+    if (on && (mode==="electrical" || mode==="see")) drawBeams(0);
+  }
+  senseToggle.addEventListener("click",() => showSense(!senseOn));
+
   // The rings wait until the car has arrived: they would only ride across the stage with it.
   let ringTimer = 0;
   function ringsAfter(ms) {
     clearTimeout(ringTimer); hotspots.classList.remove("is-ready");
     ringTimer = setTimeout(() => { placeSpots(true); hotspots.classList.add("is-ready"); }, reduced.matches ? 0 : ms);
   }
-  function setScene(next) {
-    if (next===scene) return;
-    const previous = scene; scene = next;
-    body.dataset.scene = String(next);
-    for (const link of rail) {
-      if (link.hash===sceneHash[next-1]) link.setAttribute("aria-current","true"); else link.removeAttribute("aria-current");
-      link.classList.toggle("is-done", sceneHash.indexOf(link.hash)<next-1);
-    }
-    if (previous===4) { release(false); note(null); }
-    if (previous===3) leaveField();
-    if (previous===2) leaveDelivery();
-    hotspots.classList.toggle("is-on", next===4);
-    // Reduced motion: the stage changes at once, under a short fade, with no travel.
-    if (reduced.matches && previous && live) canvas.animate([{opacity:0},{opacity:1}],{duration:150});
-    if (next===4) ringsAfter(1100); else { clearTimeout(ringTimer); hotspots.classList.remove("is-ready"); }
-    enter[next](previous);
-    flatStage();
-  }
-
-  // ---- scene 4: groups, hotspots, the opening slider
-  const bandRoom = () => phone.matches ? {} : {top:150, right:170};   // clear of the call-out band and of the rail's label
-  /* On desktop the car of scene 4 stands in the middle of the stage's height, and never above the call-out band. */
-  function centred(view, pose, room) {
-    const out = keepInside(view, pose, room), e = phone.matches ? null : stage.extent({...out, ...pose}, ANTENNA);
-    if (e) { const H = canvas.clientHeight; out.shiftY -= (Math.max(room.top||150, (H-e.height)/2)-e.top)/(H/2); }
-    return out;
-  }
-  const groupView = name => centred(carView(VIEWS[name]), {explode:explodeAmount()}, bandRoom());
-  function showGroup(name, force, staged) {
-    if (name===group && !force) return;
-    group = name; release(false); hovered = null; note(null);
-    for (const p of document.querySelectorAll(".ov-groups [data-group]")) p.hidden = p.dataset.group!==name;
-    for (const spot of spots) spot.el.hidden = !spot.groups.includes(name);
-    flatStage();
-    if (scene!==4) return;
-    stage.highlight(GROUPS[name]);
-    const pose = {explode:explodeAmount(), jaws:name==="act" ? .32 : 0, tilt:0}, view = groupView(name);
-    if (staged) fromField(view,pose); else { stage.to({...view, ...pose}); if (!force) ringsAfter(650); }
-  }
-  for (const radio of document.querySelectorAll('.ov-seg input[name="group"]')) radio.addEventListener("change",() => { if (radio.checked) showGroup(radio.value); });
-  openUp.addEventListener("input",() => {
-    const text = openUp.value+"%"; openUpValue.textContent = text; openUp.setAttribute("aria-valuetext",text);
-    if (scene===4) stage.set({explode:explodeAmount()});
-  });
-
-  let coverAt = 0, settle = null;
+  let coverAt = 0, settle = null, pinned = null;
   function placeSpots(check) {
-    if (!live || (scene!==4 && scene!==5)) return;
+    if (!live || mode!=="electrical") return;
     for (const spot of spots) {
-      if (spot.el.hidden) continue;
       const at = stage.anchor(spot.part,{occlusion:check});
       spot.el.style.transform = `translate(${at.x.toFixed(1)}px,${at.y.toFixed(1)}px)`;
       spot.el.classList.toggle("is-covered", at.covered && pinned!==spot);
     }
     placeLeader();
   }
-  // The call-out has one place on the stage; it shows the pinned part, or the one under the pointer or the focus.
+  // The card has one place on the stage; it shows the pinned part, or the one under the pointer or the focus.
   const leader = $("leader"), leaderLine = $("leader-line"), leaderReach = $("leader-reach");
-  let noted = null, hovered = null;
+  let noted = null, hovered = null, backTimer = 0, carOpen = false;
   function note(spot) {
     if (spot===noted) return;
     if (noted) { noted.el.classList.remove("is-open"); noted.dot.setAttribute("aria-expanded","false"); }
     noted = spot;
     sheet.hidden = !spot; leader.classList.toggle("is-on", !!spot);
+    if (spot) sheet.innerHTML = spot.note.innerHTML;
+    // The car makes room for an open card, and comes back a moment after the last card has closed.
+    clearTimeout(backTimer);
+    if (spot) makeRoom(true); else backTimer = setTimeout(() => makeRoom(false), 350);
     if (!spot) return;
-    sheet.innerHTML = spot.note.innerHTML;
     spot.el.classList.add("is-open"); spot.dot.setAttribute("aria-expanded","true");
     placeSpots(false);
+  }
+  function makeRoom(open) {
+    if (mode!=="electrical") { carOpen = false; return; }
+    carOpen = open;
+    stage.to(electricalView(open), 600);
   }
   /* The leader leaves the hairline straight above the ring where it can, and ends at the ring's edge. */
   function placeLeader() {
@@ -241,24 +468,16 @@
     for (const [key,value] of Object.entries({x1:edge, y1:y0, x2:x, y2:y0})) leaderReach.setAttribute(key,value.toFixed(1));
     for (const [key,value] of Object.entries({x1:x, y1:y0, x2:x, y2:Math.max(y0, at.y-9)})) leaderLine.setAttribute(key,value.toFixed(1));
   }
-  const SMALL = new Set(["camera","range","beacon","vive","board","tophat"]);
   function pin(spot) {
     if (pinned===spot) { release(true); return; }
     release(false);
     pinned = spot; spot.el.classList.add("is-pinned"); note(spot);
-    // The part comes forward a little and the car stays whole: a slight zoom, and the centre moves 30% toward the part, sideways only.
-    const part = stage.group(spot.part), view = carView(VIEWS[group]);
-    if (!part) return;
-    const right = [Math.cos(view.yaw),0,-Math.sin(view.yaw)], reach = (part.point[0]-view.tx)*right[0]+(part.point[2]-view.tz)*right[2];
-    const closer = {...view, size:view.size*(SMALL.has(spot.part) ? .88 : .94), tx:view.tx+right[0]*reach*.3, tz:view.tz+right[2]*reach*.3};
-    const room = phone.matches ? {bottom:sheet.offsetHeight+8} : {top:Math.max(150, sheet.offsetTop+sheet.offsetHeight+14), right:170};
-    stage.to(centred(closer, {explode:explodeAmount()}, room), 600);
+    senseBox.dataset.pin = spot.part;                          // the pinned sensor's own beam, or the fan, thickens
   }
-  function release(back) {
+  function release() {
     if (!pinned) return;
     pinned.el.classList.remove("is-pinned");
-    pinned = null; note(hovered);
-    if (back && scene===4) stage.to(groupView(group), 600);
+    pinned = null; delete senseBox.dataset.pin; note(hovered);
   }
   for (const spot of spots) {
     spot.dot.setAttribute("aria-controls","sheet");
@@ -268,34 +487,39 @@
     spot.dot.addEventListener("pointerleave",out);
     spot.dot.addEventListener("focus",() => { if (spot.dot.matches(":focus-visible")) over(); });
     spot.dot.addEventListener("blur",out);
+    spot.dot.addEventListener("click",() => pin(spot));
   }
-  for (const spot of spots) spot.dot.addEventListener("click",() => pin(spot));
-  addEventListener("keydown",e => { if (e.key==="Escape" && pinned) { const dot = pinned.dot; release(true); dot.focus({preventScroll:true}); } });
+  addEventListener("keydown",e => { if (e.key==="Escape" && pinned) { const dot = pinned.dot; release(); dot.focus({preventScroll:true}); } });
   canvas.addEventListener("stage-pick",e => {
-    if (scene!==4) return;
-    const hit = e.detail, spot = hit && spots.find(s => !s.el.hidden && hit.groups.includes(s.part));
-    if (spot && spot!==pinned) pin(spot); else release(true);
+    if (mode!=="electrical") return;
+    const hit = e.detail, spot = hit && spots.find(s => hit.groups.includes(s.part));
+    if (spot && spot!==pinned) pin(spot); else release();
   });
   canvas.addEventListener("stage-orbit",() => { turned = true; clearTimeout(turnTimer); $("drag-hint").hidden = true; });
-  canvas.addEventListener("stage-home",() => { if (scene===1) stage.to(carView(VIEWS.hero)); else if (scene===4) stage.to(groupView(group)); });
+  canvas.addEventListener("stage-home",() => {
+    if (mode==="hero") stage.to(keepInside(carView(VIEWS.hero))); else if (mode==="electrical") stage.to(electricalView(carOpen)); else if (mode==="decks") stage.to(decksView());
+  });
 
-  stage.onFrame((_, moving) => {
+  stage.onFrame(() => {
     syncFloor();
+    if (mode==="decks") placeDecks();
+    else if (mode==="electrical" || mode==="see") placeSense();
+    if (mode!=="electrical") return;
     // Asking which rings are covered costs a second pass and a read-back: three times a second while frames come, and once when they stop.
     const now = performance.now(), check = now-coverAt>320;
     if (check) coverAt = now;
     placeSpots(check);
     clearTimeout(settle);
-    if (scene===4 || scene===5) settle = setTimeout(() => placeSpots(true),180);   // one exact check once the car is still
+    settle = setTimeout(() => placeSpots(true),180);   // one exact check once the car is still
   });
 
-
-  // ---- scene 2: the real film, with the model's lift and jaws keyed to it
+  // ---- scene 2, Gripper: the real film, with the model's lift and jaws keyed to it
   const reel = $("delivery-video"), seek = $("delivery-time"), bar = seek.parentElement, clockText = $("delivery-clock"), reelPlay = $("delivery-play");
   const chapterButtons = [...document.querySelectorAll(".ov-chapters button")], inset = document.querySelector(".ov-d-inset");
+  const handJaws = $("hand-jaws"), handLift = $("hand-lift"), hand = $("hand");
   const REEL = 24.3, GRIP = {raised:.61, down:-.35, stowed:1.57, held:.1, open:.5};
   const part = (t,a,b) => clamp((t-a)/(b-a),0,1), glide = (a,b,k) => a+(b-a)*k*k*(3-2*k);
-  /* The delivery key table (spec section 3): what the real gripper is doing at each second of the film, matched by eye. */
+  /* The delivery key table: what the real gripper is doing at each second of the film, matched by eye. */
   function gripAt(t) {
     return {
       tilt:t<19 ? glide(GRIP.raised,GRIP.down,part(t,10,11.5)) : glide(GRIP.down,GRIP.stowed,part(t,19,21)),
@@ -304,9 +528,9 @@
       grip:t>12.4 && t<15.6 ? "open" : "closed",
     };
   }
-  /* Where the car stands in scene 2. Desktop: the spec's 5:4 picture, .98 of the film block tall, its left edge 14 px
-     outside the stage, the car's centre 10% of the half-width left of the picture's centre. Phone: the same picture at
-     the height of the small inset, of which the inset shows the left part. */
+  /* Where the car stands in the gripper view. Desktop: the spec's 5:4 picture, .98 of the film block tall, its left edge
+     14 px outside the stage, the car's centre 10% of the half-width left of the picture's centre. Phone: the same picture
+     at the height of the small inset, of which the inset shows the left part. */
   let narrow = false;
   const small = () => phone.matches || narrow;
   function deliveryView() {
@@ -315,8 +539,8 @@
     if (small()) { const r = inset.getBoundingClientRect(), b = box.getBoundingClientRect(); tall = r.height||100; left = r.left-b.left; top = r.top-b.top; }
     else { const block = Math.min(H-122,640); tall = .98*block; left = -14; top = H/2-.393*block-70; }
     const x = left+.45*1.25*tall, y = top+tall/2;
-    return {yaw:view.yaw+stage.values.heading-Math.PI/2, pitch:view.pitch, size:Math.min(W,H)*view.span/tall,
-      shiftX:(x-W/2)/(W/2), shiftY:-(y-H/2)/(H/2), ...point(stage.carPoint(view.at))};
+    return {yaw:view.yaw+PARK.heading-Math.PI/2, pitch:view.pitch, size:Math.min(W,H)*view.span/tall,
+      shiftX:(x-W/2)/(W/2), shiftY:-(y-H/2)/(H/2), ...point(parkPoint(view.at))};
   }
   /* On phone the model shows through a small window over the film: tell the canvas where that window is. */
   function placeDelivery() {
@@ -325,33 +549,49 @@
       const p = document.querySelector(".ov-d-picture").getBoundingClientRect();
       box.style.setProperty("--film-l",(p.left-b.left).toFixed(1)+"px"); box.style.setProperty("--film-b",(b.bottom-p.bottom).toFixed(1)+"px");
     }
+    // the two hand sliders have the column between the stage's edge and the film
+    const picture = document.querySelector(".ov-d-picture").getBoundingClientRect();
+    box.style.setProperty("--side-w",Math.max(96,picture.left-b.left-44-14).toFixed(0)+"px");
     const r = inset.getBoundingClientRect(), on = small() && r.width>0;
     const sides = on ? {"--it":r.top-b.top, "--il":r.left-b.left, "--ir":b.right-r.right, "--ib":b.bottom-r.bottom} : {"--it":0, "--il":0, "--ir":0, "--ib":0};
     for (const [key,value] of Object.entries(sides)) box.style.setProperty(key,value.toFixed(1)+"px");
   }
-  let moment = 0, poseFrom = 0, autoPlayed = false, reelRun = 0, wanted = null;
-  const say = (holder,word) => { for (const el of holder.children) el.hidden = el.dataset.word!==word; };
-  const stamp = t => "0:"+String(Math.floor(t)).padStart(2,"0");
+  let moment = 0, poseFrom = 0, autoPlayed = false, reelRun = 0, wanted = null, byHand = false;
+  const stamp = t => Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+  /* The words of the two read-outs, from a pose: by the film's clock, or from the sliders when the gripper is moved by hand. */
+  function readGrip(lift, grip) { say($("read-lift"),lift); say($("read-jaws"),grip); }
   /* Show one moment of the delivery everywhere: the scrubber, the clock, the chapter, the read-outs and the model. */
   function showMoment(t) {
     moment = t = clamp(t,0,REEL);
     const g = gripAt(t);
-    if (scene===2 && performance.now()>=poseFrom) stage.set({tilt:g.tilt, jaws:g.jaws});
-    say($("read-lift"),g.lift); say($("read-jaws"),g.grip);
+    if (!byHand) {
+      if (mode==="gripper" && performance.now()>=poseFrom) stage.set({tilt:g.tilt, jaws:g.jaws});
+      readGrip(g.lift,g.grip);
+      handJaws.value = String(Math.round(g.jaws/GRIP.open*100)); handLift.value = String(Math.round((g.tilt-GRIP.down)/(GRIP.stowed-GRIP.down)*100));
+    }
     bar.style.setProperty("--at",(t/REEL*100).toFixed(2)+"%");
     seek.value = t.toFixed(1); seek.setAttribute("aria-valuetext",stamp(t));
     const text = stamp(t)+" / "+stamp(REEL); if (clockText.textContent!==text) clockText.textContent = text;
     let current = null; for (const button of chapterButtons) if (Number(button.dataset.time)<=t) current = button;
     for (const button of chapterButtons) { if (button===current) button.setAttribute("aria-current","true"); else button.removeAttribute("aria-current"); }
   }
+  /* While the film is paused the two sliders move the gripper by hand; Play hands it back to the film. */
+  function moveByHand() {
+    if (!reel.paused) return;
+    byHand = true;
+    const jaws = Number(handJaws.value)/100*GRIP.open, tilt = GRIP.down+Number(handLift.value)/100*(GRIP.stowed-GRIP.down);
+    if (mode==="gripper") stage.set({jaws, tilt});
+    readGrip(tilt>1.25 ? "stowed" : tilt>.2 ? "raised" : "down", jaws>.22 ? "open" : "closed");
+  }
+  handJaws.addEventListener("input",moveByHand); handLift.addEventListener("input",moveByHand);
   function armReel() { if (reel.preload==="none") { reel.preload = "auto"; reel.load(); } }
   function seekTo(t) {
-    armReel(); t = clamp(t,0,REEL);
+    armReel(); t = clamp(t,0,REEL); byHand = false;
     if (reel.readyState>0) reel.currentTime = t; else wanted = t;
     showMoment(t); reelState();
   }
   function playReel() {
-    armReel();
+    armReel(); byHand = false;
     if (reel.ended || moment>=REEL-.05) seekTo(0);
     reel.play().catch(() => {});
   }
@@ -360,13 +600,14 @@
     const playing = !reel.paused && !reel.ended, over = !playing && (reel.ended || moment>=REEL-.05);
     reelPlay.setAttribute("aria-pressed",String(playing)); reelPlay.classList.toggle("is-over",over);
     for (const el of reelPlay.querySelectorAll("[data-say]")) el.hidden = el.dataset.say!==(playing ? "pause" : over ? "replay" : "play");
+    hand.classList.toggle("is-held",playing); handJaws.disabled = handLift.disabled = playing;
   }
   function follow() { if (reel.paused || reel.ended) return; showMoment(reel.currentTime); requestAnimationFrame(follow); }
   reel.addEventListener("loadedmetadata",() => { if (wanted!==null) { reel.currentTime = wanted; wanted = null; } });
-  reel.addEventListener("play",() => { reelState(); requestAnimationFrame(follow); });
+  reel.addEventListener("play",() => { byHand = false; reelState(); requestAnimationFrame(follow); });
   reel.addEventListener("pause",reelState);
   reel.addEventListener("ended",() => { showMoment(REEL); reelState(); });
-  reel.addEventListener("seeked",() => { if (reel.paused && wanted===null) showMoment(reel.currentTime); });
+  reel.addEventListener("seeked",() => { if (reel.paused && wanted===null && !byHand) showMoment(reel.currentTime); });
   reel.parentElement.addEventListener("click",toggleReel);
   reelPlay.addEventListener("click",toggleReel);
   seek.addEventListener("input",() => seekTo(Number(seek.value)));
@@ -377,41 +618,50 @@
   });
   for (const button of chapterButtons) button.addEventListener("click",() => { seekTo(Number(button.dataset.time)); playReel(); });
   // The scrubber stands at the foot of the stage on desktop while its panel is elsewhere: bring the panel along on focus.
-  $("scrub").addEventListener("focusin",() => { if (scene!==2) $("delivery").scrollIntoView(); });
+  $("scrub").addEventListener("focusin",() => { if (scene!==2) $("mechanical").scrollIntoView(); });
   function enterDelivery(previous) {
     placeDelivery();
+    byHand = false;
     const g = gripAt(moment), view = deliveryView(), pose = {explode:0, jaws:g.jaws, tilt:g.tilt};
-    poseFrom = performance.now()+(previous===3 ? 1150 : 720);
-    if (previous===3) fromField(view,pose); else stage.to({...view, ...pose});
+    poseFrom = performance.now()+(onPlanWas(previous) ? 1150 : 720);
+    toCar(view,pose,previous);
     armReel();
-    // The film plays once by itself, the first time the scene is on stage; after that only when asked.
+    // The film plays once by itself, the first time the view is on stage; after that only when asked.
     const my = ++reelRun;
-    if (!autoPlayed && !reduced.matches && !navigator.connection?.saveData && !query.has("calm"))
-      setTimeout(() => { if (scene===2 && my===reelRun && reel.paused && !autoPlayed) { autoPlayed = true; playReel(); } }, 400);
+    if (!autoPlayed && !reduced.matches && !saver() && !query.has("calm") && !phone.matches)
+      setTimeout(() => { if (mode==="gripper" && scene===2 && my===reelRun && reel.paused && !autoPlayed) { autoPlayed = true; playReel(); } }, 400);
   }
   function leaveDelivery() { reelRun++; reel.pause(); }
-  showMoment(0);
+  showMoment(0); reelState();
 
-  // ---- scene 3: the field from above and the seven tasks
-  const field = $("field"), plan = $("floor-plan"), reads = $("reads"), viewSwitch = $("view-switch");
-  const film = $("task-film"), video = $("task-video"), playButton = $("task-play");
-  const SHOWCASE = "simulation-results/iterations/2026-12-05-showcase-7e4e12b2/", REAL = "media/real-car/2026-12/";
-  // What the repo holds for each task. Only the lap and the beacon run have a clean recorded path.
-  const TASKS = {
-    1:{film:SHOWCASE+"points-blue-s0", kind:"sim"},
-    2:{path:"lap", film:REAL+"wall-lap", kind:"real"},
-    3:{film:SHOWCASE+"lowgoal-blue-s3", kind:"sim", marks:'<rect class="pl-mark" x="3600" y="661" width="70" height="128"/>'},
-    4:{film:REAL+"high-basket", kind:"real", marks:'<rect class="pl-mark" x="1395" y="505" width="235" height="160"/><rect class="pl-mark" x="1995" y="505" width="235" height="160"/>'},
-    5:{film:SHOWCASE+"beaconread-blue-s3", kind:"sim"},
-    6:{path:"beacon_goal", film:SHOWCASE+"beacongoal662-blue-s3", kind:"sim"},
-    7:{film:SHOWCASE+"cubes-blue-s1", kind:"sim"},
-  };
-  let task = 2, view = "path", run = 0, played = false, settleAt = 0, traces = null, loading = null, drawn = false, pathDone = false;
+  // ---- scene 4, See: real camera frames with the box the record holds for each
+  // Frames and boxes are those of vision/field-data.js (the Vision page's camera view), layer "integer": x0, y0, x1, y1 in the 240 px frame.
+  const FRAMES = [[[96,88,160,152]], [[104,48,152,96]], [[84,108,172,196]], [[32,56,80,104],[152,56,208,112]]];
+  const seeImage = $("see-img"), seeBoxes = $("see-box"), thumbs = [...document.querySelectorAll("#see-thumbs button")];
+  let frame = 0, framesAsked = false;
+  function loadFrames() {
+    if (framesAsked) return; framesAsked = true;
+    for (const button of thumbs) { const img = button.querySelector("img"); img.src = img.dataset.src; }
+    showFrame(frame);
+  }
+  function showFrame(i) {
+    frame = i;
+    thumbs.forEach((button,k) => button.setAttribute("aria-pressed",String(k===i)));
+    const img = thumbs[i].querySelector("img");
+    if (framesAsked) seeImage.src = img.dataset.src;
+    seeImage.alt = thumbs[i].querySelector("span").textContent;
+    seeBoxes.innerHTML = FRAMES[i].map(([x0,y0,x1,y1]) => `<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/>`).join("");
+  }
+  const frames = choice($("see-thumbs"),"frame",name => showFrame(Number(name)));
+  showFrame(0);
 
+  // ---- the field from above: the plan, the recorded paths, the car as a glyph on it (Locate, Decide and scene 5)
+  const field = $("field"), plan = $("floor-plan");
+  let run = 0, settleAt = 0, traces = null, loading = null, planDrawn = false, lapDone = false;
   /* The plan, in millimetres with north up, from the surveyed layout (ramp 390 to 3235 along the north wall,
      deck 1330 to 2295, baskets under the rail, low-basket notches in the end walls, the two start boxes). */
   function drawPlan() {
-    if (drawn) return; drawn = true;
+    if (planDrawn) return; planDrawn = true;
     const Y = y => 1450-y, L = [];
     L.push('<clipPath id="plan-reveal"><rect id="plan-reveal-rect" x="-300" y="-300" width="0" height="2050"/></clipPath>');
     L.push('<g class="pl-detail">');
@@ -425,24 +675,19 @@
     L.push(`<rect class="pl-dash" x="0" y="${Y(910)}" width="259" height="586"/><rect class="pl-dash" x="3341" y="${Y(973)}" width="259" height="617"/>`);
     L.push('<g class="pl-labels" id="plan-labels">');
     L.push('<text x="860" y="315" text-anchor="middle">Ramp</text><text x="1812" y="315" text-anchor="middle">Deck</text><text x="2765" y="315" text-anchor="middle">Ramp</text>');
-    L.push(`<text x="1812" y="${Y(930)+190}" text-anchor="middle">High baskets</text>`);
+    L.push(`<text class="pl-name-high" x="1812" y="${Y(930)+190}" text-anchor="middle">High baskets</text>`);
     L.push(`<text x="-96" y="${Y(725)}" text-anchor="middle" transform="rotate(-90 -96 ${Y(725)})">Low basket</text><text x="3696" y="${Y(725)}" text-anchor="middle" transform="rotate(90 3696 ${Y(725)})">Low basket</text>`);
     L.push(`<text x="130" y="${Y(324)+60}" text-anchor="middle">Start</text>`);
     L.push('</g></g>');
     L.push('<g clip-path="url(#plan-reveal)">');
     L.push(`<path class="pl-wall" d="M0 ${Y(789)}V0H3600V${Y(789)}M3600 ${Y(661)}V1450H0V${Y(661)}"/>`);
     L.push(`<path class="pl-wall" d="M0 ${Y(789)}h-70v128h70M3600 ${Y(789)}h70v128h-70"/>`);
-    L.push('</g><g id="plan-marks"></g><polyline class="pl-path" id="plan-trace" points=""/><g id="plan-dots"></g>');
+    L.push('</g><g id="plan-route"></g><polyline class="pl-path" id="plan-trace" points=""/><g id="plan-dots"></g>');
     plan.innerHTML = L.join("");
     // The plan's words come from the page (a hidden list), so the Chinese page names them through the usual build.
     const names = [...document.querySelectorAll("#plan-names span")].map(el => el.textContent);
     plan.querySelectorAll("#plan-labels text").forEach((text,i) => { if (names[i]) text.textContent = names[i]; });
   }
-  const tween = (ms, delay, each) => {
-    const begin = performance.now()+delay;
-    const step = now => { const u = clamp((now-begin)/ms,0,1); each(u<.5 ? 2*u*u : 1-Math.pow(-2*u+2,2)/2); if (u<1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  };
   function loadTraces() {
     return loading ||= fetch("simulation-results/course-traces.json").then(response => response.json()).then(data => {
       const all = {};
@@ -474,93 +719,263 @@
   }
   /* Draw the recorded path up to sample k (a fraction is allowed) and stand the car at its end. */
   function drawPath(trace, k) {
-    const at = poseAt(trace,k), mm = p => `${(p.x*1000).toFixed(0)},${(1450-p.y*1000).toFixed(0)}`;
+    const at = poseAt(trace,clamp(k,0,trace.points.length-1)), mm = p => `${(p.x*1000).toFixed(0)},${(1450-p.y*1000).toFixed(0)}`;
     $("plan-trace").setAttribute("points", trace.points.slice(0,at.i+1).map(mm).join(" ")+" "+mm(at));
     let dots = "";
     for (let j = 12; j<=at.i; j += 12) dots += `<circle class="pl-dot" cx="${(trace.points[j].x*1000).toFixed(0)}" cy="${(1450-trace.points[j].y*1000).toFixed(0)}"/>`;
     const holder = $("plan-dots"); if (holder.dataset.count!==String(dots.length)) { holder.innerHTML = dots; holder.dataset.count = String(dots.length); }
     stage.set({fx:at.x, fy:at.y, heading:at.yaw});
+    return at;
+  }
+  function clearPath() { const trace = $("plan-trace"); if (trace) { trace.setAttribute("points",""); $("plan-dots").innerHTML = ""; $("plan-dots").dataset.count = ""; } }
+  function showReads(at) {
     $("read-time").textContent = at.t.toFixed(1);
     $("read-distance").textContent = at.distance.toFixed(2);
     $("read-heading").textContent = String(Math.round((((at.yaw*180/Math.PI)%360)+360)%360)%360).padStart(3,"0");
   }
-  function clearPath() { const trace = $("plan-trace"); if (trace) { trace.setAttribute("points",""); $("plan-dots").innerHTML = ""; $("plan-dots").dataset.count = ""; } }
-  const filmOn = () => view==="film" || !TASKS[task].path;
-  /* Set the stage furniture for the selected task; the path or the film follows in showTask. */
-  function armTask() {
-    const t = TASKS[task], on = filmOn();
-    viewSwitch.hidden = !t.path;
-    for (const radio of viewSwitch.querySelectorAll("input")) radio.checked = radio.value===(on ? "film" : "path");
-    box.classList.toggle("is-film", on && scene===3);
-    film.hidden = !on; reads.hidden = on;
-    for (const caption of field.querySelectorAll(".ov-caption-task")) caption.hidden = caption.dataset.kind!==(on ? t.kind : "path");
-    for (const tag of film.querySelectorAll(".ov-tag")) tag.hidden = tag.dataset.kind!==t.kind;
-    const marks = $("plan-marks"); if (marks) marks.innerHTML = t.marks||"";
-    if (on) {
-      if (video.dataset.film!==t.film) {
-        video.pause(); video.removeAttribute("controls"); video.dataset.film = t.film;
-        video.poster = t.film+".jpg"; video.preload = "metadata"; video.src = t.film+".mp4";
-        video.setAttribute("aria-labelledby","task-name-"+task); playButton.hidden = false;
-      }
-    } else video.pause();
-  }
-  function showTask(play) {
-    const my = ++run, t = TASKS[task]; pathDone = false;
-    armTask(); clearPath();
-    if (filmOn() || scene!==3) return;
-    if (!traces) { loadTraces().then(() => { if (my===run) showTask(play); }); return; }
-    const trace = traces[t.path]; if (!trace) return;
-    $("path-seconds").textContent = trace.seconds.toFixed(1);
-    const last = trace.points.length-1;
-    if (!play || reduced.matches) { drawPath(trace,last); pathDone = true; return; }
-    // A choice made mid-move plays once the car has settled; the car drives to the start of the path, it never jumps.
-    const first = trace.points[0], v = stage.values, away = Math.hypot(v.fx-first.x, v.fy-first.y)>.01;
-    const wait = Math.max(away ? 420 : 0, settleAt-performance.now());
-    if (away && performance.now()>=settleAt) stage.to({fx:first.x, fy:first.y, heading:first.yaw}, 380);
-    $("read-time").textContent = "0.0"; $("read-distance").textContent = "0.00";
-    setTimeout(() => {
-      if (my!==run || scene!==3) return;
-      const begin = performance.now(), long = 3500;
-      const step = now => {
-        if (my!==run || scene!==3) return;
-        const u = clamp((now-begin)/long,0,1);
-        drawPath(trace,u*last);
-        if (u<1) requestAnimationFrame(step); else pathDone = true;
-      };
-      requestAnimationFrame(step);
-    }, wait);
-  }
-  function enterField() {
+  /* Lay the plan on the stage and stand the car at `pose`; `then` runs once it has settled. From a car view the camera
+     rises, the walls draw from the start box outward and the car shrinks into its box; from another plan it only slides. */
+  function enterPlan(previous, then, pose) {
     field.hidden = false; drawPlan(); loadTraces();
-    const fv = placeField(), my = ++run, t = TASKS[task];
-    armTask(); clearPath();
-    const from = traces?.[t.path]?.points[played ? traces[t.path].points.length-1 : 0];
-    const pose = filmOn() || !from ? {fx:PARK.fx, fy:PARK.fy, heading:PARK.heading} : {fx:from.x, fy:from.y, heading:from.yaw};
-    if (reduced.matches) { stage.set({...fv, ...pose, explode:0, jaws:0, tilt:0}); $("plan-reveal-rect").setAttribute("width","4200"); settleAt = 0; }
+    const fv = placeField(), my = ++run, to = pose || {...PARK}, rect = $("plan-reveal-rect");
+    clearPath(); drawRoute(null);
+    let wait = 0;
+    if (reduced.matches || !previous) { stage.set({...fv, ...to, explode:0, jaws:0, tilt:0}); rect.setAttribute("width","4200"); settleAt = 0; }
+    else if (onPlanWas(previous)) { stage.to({...fv, ...to, explode:0, jaws:0, tilt:0}, 500); rect.setAttribute("width","4200"); wait = 550; }
     else {
-      // Section 3a: the camera rises, the walls draw from the start box outward, the car shrinks into its box.
       stage.to({yaw:fv.yaw, pitch:fv.pitch}, 600);
       stage.to({explode:0, jaws:0, tilt:0}, 200);
-      stage.to({size:fv.size, tx:fv.tx, ty:fv.ty, tz:fv.tz, shiftX:fv.shiftX, shiftY:fv.shiftY, ...pose}, 700, {delay:400});
-      const rect = $("plan-reveal-rect"); rect.setAttribute("width","0");
+      stage.to({size:fv.size, tx:fv.tx, ty:fv.ty, tz:fv.tz, shiftX:fv.shiftX, shiftY:fv.shiftY, ...to}, 700, {delay:400});
+      rect.setAttribute("width","0");
       tween(600, 300, u => rect.setAttribute("width",(u*4200).toFixed(0)));
-      settleAt = performance.now()+1300;
+      wait = 1300;
     }
-    setTimeout(() => { if (my===run && scene===3) { showTask(!played); played = true; } }, reduced.matches ? 0 : 1300);
+    settleAt = performance.now()+wait;
+    setTimeout(() => { if (my===run) then(); }, wait);
   }
-  function leaveField() { run++; video.pause(); box.classList.remove("is-film"); }
   // The plan and its furniture are in the page from the start (invisible), so their first appearance can fade like every later one.
   field.hidden = false; drawPlan();
-  for (const radio of document.querySelectorAll('#task-list input')) radio.addEventListener("change",() => {
-    if (!radio.checked) return;
-    task = Number(radio.value); view = TASKS[task].path ? "path" : "film"; played = true;
-    if (scene===3) showTask(true); else armTask();
-  });
-  for (const radio of viewSwitch.querySelectorAll("input")) radio.addEventListener("change",() => { if (radio.checked) { view = radio.value; showTask(true); } });
-  playButton.addEventListener("click",() => { video.controls = true; playButton.hidden = true; video.play().catch(() => { playButton.hidden = false; }); });
-  video.addEventListener("ended",() => { playButton.hidden = false; });
 
-  // ---- the project film: a player over the page, opened from scene 1, scene 5 and the old #summary address
+  // ---- scene 4, Locate: the recorded lap, replayed with its read-out
+  function showLap(play) {
+    const my = ++run; lapDone = false;
+    clearPath();
+    if (!traces) { loadTraces().then(() => { if (my===run && mode==="locate") showLap(play); }); return; }
+    const trace = traces.lap; if (!trace) { lapDone = true; return; }
+    const last = trace.points.length-1;
+    if (!play || reduced.matches) { showReads(drawPath(trace,last)); lapDone = true; return; }
+    $("read-time").textContent = "0.0"; $("read-distance").textContent = "0.00";
+    const begin = performance.now(), long = 3500;
+    const step = now => {
+      if (my!==run || mode!=="locate") return;
+      const u = clamp((now-begin)/long,0,1);
+      showReads(drawPath(trace,u*last));
+      if (u<1) requestAnimationFrame(step); else lapDone = true;
+    };
+    requestAnimationFrame(step);
+  }
+
+  // ---- scene 4, Decide: Navigation's time budget from starting position 1, and the route the choice plans
+  const BUDGET = globalThis.R6Budget, FIRST = BUDGET.first;
+  const DECIDE_FROM = {fx:FIRST.position[0], fy:FIRST.position[1], heading:0};
+  // Planned routes in millimetres: up the near ramp and along the deck to the far high basket (the basket the recorded
+  // simulation run of this start scores in), or across the floor to the far low basket.
+  const ROUTES = {high:[[115,750],[190,1170],[2110,1170],[2110,1010]], low:[[115,750],[400,725],[3440,725]]};
+  let timeLeft = 40, routeDone = false;
+  function drawRoute(name) {
+    const holder = $("plan-route"); if (!holder) return;
+    if (!name) { holder.innerHTML = ""; return; }
+    const pts = ROUTES[name].map(([x,y]) => [x,1450-y]), [a,b] = pts.slice(-2), angle = Math.atan2(b[1]-a[1],b[0]-a[0]);
+    const head = [2.6,-2.6].map(turn => `${(b[0]+70*Math.cos(angle+turn)).toFixed(0)} ${(b[1]+70*Math.sin(angle+turn)).toFixed(0)}`);
+    holder.innerHTML = `<polyline class="pl-route" points="${pts.map(p => p.join(",")).join(" ")}"/><path class="pl-route-head" d="M${head[0]}L${b[0]} ${b[1]}L${head[1]}"/>`;
+    if (!reduced.matches) holder.animate([{opacity:0},{opacity:1}],{duration:300});
+  }
+  function showCall() {
+    const index = FIRST.clocks.indexOf(timeLeft), call = BUDGET.decide(timeLeft, FIRST.budget, FIRST.choices, index), way = call.high ? "high" : "low";
+    body.dataset.call = way;
+    // the unit is the page's own word for it (the buttons carry it), so the Chinese page needs no second table
+    const chosen = $("time-picks").querySelector(`[data-left="${timeLeft}"]`).textContent, unit = chosen.replace(/^[\d.\s]+/,"");
+    $("decide-left").textContent = chosen;
+    say($("decide-call"),way); say($("fig-word"),call.high ? "spare" : "short");
+    for (const [id,ms] of [["fig-needs",call.budget],["fig-has",call.left],["fig-margin",call.difference]]) $(id).textContent = BUDGET.seconds(ms)+" "+unit;
+    // The bar's scale is Navigation's: 55 s across.
+    const meter = $("decide-bar"); meter.style.setProperty("--needed",(call.budget/550).toFixed(2)+"%"); meter.style.setProperty("--available",(call.left/550).toFixed(2)+"%");
+    if (mode==="decide") { drawRoute(way); routeDone = true; }
+  }
+  const times = choice($("time-picks"),"left",name => { timeLeft = Number(name); routeDone = false; showCall(); });
+  showCall();
+
+  // ---- scene 5, Ability: the real film and the simulated run of the same task, side by side
+  const REAL = "media/real-car/2026-12/", SHOW = "simulation-results/iterations/2026-12-05-showcase-7e4e12b2/";
+  /* What the repo holds for each task. `open` is the window a film opens on (seconds), `marks` its seek marks; both were
+     read from the films to the second. A simulated side is a recorded path (drawn on the plan) or a film. */
+  const TASKS = {
+    1:{real:{film:REAL+"wall-lap", length:60, open:[26,44], marks:[0,28,44]}, sim:{path:"lap"}},
+    2:{real:{film:REAL+"high-basket", length:83.2, open:[63,81], marks:[20,63,74]}, sim:{film:SHOW+"highgoal-blue-s0", length:23.1}},
+    3:{real:{film:REAL+"cube-hunt", length:116.2, open:[87,105], marks:[0,88,96]}, sim:{film:SHOW+"cubes-blue-s1", length:94, open:[10,28]}},
+    4:{sim:{path:"beacon_goal"}},
+  };
+  const pair = $("pair"), pairPlay = $("pair-play"), pairLength = $("pair-length"), markButtons = [...document.querySelectorAll("#pair-marks button")];
+  const sides = {
+    real:{video:$("real-video"), clock:$("real-clock"), spec:null, bound:null, begun:false, held:false},
+    sim:{video:$("sim-video"), clock:$("sim-clock"), spec:null, bound:null, begun:false, held:false, at:0, running:false},
+  };
+  let task = 1, sideWish = "both", speed = 1, ticking = false, lastTick = 0;
+  const sideNow = () => TASKS[task].real ? sideWish : "sim";
+  function planShown() { return !!TASKS[task].sim.path && sideNow()!=="real"; }
+  const word = (n,key) => document.querySelector(`#pair-words [data-task="${n}"] [data-k="${key}"]`)?.textContent || "";
+  const shows = name => name==="real" ? sideNow()!=="sim" : sideNow()!=="real";
+  /* Give a side its film. Nothing is fetched here: the film has preload none, and its poster waits until the scene is near. */
+  function setFilm(side, spec) {
+    const v = side.video;
+    v.pause(); side.spec = spec || null; side.bound = null; side.begun = false; side.held = false;
+    if (!spec || !spec.film) { if (v.dataset.film) { delete v.dataset.film; v.removeAttribute("src"); v.removeAttribute("poster"); v.load(); } return; }
+    if (v.dataset.film!==spec.film) { v.dataset.film = spec.film; v.preload = "none"; v.removeAttribute("poster"); v.src = spec.film+".mp4"; }
+    posters();
+  }
+  function posters() {
+    if (scene<4) return;
+    for (const side of Object.values(sides)) if (side.video.dataset.film && !side.video.poster) side.video.poster = side.video.dataset.film+".jpg";
+  }
+  /* Play a film from a time, to a bound or to its end. The browser fetches from that time on, not the whole file. */
+  function startFilm(side, from, bound) {
+    const v = side.video; side.begun = true; side.held = false; side.bound = bound;
+    const go = () => { if (side.spec && v.dataset.film===side.spec.film) { v.currentTime = from; v.playbackRate = speed; v.play().catch(() => {}); } };
+    if (v.readyState>=1) go(); else { v.addEventListener("loadedmetadata",go,{once:true}); v.preload = "metadata"; v.load(); }
+    tick();
+  }
+  const filmPlaying = side => !!side.spec?.film && !side.video.paused && !side.video.ended;
+  const anyPlaying = () => (shows("real") && filmPlaying(sides.real)) || (shows("sim") && (filmPlaying(sides.sim) || sides.sim.running));
+  // The side whose opening window has run out, if one has: the Play button then offers the whole film.
+  const heldSide = () => shows("real") && sides.real.held ? sides.real : shows("sim") && sides.sim.held ? sides.sim : null;
+  function pairState() {
+    const playing = anyPlaying(), held = !playing && heldSide();
+    say(pairPlay, playing ? "pause" : held ? "full" : sideNow()==="both" ? "both" : "one");
+    pairLength.hidden = !held; if (held) pairLength.textContent = " · "+stamp(held.spec.length);
+    pairPlay.setAttribute("aria-pressed",String(playing));
+    const real = sides.real;
+    let current = -1; if (real.spec && real.begun) real.spec.marks.forEach((time,i) => { if (time<=real.video.currentTime+.05) current = i; });
+    markButtons.forEach((button,i) => { if (i===current) button.setAttribute("aria-current","true"); else button.removeAttribute("aria-current"); });
+  }
+  function clocks() {
+    const real = sides.real, sim = sides.sim;
+    if (real.spec) real.clock.textContent = stamp(real.begun ? real.video.currentTime : real.spec.open[0]);
+    if (sim.spec?.film) sim.clock.textContent = stamp(sim.begun ? sim.video.currentTime : (sim.spec.open||[0])[0]);
+    else if (sim.spec?.path) { const trace = traces?.[sim.spec.path]; sim.clock.innerHTML = sim.at.toFixed(1)+(trace ? `<span> / ${trace.seconds.toFixed(1)}</span> s` : " s"); }
+  }
+  /* One clock drives what plays: films are checked against their bounds, the path is drawn at true speed times the chosen rate. */
+  function tick() {
+    if (ticking) return; ticking = true; lastTick = performance.now();
+    const step = now => {
+      const dt = Math.min(.1,(now-lastTick)/1000); lastTick = now;
+      for (const side of Object.values(sides)) if (side.spec?.film && side.bound!==null && side.video.currentTime>=side.bound && !side.video.paused) { side.video.pause(); side.held = true; }
+      const sim = sides.sim;
+      if (sim.running) {
+        const trace = traces?.[sim.spec.path];
+        if (trace) {
+          sim.at = Math.min(trace.seconds, sim.at+dt*speed);
+          if (mode==="ability" && planShown()) drawPath(trace, sim.at/trace.seconds*(trace.points.length-1));
+          if (sim.at>=trace.seconds) sim.running = false;
+        }
+      }
+      clocks(); pairState();
+      if (anyPlaying() || Object.values(sides).some(side => side.begun && side.video.seeking)) requestAnimationFrame(step); else ticking = false;
+    };
+    requestAnimationFrame(step);
+  }
+  function pausePair() {
+    for (const side of Object.values(sides)) if (side.spec?.film) side.video.pause();
+    sides.sim.running = false; clocks(); pairState();
+  }
+  /* Play: both sides start together, each from where it stands, and that is all it promises. A film that has not begun
+     opens on its window; after the window has run out, one press plays everything from the start to the end. */
+  function pressPlay() {
+    if (anyPlaying()) { pausePair(); return; }
+    const full = !!heldSide();
+    for (const name of ["real","sim"]) {
+      const side = sides[name]; if (!shows(name) || !side.spec) continue;
+      if (side.spec.film) {
+        const v = side.video, open = side.spec.open;
+        if (full || (side.begun && v.ended)) startFilm(side,0,null);
+        else if (!side.begun) startFilm(side, open ? open[0] : 0, open ? open[1] : null);
+        else { v.playbackRate = speed; v.play().catch(() => {}); }
+      } else {
+        const trace = traces?.[side.spec.path]; if (!trace) { loadTraces(); continue; }
+        if (full || side.at>=trace.seconds-.01) { side.at = 0; clearPath(); }
+        side.running = true;
+      }
+    }
+    tick();
+  }
+  pairPlay.addEventListener("click",pressPlay);
+  // A seek mark belongs to the real film: it plays on from its time with no end bound.
+  markButtons.forEach((button,i) => button.addEventListener("click",() => { const real = sides.real; if (real.spec) startFilm(real, real.spec.marks[i], null); }));
+  for (const side of Object.values(sides)) {
+    side.video.addEventListener("ended",() => { side.held = false; pairState(); });
+    side.video.addEventListener("pause",pairState); side.video.addEventListener("play",() => { pairState(); tick(); });
+    side.video.addEventListener("seeked",() => { clocks(); pairState(); });
+    side.video.parentElement.addEventListener("click",() => { if (filmPlaying(side)) side.video.pause(); else pressPlay(); });
+  }
+  const speeds = choice($("pair-speed"),"speed",name => { speed = Number(name); for (const side of Object.values(sides)) side.video.playbackRate = speed; });
+  /* Fit the pair to the stage: both pictures grow in the same ratio with the stage's height, the controls keep their size. */
+  function layPair() {
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    if (phone.matches) { pair.style.removeProperty("--k"); return; }
+    pair.style.setProperty("--k",clamp(Math.min((H-196)/449,(W-134)/500),.55,1.9).toFixed(3));
+  }
+  /* Set the pair for the chosen task and side: pictures, captions, marks, clocks. Nothing plays. */
+  function armPair() {
+    const t = TASKS[task], side = sideNow();
+    pausePair();
+    body.dataset.side = side; body.dataset.task = String(task); body.dataset.lower = t.sim.path ? "plan" : "film";
+    for (const button of sideSwitch.buttons) button.hidden = !t.real && button.dataset.view!=="sim";
+    sideSwitch.show(side);
+    setFilm(sides.real, side!=="sim" ? t.real : null);
+    setFilm(sides.sim, side!=="real" && t.sim.film ? t.sim : null);
+    sides.sim.spec = side!=="real" ? t.sim : null; sides.sim.at = 0; sides.sim.running = false;
+    $("sim-box").hidden = !t.sim.film;
+    $("real-cap").textContent = word(task,"real"); $("sim-cap").textContent = word(task,"sim");
+    sides.real.video.setAttribute("aria-labelledby","task-name-"+task); sides.sim.video.setAttribute("aria-labelledby","task-name-"+task);
+    markButtons.forEach((button,i) => {
+      button.hidden = !t.real; if (!t.real) return;
+      button.firstElementChild.textContent = stamp(t.real.marks[i]); button.lastElementChild.textContent = word(task,"m"+(i+1));
+    });
+    $("task-step").textContent = stepText.replace("1",String(task));
+    for (const label of document.querySelectorAll("#task-list .ov-task")) label.classList.toggle("is-on", label.querySelector("input").value===String(task));
+    layPair(); clocks(); pairState();
+    body.dataset.plan = onPlan(mode) ? "on" : "off";
+  }
+  const stepText = $("task-step").textContent;
+  /* The stage under the pair: the plan with the car at the start of the recorded path, or nothing (two films). */
+  function stageForTask(previous, wasPlan) {
+    if (!planShown()) { run++; planWas = false; return; }
+    const from = traces?.[TASKS[task].sim.path]?.points[0], pose = from ? {fx:from.x, fy:from.y, heading:from.yaw} : {...PARK};
+    if (wasPlan===false) { planWas = false; previous = ""; }              // the plan was not showing: it is laid at once, under the fade
+    enterPlan(previous, () => { planWas = true; clocks(); }, pose);
+  }
+  function enterAbility(previous) { armPair(); stageForTask(previous); }
+  function pickTask(n) {
+    if (n===task) return;
+    const wasPlan = planShown();
+    task = n;
+    for (const radio of document.querySelectorAll('#task-list input')) radio.checked = radio.value===String(n);
+    armPair();
+    if (mode==="ability") stageForTask("ability", wasPlan);
+  }
+  for (const radio of document.querySelectorAll('#task-list input')) radio.addEventListener("change",() => { if (radio.checked) pickTask(Number(radio.value)); });
+  $("task-prev").addEventListener("click",() => pickTask((task+2)%4+1));
+  $("task-next").addEventListener("click",() => pickTask(task%4+1));
+  const sideSwitch = choice($("side-switch"),"view",name => {
+    if (!TASKS[task].real) return;
+    const wasPlan = planShown(); sideWish = name; armPair();
+    if (mode==="ability") stageForTask("ability", wasPlan);
+  });
+
+  // ---- the two scene switches
+  const mechSwitch = choice($("mech-switch"),"view",(name,by) => { mech = name; showView("mechanical",name); if (by==="hand") address(name); if (scene===2) setMode(); });
+  const algoSwitch = choice($("algo-switch"),"view",(name,by) => { algo = name; showView("algorithms",name); if (by==="hand") address(name); if (scene===4) setMode(); });
+
+  // ---- the project film: a player over the page, opened from scene 1, scene 6 and the old #summary address
   const player = $("summary"), playerVideo = $("player-video"), playerButtons = [...player.querySelectorAll("[data-time]")];
   let playerFrom = null;
   function openPlayer(from) {
@@ -570,7 +985,7 @@
     const lang = document.documentElement.lang.startsWith("zh") ? "zh" : "en";
     for (const track of playerVideo.textTracks) if (track.kind==="captions") track.mode = track.language===lang && lang==="zh" ? "showing" : "disabled";
     if (playerVideo.preload==="none") playerVideo.preload = "metadata";
-    reel.pause(); video.pause(); endTour("stopped");
+    reel.pause(); pausePair(); endTour("stopped");
     player.showModal(); $("player-close").focus();
     return true;
   }
@@ -587,10 +1002,17 @@
     let current = null; for (const button of playerButtons) if (Number(button.dataset.time)<=playerVideo.currentTime+.05) current = button;
     for (const button of playerButtons) { if (button===current) button.setAttribute("aria-current","true"); else button.removeAttribute("aria-current"); }
   });
-  /* Old addresses of this page: #summary was the film, #drive the simulator card. */
+  /* Addresses. The scenes were renamed in the rework and the old names still arrive; a view inside a scene has an
+     address of its own; #summary was the film and #drive the simulator card. */
+  const FORWARD = {"#delivery":"#mechanical", "#inside":"#electrical", "#robot":"#electrical", "#tasks":"#ability", "#abilities":"#ability"};
+  const VIEW_AT = {"#mechanical-wheels":[() => mechSwitch,"wheels","mechanical"], "#mechanical-decks":[() => mechSwitch,"decks","mechanical"],
+    "#algorithms-locate":[() => algoSwitch,"locate","algorithms"], "#algorithms-decide":[() => algoSwitch,"decide","algorithms"]};
   function land() {
-    if (location.hash==="#summary") openPlayer($("watch-film"));
-    else if (location.hash==="#drive") { $("sections").scrollIntoView(); $("drive").focus({preventScroll:true}); }
+    const hash = location.hash;
+    if (hash==="#summary") openPlayer($("watch-film"));
+    else if (hash==="#drive") { $("sections").scrollIntoView(); $("drive").focus({preventScroll:true}); }
+    else if (FORWARD[hash]) { history.replaceState(null,"",location.pathname+location.search+FORWARD[hash]); $(FORWARD[hash].slice(1)).scrollIntoView(); queue(); }
+    else if (VIEW_AT[hash]) { const [which,name,panel] = VIEW_AT[hash]; which().pick(name,"address"); $(panel).scrollIntoView(); queue(); }
   }
   addEventListener("hashchange",land);
 
@@ -601,57 +1023,85 @@
   function measure() {
     const root = document.documentElement;
     if (header) root.style.setProperty("--bar",header.offsetHeight+"px");
-    // The scene 2 scrubber is laid along the foot of the stage from its text panel, so it needs the stage's sides.
+    // The gripper scrubber is laid along the foot of the stage from its text panel, so it needs the stage's sides.
     const b = box.getBoundingClientRect();
     root.style.setProperty("--stage-l",b.left.toFixed(1)+"px"); root.style.setProperty("--stage-r",(root.clientWidth-b.right).toFixed(1)+"px");
     narrow = !phone.matches && b.width<680; body.classList.toggle("is-narrow2",narrow);
   }
   let queued = false;
+  /* The scene is read from where the panels stand, every time: on scroll, on load, when fonts arrive and when the stage
+     or the column changes size. Nothing depends on one early reading of a layout that is not final yet. */
   function watch() {
     queued = false;
-    const bar = header ? header.offsetHeight : 0;
-    const line = phone.matches ? bar+box.offsetHeight+(innerHeight-bar-box.offsetHeight)*.45 : innerHeight*.55;
+    const b = box.getBoundingClientRect();
+    // Desktop: a panel is on stage once its top has passed 55 % of the window. Phone: once it has passed the middle of
+    // what shows under the pinned stage. The last scene waits on phones until the stage starts to leave, so the stage
+    // never stands empty above the doors.
+    const under = Math.min(innerHeight, Math.max(0,b.bottom));
+    const stacked = phone.matches && b.width>=innerWidth*.9;
+    const line = stacked ? under+(innerHeight-under)*.45 : innerHeight*.55;
     let next = 1;
     for (const panel of panels) {
-      const n = Number(panel.dataset.scene);
-      if (panel.getBoundingClientRect().top<=(n===5 ? innerHeight*.62 : line)) next = n;
+      const n = Number(panel.dataset.scene), top = panel.getBoundingClientRect().top;
+      if (top<=(n===6 ? (stacked ? b.top+b.height : innerHeight*.62) : line)) next = n;
     }
+    if (scrollY<=2) next = 1;
     setScene(next);
   }
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(watch); } };
   addEventListener("scroll",queue,{passive:true});
-  // A resize keeps the scene and refits it; only a change between the phone and desktop layouts plays the entry again.
-  addEventListener("resize",() => { measure(); if (scene===3) stage.set(placeField()); else if (scene===2) { placeDelivery(); stage.set(deliveryView()); } else if (scene && scene<5 && !pinned) stage.to({shiftX:-railRoom()},200); syncFloor(); });
-  phone.addEventListener("change",() => { const now = scene; scene = 0; setScene(now); offerTour(); });
+  /* A resize keeps the scene and refits it; only a change between the phone and desktop layouts plays the entry again. */
+  function refit() {
+    measure(); layPair();
+    if (onPlan(mode)) stage.set(placeField());
+    else if (mode==="gripper") { placeDelivery(); stage.set(deliveryView()); }
+    else if (mode==="wheels") stage.set(wheelsView()); else if (mode==="decks") stage.set(decksView());
+    else if (mode==="electrical") stage.set(electricalView(carOpen)); else if (mode==="see") stage.set(seeView());
+    else if (mode==="hero") stage.to({shiftX:-railRoom()},200);
+    syncFloor(); placeSense(); placeDecks(); queue();
+  }
+  addEventListener("resize",refit);
+  phone.addEventListener("change",() => { setMode(true); offerTour(); queue(); });
   reduced.addEventListener("change",() => offerTour());
   if (header) new ResizeObserver(measure).observe(header);
+  let boxSize = "";
+  new ResizeObserver(() => { const size = box.clientWidth+"x"+box.clientHeight; if (size!==boxSize) { boxSize = size; if (scene) refit(); } }).observe(box);
+  new ResizeObserver(queue).observe($("ov"));
+  /* Scene 5 asks for nothing until scene 4 is on stage; the camera frames and the recorded paths wait for scene 3. */
+  function nearby() {
+    if (scene>=3 && scene<6) { loadFrames(); loadTraces(); }
+    if (scene>=4) posters();
+  }
 
-  /* ---- the tour (amendment A6): the visitor's own actions, pressed by a clock. It moves to a scene, plays the delivery
-     film, picks the wall lap and picks Sense, Decide, Act; nothing else. Each step waits for the page to finish the one
-     before (with a limit, so it cannot hang). Any input stops it, and the input still does what it would have done.
+  /* ---- the tour: the visitor's own actions, pressed by a clock (spec rev 5, section 10). It moves to a scene, plays twelve
+     seconds of the gripper film, chooses Wheels and Decks, lets the sensor sketch draw, chooses a camera frame, Locate and
+     Decide, and plays scene 5 at 4x; nothing else. Each step waits for the page to finish the one before (with a limit, so
+     it cannot hang). Any input stops it, and the input still does what it would have done.
      Offered on the desktop frame with a live stage and motion allowed; ?tour=0 ships the plain Start link. */
   const tourButton = $("tour"), tourStop = $("tour-stop");
   let touring = 0, tourRuns = 0, tourTop = 0, tourGlide = null;
-  const tourFits = () => live && !phone.matches && !reduced.matches && !navigator.connection?.saveData && query.get("tour")!=="0";
+  const tourFits = () => live && !phone.matches && !reduced.matches && !saver() && query.get("tour")!=="0";
   function offerTour() {
     const on = tourFits();
     if (!on && touring) { endTour("stopped"); return; }
     if (on) { tourButton.setAttribute("role","button"); tourButton.setAttribute("aria-pressed",String(!!touring)); }
     else { tourButton.removeAttribute("role"); tourButton.removeAttribute("aria-pressed"); }
-    const word = !on ? "start" : touring ? "stop" : "tour";
+    const wordNow = !on ? "start" : touring ? "stop" : "tour";
     for (const el of tourButton.querySelectorAll("[data-word]")) {
-      const show = el.dataset.word===word;
+      const show = el.dataset.word===wordNow;
       if (show && el.hidden) el.animate([{opacity:0},{opacity:1}],{duration:150});
       el.hidden = !show;
     }
   }
-  const tourSay = word => { $("tour-status").textContent = $("tour-words").querySelector(`[data-word="${word}"]`).textContent; };
+  const tourSay = name => { $("tour-status").textContent = $("tour-words").querySelector(`[data-word="${name}"]`).textContent; };
   function endTour(how, by) {
     if (!touring) return;
     touring = 0;
     tourStop.animate([{opacity:1},{opacity:0}],{duration:200}).finished.then(() => { if (!touring) tourStop.hidden = true; });
     offerTour(); tourSay(how);
-    // Stopped on the way to scene 5 by something that does not scroll: the page goes on to the nearer of the two scenes.
+    // The tour chose 4x in scene 5; a visitor who takes over gets the true speed back unless the films are playing.
+    if (speed!==1 && !anyPlaying()) speeds.pick("1","tour");
+    // Stopped on the way to the last scene by something that does not scroll: the page goes on to the nearer of the two scenes.
     if (tourGlide && how==="stopped" && by!=="wheel" && by!=="touchstart" && by!=="scroll")
       scrollTo({top:Math.abs(scrollY-tourGlide.from)<Math.abs(scrollY-tourGlide.to) ? tourGlide.from : tourGlide.to, behavior:"smooth"});
     tourGlide = null;
@@ -666,46 +1116,83 @@
   }
   async function runTour() {
     const my = touring = ++tourRuns, on = () => touring===my;
-    const hold = async ms => { await pause(ms); return on(); };
+    const hold = async ms => { await pause(Math.max(0,ms)); return on(); };
     const jump = el => { el.scrollIntoView({behavior:"instant", block:"start"}); tourTop = scrollY; };
+    const since = () => performance.now()-stepAt; let stepAt = performance.now();
+    const settled = n => until(() => !on() || (scene===n && !stage.moving), 2500);
     offerTour(); tourSay("started");
     tourStop.hidden = false; tourStop.animate([{opacity:0},{opacity:1}],{duration:200});
     tourTop = scrollY; armReel();
     if (!await hold(1200)) return;
-    // 1 and 2: the delivery, its film from 0:00 to the end
-    autoPlayed = true; reel.pause(); seekTo(0);
-    jump($("delivery"));
-    const asked = performance.now();
-    await until(() => !on() || (scene===2 && !stage.moving), 2500);
-    await until(() => !on() || !!reel.error || reel.readyState>=3, Math.max(0,2500-(performance.now()-asked)));
+    // 1: Gripper, the film from 0:09 to 0:21
+    stepAt = performance.now();
+    autoPlayed = true; reel.pause(); mechSwitch.pick("gripper","tour"); seekTo(9);
+    jump($("mechanical"));
+    await settled(2);
+    await until(() => !on() || !!reel.error || reel.readyState>=3, Math.max(0,2500-since()));
     if (!on()) return;
     let playing = false;
-    if (reel.readyState>=3 && !reel.error) { seekTo(0); playReel(); playing = await until(() => !on() || !reel.paused, 1500); }
+    if (reel.readyState>=3 && !reel.error) { seekTo(9); playReel(); playing = await until(() => !on() || !reel.paused, 1500); }
     if (!on()) return;
     if (playing) {
-      await until(() => !on() || reel.ended || !!reel.error, 30000);
+      await until(() => !on() || reel.currentTime>=21 || reel.ended || !!reel.error, 16000);
       if (!on()) return;
-      if (!reel.ended) reel.pause();
-      if (!await hold(900)) return;
-    } else if (!await hold(4000)) return;                       // no film: the scene holds on its poster
-    // 3: the field, the lap along the wall replayed
-    task = 2; view = "path"; played = false; pathDone = false;
-    for (const radio of document.querySelectorAll("#task-list input")) radio.checked = radio.value==="2";
-    jump($("tasks"));
-    await until(() => !on() || (scene===3 && pathDone), 8000);
-    if (!on() || !await hold(3100)) return;
-    // 4 to 6: inside, one view after the other
-    const pick = name => { for (const radio of document.querySelectorAll('.ov-seg input[name="group"]')) radio.checked = radio.value===name; showGroup(name); };
-    openUp.value = "55"; openUp.dispatchEvent(new Event("input"));
-    pick("sense"); jump($("inside"));
-    await until(() => !on() || (scene===4 && !stage.moving), 2500);
-    if (!on() || !await hold(5700)) return;
-    for (const name of ["decide","act"]) {
-      const since = performance.now(); pick(name);
-      await pause(60); await until(() => !on() || !stage.moving, 2500);
-      if (!on() || !await hold(Math.max(0,6000-(performance.now()-since)))) return;
-    }
-    // 7 and 8: the stage is seen leaving, then the doors
+      reel.pause();
+    } else if (!await hold(4000)) return;                       // no film: the view holds on its poster
+    // 2: Wheels, the sideways slide once
+    stepAt = performance.now();
+    move = "sideways"; mechSwitch.pick("wheels","tour");
+    await pause(60); await until(() => !on() || moveDone, 5000);
+    if (!on() || !await hold(4000-since())) return;
+    // 3: Decks, the slider runs from 0 to 85 %
+    stepAt = performance.now();
+    setExplode(0); mechSwitch.pick("decks","tour");
+    await pause(700); if (!on()) return;
+    await new Promise(done => {
+      const begin = performance.now();
+      const step = now => { if (!on()) { done(); return; } const u = clamp((now-begin)/2000,0,1); setExplode(85*u,"hand"); if (u<1) requestAnimationFrame(step); else done(); };
+      requestAnimationFrame(step);
+    });
+    if (!on() || !await hold(4000-since())) return;
+    // 4: Electrical, the beams and the fan draw
+    stepAt = performance.now();
+    if (!senseOn) showSense(true);
+    jump($("electrical"));
+    await settled(3); await until(() => !on() || drawn>=1, 2500);
+    if (!on() || !await hold(7000-since())) return;
+    // 5: See, then the fourth frame
+    stepAt = performance.now();
+    algoSwitch.pick("see","tour"); frames.pick("0","tour"); jump($("algorithms"));
+    await settled(4);
+    if (!on() || !await hold(2500-since())) return;
+    frames.pick("3","tour");
+    if (!await hold(5000-since())) return;
+    // 6: Locate, the lap draws once
+    stepAt = performance.now();
+    algoSwitch.pick("locate","tour");
+    await pause(60); await until(() => !on() || lapDone, 8000);
+    if (!on() || !await hold(Math.max(700,6000-since()))) return;
+    // 7: Decide at 40 s, then 35 s
+    stepAt = performance.now();
+    times.pick("40","tour"); algoSwitch.pick("decide","tour");
+    await pause(60); await until(() => !on() || (!stage.moving && routeDone), 2500);
+    if (!on() || !await hold(2500-since())) return;
+    times.pick("35","tour"); await until(() => !on() || routeDone, 2500);
+    if (!on() || !await hold(5500-since())) return;
+    // 8: Ability, task 1, both sides at 4x
+    stepAt = performance.now();
+    pickTask(1); sideSwitch.pick("both","tour");
+    jump($("ability"));
+    await settled(5);
+    if (!on()) return;
+    speeds.pick("4","tour"); pressPlay();
+    const real = sides.real.video, asked = performance.now();
+    const ready = await until(() => !on() || real.readyState>=3 || !!real.error, 2500);
+    if (!on()) return;
+    // The real film did not come in time: the simulated side plays alone for six seconds.
+    if (!await hold(ready && real.readyState>=3 ? 9000 : 6000-(performance.now()-asked))) return;
+    // 9 and 10: both pause, the speed goes back to 1x, the stage is seen leaving, then the doors
+    pausePair(); speeds.pick("1","tour");
     const from = scrollY, to = Math.min(document.documentElement.scrollHeight-innerHeight, Math.round($("sections").getBoundingClientRect().top+scrollY-(header ? header.offsetHeight : 0)));
     tourGlide = {from, to};
     await new Promise(done => {
@@ -750,14 +1237,22 @@
   // ---- first paint: the still stands in until the mesh is drawn at the same view
   measure();
   body.classList.add("is-staged");
-  stage.set({...carView(VIEWS.hero)});
+  stage.set({...PARK, ...carView(VIEWS.hero)});
+  armPair();
   syncFloor();
   watch();
   land();
+  /* The first reading can meet a layout that is not final (seen in Safari on a phone: scene 4 at the top of the page).
+     Read again on the next frame, when the page has loaded, when the fonts are in, and twice more as late pictures settle. */
+  requestAnimationFrame(queue);
+  addEventListener("load",() => { queue(); setTimeout(queue,400); setTimeout(queue,1500); });
+  addEventListener("pageshow",queue);
+  document.fonts?.ready.then(queue);
   const status = $("stage-status");
   const modelUrl = query.get("model") || canvas.dataset.model || "vehicle-v5/assembly-lite.glb";
+  const LIT = {gripper:["jaws","camera"], wheels:["wheels","jaws"], electrical:ELECTRONICS, see:["camera"]};
   async function start() {
-    if (query.has("still-only") || navigator.connection?.saveData) { flatten(); return; }
+    if (query.has("still-only") || saver()) { flatten(); return; }
     const opening = scene===1 && scrollY<40;
     try {
       if (query.has("no-webgl")) throw Error("3D switched off for a test");
@@ -767,19 +1262,21 @@
       return;
     }
     live = true; hotspots.hidden = false; offerTour();
-    if (scene===4) stage.highlight(GROUPS[group]);
+    // A page opened on a later scene set its view before the car's size was known: set it again, now fitted.
+    if (mode!=="hero") { const keep = planWas; setMode(true); planWas = keep; }
     requestAnimationFrame(() => {
       box.classList.add("is-live");
       placeSpots(true);
-      const breathe = opening && scene===1 && !reduced.matches && !query.has("calm");
+      const breathe = opening && mode==="hero" && !reduced.matches && !query.has("calm");
       // The parts breathe out and settle, once per visit; the slow turn starts after that.
-      if (breathe) stage.to({explode:.6}, 520, {delay:320, ease:"out"}).then(() => { if (scene===1) stage.to({explode:0}, 1400, {ease:"out"}); });
-      if (scene===1) turnLater((breathe ? 2240 : 0)+1200);
+      if (breathe) stage.to({explode:.6}, 520, {delay:320, ease:"out"}).then(() => { if (mode==="hero") stage.to({explode:0}, 1400, {ease:"out"}); });
+      if (mode==="hero") { stage.set(keepInside(carView(VIEWS.hero))); turnLater((breathe ? 2240 : 0)+1200); }
       $("drag-hint").hidden = turned;
     });
   }
   /* A phone can take the 3D context away (another app in front, memory running short). The car would
      vanish for good, so the stage goes flat, exactly as when 3D never started. */
+  let lost = false;
   canvas.addEventListener("stage-lost",() => {
     if (!live) return;
     live = false; lost = true; clearTimeout(turnTimer); hotspots.hidden = true; box.classList.remove("is-live");
@@ -787,15 +1284,14 @@
   });
   /* When the context comes back it is empty. The model is read again (from the browser's cache) and the
      stage leaves the stills; its values followed every scene change meanwhile, so the car is where it should be. */
-  let lost = false;
   canvas.addEventListener("stage-restored",async () => {
     if (!lost) return;
     try { await stage.load(modelUrl); } catch (error) { return; }      // the stills stay
     if (!lost) return;
     lost = false; flat = false; live = true;
-    body.classList.remove("is-flat"); flatNotes.hidden = true; hotspots.hidden = false; box.classList.add("is-live");
-    if (scene===4) stage.highlight(GROUPS[group]);
-    syncFloor(); placeSpots(true); offerTour();
+    body.classList.remove("is-flat","has-still"); flatNotes.hidden = true; hotspots.hidden = false; box.classList.add("is-live");
+    stage.highlight(LIT[mode]||null);
+    syncFloor(); placeSpots(true); placeSense(); placeDecks(); offerTour();
   });
   const idle = globalThis.requestIdleCallback || (f => setTimeout(f,200));
   if (document.readyState==="complete") idle(start); else addEventListener("load",() => idle(start,{timeout:1200}));
@@ -803,40 +1299,43 @@
   /* ?meter: what a frame costs on this machine, on the stage. The time is the whole frame, GPU included
      (the stage waits for it when measuring), over the frames of the last second or so. */
   if (meter) {
-    const box2 = document.createElement("pre"), times = [];
+    const box2 = document.createElement("pre"), times2 = [];
     box2.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99;margin:0;padding:8px 10px;background:rgba(1,31,91,.92);color:#fff;font:500 11px/1.45 ui-monospace,Menlo,monospace;border-radius:4px;pointer-events:none;white-space:pre";
     document.body.append(box2);
-    let frames = 0, picks = 0, since = performance.now(), worst = 0;
-    stage.onFrame(() => { times.push(stage.stats.lastDrawMs); if (times.length>240) times.shift(); frames++; worst = Math.max(worst,stage.stats.lastDrawMs); });
+    let count = 0, picks = 0, since = performance.now(), worst = 0;
+    stage.onFrame(() => { times2.push(stage.stats.lastDrawMs); if (times2.length>240) times2.shift(); count++; worst = Math.max(worst,stage.stats.lastDrawMs); });
     setInterval(() => {
-      const now = performance.now(), sorted = [...times].sort((a,b) => a-b), at = q => sorted.length ? sorted[Math.min(sorted.length-1,Math.floor(q*sorted.length))].toFixed(1) : "-";
-      const s = stage.stats, fps = frames/((now-since)/1000), pick = (s.pickPasses-picks)/((now-since)/1000);
-      box2.textContent = `scene ${scene}  ${frames ? fps.toFixed(0)+" frames/s drawn" : "at rest, nothing drawn"}\n${frames ? "frame ms" : "last move"}  median ${at(.5)}  95% ${at(.95)}${frames ? "  worst "+worst.toFixed(1) : ""}\ndraw calls ${s.calls}  triangles ${s.triangles}\ncover passes ${pick.toFixed(1)}/s\ncanvas ${canvas.width} x ${canvas.height}  ratio ${s.pixelRatio}  smoothing ${query.get("aa")==="0" ? "off" : "on"}`;
-      frames = 0; picks = s.pickPasses; since = now; worst = 0;
+      const now = performance.now(), sorted = [...times2].sort((a,b) => a-b), at = q => sorted.length ? sorted[Math.min(sorted.length-1,Math.floor(q*sorted.length))].toFixed(1) : "-";
+      const s = stage.stats, fps = count/((now-since)/1000), pickRate = (s.pickPasses-picks)/((now-since)/1000);
+      box2.textContent = `scene ${scene} ${mode}  ${count ? fps.toFixed(0)+" frames/s drawn" : "at rest, nothing drawn"}\n${count ? "frame ms" : "last move"}  median ${at(.5)}  95% ${at(.95)}${count ? "  worst "+worst.toFixed(1) : ""}\ndraw calls ${s.calls}  triangles ${s.triangles}\ncover passes ${pickRate.toFixed(1)}/s\ncanvas ${canvas.width} x ${canvas.height}  ratio ${s.pixelRatio}  smoothing ${query.get("aa")==="0" ? "off" : "on"}`;
+      count = 0; picks = s.pickPasses; since = now; worst = 0;
     }, 1000);
   }
 
   // ---- hooks for the review harness and the still renderer
   globalThis.__overview = {
-    stage, carView, VIEWS, GROUPS,
-    get live() { return live; }, get scene() { return scene; },
-    showGroup,
+    stage, carView, VIEWS, TASKS, sides,
+    get live() { return live; }, get scene() { return scene; }, get mode() { return mode; },
+    /* For a test: put a scene on stage without scrolling, as a wrong first reading of the layout would. */
+    force(n) { setScene(n); },
+    get state() { return {scene, mode, mech, algo, task, side:sideNow(), speed, move, moveDone, lapDone, routeDone, drawn, senseOn, timeLeft, frame, touring:!!touring,
+      playing:anyPlaying(), held:!!heldSide(), simAt:sides.sim.at}; },
     /* Render a named view as a square still with a clear background. */
     still(name, px=1200, pose={}) {
       Object.assign(canvas.style,{position:"fixed", inset:"auto", left:"0", top:"0", width:px+"px", height:px+"px", opacity:"1", zIndex:"99"});
       stage.turn(0).highlight(pose.highlight||null);
       const view = name==="delivery" ? {...VIEWS.delivery, size:VIEWS.delivery.span*1.25} : VIEWS[name];
-      stage.set({explode:0, jaws:0, tilt:0, ...carView({...view, shiftY:0}), shiftX:name==="delivery" ? -.1 : 0, ...(pose.values||{})});
+      stage.set({...PARK, explode:0, jaws:0, tilt:0, ...carView({...view, shiftY:0}), shiftX:name==="delivery" ? -.1 : 0, ...(pose.values||{})});
       return stage.snapshot("image/webp",.92);
     },
     /* Turn the car for a while and report what the browser managed. */
     bench(ms=3000) {
       return new Promise(done => {
-        const begin = performance.now(), yaw = stage.values.yaw; let frames = 0, total = 0;
-        const off = stage.onFrame(() => { frames++; total += stage.stats.lastDrawMs; });
+        const begin = performance.now(), yaw = stage.values.yaw; let count = 0, total = 0;
+        const off = stage.onFrame(() => { count++; total += stage.stats.lastDrawMs; });
         const step = now => {
           const u = (now-begin)/ms;
-          if (u>=1) { off(); stage.set({yaw}); done({fps:+(frames/(ms/1000)).toFixed(1), frameMs:+(total/Math.max(1,frames)).toFixed(1), ...stage.stats}); return; }
+          if (u>=1) { off(); stage.set({yaw}); done({fps:+(count/(ms/1000)).toFixed(1), frameMs:+(total/Math.max(1,count)).toFixed(1), ...stage.stats}); return; }
           stage.set({yaw:yaw+u*TAU}); requestAnimationFrame(step);
         };
         requestAnimationFrame(step);

@@ -5,18 +5,24 @@
 :root[data-theme="dark"] .overview .ov-rail a {color:#9aa0ab;}
 :root[data-theme="dark"] .overview .ov-rail a[aria-current="true"] {color:var(--penn-blue);}
 @media (hover:hover) {:root[data-theme="dark"] .overview .ov-rail a:hover {color:var(--penn-blue);}}
-:root[data-theme="dark"] .ov-seg input:checked + span {color:#fff;}
+/* pressed switch, choice and pill: the pale blue ground with the page colour on it (the tokens do this; the hover wash needs a light tint) */
+@media (hover:hover) {:root[data-theme="dark"] .ov-switch button[aria-pressed="false"]:hover, :root[data-theme="dark"] .ov-picks button[aria-pressed="false"]:hover, :root[data-theme="dark"] .ov-speed button[aria-pressed="false"]:hover, :root[data-theme="dark"] .ov-pill[aria-pressed="false"]:hover {background:rgba(217,229,254,.12);}}
+:root[data-theme="dark"] .ov-playboth, :root[data-theme="dark"] .overview a.ov-primary {color:#fff;}
+@media (hover:hover) {:root[data-theme="dark"] .ov-playboth:hover {background:#27437f;}}
 @media (hover:hover) {:root[data-theme="dark"] .ov-player-close:hover {color:#fff;}}
 :root[data-theme="dark"] .ov-scrub-play, :root[data-theme="dark"] .ov-player {background:var(--page);}
 /* the car is black on a near-black page: a pool of light stands behind it where it is the subject */
 :root[data-theme="dark"] .ov-stage::before {content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .4s ease;
   background:radial-gradient(ellipse 46% 44% at 50% 52%, #343943 0, #23272e 48%, transparent 100%);}
-:root[data-theme="dark"] .overview[data-scene="1"] .ov-stage::before, :root[data-theme="dark"] .overview[data-scene="4"] .ov-stage::before {opacity:1;}
+:root[data-theme="dark"] .overview[data-stage="hero"] .ov-stage::before, :root[data-theme="dark"] .overview[data-stage="wheels"] .ov-stage::before,
+:root[data-theme="dark"] .overview[data-stage="decks"] .ov-stage::before, :root[data-theme="dark"] .overview[data-stage="electrical"] .ov-stage::before {opacity:1;}
+/* See: the small car stands at the lower right, and its light with it */
+:root[data-theme="dark"] .overview[data-stage="see"] .ov-stage::before {opacity:1; background:radial-gradient(ellipse 30% 28% at 62% 75%, #343943 0, #23272e 48%, transparent 100%);}
 :root[data-theme="dark"] .overview .ov-shadow-core {stop-color:#000; stop-opacity:.5;}
 :root[data-theme="dark"] .overview .ov-shadow-mid {stop-color:#000; stop-opacity:.22;}
 :root[data-theme="dark"] .overview .ov-shadow-edge {stop-color:#000; stop-opacity:0;}
 /* field plan: the black car needs an edge on the black page */
-:root[data-theme="dark"] .overview[data-scene="3"] .ov-car-rim {display:inline; stroke:#d9e5fe; stroke-width:.6px; vector-effect:non-scaling-stroke;}
+:root[data-theme="dark"] .overview[data-plan="on"] .ov-car-rim {display:inline; stroke:#d9e5fe; stroke-width:.6px; vector-effect:non-scaling-stroke;}
 :root[data-theme="dark"] .pl-wall {stroke:#f1f1f1;}
 :root[data-theme="dark"] .pl-thin {stroke:#5d6472;}
 :root[data-theme="dark"] .pl-hatch {stroke:#3a404b;}
@@ -27,8 +33,11 @@
 :root[data-theme="dark"] .pl-basket.is-blue {fill:rgba(31,79,163,.18); stroke:#5b8be0;}
 :root[data-theme="dark"] .ov-track::before {background:#5d6472;}
 :root[data-theme="dark"] .ov-track i {background:#9aa0ab;}
-:root[data-theme="dark"] .ov-slider input::-webkit-slider-runnable-track {background:#5d6472;}
-:root[data-theme="dark"] .ov-slider input::-moz-range-track {background:#5d6472;}
+:root[data-theme="dark"] .ov-slider input::-webkit-slider-runnable-track, :root[data-theme="dark"] .ov-d-hand input::-webkit-slider-runnable-track {background:#5d6472;}
+:root[data-theme="dark"] .ov-slider input::-moz-range-track, :root[data-theme="dark"] .ov-d-hand input::-moz-range-track {background:#5d6472;}
+:root[data-theme="dark"] .overview .ov-rail a {color:#9aa0ab;}
+/* the detector box keeps its yellow; camera frames and films keep their day frames */
+:root[data-theme="dark"] .ov-see-frame rect {stroke:#ffd34d;}
 :root[data-theme="dark"] .ov-byline i {color:#5d6472;}
 /* tags and film frames keep their day colours */
 :root[data-theme="dark"] .ov-tag {background:#990000; color:#fff;}
