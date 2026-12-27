@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="home.css?v=8b192c233f97">
   <link rel="stylesheet" href="field.css?v=d8b034fddc7d">
   <script defer src="data/field-atlas.js?v=f3c891bab72d"></script>
-  <script defer src="field.js?v=12d5517ccdbb"></script>
+  <script defer src="field.js?v=4dc7b70c83bf"></script>
   <script defer src="field-ramp.js?v=dc4c889fd769"></script>
 <link rel="stylesheet" href="page-rail.css?v=da5ba00b6271"><script defer src="page-rail.js?v=0266c5fe1bcc"></script>
   <link rel="stylesheet" href="site.css?v=8345f2e54aed">
@@ -41,22 +41,22 @@
 <script defer src="navigation.js?v=7889c5ba0c22"></script>
 <script defer src="sections.js?v=0926e7f5d25b"></script>
 <nav class="robot-tabs group-tabs" aria-label="Robot pages"><div class="wrap"><a href="robot.html">At a glance</a><a href="fabrication.html">Mechanical</a><a href="electronics.html">Electronics</a><a href="vision.html">Vision</a><a href="field.html" aria-current="page">Navigation</a></div></nav>
-<aside aria-label="On this page" class="rail-nav"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#decision">Time to climb?</a><a href="#decide">Where to go</a><a href="#now">Where it is</a><a href="#competition-fit">Competition fit</a><a class="rail-band" href="#deeper">Go deeper</a><a class="rail-band" href="#history">Earlier versions</a><a class="rail-band" href="#files">Files</a></nav></aside>
-<div class="rail-mobile"><details><summary>Time to climb?</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
+<aside aria-label="On this page" class="rail-nav"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#decision">Climb decision</a><a href="#decide">Where to go</a><a href="#now">Where it is</a><a href="#competition-fit">Competition fit</a><a class="rail-band" href="#deeper">Go deeper</a><a class="rail-band" href="#history">Earlier versions</a><a class="rail-band" href="#files">Files</a></nav></aside>
+<div class="rail-mobile"><details><summary>Climb decision</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 
   <main id="main">
 <header class="container page-head" id="top">
 <p class="page-kicker">Robot · Navigation</p>
 <h1>Navigation system</h1>
-<p class="page-lead">R6 runs one plan per task and checks the clock before it climbs. It knows where it is from wheel turns, walls and Vive.</p><ul class="lead-facts"><li><a href="#competition-fit"><b>42.4 mm</b><span>Worst centre check, 13 December</span></a></li><li><a href="#decide"><b>3 s</b><span>Kept in reserve before a climb</span></a></li><li><a href="#now"><b>1%</b><span>Wheel counts against Vive</span></a></li></ul>
+<p class="page-lead">R6 runs one plan per task and checks the clock before it climbs. It knows where it is from wheel turns, walls and Vive.</p><ul class="lead-facts"><li><a href="#competition-fit"><b>42.4 mm</b><span>Worst center check, 13 December</span></a></li><li><a href="#decide"><b>3 s</b><span>Kept in reserve before a climb</span></a></li><li><a href="#now"><b>1%</b><span>Wheel counts against Vive</span></a></li></ul>
 <div class="page-actions"><a class="dark-button" href="field-replay/">Replay a real strafe and turn <span aria-hidden="true">→</span></a></div>
 </header><section aria-labelledby="choice-heading" class="container atlas-section chapter" id="decision">
-<div class="ch-head"><p class="ch-num">01 / 04</p><h2 id="choice-heading">Is there time to climb?</h2>
+<div class="ch-head"><p class="ch-num">01 / 04</p><h2 id="choice-heading">The climb decision: time left against time needed</h2>
 <p class="ch-intro">R6 has one cube. The beacon says the high basket is worth five points, the low one just one. With 40 seconds left, try moving from point 1 to point 3.</p></div>
 <div class="choice-lab">
 <div>
 <div class="pitch-frame">
-<div aria-label="Starting positions on the 3.60 by 1.45 metre field" class="choice-field" role="group">
+<div aria-label="Starting positions on the 3.60 by 1.45 meter field" class="choice-field" role="group">
 <div class="ramp-deck"><span>Ramp</span><b>High basket</b><span>Ramp</span></div>
 <button aria-label="Position 1, 0.115, 0.750 m" aria-pressed="true" class="pose" data-budget="35966" data-choices="LHHH" data-pos="0.115, 0.750" style="left:3.194%;top:48.276%" type="button">1</button>
 <button aria-label="Position 2, 1.230, 0.550 m" aria-pressed="false" class="pose" data-budget="43527" data-choices="LLHH" data-pos="1.230, 0.550" style="left:34.167%;top:62.069%" type="button">2</button>
@@ -101,14 +101,14 @@
 </ul>
 </section>
 <section aria-labelledby="competition-fit-title" class="container atlas-section chapter" id="competition-fit">
-<div class="ch-head"><p class="ch-num">04 / 04</p><h2 id="competition-fit-title">Where does the front of R6 start?</h2><div><p class="measurement-date">13 December · Stationary Vive checks</p></div>
+<div class="ch-head"><p class="ch-num">04 / 04</p><h2 id="competition-fit-title">Competition fit: a 20 mm front contact offset</h2><div><p class="measurement-date">13 December · Stationary Vive checks</p></div>
 <p class="ch-intro">The gripper touched the wall before the chassis. Accounting for those extra 20 mm moved the worst center check inside our 50 mm tolerance.</p></div>
 <ul class="plain-list">
 <li><strong>16 calibration poses.</strong> We turned R6 to four headings at each corner of the 3.600 × 1.450 m field. Four more headings at the center were reserved for checking the fit.</li>
 <li><strong>51.6 mm → 42.4 mm.</strong> With the same readings, we changed the assumed front contact offset from 100 to 120 mm. Both worst-case errors include the receiver residual.</li>
 <li>These four checks cover a stationary car at the center. We missed two additional test locations. For a moving car, <a href="#ramp-crossings">see the gaps in an earlier ramp recording</a>.</li>
 </ul>
-</section><section aria-labelledby="deeper-title" class="container atlas-section band band-deep" id="deeper"><div class="band-head"><span class="band-kicker">Go deeper</span><span class="band-title"><strong aria-level="2" id="deeper-title" role="heading">Surveys and recordings from the real field</strong><span class="band-intro">What supports the four chapters above. Each row opens in place.</span></span></div><div class="deep-list"><details class="deep-row"><summary><span class="deep-tag">Last delivery</span><span class="deep-text"><strong>Where the numbers come from</strong><span>The first actions in 20 computer tests of V12.4, with a loaded car.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+</section><section aria-labelledby="deeper-title" class="container atlas-section band band-deep" id="deeper"><div class="band-head"><span class="band-kicker">Go deeper</span><span class="band-title"><strong aria-level="2" id="deeper-title" role="heading">Surveys and recordings from the real field</strong><span class="band-intro">Supporting material for the four chapters above. Each row opens in place.</span></span></div><div class="deep-list"><details class="deep-row"><summary><span class="deep-tag">Last delivery</span><span class="deep-text"><strong>Where the numbers come from</strong><span>The first actions in 20 computer tests of V12.4, with a loaded car.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
 <p>The controller adds the trip to the ramp, the climb and delivery, and a safety margin. The first choice comes 60 ms after the test starts. At point 3 the trip to the ramp is longer, even though the basket looks close on the map.</p>
 <p>These are the first actions in 20 computer tests of V12.4 (695ec449), with a loaded car and a fresh 662 Hz reading. The diagram is schematic. The tests cannot tell us which control mode scored in a match.</p>
 <a download="" href="evidence/last-delivery.csv">Download all 20 decisions (CSV)</a>
@@ -127,8 +127,8 @@
 <div class="map-wrapper">
 <canvas aria-label="Measured overhead field map. The station and heading selectors provide keyboard access to each pose." id="floor-map">Survey stations are selectable above.</canvas>
 <div class="chart-key"><span><i class="dot fit"></i>Fit reference</span><span><i class="diamond"></i>Held-out reference</span><span><i class="dot estimate"></i>Vive body estimate</span></div>
-<label class="photo-overlay"><input checked="" id="photo-layout" type="checkbox"/>Show measured start boxes, low goals and guardrail</label>
-<details class="more"><summary>More detail</summary><p class="map-help" id="photo-layout-note">On 30 November we measured both starting boxes to the inside of the 26 mm tape. Each end wall has a 128 mm goal opening. Four posts beside the baskets were measured. The rail leaves 75 mm clear underneath. Its overhang and the other post positions still need a measurement. <a download="" href="experiments/field-layout.json">Download the measured geometry</a>.</p>
+<label class="photo-overlay"><input checked="" id="photo-layout" type="checkbox"/>Show measured start boxes, low baskets and guardrail</label>
+<details class="more"><summary>More detail</summary><p class="map-help" id="photo-layout-note">On 30 November we measured both starting boxes to the inside of the 26 mm tape. Each end wall has a 128 mm low-basket opening. Four posts beside the baskets were measured. The rail leaves 75 mm clear underneath. Its overhang and the other post positions still need a measurement. <a download="" href="experiments/field-layout.json">Download the measured geometry</a>.</p>
 <p class="map-help">Select a survey point, ramp or basket on the map or use the selectors. Zoom centers on the selected pose. The outline shows the surveyed car with its gripper stowed. The five teal marks are individual Vive estimates.</p></details>
 <p aria-live="polite" class="feature-description" id="feature-detail"></p>
 </div>
@@ -159,19 +159,19 @@
 <summary>Wheel targets, six range sensors and Vive position</summary>
 <div class="crossing-wheel-pose">
 <section aria-labelledby="crossing-wheel-title">
-<h3 id="crossing-wheel-title">What did each wheel do?</h3>
+<h3 id="crossing-wheel-title">Wheel speeds: target and encoder</h3>
 <table id="crossing-wheels"><caption>Wheel speed in revolutions per second</caption><thead><tr><th scope="col">Wheel</th><th scope="col">Target</th><th scope="col">Encoder</th></tr></thead><tbody></tbody></table>
 <p class="crossing-help" id="crossing-wheel-time"></p>
 </section>
 <section aria-labelledby="crossing-pose-title">
-<h3 id="crossing-pose-title">Where was the robot?</h3>
+<h3 id="crossing-pose-title">Robot position</h3>
 <div class="crossing-pose"><h4>Onboard fix</h4><p id="crossing-onboard-pose"></p></div>
 <div class="crossing-pose"><h4>Offline floor-plane estimate</h4><p id="crossing-offline-pose"></p></div>
 <p class="crossing-help">The reconstruction uses both Vive receivers. Each needs a usable horizontal and vertical sweep no older than 60 ms. Projecting onto the survey floor makes the slope coordinates approximate.</p>
 </section>
 </div>
 <section aria-labelledby="crossing-range-title">
-<h3 id="crossing-range-title">What did the range sensors see?</h3>
+<h3 id="crossing-range-title">Range sensor readings</h3>
 <p class="crossing-help">Each channel updates when its event enters the log. Age is measured from the sensor’s original reading. A reading can predate the first control tick.</p>
 <div class="crossing-ranges" id="crossing-ranges"></div>
 </section>

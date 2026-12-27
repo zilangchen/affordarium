@@ -42,8 +42,8 @@ Between annotations	两次标注之间
 Blue basket	蓝方篮子
 Blue basket spans # × # m.	蓝方篮子 # × # m。
 Blue end	蓝方一端
-Blue low goal	蓝方低篮
-Blue low goal spans # × # m.	蓝方低篮 # × # m。
+Blue low basket	蓝方低篮
+Blue low basket spans # × # m.	蓝方低篮 # × # m。
 Blue starting box	蓝方起点区
 Blue starting box spans # × # m.	蓝方起点区 # × # m。
 Blue-end slope	蓝方坡道
@@ -88,8 +88,8 @@ Driving	行驶中
 Elevation along +x runs from # to # m.	沿 +x 方向高度从 # 到 # m。
 Encoder sample age # ms	编码器采样数据龄 # ms
 Exposure #	曝光 #
-Exposure # showing multiple cubes, November # detector overlay.	曝光 #，多块方块，叠加 11 月 # 日检测器的框。
-Exposure # showing one cube, November # detector overlay.	曝光 #，一块方块，叠加 11 月 # 日检测器的框。
+Exposure # showing multiple cubes, # November detector overlay.	曝光 #，多块方块，叠加 11 月 # 日检测器的框。
+Exposure # showing one cube, # November detector overlay.	曝光 #，一块方块，叠加 11 月 # 日检测器的框。
 Exposure ##	曝光 #{1}
 FIELD FLOOR	场地地面
 Field floor	场地地面
@@ -154,7 +154,7 @@ Logged at # s	记录于 # s
 Longitudinal position (m)	纵向位置（m）
 Loose cubes	散落的方块
 Lossless sensor PNG	无损传感器 PNG
-Low goal	低篮
+Low basket	低篮
 Lower chassis deck	下层底板
 Maximum body-center error	车身中心最大误差
 Maximum heading error	最大朝向误差
@@ -181,7 +181,7 @@ On-car gripper rule	车上夹爪规则
 Onboard pose available	车上位姿可用
 Onboard pose unavailable	车上位姿不可用
 One cube shares the frame with a white beacon.	画面里有一块方块和一个白色信标。
-Only the November # model passes the whole-frame criterion.	只有 11 月 # 日的模型满足整图判据。
+Only the # November model passes the whole-frame criterion.	只有 11 月 # 日的模型满足整图判据。
 Only the cube is a pickup target.	只有方块是要抓的目标。
 Only the primary box coordinates were recorded.	只记录了主框的坐标。
 Open	张开
@@ -221,8 +221,8 @@ Recorded rule	记录的规则
 Red basket	红方篮子
 Red basket spans # × # m.	红方篮子 # × # m。
 Red end	红方一端
-Red low goal	红方低篮
-Red low goal spans # × # m.	红方低篮 # × # m。
+Red low basket	红方低篮
+Red low basket spans # × # m.	红方低篮 # × # m。
 Red starting box	红方起点区
 Red starting box spans # × # m.	红方起点区 # × # m。
 Red-end slope	红方坡道
@@ -261,11 +261,11 @@ Take the high-basket route	走高篮路线
 Task completions by field condition	按场地条件统计的任务完成数
 The December detector returned both outlines on this held-out development placement.	在这个留出的开发摆位上，12 月检测器框出了两块。
 The carried cube must settle inside a high basket.	带着的方块要停在高篮里。
-The carried cube must settle through the low-goal opening.	带着的方块要从低篮口进去停稳。
+The carried cube must settle through the low-basket opening.	带着的方块要从低篮口进去停稳。
 The controller must complete the beacon identification task.	主控要完成读信标任务。
 The controller must complete the ordered lap and return.	主控要按顺序跑完一圈并返回。
 The controller stopped before delivery.	主控在送达前停下了。
-The cube must settle in the goal designated by the beacon.	方块要停在信标指定的篮子里。
+The cube must settle in the basket designated by the beacon.	方块要停在信标指定的篮子里。
 The cube was # mm ahead and # mm to the right.	方块在前方 # mm、偏右 # mm。
 The designated cube must remain off the floor and between the jaws after settling.	静置后目标方块要离地并留在两指之间。
 The front-left sensor still reported a near object after board removal.	拿走板子后，左前传感器仍报告近处有物体。
@@ -351,16 +351,16 @@ wrong encoder direction at # s.	# s 时编码器方向错误。
 yaw #°	偏航 #°
 December Pico development check after freezing	12 月 Pico 冻结后的开发检查
 December Pico fitting	12 月 Pico 拟合
-Dec # ONNX FP32	12 月 # 日 ONNX FP32
-Dec # PyTorch FP32	12 月 # 日 PyTorch FP32
-Dec # host INT8	12 月 # 日 主机 INT8
-Nov # ONNX FP32	11 月 # 日 ONNX FP32
-Nov # PyTorch FP32	11 月 # 日 PyTorch FP32
-Nov # host INT8	11 月 # 日 主机 INT8
-The JPEG and RGB565 come from the same shutter.	JPEG 和 RGB565 来自同一次快门。
+# Dec ONNX FP32	12 月 # 日 ONNX FP32
+# Dec PyTorch FP32	12 月 # 日 PyTorch FP32
+# Dec host INT8	12 月 # 日 主机 INT8
+# Nov ONNX FP32	11 月 # 日 ONNX FP32
+# Nov PyTorch FP32	11 月 # 日 PyTorch FP32
+# Nov host INT8	11 月 # 日 主机 INT8
+The JPEG and RGB565 come from the same exposure.	JPEG 和 RGB565 来自同一次曝光。
 The PNG preserves the RGB565 pixels.	PNG 保留了 RGB565 的像素。
 The general rule replay reproduces the camera's recorded primary box and count on all # evening images.	在全部 # 张晚间照片上，通用规则回放都复现了相机记录的主框和数量。
-The November # model predicted a cube here.	11 月 # 日的模型在这里预测有一块方块。
+The # November model predicted a cube here.	11 月 # 日的模型在这里预测有一块方块。
 The bar stands about # mm high with # mm clear beneath it.	横条高约 # mm，下方净空 # mm。
 The car starts on the left and follows a shallow arc across the level floor.	车从左边出发，沿一条平缓的弧线穿过平地。
 Top Hat LED	Top Hat 灯
@@ -382,3 +382,7 @@ Vehicle assembly v5.0	小车装配 v5.0
 Vive receiver (#)	Vive 接收器（#）
 ESP32-S3 controller board	ESP32-S3 主控板
 D24A motor driver	D24A 电机驱动
+Cube in the other basket	方块进了另一个篮
+Cube outside the basket	方块没进篮
+# November	11 月 # 日
+# December	12 月 # 日

@@ -16,7 +16,7 @@
   <script defer src="data/field-atlas.js?v=f3c891bab72d"></script>
   <script defer src="vision/gallery-data.js?v=f3aa4bb1ae05"></script>
   <script defer src="page-rail.js?v=0266c5fe1bcc"></script>
-  <script defer src="development.js?v=22fdebf4826d"></script>
+  <script defer src="development.js?v=4354897081ee"></script>
   <link rel="stylesheet" href="site.css?v=8345f2e54aed">
   <link rel="stylesheet" href="sections.css?v=9ed56a5c4112">
   <link rel="stylesheet" href="theme/dark.css?v=7af3f6597f3f">
@@ -57,7 +57,7 @@
 <p>On Thursday we earned all ten points for following the wall. R6 could slide past an obstacle and pick up the wall again. In the group matches the opening could close while we stopped to look for a cube. Sometimes there was no room on either side.</p>
 <p>Manual steering bought us a way through for a few seconds. It could not carry us through a whole match. We wanted the car to tell the difference between losing a cube and getting stuck while still holding it. One means going back to search. The other gives us a chance to try another route.</p>
 <p>In the V12 series we raised the arm for travel after confirming the grip, checked the load again on the way and updated the field calibration. In V12.4 we changed the phone page. After a lost stream the driver could reconnect explicitly, and practice records could wait until the car was parked.</p>
-<p class="journal-lesson"><strong>Next time</strong> We would secure the power cable outside the wheel path, check the TopHat reset and stamina reading before kickoff, and rehearse midfield with other cars competing for the same cubes.</p>
+<p class="journal-lesson"><strong>Next time</strong> We would secure the power cable outside the wheel path, check the Top Hat reset and stamina reading before kickoff, and rehearse midfield with other cars competing for the same cubes.</p>
 <p><a href="real-car.html#competition">Three final matches</a> · <a href="simulation.html#traffic-test">What the traffic test missed</a> · <a href="docs.html#competition-build">The final software</a></p>
 </div>
 <figure class="sweep-note finals-photo"><img alt="The final R6 chassis with exposed wheel rollers, front jaws and wiring." height="1280" loading="lazy" src="media/finals/r6.jpg" width="960"/><figcaption>R6 on 13 December. The power harness runs just inside the wheels.</figcaption></figure>
@@ -91,13 +91,13 @@
 <p class="journal-lesson"><strong>What we learned</strong> After moving a mount, we would now turn the adjacent wheel through a full revolution with drive power off. That small check belongs at the start of a debugging session.</p>
 </div>
 <figure class="sweep-note">
-<figcaption><strong>What the range logs preserve</strong><span>Separately recorded on 29 November, with the robot parked and a board beside its left flank.</span></figcaption>
+<figcaption><strong>What the range logs show</strong><span>Separately recorded on 29 November, with the robot parked and a board beside its left flank.</span></figcaption>
 <table>
 <caption>Median corrected range in millimeters</caption>
 <thead><tr><th scope="col">Board position</th><th scope="col">Left front</th><th scope="col">Left rear</th></tr></thead>
 <tbody><tr><th scope="row">~400 mm</th><td>388</td><td>460</td></tr><tr><th scope="row">~600 mm</th><td>537</td><td>671</td></tr></tbody>
 </table>
-<p>The logs preserve readings from the original, replacement and final left-side installations. The wheel contact and controller restarts come from our team’s recollection. The electrical cause of the reset remains unmeasured.</p>
+<p>The logs contain readings from the original, replacement and final left-side installations. The wheel contact and controller restarts come from our team’s recollection. The electrical cause of the reset was not measured.</p>
 <div class="entry-links"><a href="field.html#tof">Inspect the measured sweeps</a></div>
 </figure>
 </article>
@@ -120,30 +120,30 @@
 <noscript><p class="tool-note">Open a dated entry below. Interactive plots and overlays are available with JavaScript. Each entry links to its records.</p></noscript>
 <details class="entry" id="drive">
 <summary><span>03–20 November · Bench hardware</span> Map the wheels to their plugs</summary>
-<div class="entry-head"><p class="date-line">03–20 November · Bench hardware</p><h2>Which wheel did we just command?</h2></div>
+<div class="entry-head"><p class="date-line">03–20 November · Bench hardware</p><h2>Matching each wheel to its motor socket</h2></div>
 <div class="story-grid">
 <div class="story">
 <p>The project started with a Lab 4 drive controller, four mecanum wheels and a D24A motor board. Each six-pin plug carries the motor leads and the feedback from that same wheel’s encoder. Swapping a plug changes both.</p>
-<h3>Trace one channel at a time</h3><p>The team mapped the front, rear, left and right wheel positions to the D24A’s lettered sockets. The November 20 change moved the motor and encoder mappings together and added a regression test for the four connections.</p>
+<h3>Trace one channel at a time</h3><p>The team mapped the front, rear, left and right wheel positions to the D24A’s lettered sockets. The 20 November change moved the motor and encoder mappings together and added a regression test for the four connections.</p>
 <p class="check"><strong>On the car</strong> The photograph records the bench wiring. Wheel direction, encoder sign and loaded speed still have to be checked after the harness is moved.</p>
 <div class="entry-links"><a href="electronics.html#drive">Wheel wiring</a></div>
 </div>
 <figure class="exhibit">
 <img alt="Four separate mecanum wheels and their motor leads on the team’s bench with the drive board." class="history-photo" height="445" loading="lazy" src="media/photos/drive-bench.jpg" width="760"/>
-<div aria-label="Documented November 20 wheel plugs" class="socket-map"><span><b>C</b>Front left</span><span><b>B</b>Front right</span><span><b>D</b>Rear left</span><span><b>A</b>Rear right</span></div>
+<div aria-label="Documented 20 November wheel plugs" class="socket-map"><span><b>C</b>Front left</span><span><b>B</b>Front right</span><span><b>D</b>Rear left</span><span><b>A</b>Rear right</span></div>
 <figcaption>Team photograph, 3 November. The socket key follows the 20 November wiring correction. <a href="media/photos/sources.json">Photo record</a></figcaption>
 </figure>
 </div>
 </details>
 <details class="entry" id="boards">
 <summary><span>22–26 November · Electrical integration</span> Put each peripheral on a known bus</summary>
-<div class="entry-head"><p class="date-line">22–26 November · Electrical integration</p><h2>Which camera frame did the controller receive?</h2></div>
+<div class="entry-head"><p class="date-line">22–26 November · Electrical integration</p><h2>Identifying each camera frame at the controller</h2></div>
 <div class="story-grid">
 <div class="story">
 <p>The YD-ESP32-S3 motion controller drives the car. A second ESP32S3-CAM board turns with the gripper. The controller needed a way to identify which camera observation it had received and whether it was fresh.</p>
-<h3>Identify the board and the exposure</h3><p>The six range sensors all start at address <code>0x29</code>. The controller uses the expander’s XSHUT lines to wake them one at a time and assign six addresses. The camera’s I²C reply carries the exposure identifier and measurements from the gripper region. The course Top Hat uses a separate, slower bus. The parked phone workflow exported 16 distinct exposures on November 26, each with a JPEG and matching RGB565 pixels.</p>
-<p class="check"><strong>On the car</strong> The capture establishes the parked camera path. A measured frame-age distribution during motion and comparison against independently measured cube distances remain open.</p>
-<div class="entry-links"><a href="electronics.html#boards">Boards and wiring</a><a download="" href="vision/evidence/pilot-frames.csv">14 public November 26 records</a></div>
+<h3>Identify the board and the exposure</h3><p>The six range sensors all start at address <code>0x29</code>. The controller uses the expander’s XSHUT lines to wake them one at a time and assign six addresses. The camera’s I²C reply carries the exposure identifier and measurements from the gripper region. The course Top Hat uses a separate, slower bus. The parked phone workflow exported 16 distinct exposures on 26 November, each with a JPEG and matching RGB565 pixels.</p>
+<p class="check"><strong>On the car</strong> The capture confirms the camera path with the car parked. Frame age during motion has not been measured, and the estimates have not been compared with independently measured cube distances.</p>
+<div class="entry-links"><a href="electronics.html#boards">Boards and wiring</a><a download="" href="vision/evidence/pilot-frames.csv">14 public 26 November records</a></div>
 </div>
 <figure class="exhibit wiring-exhibit">
 <div class="wiring-root"><small>Motion controller</small><strong>YD-ESP32-S3</strong></div>
@@ -158,9 +158,9 @@
 <div class="entry-head"><p class="date-line">26–28 November · Parked photography and offline replay</p><h2>A good box can still give an unknown distance.</h2></div>
 <div class="story-grid">
 <div class="story">
-<p>With a cube at measured positions, the team photographed the same scene it would ask the gripper to recognize. Each trial kept the raw pixels, phone annotation and placement. Reviewing the original orientation corrected the left/right labels on four November 26 exposures.</p>
-<h3>Replay identical pixels through each detector</h3><p>At a minimum box overlap of 0.70 IoU, the gripper rule matched 0 of 14 cube exposures on November 26. The full-frame rule matched 12. The first INT8 model matched all four exposures from the two reserved placements. At P16 both predictions touched the image edge, so the distance check declined them.</p>
-<p>On November 28 both INT8 models matched all 27 reviewed cubes. The newer main model trained on 24 of these exposures. Every image that day contained a cube.</p>
+<p>With a cube at measured positions, the team photographed the scenes the gripper camera would later have to recognize. Each trial kept the raw pixels, phone annotation and placement. Reviewing the original orientation corrected the left/right labels on four 26 November exposures.</p>
+<h3>Replay identical pixels through each detector</h3><p>At a minimum box overlap of 0.70 IoU, the gripper rule matched 0 of 14 cube exposures on 26 November. The full-frame rule matched 12. The first INT8 model matched all four exposures from the two reserved placements. At P16 both predictions touched the image edge, so the distance check rejected them.</p>
+<p>On 28 November both INT8 models matched all 27 reviewed cubes. The newer main model trained on 24 of these exposures. Every image that day contained a cube.</p>
 <p class="check"><strong>What followed</strong> We added empty placements and ruler-measured cubes, then compared the models on the same pixels. Inference time on the camera board still needs a field measurement. <a href="vision.html#model-check">See the December comparison</a>.</p>
 <div class="entry-links"><a href="vision.html#explorer">Explore the public camera captures</a><a download="" href="vision/evidence/paired-exposures.csv">Paired predictions</a></div>
 </div>
@@ -177,7 +177,7 @@
 </details>
 <details class="entry" id="vive">
 <summary><span>28 November · Stationary field survey</span> Test the field fit away from the corners</summary>
-<div class="entry-head"><p class="date-line">28 November · Stationary field survey</p><h2>How well does the map work between its calibration points?</h2></div>
+<div class="entry-head"><p class="date-line">28 November · Stationary field survey</p><h2>Vive fit accuracy away from the calibration points</h2></div>
 <div class="story-grid">
 <div class="story">
 <p>The two Vive receivers report sweep timings. To turn these into a body position and heading, the team placed the stowed car against known walls on the measured 3.60 × 1.45 m field.</p>
@@ -196,7 +196,7 @@
 </details>
 <details class="entry" id="tof">
 <summary><span>29 November · Measured sweeps and firmware replay</span> Find an obstacle that was never there</summary>
-<div class="entry-head"><p class="date-line">29 November · Measured sweeps and firmware replay</p><h2>Why did the car still see the board after we removed it?</h2></div>
+<div class="entry-head"><p class="date-line">29 November · Measured sweeps and firmware replay</p><h2>The car still saw the board after we removed it</h2></div>
 <div class="story-grid">
 <div class="story">
 <p>The parked car’s front pair still reported median distances of 220 and 199 mm after the board left. The team swept a board through six range sensors, kept the signal strength and raw distance, and matched each sensor’s sequence to hand-annotated time windows.</p>
@@ -217,7 +217,7 @@
 </details>
 <details class="entry" id="recovery">
 <summary><span>30 November · Host field and browser tests</span> Decide when the pilot can keep driving</summary>
-<div class="entry-head"><p class="date-line">30 November · Host field and browser tests</p><h2>What can the pilot trust after a signal disappears?</h2></div>
+<div class="entry-head"><p class="date-line">30 November · Host field and browser tests</p><h2>What the pilot can trust after a signal drops out</h2></div>
 <div class="story-grid">
 <div class="story">
 <p>A Vive dropout takes away the absolute field pose. A sensor-bus fault takes away the obstacle readings themselves. The team gave these failures different responses and exercised each through the pilot or the phone page.</p>
@@ -231,24 +231,24 @@
 <div class="response-step"><small>Available evidence</small><strong id="fault-input">Both outer-flank ranges are fresh.</strong></div>
 <div class="response-step"><small>Controller or page response</small><strong id="fault-action">Follow the wall at the configured slope speed.</strong></div>
 <p aria-live="polite" class="observation" id="fault-caption">Both ranges must be within 10 cm of their predicted distances. Wheel slip can still accumulate along the wall.</p>
-<figcaption>Documented behavior in the November 30 source. The result of the wall-following experiment is from the host field.</figcaption>
+<figcaption>Documented behavior in the 30 November source. The result of the wall-following experiment is from the host field.</figcaption>
 </figure>
 </div>
 </details>
 <details class="entry" id="system">
 <summary><span>1–3 December · Integrated system</span> Assemble the evidence for a pickup</summary>
-<div class="entry-head"><p class="date-line">1–3 December · Integrated system</p><h2>How do we know the cube stayed in the gripper?</h2></div>
+<div class="entry-head"><p class="date-line">1–3 December · Integrated system</p><h2>Confirming that the cube stayed in the gripper</h2></div>
 <div class="story-grid">
 <div class="story">
-<p>The hardware record reaches the field boundary with the camera mounted on the moving gripper, stationary Vive measurements, and six recorded range channels. The center pickup can also be replayed through the controller with simulated camera and range inputs.</p>
+<p>So far the hardware records cover the car at the field boundary with the camera mounted on the moving gripper, stationary Vive measurements and six recorded range channels. The center pickup can also be replayed through the controller with simulated camera and range inputs.</p>
 <h3>Give the referee its own view</h3><p>In the center simulation the referee recorded a grasp at 5.110 s and a peak lift of 25.4 mm. At 6.2 s the controller stopped with <code>PayloadUnconfirmed</code>. A separate replay compared a held cube with one that slipped 100 µs before the final exposure. Their camera and range inputs matched through the decision.</p>
-<p>The match panel starts the pilot with the phone heartbeat off. Its opening lock and three-minute STOP run on the phone. A later controller revision can resume an opening task after a reset if the retained command and a fresh Vive pose pass its checks. The panel’s radio cost still needs a vehicle measurement. <a href="docs.html#navigation-updates">Read the November 30 navigation changes</a>.</p>
+<p>The match panel starts the pilot with the phone heartbeat off. Its opening lock and three-minute STOP run on the phone. A later controller revision can resume an opening task after a reset if the retained command and a fresh Vive pose pass its checks. The panel’s radio cost still needs a vehicle measurement. <a href="docs.html#navigation-updates">Read the 30 November navigation changes</a>.</p>
 <p class="check"><strong>Next field record</strong> Film one uninterrupted approach, close, lift and release with the cube and gripper visible from the side. Pair that run with its phone log and camera frames so grip and release can be checked independently.</p>
 <div class="entry-links"><a href="library.html#simulation">Scrub the simulated pickup</a><a download="" href="simulation/referee.csv">Referee trace</a><a href="robot.html#history">Team field records</a></div>
 </div>
 <figure class="exhibit evidence-pair">
 <div class="two-views">
-<div><img alt="The team’s November 29 photograph of the camera installed at the front of R6." height="390" loading="lazy" src="media/photos/camera-front.jpg" width="420"/><strong>On the car</strong><small>Camera installation · 29 Nov</small></div>
+<div><img alt="The team’s 29 November photograph of the camera installed at the front of R6." height="390" loading="lazy" src="media/photos/camera-front.jpg" width="420"/><strong>On the car</strong><small>Camera installation · 29 Nov</small></div>
 <div><img alt="The final simulated gripper-camera image from the center pickup replay." height="240" loading="lazy" src="simulation/frame-006200.png" width="240"/><strong>In the simulator</strong><small>Final exposure · 6.2 s</small></div>
 </div>
 <figcaption>The photograph records the assembly. The synthetic frame is the controller’s last view during the centered pickup. <a href="media/photos/sources.json">Photo record</a> · <a href="simulation/manifest.json">Simulation manifest</a></figcaption>
@@ -257,7 +257,7 @@
 </details>
 <details class="entry" id="december" open="">
 <summary><span>4–5 December · Field autonomy and the frozen build</span> Run the tasks on the real field</summary>
-<div class="entry-head"><p class="date-line">Current record · 4–5 December</p><h2>Where did the car think it was?</h2></div>
+<div class="entry-head"><p class="date-line">Current record · 4–5 December</p><h2>The car’s own position estimate, compared with the simulator</h2></div>
 <div class="story-grid">
 <div class="story">
 <p>The first evening of autonomous runs gave us complete per-tick logs: wheel speeds, the six ranges, Vive and the car’s own position estimate. The low-basket run is the clearest one. Carrying its cube, the car reached the east end wall in about 11 s, close to the 13.6 s the simulation takes, and then kept adjusting at the wall until it was stopped by hand.</p>
@@ -284,10 +284,10 @@
 </div></details><details class="deep-row" id="logs-vs-sim"><summary><span class="deep-tag">5 December</span><span class="deep-text"><strong>The rear side ranges were reading the floor.</strong><span>Real logs against the simulator.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
 <div class="detail-copy"><p>The low-basket run from 4 December was the first with a complete per-tick log. In free driving, distance from the wheels agreed with Vive within 0.8%. Vive gave a pose on 66% of ticks and dropped out for 12 s at the end wall. The two rear side sensors read 170–250 mm with no wall nearby: they were seeing the floor.</p>
 <p>We added both effects to the simulator as options. With floor echoes on, the build then on the car finished the wall lap from 3 of 8 starts, down from 8 of 8. That moved the next day’s work to filtering floor echoes. These numbers come from one run and are fits, not specifications.</p>
-<div class="entry-links"><a download="" href="simulation-results/on-car/2026-12-04/low-goal-track.json">20 Hz track from that run</a><a href="real-car.html">The path the car thought it drove</a></div></div>
+<div class="entry-links"><a download="" href="simulation-results/on-car/2026-12-04/low-goal-track.json">20 Hz track from that run</a><a href="real-car.html">The path from the car’s own position estimate</a></div></div>
 </div></details><details class="deep-row" id="gripper-stow"><summary><span class="deep-tag">5 December</span><span class="deep-text"><strong>Open jaws caught on everything.</strong><span>Gripper travel pose.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
 <div class="detail-copy"><p>The jaws used to travel spread 90° outward, close to the servos’ limits, and they brushed pails and posts. Now the lift turns up 90° and the closed jaws fold into the notch in the chassis whenever the car is not looking for a cube. During a cube search the camera pose with open jaws stays, because the camera needs to look ahead and down. The grip itself closes tighter than before.</p>
-<p class="journal-lesson"><strong>What we learned</strong> The CAD leaves only fractions of a millimetre on one side of the folded jaws. That clearance needs a slow hand check on the car before the first powered fold.</p>
+<p class="journal-lesson"><strong>What we learned</strong> The CAD leaves only fractions of a millimeter on one side of the folded jaws. That clearance needs a slow hand check on the car before the first powered fold.</p>
 <div class="entry-links"><a href="fabrication.html?cad=v5#assembly">Inspect the gripper in the v5 assembly</a></div></div>
 </div></details><details class="deep-row" id="i2c-timing"><summary><span class="deep-tag">24–25 November</span><span class="deep-text"><strong>Give the camera time to answer.</strong><span>Team observation and SDK timing replay.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
 <div class="detail-copy">
@@ -313,13 +313,13 @@
 <div class="entry-links"><a href="electronics.html#history">Team bench photographs</a><a href="electronics.html#drive">Motor and encoder sockets</a></div>
 </div>
 </div></details><details class="deep-row" id="camera-handedness"><summary><span class="deep-tag">26 November–1 December</span><span class="deep-text"><strong>The box was visible. Which way was left?</strong><span>Field photos and a wired replay.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
-<div class="detail-copy"><p>We marked the left side from the car’s point of view and checked the images again. Four earlier photographs with reliable side labels ran the opposite way. In the November 30 batch, 14 of 14 reliable side labels matched the actual camera orientation.</p>
+<div class="detail-copy"><p>We marked the left side from the car’s point of view and checked the images again. Four earlier photographs with reliable side labels ran the opposite way. In the 30 November batch, 14 of 14 reliable side labels matched the actual camera orientation.</p>
 <p>Passing the reviewed box from exposure 19176 into the navigation code gave a target 406 mm ahead and 31 mm right. The ruler put it 330 mm ahead and 35 mm left. The original camera rule returned zero candidates on this exposure. The input box used for the coordinate comparison was drawn by a reviewer.</p>
 <p class="journal-lesson"><strong>What we learned</strong> Follow one exposure all the way from the ruler to the received target. Record the car-side convention and the point where forward distance starts. The two distance formulas differed by about 53 mm for the same box.</p>
 <div class="entry-links"><a href="vision.html#camera-fit">Compare the calibrated geometry</a><a href="docs.html#camera-batch">Recreate the parked check</a></div></div>
 </div></details><details class="deep-row" id="drive-timeout"><summary><span class="deep-tag">30 November</span><span class="deep-text"><strong>Two different replies after the jaws moved.</strong><span>Driver report and software regression.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
 <div class="detail-copy"><p>After the gripper returned to center, a state read waited a full second and timed out. Fresh zero-speed drive commands were still receiving replies in 50–130 ms. Treating the old read as the latest information made the phone stop an otherwise responsive control session.</p><p class="journal-lesson"><strong>What we learned</strong> Log both request streams and their timestamps. The software fix checks whether a newer drive command has already been acknowledged. A repeat on the physical car would verify the field behavior.</p><div class="entry-links"><a href="electronics.html#drive">Drive electronics</a></div></div>
-</div></details><details class="deep-row" id="dates"><summary><span class="deep-tag">Record</span><span class="deep-text"><strong>Which days have a recorded commit?</strong><span>3 to 30 November: 21 days in a 28-day span.</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><figure class="journal-dates"><figcaption><strong>3–30 November</strong> Each dot marks a Philadelphia calendar date with a recorded commit, 21 days in this 28-day span. Workshop sessions could also fall on unmarked dates. These records contain no individual timesheets.</figcaption>
+</div></details><details class="deep-row" id="dates"><summary><span class="deep-tag">Record</span><span class="deep-text"><strong>Days with a recorded commit</strong><span>3 to 30 November: 21 days in a 28-day span.</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><figure class="journal-dates"><figcaption><strong>3–30 November</strong> Each dot marks a Philadelphia calendar date with a recorded commit, 21 days in this 28-day span. Workshop sessions could also fall on unmarked dates. These records contain no individual timesheets.</figcaption>
 <ol aria-label="Dates with and without a recorded commit in November 2026" class="journal-calendar"><li aria-label="2026-11-03 — 7 commits" class="active" title="2026-11-03 — 7 commits"><span>3</span></li><li aria-label="2026-11-04 — 9 commits" class="active" title="2026-11-04 — 9 commits"><span>4</span></li><li aria-label="2026-11-05 — 2 commits" class="active" title="2026-11-05 — 2 commits"><span>5</span></li><li aria-label="2026-11-06 — 0 commits" title="2026-11-06 — 0 commits"><span>6</span></li><li aria-label="2026-11-07 — 0 commits" title="2026-11-07 — 0 commits"><span>7</span></li><li aria-label="2026-11-08 — 0 commits" title="2026-11-08 — 0 commits"><span>8</span></li><li aria-label="2026-11-09 — 15 commits" class="active" title="2026-11-09 — 15 commits"><span>9</span></li><li aria-label="2026-11-10 — 5 commits" class="active" title="2026-11-10 — 5 commits"><span>10</span></li><li aria-label="2026-11-11 — 17 commits" class="active" title="2026-11-11 — 17 commits"><span>11</span></li><li aria-label="2026-11-12 — 4 commits" class="active" title="2026-11-12 — 4 commits"><span>12</span></li><li aria-label="2026-11-13 — 1 commit" class="active" title="2026-11-13 — 1 commit"><span>13</span></li><li aria-label="2026-11-14 — 6 commits" class="active" title="2026-11-14 — 6 commits"><span>14</span></li><li aria-label="2026-11-15 — 0 commits" title="2026-11-15 — 0 commits"><span>15</span></li><li aria-label="2026-11-16 — 18 commits" class="active" title="2026-11-16 — 18 commits"><span>16</span></li><li aria-label="2026-11-17 — 6 commits" class="active" title="2026-11-17 — 6 commits"><span>17</span></li><li aria-label="2026-11-18 — 0 commits" title="2026-11-18 — 0 commits"><span>18</span></li><li aria-label="2026-11-19 — 0 commits" title="2026-11-19 — 0 commits"><span>19</span></li><li aria-label="2026-11-20 — 20 commits" class="active" title="2026-11-20 — 20 commits"><span>20</span></li><li aria-label="2026-11-21 — 25 commits" class="active" title="2026-11-21 — 25 commits"><span>21</span></li><li aria-label="2026-11-22 — 35 commits" class="active" title="2026-11-22 — 35 commits"><span>22</span></li><li aria-label="2026-11-23 — 16 commits" class="active" title="2026-11-23 — 16 commits"><span>23</span></li><li aria-label="2026-11-24 — 38 commits" class="active" title="2026-11-24 — 38 commits"><span>24</span></li><li aria-label="2026-11-25 — 69 commits" class="active" title="2026-11-25 — 69 commits"><span>25</span></li><li aria-label="2026-11-26 — 54 commits" class="active" title="2026-11-26 — 54 commits"><span>26</span></li><li aria-label="2026-11-27 — 0 commits" title="2026-11-27 — 0 commits"><span>27</span></li><li aria-label="2026-11-28 — 27 commits" class="active" title="2026-11-28 — 27 commits"><span>28</span></li><li aria-label="2026-11-29 — 60 commits" class="active" title="2026-11-29 — 60 commits"><span>29</span></li><li aria-label="2026-11-30 — 28 commits" class="active" title="2026-11-30 — 28 commits"><span>30</span></li></ol>
 <p>On 28 November, the first and last of the final Vive survey’s 110 samples, across 22 parked poses, were 12 minutes 47 seconds apart. The next day, nine timed ToF recordings captured 7 minutes 58 seconds of range data in total.</p>
 <div class="entry-links"><a href="evidence/build-journal.json">Dates and recording windows</a><a href="field.html#survey">Explore the survey</a></div>

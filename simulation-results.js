@@ -3,10 +3,10 @@
   const tasks = {
     points: ["Three waypoints", "Three out of three commanded points must be reached."],
     lap: ["Course lap", "The controller must complete the ordered lap and return."],
-    low_goal: ["Low goal", "The carried cube must settle through the low-goal opening."],
+    low_goal: ["Low basket", "The carried cube must settle through the low-basket opening."],
     high_goal: ["High basket", "The carried cube must settle inside a high basket."],
     beacon_read: ["Read beacon", "The controller must complete the beacon identification task."],
-    beacon_goal: ["Beacon to basket", "The cube must settle in the goal designated by the beacon."],
+    beacon_goal: ["Beacon to basket", "The cube must settle in the basket designated by the beacon."],
     pickup: ["Visual pickup", "The designated cube must remain off the floor and between the jaws after settling."]
   };
   const levels = ["Open floor", "Beacon", "Loose cubes", "Two posts", "Two moving cars"];
@@ -19,7 +19,7 @@
   function outcome(run) {
     if (run.passed) return "Completed";
     if (run.stop === "finished" && run.held === false) return "Controller finished with an empty grip";
-    if (run.stop === "finished" && "basket" in run) return run.basket ? "Cube in the other goal" : "Cube outside the goal";
+    if (run.stop === "finished" && "basket" in run) return run.basket ? "Cube in the other basket" : "Cube outside the basket";
     if (run.stop === "finished") return "Incomplete task endpoint";
     return "Stopped · " + run.stop.replaceAll("_", " ").replace("drive fault:", "wheel fault · ");
   }

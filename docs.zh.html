@@ -94,7 +94,7 @@ python3 serve_preview.py . --port 8000</code></pre>
 </div></details><details class="deep-row" id="capture"><summary><span class="deep-tag">数据</span><span class="deep-text"><strong>采集和回放数据</strong><span>停着的车上采集的相机图像，以及一趟冻结的导航运行。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
 <h3>停车时的相机图像</h3>
 <p><strong class="doc-label">需要准备</strong> 配对好的两块板、手机、真实方块和卷尺。打开<strong>标定 → 相机抓取标定 → 进入本页维护</strong>并连上预览。先拍空场和居中的方块，再把方块挪开并记录实际位置。做夹取试验时，保留合爪前、抬起后和松开后的图像、一个侧面视角和实际观察到的结果。</p>
-<p>导出手机的完整样本 ZIP。离线学习时先导入提供的场地样例；新的采集把 ZIP 参数换成你的导出文件。</p>
+<p>导出手机的完整样本 ZIP。离线练习时先导入提供的场地样例；新的采集把 ZIP 参数换成你的导出文件。</p>
 <pre><code>python3 -B tools/sim/cube_field/start_shift.py build/camera-review docs/evidence/camera/r6-camera-field-20261126/field-pilot-body-frame.zip</code></pre>
 <p><strong class="doc-label">检查</strong> 全新导入提供的 ZIP 会报告 <code>inserted: 16</code>, <code>duplicates: 0</code> 和 <code>baseline: verified snapshot</code>。用支持 WebGL 2 的浏览器打开 <code>build/camera-review/review.html</code> 进行离线审核。用源文件、会话和实测摆放来识别样本。</p>
 <h3>冻结的导航运行</h3>
@@ -111,9 +111,9 @@ python3 serve_preview.py . --port 8000</code></pre>
 <p>接收无线数据包会消耗体力值。自主任务和比赛页用一条连接接收状态更新。断开后由操作者重连，停车后再同步练习记录。手动驾驶时，按住按钮仍会持续发送指令。</p>
 <p>在拒绝状态连接的 6.5 秒浏览器测试里，旧版自主任务页即使无人操作，也会读取 13 次状态并重试两次。V12.4 两项都是零。测试只统计请求次数，未测量比赛中节省的体力值。</p>
 <p>自主任务默认可脱离手机继续运行，也可以要求手机定期发送心跳。手动驾驶指令一秒内没有续发就失效。收到 STOP，或在比赛模式下读到有效的零体力值，车辆都会停止行驶。</p>
-</div></details><details class="deep-row"><summary><span class="deep-tag">V12.4</span><span class="deep-text"><strong>如何选择构建说明？</strong><span>主控用 PlatformIO，相机用 ESP-IDF 5.5.2。</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><p>比赛版主控使用 PlatformIO 的 r6_car 构建目标，相机上的 Sophie V3 工程使用 ESP-IDF 5.5.2。下方 11 月教程里的两块板都用 PlatformIO。课程源码包未包含网络设置和保存在板上的标定数据。</p></div></details><details class="deep-row"><summary><span class="deep-tag">实验</span><span class="deep-text"><strong>在机器人上记录同样的信号</strong><span></span></span><i aria-hidden="true"></i></summary><div class="deep-body"><ol>
+</div></details><details class="deep-row"><summary><span class="deep-tag">V12.4</span><span class="deep-text"><strong>如何选择构建说明？</strong><span>主控用 PlatformIO，相机用 ESP-IDF 5.5.2。</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><p>比赛版主控使用 PlatformIO 的 r6_car 构建目标，相机上的 Sophie V3 工程使用 ESP-IDF 5.5.2。存档页上 11 月教程里的两块板都用 PlatformIO。课程源码包未包含网络设置和保存在板上的标定数据。</p></div></details><details class="deep-row"><summary><span class="deep-tag">实验</span><span class="deep-text"><strong>在机器人上记录同样的信号</strong><span></span></span><i aria-hidden="true"></i></summary><div class="deep-body"><ol>
 <li>11 月 30 日的记录流程固定在 <code>f93eca8c</code>。在配对的手机上打开 <strong lang="zh">自主任务</strong> ，用下面的按钮准备记录下一次手动驾驶： <strong lang="zh">记录下一次手动驾驶</strong>.</li>
-<li>打开<strong lang="zh">驾驶</strong>。启用手动控制，按住方向按钮行驶，松开方向就是零速。结束手动控制或按 <strong>STOP</strong>，记录器会再保留两秒。</li>
+<li>打开<strong lang="zh">驾驶</strong>。启用手动控制，按住方向按钮行驶，松开方向就是零速。结束手动控制或按 <strong>STOP</strong>，记录器会再录两秒。</li>
 <li>回到记录面板，等这趟完成后用<strong lang="zh">导出本趟</strong>导出。把启动和运行编号对上导出文件，再检查每个分块的 CRC、序号和样本数。每个名义 10 毫秒的控制周期对应四个目标轮速和四个编码器速度。</li>
 </ol><p class="doc-links"><a download="" href="field-replay/telemetry.json">公开遥测</a><a href="field-replay/source.json">记录的通道和校验和</a></p></div></details><details class="deep-row"><summary><span class="deep-tag">实验</span><span class="deep-text"><strong>复现控制器和裁判的检查</strong><span></span></span><i aria-hidden="true"></i></summary><div class="deep-body"><p>下载<a download="" href="experiments/pickup-pilot/record_pickup.py">回放脚本</a>。在带有固定版本仿真器、固件、模型和计分存档的开发克隆里运行下面的命令。脚本会先校验输入的哈希，再把结果和存档的种子对比。渲染还需要 FFmpeg 和可用的 MuJoCo 图形后端。</p>
 <pre><code>python record_pickup.py --repository . --build build/pickup-inputs --check-only
@@ -126,19 +126,19 @@ python -m pip install "platformio==6.2.0" Pillow
 pio --version</code></pre>
 <p>在 Windows 上用 PowerShell 运行 <code>.venv\Scripts\Activate.ps1</code> 激活环境，并使用其中的 <code>python</code>。FFmpeg 是导出 MP4 用的独立系统程序。第一次联网编译 PlatformIO 时会下载平台和板子工具；离线编译要求包缓存已经存在。</p>
 </div></details><a class="deep-row deep-link" href="docs-archive.zh.html"><span class="deep-tag">存档</span><span class="deep-text"><strong>11 月 29 日的历史构建</strong><span>编译、上电调试、标定、排查问题和早期的主机回放，都在单独的一页。</span></span><i aria-hidden="true" class="go">→</i></a></div></section><section aria-labelledby="versions-title" class="chapter band band-earlier" id="versions"><details class="band-fold"><summary class="band-head"><span class="band-kicker">之前的版本</span><span class="band-title"><strong aria-level="2" id="versions-title" role="heading">版本和原始文件</strong><span class="band-intro">每个构建、回放和 CAD 压缩包分别来自哪个快照。</span></span><i aria-hidden="true"></i></summary><div class="band-body">
-<p>场地流程下面的历史固件编译和居中主机回放使用快照 <code>7c49d290</code>。v5 整车压缩包来自 <code>0fa52214</code>，其中的夹爪文件和 <code>6b32170</code>的三个单独原始文件一致。导出已装几何时请用 <a href="vehicle-v5/record.json">v5 源文件和校验和</a> 。来自 <a href="fabrication.zh.html#v4-workbench">早期 v4 装配</a> 的 <code>c27d9c6</code> 把夹爪保存为压缩状态。</p>
+<p>存档页上的历史固件编译和居中主机回放使用快照 <code>7c49d290</code>。v5 整车压缩包来自 <code>0fa52214</code>，其中的夹爪文件和 <code>6b32170</code>的三个单独原始文件一致。导出已装几何时请用 <a href="vehicle-v5/record.json">v5 源文件和校验和</a> 。来自 <a href="fabrication.zh.html#v4-workbench">早期 v4 装配</a> 的 <code>c27d9c6</code> 把夹爪保存为压缩状态。</p>
 <p><strong>仿真结果。</strong>七项课程任务和一场完整比赛在<a href="simulation.zh.html#tasks">仿真页</a>上都有最新视频。12 月 1 日的夹取回放和 840 局结果表保存在<a href="simulation.zh.html#earlier">早期研究</a>里。</p>
 <h3 id="navigation-updates">导航和仿真版本</h3>
-<p>11 月 30 日驾驶页改用方向键，手动记录器每 10 毫秒导出四轮指令和反馈。场地流程下面存档的电子和固件教程用的是更早的 <code>7c49d290</code> 手机布局。新界面请按 <a href="#manual-log">手动日志流程</a> 操作。</p>
+<p>11 月 30 日驾驶页改用方向键，手动记录器每 10 毫秒导出四轮指令和反馈。存档页上的电子和固件教程用的是更早的 <code>7c49d290</code> 手机布局。新界面请按 <a href="#manual-log">手动日志流程</a> 操作。</p>
 <details class="doc-extra"><summary>把实验功能对上各自的版本</summary><p>Vive 拟合恢复、记录器闪存恢复和停车相机采集是分别开发的。使用某个流程前，记下板子实际的版本并回读它的配置。场地相机图库区分了车上采集和离线推理。</p></details>
 <p><strong>沿手画路线走。</strong>驾驶者可以在场地地图上画一条路线，手机把笔画简化成最多八个路点。pilot 平缓地开过小弯，在急弯处转向下一段。场地图集里的五路点例子是在仿真地面上运行控制器。<a href="field.zh.html#drawn-route">查看记录的路线</a>。</p>
 <p><strong>重启后如何恢复？</strong>开局 30 秒内若控制器复位，RTC 存储器可保留当前任务和已用时间。重新规划前，控制器会检查 Vive 位姿是否够新、剩余时间是否充足，以及是否允许运动。彻底断电会清除这些记录。这项改动有自动化测试，实车重启与恢复过程仍待现场录像验证。</p>
 <p><strong>早期脚本回放。</strong>这段 10 秒的 MuJoCo 仿真在第三版底盘上演示三种最终夹爪设计。脚本预先知道方块位置。共 300 帧，每帧都将仿真夹爪视角与场地视角配对，同步采集关节、车轮和测距传感器的状态。<a href="experiments/mujoco-pickup.mp4">观看回放</a> · <a href="experiments/mujoco-pickup-source.json">场景与相机设置</a> · <a download="" href="experiments/record_mujoco_pickup.py">录制脚本</a>。</p>
 <h3 id="match-tab">Pilot 比赛面板 · 4114d42f</h3>
-<p>主分支版本 <code>4114d42f</code> 在下面这个标签页顶部加入了 pilot 面板： <strong>比赛</strong>。它的 30 秒锁定和三分钟停止由手机页面计时。原始指南记录了车上每次请求的 SP 开销还需要测量。本教程的编译和回放检查适用于 <code>7c49d290</code>.</p>
-<p>最终的制作材料和已装零件经过团队确认。项目分别记录仿真结果、实际场地观察和离线检测器回放，每条记录都链接到它的原始输入和验证范围。</p>
+<p>主分支版本 <code>4114d42f</code> 在下面这个标签页顶部加入了 pilot 面板： <strong>比赛</strong>。它的 30 秒锁定和三分钟停止由手机页面计时。原始指南记录了车上每次请求的 SP 开销还需要测量。存档页上的编译和回放检查适用于 <code>7c49d290</code>.</p>
+<p>最终的制作材料和已装零件经过团队确认。仿真结果、实际场地观察和离线检测器回放分开记录，每条记录都链接到它的原始输入，并说明它验证了什么。</p>
 <p class="doc-links"><a href="library.zh.html#source">机械设计下载与公开文件</a><a href="fabrication.zh.html#history">早期机械设计</a></p>
 </div></details></section><section aria-labelledby="files-title" class="chapter band band-files" id="files"><div class="band-head"><span class="band-kicker">文件</span><span class="band-title"><strong aria-level="2" id="files-title" role="heading">CAD 和记录</strong><span class="band-intro">本页最常引用的文件。其余都在资料库。</span></span></div><ul class="file-list"><li><a href="vehicle-v5/assembly.zip"><strong>v5 装配体，71 个文件</strong><span>ZIP</span><i aria-hidden="true">↓</i></a></li><li><a href="fabrication/gripper-latest/Jaws.step"><strong>夹指</strong><span>STEP</span><i aria-hidden="true">↓</i></a></li><li><a href="fabrication/gripper-latest/Gripper_body.step"><strong>夹爪主体</strong><span>STEP</span><i aria-hidden="true">↓</i></a></li><li><a href="fabrication/gripper-latest/Servo_rack.step"><strong>舵机齿条</strong><span>STEP</span><i aria-hidden="true">↓</i></a></li><li><a href="evidence/bom.csv"><strong>零件清单</strong><span>CSV</span><i aria-hidden="true">↓</i></a></li><li><a href="vehicle-v5/record.json"><strong>v5 装配体和表面处理记录</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li></ul><p class="file-more"><a href="library.zh.html">资料库里的全部公开文件 →</a></p></section><div class="chapter pager-wrap"><nav aria-label="阅读顺序" class="pager"><a href="development.zh.html" rel="prev"><span>← 上一页</span><strong>开发日志</strong><em>哪里出了问题，我们学到了什么，又改了什么</em></a><a href="library.zh.html" rel="next"><span>下一页 →</span><strong>资料库</strong><em>文件搜索和下载</em></a></nav></div>
 </main>
 <footer class="home-footer"><div class="wrap"><a href="index.zh.html">← 项目概览</a><a href="library.zh.html">工程资料库 →</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer>
-<script defer="" src="i18n/live.zh.js?v=dec61040bcb4"></script></body></html>
+<script defer="" src="i18n/live.zh.js?v=c79854897c2a"></script></body></html>

@@ -15,7 +15,7 @@
 <link href="home.css?v=8b192c233f97" rel="stylesheet"/>
 <link href="field.css?v=d8b034fddc7d" rel="stylesheet"/>
 <script defer="" src="data/field-atlas.js?v=f3c891bab72d"></script>
-<script defer="" src="field.js?v=12d5517ccdbb"></script>
+<script defer="" src="field.js?v=4dc7b70c83bf"></script>
 <script defer="" src="field-ramp.js?v=dc4c889fd769"></script>
 <link href="page-rail.css?v=da5ba00b6271" rel="stylesheet"/><script defer="" src="page-rail.js?v=0266c5fe1bcc"></script>
 <link href="site.css?v=8345f2e54aed" rel="stylesheet"/>
@@ -42,8 +42,8 @@
 <script defer="" src="navigation.js?v=7889c5ba0c22"></script>
 <script defer="" src="sections.js?v=0926e7f5d25b"></script>
 <nav aria-label="机器人各页" class="robot-tabs group-tabs"><div class="wrap"><a href="robot.zh.html">一览</a><a href="fabrication.zh.html">机械</a><a href="electronics.zh.html">电子</a><a href="vision.zh.html">视觉</a><a aria-current="page" href="field.zh.html">导航</a></div></nav>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#decision">来得及上坡吗？</a><a href="#decide">往哪走</a><a href="#now">在哪里</a><a href="#competition-fit">比赛场地标定</a><a class="rail-band" href="#deeper">深入了解</a><a class="rail-band" href="#history">之前的版本</a><a class="rail-band" href="#files">文件</a></nav></aside>
-<div class="rail-mobile"><details><summary>来得及上坡吗？</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#decision">上坡决策</a><a href="#decide">往哪走</a><a href="#now">在哪里</a><a href="#competition-fit">比赛场地标定</a><a class="rail-band" href="#deeper">深入了解</a><a class="rail-band" href="#history">之前的版本</a><a class="rail-band" href="#files">文件</a></nav></aside>
+<div class="rail-mobile"><details><summary>上坡决策</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="main">
 <header class="container page-head" id="top">
 <p class="page-kicker">机器人 · 导航</p>
@@ -51,7 +51,7 @@
 <p class="page-lead">R6 每项任务用一套计划，上坡前先看时间够不够。它靠轮子转数、墙和 Vive 知道自己在哪。</p><ul class="lead-facts"><li><a href="#competition-fit"><b>42.4 mm</b><span>12 月 13 日场地中心复核的最大误差</span></a></li><li><a href="#decide"><b>3 秒</b><span>上坡前留出的余量</span></a></li><li><a href="#now"><b>1%</b><span>轮子计数与 Vive 的差距</span></a></li></ul>
 <div class="page-actions"><a class="dark-button" href="field-replay/">回放一次真实的横移和转弯 <span aria-hidden="true">→</span></a></div>
 </header><section aria-labelledby="choice-heading" class="container atlas-section chapter" id="decision">
-<div class="ch-head"><p class="ch-num">01 / 04</p><h2 id="choice-heading">还来得及上坡吗？</h2>
+<div class="ch-head"><p class="ch-num">01 / 04</p><h2 id="choice-heading">上坡决策：剩余时间对比所需时间</h2>
 <p class="ch-intro">R6 已经夹住了最后一块。信标指示高篮值 5 分，低篮只值 1 分。还剩 40 秒，试着把小车从 1 号位换到 3 号位，看看它会怎么选。</p></div>
 <div class="choice-lab">
 <div>
@@ -101,7 +101,7 @@
 </ul>
 </section>
 <section aria-labelledby="competition-fit-title" class="container atlas-section chapter" id="competition-fit">
-<div class="ch-head"><p class="ch-num">04 / 04</p><h2 id="competition-fit-title">车头到底在哪儿？</h2><div><p class="measurement-date">12 月 13 日 · Vive 静态复核</p></div>
+<div class="ch-head"><p class="ch-num">04 / 04</p><h2 id="competition-fit-title">比赛标定：车头接触点的 20 毫米修正</h2><div><p class="measurement-date">12 月 13 日 · Vive 静态复核</p></div>
 <p class="ch-intro">抵墙时，夹爪比底盘先碰到墙。把伸出的这 20 毫米算进去，场地中心的最大误差就落在了 50 毫米容差以内。</p></div>
 <ul class="plain-list">
 <li><strong>16 个标定位姿。</strong>在 3.600 × 1.450 米场地的四个角，各测四个朝向。场地中心的另外四个朝向只用于检验。</li>
@@ -159,19 +159,19 @@
 <summary>轮子目标、六路测距和 Vive 位置</summary>
 <div class="crossing-wheel-pose">
 <section aria-labelledby="crossing-wheel-title">
-<h3 id="crossing-wheel-title">每个轮子在做什么？</h3>
+<h3 id="crossing-wheel-title">轮速：目标和编码器</h3>
 <table id="crossing-wheels"><caption>轮速，单位为每秒转数</caption><thead><tr><th scope="col">轮子</th><th scope="col">目标</th><th scope="col">编码器</th></tr></thead><tbody></tbody></table>
 <p class="crossing-help" id="crossing-wheel-time"></p>
 </section>
 <section aria-labelledby="crossing-pose-title">
-<h3 id="crossing-pose-title">车在哪里？</h3>
+<h3 id="crossing-pose-title">车的位置</h3>
 <div class="crossing-pose"><h4>车载定位</h4><p id="crossing-onboard-pose"></p></div>
 <div class="crossing-pose"><h4>离线地面平面估计</h4><p id="crossing-offline-pose"></p></div>
 <p class="crossing-help">重建用两个 Vive 接收器。每个接收器都需要一组可用的水平和竖直扫描，且不超过 60 毫秒。投影到测量地面上，所以坡面坐标是近似值。</p>
 </section>
 </div>
 <section aria-labelledby="crossing-range-title">
-<h3 id="crossing-range-title">测距传感器看到了什么？</h3>
+<h3 id="crossing-range-title">测距传感器读数</h3>
 <p class="crossing-help">每个通道在它的事件写进日志时更新。时长从传感器的原始读数算起，所以读数可能早于第一个控制周期。</p>
 <div class="crossing-ranges" id="crossing-ranges"></div>
 </section>
@@ -233,5 +233,5 @@
 </div></details></section><section aria-labelledby="files-title" class="container atlas-section band band-files" id="files"><div class="band-head"><span class="band-kicker">文件</span><span class="band-title"><strong aria-level="2" id="files-title" role="heading">测量数据</strong><span class="band-intro">本页最常引用的文件。其余都在资料库。</span></span></div><ul class="file-list"><li><a href="evidence/last-delivery.csv"><strong>全部 20 次最后送块的决策</strong><span>CSV</span><i aria-hidden="true">↓</i></a></li><li><a href="data/vive-stationary.json"><strong>静止时的 Vive 测量</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="experiments/field-layout.json"><strong>实测的场地尺寸</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="data/tof-bench.json"><strong>测距传感器的六条工作台曲线</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="field-replay/blue-to-red.json"><strong>过坡记录，蓝方到红方</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li><li><a href="experiments/path-gentle-arc.csv"><strong>手画路线，全部 1,295 个采样点</strong><span>CSV</span><i aria-hidden="true">↓</i></a></li></ul><p class="file-more"><a href="library.zh.html?group=field">资料库里的全部场地实测 →</a></p></section><div class="container atlas-section pager-wrap"><nav aria-label="阅读顺序" class="pager"><a href="vision.zh.html" rel="prev"><span>← 上一页</span><strong>视觉</strong><em>方块识别模型和相机</em></a><a href="real-car.zh.html" rel="next"><span>下一页 →</span><strong>实车运行</strong><em>比赛、验收与现场录像</em></a></nav></div>
 </main>
 <footer><div class="container footer-inner"><a href="electronics.zh.html#localization">Vive 接线和电子</a><a href="index.zh.html">Affordarium 项目首页</a><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a></div></footer>
-<script defer="" src="i18n/live.zh.js?v=dec61040bcb4"></script></body>
+<script defer="" src="i18n/live.zh.js?v=c79854897c2a"></script></body>
 </html>
