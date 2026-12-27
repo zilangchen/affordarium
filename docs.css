@@ -12,26 +12,26 @@
 .docs-intro {padding:clamp(36px,5vw,72px) 0 32px;}
 .doc-kicker {color:var(--quiet);font-size:.85rem;font-weight:700;}
 .docs-page h1 {margin:9px 0 14px;font-size:clamp(2.85rem,6.4vw,6.35rem);letter-spacing:-.058em;line-height:.98;color:var(--text);}
-.docs-intro>p:last-of-type {max-width:65ch;font-size:clamp(1.04rem,1.35vw,1.34rem);line-height:1.43;}
+.docs-intro>p:last-of-type {max-width:65ch;font-size:var(--t-sub);line-height:1.42;letter-spacing:-.01em;}
 .doc-shortcuts,.doc-links {display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;}
 .doc-shortcuts {margin-top:16px;}
 .doc-shortcuts a {padding:5px 0;font-weight:700;}
 .chapter {border-top:1px solid var(--rule);padding:clamp(25px,3vw,50px) 0;}
 .chapter[id] {scroll-margin-top:18px;}
 .chapter h2 {font-size:clamp(1.8rem,3vw,3.05rem);letter-spacing:-.047em;line-height:1.05;margin-bottom:17px;}
-.chapter h3 {font-size:clamp(1.18rem,1.9vw,1.55rem);margin:25px 0 8px;}
+.chapter h3 {font-size:var(--t-heading);line-height:1.15;letter-spacing:-.035em;margin:25px 0 8px;}
 .chapter p,.chapter ol {max-width:82ch;margin:12px 0;line-height:1.55;}
 .doc-label {display:block;margin-bottom:2px;color:var(--text);}
 .chapter ol {padding-left:1.35rem;}
 .chapter li {margin:7px 0;padding-left:3px;}
 .chapter pre {margin:13px 0;background:#eff0f4;border-left:3px solid #4a5c84;line-height:1.4;font-size:.94rem;}
 .chapter code {overflow-wrap:anywhere;}
-.doc-links {font-size:.9rem;}
+.doc-links {font-size:var(--t-body);}
 .doc-extra {padding-left:12px;border-left:2px solid var(--rule);margin:14px 0;}
 .doc-table {max-width:100%;overflow-x:auto;}
-.doc-table table {width:100%;text-align:left;border-collapse:collapse;font-size:.92rem;}
+.doc-table table {width:100%;text-align:left;border-collapse:collapse;font-size:var(--t-body);}
 .doc-table td,.doc-table th {padding:9px 13px 9px 0;vertical-align:top;border-bottom:1px solid var(--rule);}
-.doc-table thead th {color:var(--quiet);font-size:.83rem;}
+.doc-table thead th {color:var(--quiet);font-size:var(--t-body);}
 .doc-table tbody th {min-width:8rem;}
 .docs-page .home-footer {border-top:1px solid var(--rule);}
 @media(max-width:780px) {

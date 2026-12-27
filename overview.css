@@ -64,7 +64,7 @@
 .journey-list a:hover,.qa-list details[open] {background:#e8ebf2;}
 .journey-name {font-weight:700;font-size:clamp(1.05rem,1.5vw,1.5rem);letter-spacing:-.025em;}
 .journey-list a span:nth-child(2) {font-size:.94rem;line-height:1.45;color:var(--quiet);}.journey-list i {font-style:normal;}
-.section-action,.film-links a,.qa-answer a {font-size:.88rem;font-weight:700;}
+.section-action,.film-links a,.qa-answer a {font-size:var(--t-body);font-weight:700;}
 .section-action {display:inline-flex;align-items:center;gap:14px;margin-top:20px;}
 .home .atlas-grid {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;gap:28px 22px;}
 .home .tile-image {aspect-ratio:3/2;border-radius:6px;background:#e0e3e9;}

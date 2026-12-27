@@ -216,7 +216,7 @@ details.more > p {margin-top:8px;}
 @media(min-width:1760px){.project-nav .search-open{min-width:150px;padding:0 9px 0 11px;}.project-nav .search-open .search-label,.project-nav .search-open kbd{display:inline;}}
 .project-nav .main-links a,.project-nav .repo-link{white-space:nowrap;}
 /* Phones: keep the small mono labels at a readable 11px or more. */
-@media(max-width:520px){.fact-row dt,.task-num,.model-when,thead th,.chapter-line span,small.source-kind,small.team-source{font-size:11px !important;}}
+@media(max-width:520px){:where(body:not(.section-page)) .fact-row dt,:where(body:not(.section-page)) .task-num,:where(body:not(.section-page)) .model-when,:where(body:not(.section-page)) thead th,:where(body:not(.section-page)) .chapter-line span,:where(body:not(.section-page)) small.source-kind,:where(body:not(.section-page)) small.team-source{font-size:11px !important;}}
 
 /* Penn colours: Penn blue for the main colour, Penn red for small accents. */
 :root {--site-leaf:#990000;--penn-blue:#011f5b;--penn-red:#990000;}
@@ -311,3 +311,11 @@ section.chapter.drive-chapter {border-top:0;margin-top:0;}
   .project-nav .brand .r6-mark {display:none}
   .project-nav .mobile-links summary {padding-inline:7px}
 }
+
+/* Header on the type scale (Design, round 02). The phone header keeps its sizes until the phone pass. */
+@media (min-width:901px){
+  .sitebar .brand{font-size:var(--t-sub)}
+  .sitebar .main-links a,.sitebar .repo-link,.sitebar .lang-switch a{font-size:var(--t-small);min-height:36px}
+}
+.mobile-links nav a{font-size:var(--t-body)}
+.mobile-links nav a.sub{font-size:var(--t-small)}
