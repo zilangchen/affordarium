@@ -634,3 +634,12 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   html.overview-page {scroll-snap-type:none;}
   .overview *, .overview *::before, .overview *::after {transition-duration:.01ms!important;}
 }
+/* Short upright phones (Design F1): the buttons come straight after the first sentence and the second paragraph follows them,
+   so Start stands whole on the first screen at 390 x 664 and 360 x 640. */
+@media (max-width:700px) and (max-height:700px) and (orientation:portrait) {
+  .ov-panel[data-scene="1"] .ov-actions {order:1;}
+  .ov-panel[data-scene="1"] .ov-game {order:2; margin-top:18px;}
+  .ov-panel[data-scene="1"] .ov-facts, .ov-panel[data-scene="1"] #tour-status, .ov-panel[data-scene="1"] #tour-words {order:3;}
+}
+/* Under 375 px wide the first line (course, school, term) took two rows and pushed Start off a 360 x 640 screen: closer letters keep it on one. */
+@media (max-width:374px) {.ov-panel[data-scene="1"] .ov-kicker {letter-spacing:.06em;}}
