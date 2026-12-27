@@ -91,12 +91,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="assembled website directory")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--host", default="127.0.0.1", help="address to listen on; 0.0.0.0 lets a phone on the same network open the preview")
     args = parser.parse_args()
     if not (args.directory / "index.html").is_file():
         parser.error("the assembled website must contain index.html")
     handler = partial(PreviewHandler, directory=str(args.directory.resolve()))
-    with PreviewServer(("127.0.0.1", args.port), handler) as server:
-        print(f"http://127.0.0.1:{server.server_port}/", flush=True)
+    with PreviewServer((args.host, args.port), handler) as server:
+        print(f"http://{args.host}:{server.server_port}/", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
