@@ -573,3 +573,17 @@ html .orbit-start,html .orbit-tools button,html .orbit-status{font-size:var(--t-
   html .section-page main .orbit-tools button::after,html .section-page main button.pose::after,html .section-page main .clock-picks button::after{content:"";position:absolute;inset:-7px}
 }
 html .skip-link{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+/* Three-card blocks (Real car "What the real car taught us", Navigation "How the car knows where it is"): two to a row
+   left 170 px text columns on a phone, about 18 characters a line. One card a row, picture on the left, as Four systems (Lead). */
+@media (max-width:600px){
+  html .section-page section:not(#abilities) .ability-grid:not(.four){grid-template-columns:minmax(0,1fr);gap:18px}
+  html .section-page section:not(#abilities) .ability-grid:not(.four) a{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:14px;align-content:start}
+  html .section-page section:not(#abilities) .ability-grid:not(.four) img{grid-row:1 / span 2;width:112px;height:112px;aspect-ratio:1}
+  html .section-page section:not(#abilities) .ability-grid:not(.four) h3{margin:0 0 4px}
+  html .section-page section:not(#abilities) .ability-grid:not(.four) p{margin:0}
+  /* the same floor of 26 characters a line: the grip check's two results stack, the Journal's start cards are wider */
+  html .section-page .grip-pair{grid-template-columns:minmax(0,1fr)}
+  html .section-page .start-links a{width:min(240px,72vw)}
+  /* Mechanical, Final gripper: one photo a row, so no caption runs in a 164 px column (Lead) */
+  html .section-page .gripper-photos{grid-template-columns:minmax(0,1fr)}
+}

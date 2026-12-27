@@ -686,7 +686,8 @@
     L.push('<text x="860" y="440" text-anchor="middle">Ramp</text><text x="1812" y="440" text-anchor="middle">Deck</text><text x="2765" y="440" text-anchor="middle">Ramp</text>');
     L.push(`<text class="pl-name-high" x="1812" y="${Y(930)+190}" text-anchor="middle">High baskets</text>`);
     L.push(`<text x="-96" y="${Y(725)}" text-anchor="middle" transform="rotate(-90 -96 ${Y(725)})">Low basket</text><text x="3696" y="${Y(725)}" text-anchor="middle" transform="rotate(90 3696 ${Y(725)})">Low basket</text>`);
-    L.push(`<text x="130" y="${Y(324)+60}" text-anchor="middle">Start</text>`);
+    // Outside the wall, beside the lower end of the start box: inside the field the lap's path ran through the word.
+    L.push('<text x="-96" y="1170" text-anchor="end" transform="rotate(-90 -96 1170)">Start</text>');
     L.push('</g></g>');
     L.push('<g clip-path="url(#plan-reveal)">');
     L.push(`<path class="pl-wall" d="M0 ${Y(789)}V0H3600V${Y(789)}M3600 ${Y(661)}V1450H0V${Y(661)}"/>`);
