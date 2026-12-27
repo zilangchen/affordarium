@@ -22,7 +22,7 @@
     {name:"Blue-end slope", x1:ramp.x2, x2:ramp.x3, y1:ramp.innerY, y2:layout.width, elevation:[ramp.rise,0]},
     ...layout.baskets.map(b => ({...b, name: {"红框":"Red basket","蓝框":"Blue basket"}[b.name]})),
     ...layout.starts.map((box, i) => ({...box, name: i ? "Blue starting box" : "Red starting box", note: "Measured to the inside edge of 26 mm tape."})),
-    {name:"Guardrail", x1:ramp.x0, x2:ramp.x3, y1:layout.rail.y1, y2:layout.rail.y2, note:"The bar stands about 90 mm high with 75 mm clear beneath it. Four posts beside the baskets were measured."},
+    {name:"Rail", x1:ramp.x0, x2:ramp.x3, y1:layout.rail.y1, y2:layout.rail.y2, note:"The bar stands about 90 mm high with 75 mm clear beneath it. Four posts beside the baskets were measured."},
     ...[0,layout.length].map((x, i) => ({name:i ? "Blue low basket" : "Red low basket", x1:x, x2:x, ...layout.lowGoal, note:"128 mm opening in the end wall. Its center is known to within 5 mm."}))
   ];
   let selected = vive.poses.find(pose => pose.point === "V" && pose.yawDeg === 270) || vive.poses[0];

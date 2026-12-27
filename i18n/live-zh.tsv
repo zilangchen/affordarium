@@ -125,7 +125,7 @@ Gripper camera, exposure # two cubes.	夹爪相机，曝光 #，两块方块。
 Gripper camera, exposure # white cube with a beacon.	夹爪相机，曝光 #，白色方块和信标。
 Gripper jaws	夹爪手指
 Gripper servo rack	夹爪舵机架
-Guardrail spans # × # m.	护栏 # × # m。
+Rail spans # × # m.	护栏 # × # m。
 Held after one-second settle	静置一秒后仍夹住
 High basket	高篮
 Human annotation	人工标注
@@ -386,3 +386,4 @@ Cube in the other basket	方块进了另一个篮
 Cube outside the basket	方块没进篮
 # November	11 月 # 日
 # December	12 月 # 日
+Rail	护栏
