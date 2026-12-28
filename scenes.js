@@ -64,15 +64,18 @@
     return p;
   }
   /* The stage's safe rectangle: every part of the car stays inside it (the thin antenna on the Top Hat may cross the top).
-     Zoom out if the outline is too big for it, then slide the view until nothing crosses an edge. */
+     Zoom out if the outline is too big for it, then slide the view until nothing crosses an edge. Where the car moves
+     about in a view, places lists where it stands, and the outline is that of all of them together. */
   const ANTENNA = /^Tophat-1@/;
-  function keepInside(view, pose={}, room={}) {
+  function keepInside(view, pose={}, room={}, places=[PARK]) {
     const W = canvas.clientWidth, H = canvas.clientHeight;
     const safe = phone.matches ? {left:18, right:18, top:8, bottom:34, ...room} : {left:44, right:104, top:24, bottom:56, ...room};
     const out = {...view};
     for (let pass = 0; pass<3; pass++) {
-      const e = stage.extent({...PARK, ...out, ...pose}, ANTENNA);
-      if (!e) break;
+      const all = places.map(place => stage.extent({...out, ...pose, ...place}, ANTENNA));
+      if (!all[0]) break;
+      const e = {}; for (const side of ["left","right","top","bottom"]) e[side] = Math.min(...all.map(one => one[side]));
+      e.width = W-e.left-e.right; e.height = H-e.top-e.bottom;
       const over = Math.max(e.width/(W-safe.left-safe.right), e.height/(H-safe.top-safe.bottom));
       if (over>1) { out.size *= over*1.01; continue; }
       const dx = e.left<safe.left ? safe.left-e.left : e.right<safe.right ? e.right-safe.right : 0;
@@ -235,7 +238,7 @@
   };
   const leave = {
     gripper() { leaveDelivery(); },
-    wheels() { moveRun++; floorGhost.classList.remove("is-on"); },
+    wheels() { moveRun++; floorGhost.classList.remove("is-on"); setTimeout(() => { if (mode!=="wheels") stage.roll(null); },1500); },   // the wheels roll the car home first
     electrical() { release(); clearTimeout(ringTimer); hotspots.classList.remove("is-ready"); },
     locate() { run++; },
     decide() { run++; },
@@ -268,16 +271,21 @@
     nearby();
   }
 
-  // ---- scene 2, Wheels: a sketch from above, and the motion played once on the stage
-  const MOVES = {forward:{ahead:.16, right:0, turn:0}, sideways:{ahead:0, right:.16, turn:0}, turn:{ahead:0, right:0, turn:-Math.PI/2}};
+  // ---- scene 2, Wheels: a sketch from above, and the motion played out and back on the stage, over and over
+  const MOVES = {forward:{ahead:.12, right:0, turn:0}, sideways:{ahead:0, right:.12, turn:0}, turn:{ahead:0, right:0, turn:-Math.PI/4}};
+  const LEG = 1600, REST = 500;                       // each way, and the stand at either end, in milliseconds
   const sketch = $("wheel-sketch");
-  let move = "sideways", moveRun = 0, moveDone = false;
-  const wheelsView = () => keepInside(carView(VIEWS.wheels), {}, phone.matches ? {top:8, bottom:40} : {top:40, bottom:70});
-  /* Which way each wheel spins (1 forward, -1 back): front left, front right, rear left, rear right. */
+  let move = "sideways", moveRun = 0, moveDone = false, moveLeg = "";
+  const moveEnd = name => { const m = MOVES[name], h = PARK.heading; return {fx:PARK.fx+Math.cos(h)*m.ahead+Math.sin(h)*m.right, fy:PARK.fy+Math.sin(h)*m.ahead-Math.cos(h)*m.right, heading:h+m.turn}; };
+  // One view for all three: the car stays whole on the stage at home and at the far end of each move.
+  const wheelsView = () => keepInside(carView(VIEWS.wheels), {}, phone.matches ? {top:8, bottom:40} : {top:40, bottom:70}, [PARK, ...Object.keys(MOVES).map(moveEnd)]);
+  /* Which way each wheel spins on the way out (1 forward, -1 back): front left, front right, rear left, rear right.
+     As the firmware mixes them (control_core.cpp, inverse()): a slide to the right turns the front left and rear right
+     wheels forward; a turn to the right turns the two left wheels forward. On the way back all four reverse. */
   const SPIN = {forward:[1,1,1,1], sideways:[1,-1,-1,1], turn:[1,-1,1,-1]};
-  function drawSketch(name) {
-    const spin = SPIN[name], L = [];
-    const arrow = (x,y,up) => `<path class="sk-line" d="M${x} ${y+11*up}V${y-11*up}m-4 ${5*up} 4 ${-5*up} 4 ${5*up}"/>`;
+  function drawSketch(name, back=false) {
+    const spin = SPIN[name].map(s => back ? -s : s), L = [];
+    const arrow = (x,y,up) => `<path class="sk-line sk-arrow" d="M${x} ${y+11*up}V${y-11*up}m-4 ${5*up} 4 ${-5*up} 4 ${5*up}"/>`;
     L.push('<rect class="sk-line" x="65" y="32" width="40" height="66" rx="3"/><path class="sk-line" d="M73 32v-8M97 32v-8"/>');
     [[48,34],[109,34],[48,66],[109,66]].forEach(([x,y],i) => {
       const slant = i===0 || i===3 ? 1 : -1;
@@ -285,25 +293,45 @@
       L.push(`<clipPath id="sk-w${i}"><rect x="${x}" y="${y}" width="13" height="30" rx="2"/></clipPath><rect class="sk-wheel${spin[i]>0 ? " is-on" : ""}" x="${x}" y="${y}" width="13" height="30" rx="2"/><path class="sk-hatch" clip-path="url(#sk-w${i})" d="${hatch}"/>`);
       L.push(arrow(i%2 ? 132 : 38, y+15, spin[i]));
     });
-    if (name==="forward") L.push('<path class="sk-line sk-go" d="M85 18V2m-5 6 5-6 5 6"/>');
-    else if (name==="sideways") L.push('<path class="sk-line sk-go" d="M144 65h22m-6 -5 6 5-6 5"/>');
-    else L.push('<path class="sk-line sk-go" d="M52 20A40 40 0 0 1 118 20m-9 -2 9 2 1-9"/>');
-    sketch.innerHTML = L.join("");
+    if (name==="forward") L.push(back ? '<path class="sk-line sk-go" d="M85 2V18m-5 -6 5 6 5-6"/>' : '<path class="sk-line sk-go" d="M85 18V2m-5 6 5-6 5 6"/>');
+    else if (name==="sideways") L.push(back ? '<path class="sk-line sk-go" d="M166 65h-22m6 -5 -6 5 6 5"/>' : '<path class="sk-line sk-go" d="M144 65h22m-6 -5 6 5-6 5"/>');
+    else L.push(back ? '<path class="sk-line sk-go" d="M118 20A40 40 0 0 0 52 20m9 -2 -9 2 -1-9"/>' : '<path class="sk-line sk-go" d="M52 20A40 40 0 0 1 118 20m-9 -2 9 2 1-9"/>');
+    sketch.innerHTML = L.join(""); sketch.classList.remove("is-resting");
+    moveLeg = back ? "back" : "out";
   }
-  function playMove(name) {
+  const resting = () => { sketch.classList.add("is-resting"); moveLeg = "rest"; };
+  /* The car leaves its dashed footprint, stands, comes back into it, stands, and goes again for as long as this view is
+     on the stage and the page is in front. With reduced motion nothing moves until a button is pressed, and then once. */
+  function playMove(name, by) {
     move = name; moves.show(name); drawSketch(name);
     for (const caption of box.querySelectorAll('.ov-caption[data-for="wheels"]')) caption.hidden = caption.dataset.move!==name;
     if (mode!=="wheels") return;
-    const my = ++moveRun, m = MOVES[name], h = PARK.heading; moveDone = false;
-    const there = {fx:PARK.fx+Math.cos(h)*m.ahead+Math.sin(h)*m.right, fy:PARK.fy+Math.sin(h)*m.ahead-Math.cos(h)*m.right, heading:h+m.turn};
-    floorGhost.setAttribute("transform",stand(there.fx,there.fy,there.heading)); floorGhost.classList.add("is-on");
-    if (reduced.matches || !live) { moveDone = true; return; }           // the sketch and the footprint say it; nothing travels
-    stage.set(PARK);
-    stage.to(there,1200).then(() => my===moveRun && new Promise(done => setTimeout(done,250)))
-      .then(() => my===moveRun && stage.to(PARK,800)).then(() => { if (my===moveRun) moveDone = true; });
+    const my = ++moveRun, there = moveEnd(name); moveDone = false;
+    floorGhost.setAttribute("transform",stand(PARK.fx,PARK.fy,PARK.heading)); floorGhost.classList.add("is-on");     // the footprint marks home and lies still
+    const asked = reduced.matches && by==="hand";
+    if (!live || (reduced.matches && !asked) || document.hidden) { moveDone = true; return; }
+    stage.roll(PARK).set(PARK);
+    const on = () => my===moveRun && mode==="wheels", stand2 = () => new Promise(done => setTimeout(done,REST));
+    (async () => {
+      for (;;) {
+        drawSketch(name);
+        await stage.to(there,LEG,{asked}); if (!on()) return;
+        resting(); await stand2(); if (!on()) return;
+        drawSketch(name,true);
+        await stage.to(PARK,LEG,{asked}); if (!on()) return;
+        moveDone = true;
+        resting(); await stand2(); if (!on()) return;
+        if (asked) { drawSketch(name); return; }
+      }
+    })();
   }
-  const moves = choice($("wheel-picks"),"move",name => playMove(name));
+  const moves = choice($("wheel-picks"),"move",(name, by) => playMove(name, by));
   drawSketch(move);
+  document.addEventListener("visibilitychange",() => {
+    if (mode!=="wheels") return;
+    if (document.hidden) { moveRun++; stage.set(PARK); drawSketch(move); }      // a page in the background stands at home
+    else playMove(move);
+  });
 
   // ---- scene 2, Decks: the exploded view, three decks named beside it
   const openUp = $("open-up"), openUpValue = $("open-up-value");
@@ -1163,11 +1191,12 @@
       if (!on()) return;
       reel.pause();
     } else if (!await hold(4000)) return;                       // no film: the view holds on its poster
-    // 2: Wheels, the sideways slide once
+    // 2: Wheels, the sideways slide out and back once (0.75 s to arrive, 3.7 s of motion)
     stepAt = performance.now();
     move = "sideways"; mechSwitch.pick("wheels","tour");
-    await pause(60); await until(() => !on() || moveDone, 5000);
-    if (!on() || !await hold(4000-since())) return;
+    await pause(60); await until(() => !on() || moveDone, 5500);
+    if (!on() || !await hold(4450-since())) return;
+    const late = Math.max(0,since()-4450);                                // a slow machine's share; Electrical gives it back too
     // 3: Decks, the slider runs from 0 to 85 %
     stepAt = performance.now();
     setExplode(0); mechSwitch.pick("decks","tour");
@@ -1183,7 +1212,7 @@
     if (!senseOn) showSense(true);
     jump($("electrical"));
     await settled(3); await until(() => !on() || drawn>=1, 2500);
-    if (!on() || !await hold(7000-since())) return;
+    if (!on() || !await hold(6550-late-since())) return;                   // gives back the 0.45 s the wheels took
     // 5: See, then the fourth frame
     stepAt = performance.now();
     algoSwitch.pick("see","tour"); frames.pick("0","tour"); jump($("algorithms"));
@@ -1344,7 +1373,7 @@
     get live() { return live; }, get scene() { return scene; }, get mode() { return mode; },
     /* For a test: put a scene on stage without scrolling, as a wrong first reading of the layout would. */
     force(n) { setScene(n); },
-    get state() { return {scene, mode, mech, algo, task, side:sideNow(), speed, move, moveDone, lapDone, routeDone, drawn, senseOn, timeLeft, frame, touring:!!touring,
+    get state() { return {scene, mode, mech, algo, task, side:sideNow(), speed, move, moveDone, moveLeg, lapDone, routeDone, drawn, senseOn, timeLeft, frame, touring:!!touring,
       playing:anyPlaying(), held:!!heldSide(), simAt:sides.sim.at}; },
     /* Render a named view as a square still with a clear background. */
     still(name, px=1200, pose={}) {

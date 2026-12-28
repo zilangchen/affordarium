@@ -24,6 +24,8 @@
   // The two jaws share one CAD node. Each half turns about its MG90D shaft; the gripper tips about the MG996R shaft.
   const JAW_PIVOTS = {left:[-0.034,-0.099], right:[0.049,-0.099]}, JAW_SPLIT_X = 0.0075;
   const TILT_PIVOT = [-0.0165,-0.083], TILT_PARTS = /^(Gripper_body|Jaws-1@|MG90D-|MG90D_horn|Camera-1@|996R_Hron)/;
+  // The four mecanum wheels, each with its shaft coupler, turn about their axle (the car's x axis). 75 mm wheels.
+  const WHEEL_PARTS = /75mm麦轮|联轴器/, WHEEL_RADIUS = .0375;
   const METRES = new Set(["tx","ty","tz","fx","fy"]);
   const DEFAULTS = {yaw:2.36, pitch:.44, size:.6, tx:0, ty:.1, tz:0, shiftX:0, shiftY:0, explode:0, grow:0, jaws:0, tilt:0, fx:0, fy:0, heading:Math.PI/2};
 
@@ -104,7 +106,7 @@
     const v = {...DEFAULTS, ...(options.start||{})};          // every animatable value
     const tracks = new Map();                                 // key -> {from, to, start, ms, ease}
     let turnRate = 0, lastFrame = 0;
-    let focusIds = null, ghostAmount = 0, ghostGoal = 0, posed = null;
+    let focusIds = null, ghostAmount = 0, ghostGoal = 0, posed = null, rollHome = null;
     let strongIds = null, dimAmount = 0, dimGoal = 0;         // among the solid parts, the ones that stay solid while the others dim to half
     const covered = new Map();
     const stats = {frames:0, lastDrawMs:0, fetchMs:0, buildMs:0, bytes:0, triangles:0, nodes:0, drawCalls:0, calls:0, pickPasses:0, pixelRatio:1, pixels:0};
@@ -227,6 +229,7 @@
         const result = {id:i, name:node.name, matrix, primitives, low, high, mid:low.map((p,k)=>(p+high[k])/2), groups:[]};
         if (/^Jaws-1@/.test(node.name)) result.jaw = splitJaws(node,matrix);
         result.tilts = TILT_PARTS.test(node.name);
+        if (WHEEL_PARTS.test(node.name)) result.wheel = (result.mid[2]<0 ? 0 : 2)+(result.mid[0]<0 ? 0 : 1);   // front left, front right, rear left, rear right
         return result;
       });
       gl.bindVertexArray(null);
@@ -257,7 +260,10 @@
           radius:Math.hypot(...high.map((p,a)=>p-low[a]))/2, offset:spec.offset||[0,0,0]});
       }
       stats.triangles = Math.round(triangles); stats.nodes = nodes.length; stats.drawCalls = drawCalls;
-      return {buffers, vaos, nodes, center, groups};
+      // A turn on the spot moves each wheel along the floor by the body's angle times this length: half the track plus half the wheelbase.
+      const wheels = nodes.filter(n => n.wheel!==undefined && /麦轮/.test(n.name));
+      const lever = wheels.length ? wheels.reduce((sum,n) => sum+Math.abs(n.mid[0])+Math.abs(n.mid[2]),0)/wheels.length : 0;
+      return {buffers, vaos, nodes, center, groups, lever};
     }
     function release(model) {
       if (!model || !gl) return;
@@ -279,8 +285,24 @@
       const d = [p[0]-m[12], p[1]-m[13], p[2]-m[14]], s = m[0]*m[0]+m[1]*m[1]+m[2]*m[2] || 1;
       return [0,1,2].map(i => (m[i*4]*d[0]+m[i*4+1]*d[1]+m[i*4+2]*d[2])/s);
     }
+    function spinMatrix(base, mid, shift, angle) {
+      const c=Math.cos(angle), s=Math.sin(angle), py=mid[1]+shift[1], pz=mid[2]+shift[2];
+      return multiply([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,py-c*py+s*pz,pz-s*py-c*pz,1], base);
+    }
+    /* How far each wheel has turned since the car stood at the rolling home, in radians, forward positive: front left,
+       front right, rear left, rear right. It follows from where the car is, not from a clock, so the wheels cannot run
+       ahead of the car or lag behind it. The signs are those of the car's firmware (MEAM5100-final, firmware/controller/
+       src/control_core.cpp, inverse(): vx-vy-k*wz, vx+vy+k*wz, vx+vy-k*wz, vx-vy+k*wz; vy to the left, wz counterclockwise). */
+    function wheelTurns() {
+      if (!rollHome || !scene) return null;
+      const dx = v.fx-rollHome.fx, dy = v.fy-rollHome.fy, c = Math.cos(rollHome.heading), s = Math.sin(rollHome.heading);
+      const ahead = dx*c+dy*s, left = dy*c-dx*s, swing = (v.heading-rollHome.heading)*scene.lever;
+      if (!ahead && !left && !swing) return null;
+      return [ahead-left-swing, ahead+left+swing, ahead+left-swing, ahead-left+swing].map(run => run/WHEEL_RADIUS);
+    }
     function posedScene() {
-      const key = v.explode+"|"+v.jaws+"|"+v.tilt;
+      const turns = wheelTurns();
+      const key = v.explode+"|"+v.jaws+"|"+v.tilt+"|"+(turns ? turns.map(a => a.toFixed(4)).join() : "");
       if (posed && posed.key===key && posed.source===scene) return posed;
       const items = scene.nodes.map(node => {
         const shift = node.burst.map(b => b*v.explode);
@@ -295,6 +317,8 @@
           for (const pass of passes) pass.matrix = tiltMatrix(pass.matrix,shift,v.tilt);
           whole = tiltMatrix(matrix,shift,v.tilt);
         }
+        // A wheel rolling forward turns its top towards the nose, which is a negative turn about x in the car's frame.
+        if (turns && node.wheel!==undefined) for (const pass of passes) pass.matrix = spinMatrix(pass.matrix,node.mid,shift,-turns[node.wheel]);
         return {node, passes, mid:apply(whole, unplace(node.matrix, node.mid))};   // the node's centre, carried by the pose
       });
       posed = {key, source:scene, items};
@@ -413,7 +437,7 @@
     // Move every eased value to where it should be now. Returns true while anything is still moving.
     function advance(now) {
       let moving = false;
-      const progress = track => track.ms<=0 || reduced.matches ? (now>=track.start ? 1 : 0) : clamp((now-track.start)/track.ms,0,1);
+      const progress = track => track.ms<=0 || (reduced.matches && !track.asked) ? (now>=track.start ? 1 : 0) : clamp((now-track.start)/track.ms,0,1);
       // During a big zoom, places given in metres follow the zoom itself and not the clock. Otherwise the view centre
       // runs ahead of the scale and the car swings off the stage on its way between car scale and field scale.
       const zoom = tracks.get("size"); let along = null;
@@ -533,7 +557,7 @@
       },
       /* Ease values to a target from wherever they are now. A later call for the same value replaces this one.
          The yaw goes the short way round unless spin is true. */
-      to(values, ms=700, {delay=0, ease="standard", spin=false}={}) {
+      to(values, ms=700, {delay=0, ease="standard", spin=false, asked=false}={}) {
         const now = performance.now();
         for (let [key,value] of Object.entries(values)) {
           if (!(key in v)) continue;
@@ -542,10 +566,10 @@
             if (delta>Math.PI) delta -= 2*Math.PI; else if (delta<-Math.PI) delta += 2*Math.PI;
             value = v[key]+delta;
           }
-          tracks.set(key,{from:v[key], to:value, start:now+delay, ms, ease:EASE[ease]||EASE.standard});
+          tracks.set(key,{from:v[key], to:value, start:now+delay, ms, ease:EASE[ease]||EASE.standard, asked});
         }
         schedule();
-        return new Promise(done => setTimeout(done, reduced.matches ? 0 : ms+delay));
+        return new Promise(done => setTimeout(done, reduced.matches && !asked ? 0 : ms+delay));
       },
       /* Turn steadily about the vertical axis, in radians per second; 0 stops. */
       turn(rate) { turnRate = rate; lastFrame = performance.now(); schedule(); return stage; },
@@ -559,6 +583,9 @@
         } else ghostGoal = 0;
         schedule(); return stage;
       },
+      /* The wheels turn as the car leaves this place on the floor ({fx, fy, heading}); null stops that and stands them as modelled. */
+      roll(home) { rollHome = home ? {fx:+home.fx, fy:+home.fy, heading:+home.heading} : null; schedule(); return stage; },
+      get wheelTurns() { return wheelTurns() || [0,0,0,0]; },
       /* Among the highlighted groups, keep these at full strength and draw the others at half; null gives all of them full strength again. */
       emphasize(names) {
         const list = names==null ? [] : [].concat(names);

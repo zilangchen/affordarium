@@ -212,6 +212,11 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .sk-hatch {stroke-width:.7;}
 .sk-wheel.is-on {fill:var(--penn-blue); fill-opacity:.2;}
 .sk-go {stroke-width:1.8;}
+/* The arrows show the leg being driven: they come in with each leg and go out while the car stands. */
+.sk-arrow, .sk-go {animation:sk-in .2s ease both; transition:opacity .2s ease;}
+.ov-wheels.is-resting .sk-arrow, .ov-wheels.is-resting .sk-go {opacity:0;}
+@keyframes sk-in {from {opacity:0;}}
+@media (prefers-reduced-motion: reduce) { .sk-arrow, .sk-go {animation:none; transition:none;} }
 .ov-footprint {fill:none; stroke:var(--penn-blue); stroke-width:1.3px; stroke-dasharray:5 4; vector-effect:non-scaling-stroke; opacity:0; transition:opacity .25s ease;}
 .overview[data-stage="wheels"] #floor-ghost.is-on .ov-footprint {opacity:1;}
 
@@ -417,8 +422,8 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .overview .ov-rail a[aria-current="true"] {color:var(--penn-blue);}
 @media (hover:hover) {.overview .ov-rail a:hover {color:var(--penn-blue);}}
 .ov-rail a[aria-current="true"]::after {width:30px;}
-/* where a film or the plan runs to the stage's right edge, the current entry keeps its number and drops its name */
-.overview[data-stage="gripper"] .ov-rail a .ov-rail-t, .overview[data-stage="decks"] .ov-rail a .ov-rail-t, .overview[data-stage="locate"] .ov-rail a .ov-rail-t, .overview[data-stage="decide"] .ov-rail a .ov-rail-t, .overview[data-stage="ability"] .ov-rail a .ov-rail-t {display:none;}
+/* where a film, the plan or the driving car runs to the stage's right edge, the current entry keeps its number and drops its name */
+.overview[data-stage="gripper"] .ov-rail a .ov-rail-t, .overview[data-stage="wheels"] .ov-rail a .ov-rail-t, .overview[data-stage="decks"] .ov-rail a .ov-rail-t, .overview[data-stage="locate"] .ov-rail a .ov-rail-t, .overview[data-stage="decide"] .ov-rail a .ov-rail-t, .overview[data-stage="ability"] .ov-rail a .ov-rail-t {display:none;}
 .overview[data-scene="6"] .ov-rail {opacity:0; pointer-events:none;}
 
 /* Scene 6: doors */
