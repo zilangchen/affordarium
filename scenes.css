@@ -172,7 +172,10 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 /* Without the 3D model the film stands alone, in the middle. */
 .overview.is-flat .ov-d-film {left:50%; transform:translateX(-50%);}
 /* The canvas shows through the model's window only; the class comes and goes with the fade between views. */
-.overview.is-windowed .ov-stage canvas {clip-path:inset(var(--it,0px) var(--ir,0px) var(--ib,0px) var(--il,0px) round 4px);}
+.overview.is-windowed .ov-stage canvas {clip-path:inset(var(--it,0px) var(--ir,0px) var(--ib,0px) var(--il,0px) round 4px);
+  /* the pale car fades out over the window's last three tenths; the gripper lies left of that and stays solid */
+  --fade:linear-gradient(to right, #000 calc(var(--il,0px) + var(--win-w,100vw)*.7), transparent calc(var(--il,0px) + var(--win-w,100vw)));
+  -webkit-mask-image:var(--fade); mask-image:var(--fade);}
 .ov-d-note {margin-top:4px; font-size:var(--t-small); line-height:1.35;}
 .overview[data-stage="gripper"] .ov-stage canvas, .overview[data-stage="wheels"] .ov-stage canvas, .overview[data-stage="see"] .ov-stage canvas {pointer-events:none;}
 .ov-scrub {display:flex; align-items:center; gap:14px; margin-top:20px;}
@@ -195,7 +198,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 @media (min-width:701px) and (orientation:landscape) and (min-height:501px), (min-width:1001px) and (min-height:501px) {
   /* The scrubber belongs to the text panel (reading order) and lies along the foot of the pinned stage. */
   .overview .ov-panel[data-scene="2"] .ov-text {position:relative; z-index:6; transform:none!important;}   /* a transform here would take the fixed scrubber with it */
-  .ov-scrub {position:fixed; left:calc(var(--stage-l,50%) + 28px); right:calc(var(--stage-r,0px) + 112px); bottom:var(--scrub-b,22px); margin:0; pointer-events:none;}
+  .ov-scrub {position:fixed; left:calc(var(--stage-l,50%) + 28px); right:calc(var(--stage-r,0px) + var(--d-r,112px)); bottom:var(--scrub-b,22px); margin:0; pointer-events:none;}
   .overview[data-stage="gripper"] .ov-scrub {pointer-events:auto;}
 }
 

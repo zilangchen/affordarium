@@ -791,6 +791,7 @@ html[data-theme="dark"] .fabrication #orbit-full{background:rgba(22,23,26,0.902)
 :root[data-theme="dark"] .ov-d-hand label{color:var(--quiet)}
 :root[data-theme="dark"] .ov-d-picture{border:1px solid var(--rule);background:#0e1524}
 :root[data-theme="dark"] .ov-d-film figcaption{color:var(--quiet)}
+:root[data-theme="dark"] .overview.is-windowed .ov-stage canvas{--fade:linear-gradient(to right, #f8f8f8 calc(var(--il,0px) + var(--win-w,100vw)*.7), transparent calc(var(--il,0px) + var(--win-w,100vw)))}
 :root[data-theme="dark"] .ov-scrub-play{border:1px solid var(--penn-blue);background:var(--page);color:var(--penn-blue)}
 :root[data-theme="dark"] .ov-track::before{background:#515969}
 :root[data-theme="dark"] .ov-track b{background:var(--penn-blue)}

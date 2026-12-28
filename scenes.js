@@ -586,7 +586,12 @@
       set({"--d-fh":fh});
       modelWindow = {x:g, y:10+fh+8, w:winW, h:winH};
     } else {
-      const free = b.width-D.left-D.right;
+      // the rail's current entry stands further left than the others; the film keeps 24 px clear of its number and gives up the width
+      // (its place is worked out from the entry's right edge, which stands still, because its 30 px rule grows over .2 s on a scene change)
+      const now = document.querySelector("#scene-rail a .ov-rail-n"), entry = now && now.offsetWidth ? now.parentElement : null;
+      const numberLeft = entry ? entry.getBoundingClientRect().right-30-(parseFloat(getComputedStyle(entry).columnGap) || 9)-now.offsetWidth : Infinity;
+      const right = Math.max(D.right, Math.round(b.right-numberLeft+24)), free = b.width-D.left-right;
+      document.documentElement.style.setProperty("--d-r",right+"px");
       let fw = 0, fh = 0, words = 100;
       for (let pass = 0; pass<3; pass++) {              // the caption's height depends on the film's width, and the film's height on the caption
         fh = Math.min(b.height-D.bar-words-28, 640, free*.46*16/9); fw = fh*9/16;
@@ -611,7 +616,8 @@
   const NOT_GRIPPER = {test:name => !/^(Gripper_body|Jaws-1@|MG90D-|MG90D_horn|Camera-1@|996R_Hron)/.test(name)};
   function deliveryView() {
     const W = canvas.clientWidth, H = canvas.clientHeight, view = VIEWS.delivery, m = modelWindow;
-    const [share, across, down] = phone.matches ? [.46,.36,.58] : [.60,.40,.62];
+    // where the read-outs take two lines (a slim window) they reach up into the gripper's place, so it stands at the middle
+    const [share, across, down] = phone.matches ? [.46,.36,.58] : [.60,.40, side.classList.contains("is-slim") ? .50 : .62];
     const out = {yaw:view.yaw+PARK.heading-Math.PI/2, pitch:view.pitch, size:.3, shiftX:0, shiftY:0, ...point(parkPoint(view.at))};
     if (!m.w) return out;
     for (let pass = 0; pass<8; pass++) {
