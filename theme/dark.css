@@ -913,6 +913,7 @@ html[data-theme="dark"] .fabrication #orbit-full{background:rgba(22,23,26,0.902)
 :root[data-theme="dark"] .tk-bar{background:var(--rule)}
 :root[data-theme="dark"] .tk-bar b{background:var(--penn-blue)}
 :root[data-theme="dark"] .tk-sum{border-top:1px solid var(--text)}
+:root[data-theme="dark"] #task-check-slot > .tk-total{color:var(--text)}
 :root[data-theme="dark"] .tk-total-note{color:var(--quiet)}
 :root[data-theme="dark"] .tk-cube{fill:var(--page);stroke:var(--text)}
 :root[data-theme="dark"] .tk-beacon{fill:var(--penn-red)}

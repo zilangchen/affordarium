@@ -738,7 +738,7 @@
   let run = 0, settleAt = 0, traces = null, loading = null, planDrawn = false, lapDone = false;
   /* The plan, in millimetres with north up, from the surveyed layout (ramp 390 to 3235 along the north wall,
      deck 1330 to 2295, baskets under the rail, low-basket notches in the end walls, the two start boxes). */
-  const BEACON = {x:1812.5, y:1450-854, r:76}, CUBES = [[1480,990],[1720,1130],[1960,960],[2170,1090],[1610,1260],[2020,1280]];
+  const BEACON = {x:1812.5, y:1450-854, r:76}, CUBES = [[1190,1235],[1420,1350],[1610,1205],[2050,1215],[2245,1355],[2430,1225]];     // clear of the three point pills in Scoring at every size, phones included
   function drawPlan() {
     if (planDrawn) return; planDrawn = true;
     const Y = y => 1450-y, L = [];
@@ -907,7 +907,7 @@
   /* Where each place's numbered mark stands on the plan, in its millimetres. The low baskets' marks stand outside the end
      walls, 11 px beyond the notch (a third number is an offset in pixels of the screen, so the mark clears the notch at every size). */
   const NOTCH = 70, DISC = 11;                                   // the notch's depth in millimetres; a disc's radius with its ring, in pixels
-  const PLACES = {start:{n:1, at:[[130,1050],[3470,1020]]}, cubes:{n:2, at:[[1845,1045]]}, low:{n:3, at:[[-NOTCH,725,-DISC],[3600+NOTCH,725,DISC]]},
+  const PLACES = {start:{n:1, at:[[130,1050],[3470,1020]]}, cubes:{n:2, at:[[1830,1300]]}, low:{n:3, at:[[-NOTCH,725,-DISC],[3600+NOTCH,725,DISC]]},
     ramp:{n:4, at:[[1812,250]]}, high:{n:5, at:[[1512,770],[2112,770]]}, beacon:{n:6, at:[[1812.5,770]]}};
   let shownPlace = "", pinnedPlace = "", liveKind = "high";
   const SVG = "http://www.w3.org/2000/svg";
@@ -936,11 +936,13 @@
       const tallest = Math.max(...lines.map(line => line.offsetHeight));
       lines.forEach((line,i) => { line.hidden = was[i]; }); tkDef.style.minHeight = tallest+"px";
     }
-    const capH = small ? 0 : tkCap.offsetHeight+12, panelH = panel ? panel.offsetHeight : 0, gap = !panelH ? 0 : small ? 12 : brief==="checkoff" ? 18 : 26;
+    // On phones the plan in Checkoff keeps the place it has in Scoring (it does not move between the two), and the total stands 16 px under it.
+    const stands = small && brief==="checkoff" ? tk.querySelector('.tk-panel[data-view="scoring"]') : panel, heightOf = el => { const was = el.hidden; el.hidden = false; const h = el.offsetHeight; el.hidden = was; return h; };
+    const capH = small ? 0 : tkCap.offsetHeight+12, panelH = stands ? heightOf(stands) : 0, gap = !panelH ? 0 : small ? 12 : brief==="checkoff" ? 18 : 26;
     const room = H-capH-gap-panelH-(small ? 16 : 36);
     const width = Math.max(Math.min(full, room*ratio), full*.55), height = width/ratio;
     const top = Math.max(small ? 8 : 16, (H-capH-height-gap-panelH)/2)+capH;
-    tk.style.setProperty("--tk-c",(top-capH).toFixed(1)+"px"); tk.style.setProperty("--tk-t",(top+height+gap).toFixed(1)+"px");
+    tk.style.setProperty("--tk-c",(top-capH).toFixed(1)+"px"); tk.style.setProperty("--tk-t",(top+height+(stands===panel ? gap : 16)).toFixed(1)+"px");
     return {left:left+(full-width)/2, top, width, height, scale:width/FIELD.length};
   }
   /* The marks of the chosen view, drawn on the plan in pixels of the screen (each stands at --x, --y and is scaled by --mm):
@@ -1017,6 +1019,9 @@
     const small = phone.matches;
     $(small ? "task-check-home" : "task-check-slot").append($("task-check"));
     $(small ? "task-match-home" : "task-match-slot").append($("task-match"));
+    // on phones the Checkoff view's stage carries the total under the plan; it is on the page once
+    const total = document.querySelector("#task .tk-total, #task-stage .tk-total"), note = $("task-check").querySelector(".tk-total-note");
+    if (total) { if (small) $("task-check-slot").append(total); else note.before(total); }
   }
   homeBrief();
   /* Show the chosen view: its panel, its marks, and the plan at the size that view leaves it. */

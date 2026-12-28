@@ -86,7 +86,16 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .ov-more span {display:inline-block; margin-left:.3em; transition:transform .16s ease;}
 @media (hover:hover) {.ov-more:hover span {transform:translateX(4px);}}
 .ov-links {display:flex; flex-wrap:wrap; gap:0 22px; margin:8px 0 0;}
-.ov-views > [hidden] {display:none;}
+/* The views of one scene share one place: the column is as tall as its tallest view whichever is shown, so the kicker,
+   the heading, the switch and the paragraph's first line stand still when the view changes. On phones the column runs
+   from the top and a view may carry a table, so there only the chosen view takes room. */
+.ov-views {display:grid; grid-template-columns:minmax(0,1fr);}
+.ov-views > [data-view] {grid-area:1 / 1; min-width:0;}
+.ov-views > [hidden] {display:block; visibility:hidden;}
+@media (max-width:700px), (max-width:1000px) and (orientation:portrait), (max-height:500px) and (orientation:landscape) {
+  .ov-views {display:block;}
+  .ov-views > [hidden] {display:none;}
+}
 
 /* Scene 1: four engineering facts */
 .ov-facts {display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; gap:0 14px; margin:30px 0 0; border-top:1px solid var(--rule);}
@@ -512,6 +521,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .tk-bar b {display:block; width:0; height:100%; background:var(--penn-blue);}
 .tk-sum {margin:0; padding:7px 0 0; border-top:1px solid var(--text); font-size:var(--t-small); font-weight:600; text-align:right;}
 .tk-total {margin:12px 0 0; font-size:var(--t-sub); font-weight:700; letter-spacing:-.02em;}
+#task-check-slot > .tk-total {margin:0; color:var(--text);}      /* phones: the total under the plan */
 .tk-total-note {margin:4px 0 0; font-size:var(--t-small); line-height:1.4; color:var(--quiet);}
 /* On the plan. The plan's own small labels give way to the numbered marks; cubes, beacon and marks belong to this scene only. */
 .overview[data-stage="task"] .pl-labels {display:none;}

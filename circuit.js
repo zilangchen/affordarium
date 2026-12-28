@@ -228,8 +228,11 @@
   }
 
   // ---- which of the two shows, and its size ----
+  let laidFor = "", queued = 0;
+  const widths = () => root.clientWidth+" "+band.clientWidth;
   function lay() {
     const inner = root.clientWidth, full = band.clientWidth-32;
+    laidFor = widths();
     if (!inner) return;
     const width = inner>=W ? inner : Math.min(W, full), scale = width/W;
     wide = scale>=MIN_SCALE;
@@ -261,7 +264,10 @@
 
   root.classList.add("is-live");
   lay();
-  if ("ResizeObserver" in window) new ResizeObserver(lay).observe(band); else addEventListener("resize",lay);
+  // The layout follows the band's width only. The band's height changes with the layout itself (a readout opens, the drawing
+  // grows), so a change of height is passed over, and the layout is done in the next frame, outside the observer's own turn.
+  const resized = () => { if (widths()===laidFor) return; cancelAnimationFrame(queued); queued = requestAnimationFrame(lay); };
+  if ("ResizeObserver" in window) new ResizeObserver(resized).observe(band); else addEventListener("resize",resized);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
   // a link from another page to a part of the drawing: ?part=cam
   const asked = new URLSearchParams(location.search).get("part");
