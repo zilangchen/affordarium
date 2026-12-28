@@ -7,6 +7,8 @@ keeps every part a visitor can point at as its own node, and saves weight where 
   * the main controller board's 182 internal parts become one node, simplified;
   * dense purchased parts (driver board, Top Hat, motors, wheels, standoffs) are simplified;
   * the grey CAD floor slab is left out (the page draws a contact shadow instead);
+  * the beacon receiver's phototransistor and chip, which the full mesh carries at true size, are drawn here 2.5 times
+    larger than life as a node of their own (beacon_part.py), so the board reads from the stage's distance;
   * positions are stored as 16-bit integers and normals as 8-bit, with the scale in each node's matrix
     (glTF KHR_mesh_quantization). stage.js reads this; orbit.js does not need to.
 
@@ -17,6 +19,10 @@ import json, struct, sys
 from pathlib import Path
 import numpy as np
 import fast_simplification
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import beacon_part
 
 ROOT = Path(__file__).resolve().parent
 SOURCE, OUT = ROOT / "assembly.glb", ROOT / "assembly-lite.glb"
@@ -185,10 +191,19 @@ def main():
         if node["mesh"] not in cache:
             parts = [(prim.get("material"), accessor(doc, binary, prim["attributes"]["POSITION"]).astype(float),
                       accessor(doc, binary, prim["indices"]).reshape(-1, 3).astype(np.int64))
-                     for prim in doc["meshes"][node["mesh"]]["primitives"]]
+                     for prim in doc["meshes"][node["mesh"]]["primitives"]
+                     if not (name == beacon_part.BOARD_NODE and materials[prim["material"]].get("name") in beacon_part.DRAWN)]
             cache[node["mesh"]] = emit_mesh(doc["meshes"][node["mesh"]].get("name", name), parts, keep_for(name))
         mesh, centre, scale = cache[node["mesh"]]
         nodes.append({"name": name, "mesh": mesh, "matrix": placed(matrix, centre, scale)})
+        if name == beacon_part.BOARD_NODE:                       # the true-size part was left out above; the large one stands in for it
+            index_of = {m.get("name"): i for i, m in enumerate(materials)}
+            parts = []
+            for key, shape in beacon_part.large().items():
+                points, _, faces = shape.arrays()
+                parts.append((index_of[beacon_part.MATERIALS[key]["name"]], points * beacon_part.MM, faces.astype(np.int64)))
+            mesh, centre, scale = emit_mesh("beacon phototransistor, drawn large", parts, 1.0)
+            nodes.append({"name": beacon_part.LITE_NODE, "mesh": mesh, "matrix": placed([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], centre, scale)})
     if merged:
         parts = [(material, np.concatenate(p), np.concatenate(f)) for material, (p, f, _) in merged.items()]
         mesh, centre, scale = emit_mesh("controller board", parts, keep_for(MERGE))

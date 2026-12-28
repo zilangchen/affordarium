@@ -1002,12 +1002,12 @@ window.r6Repository={
     ],
     [
       "vehicle-v5/assembly-index.json",
-      149555,
+      149567,
       "design"
     ],
     [
       "vehicle-v5/assembly.glb",
-      18134096,
+      18161664,
       "design"
     ],
     [
@@ -1037,7 +1037,7 @@ window.r6Repository={
     ],
     [
       "vehicle-v5/record.json",
-      5711,
+      6473,
       "design"
     ],
     [

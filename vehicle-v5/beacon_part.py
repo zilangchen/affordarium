@@ -1,28 +1,31 @@
 #!/usr/bin/env python3
-"""Examples of a phototransistor on the beacon receiver board, for the Overview stage.
+"""The phototransistor and the op-amp on the beacon receiver board, drawn from the photographs.
 
-An example to look at, not part of the car's model: the Overview loads one of these small files on top of
-assembly-lite.glb only when the address carries ?beacon=a, b, c or d. Without the switch nothing changes.
+The SolidWorks part of the beacon receiver is a bare perfboard with a block on it. The real board carries a Lite-On
+LTR-4206E, a 3 mm (T-1) phototransistor in black plastic, hand-soldered at a corner and bent over so that the lens looks
+out past the board's edge (media/photos/gallery/beacon-receiver.jpg). On the car it sits at the board's front outer corner
+and looks forward (media/photos/top-deck.jpg, an earlier build). The 8-pin chip in the middle is the TLV272 op-amp.
+These two parts are what tells the beacon receiver from the two Vive boards beside it, so the site's models draw them:
 
-The real part is a Lite-On LTR-4206E, a 3 mm (T-1) phototransistor in black plastic, hand-soldered at a corner of the
-perfboard and bent over so the lens looks out past the board edge (media/photos/gallery/beacon-receiver.jpg). On the
-car it sits at the board's front outer corner and looks forward (media/photos/top-deck.jpg, an earlier build).
-The 8-pin chip in the middle of the board is the TLV272 op-amp; the examples draw it with its legs.
+  * the full model (assembly.glb, the Mechanical page) gets the phototransistor at its true size, raised 6 mm on its
+    legs, and the chip with its legs. They are added to the beacon receiver's own node, so the parts index is unchanged.
+  * the light model (assembly-lite.glb, the Overview stage) gets the phototransistor drawn 2.5 times larger than life,
+    because at the stage's distance the true part is a few pixels. build_lite.py does that with large() from this file.
 
-  a  as photographed: the 3 mm part lying at the corner, its tip 4 mm past the front edge, true size
-  b  the same, raised 6 mm on its legs so it stands clear of the pads
-  c  as a, drawn 1.5 times larger than life
-  d  drawn 2.5 times larger than life and 3 mm up, the size at which it reads from the stage's distance
+Both were chosen by Henry on 28 December 2026 from four examples. Added geometry is surface detail; the CAD files are
+unchanged.
 
-Run from the repository root:  python3 vehicle-v5/beacon_example.py
-Needs numpy. Writes vehicle-v5/beacon-example/{a,b,c,d}.glb (a few kilobytes each).
+Run once from the repository root:  python3 vehicle-v5/beacon_part.py
+It adds the true-size part to assembly.glb and prints the file's new SHA-256. Then run vehicle-v5/build_lite.py.
+Needs numpy.
 """
-import json, struct
+import hashlib, json, struct, sys
 from pathlib import Path
 import numpy as np
 
-OUT = Path(__file__).resolve().parent / "beacon-example"
-NODE = "beacon_receiver-1@Mecanum Robot Assembly/phototransistor-example"   # joins the beacon receiver's group and cluster
+MODEL = Path(__file__).resolve().parent / "assembly.glb"
+BOARD_NODE = "beacon_receiver-1@Mecanum Robot Assembly"
+LITE_NODE = BOARD_NODE + "/phototransistor"      # in the light model the large part is a node of its own, in the board's group
 MM = 0.001
 BOARD_TOP = 59.8          # mm, the perfboard's upper face in the car's frame (y up, the car faces -z)
 BOARD = {"x": (-98.5, -50.5), "z": (-75.0, -26.0)}
@@ -31,6 +34,7 @@ MATERIALS = {
     "body": {"name": "Phototransistor black epoxy", "pbrMetallicRoughness": {"baseColorFactor": [0.010, 0.010, 0.014, 1], "metallicFactor": 0.0, "roughnessFactor": 0.5}},
     "lead": {"name": "Tinned lead", "pbrMetallicRoughness": {"baseColorFactor": [0.62, 0.63, 0.64, 1], "metallicFactor": 0.9, "roughnessFactor": 0.3}},
 }
+DRAWN = {m["name"] for m in MATERIALS.values()}
 
 
 class Mesh:
@@ -147,45 +151,59 @@ def lying(scale=1.0, lift=0.0, past=4.0):
     return parts
 
 
-def variants():
-    return {"a": lying(), "b": lying(lift=6.0), "c": lying(scale=1.5), "d": lying(scale=2.5, lift=3.0)}
+def true_size():
+    """As built: the 3 mm part standing 6 mm clear of the pads on its legs, and the chip."""
+    return lying(lift=6.0)
 
 
-def write(path, parts):
-    doc = {"asset": {"version": "2.0", "generator": "beacon_example.py"}, "scene": 0, "scenes": [{"nodes": [0]}],
-           "nodes": [{"name": NODE, "mesh": 0, "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}],
-           "meshes": [{"primitives": []}], "materials": [], "accessors": [], "bufferViews": [], "buffers": [{}]}
-    blob = bytearray()
+def large():
+    """For the Overview stage: the same part 2.5 times larger than life and 3 mm up, and the chip."""
+    return lying(scale=2.5, lift=3.0)
 
-    def view(data, target):
+
+def add_to_model(path=MODEL):
+    data = path.read_bytes()
+    length = struct.unpack_from("<I", data, 12)[0]
+    doc = json.loads(data[20:20 + length])
+    start = 20 + length
+    blob = bytearray(data[start + 8:start + 8 + struct.unpack_from("<I", data, start)[0]])
+    if any(m.get("name") in DRAWN for m in doc["materials"]):
+        sys.exit(f"{path.name} already carries the drawn parts. Restore the file from git to add them afresh.")
+    node = next(n for n in doc["nodes"] if n.get("name") == BOARD_NODE)
+    if sum(1 for n in doc["nodes"] if n.get("mesh") == node["mesh"]) != 1:
+        sys.exit("The beacon receiver's mesh is shared; the part cannot be added to it.")
+    inverse = np.linalg.inv(np.array(node.get("matrix", np.eye(4).T.reshape(-1).tolist()), dtype=float).reshape(4, 4).T)
+
+    def view(array, target):
         while len(blob) % 4: blob.append(0)
-        doc["bufferViews"].append({"buffer": 0, "byteOffset": len(blob), "byteLength": len(data), "target": target})
-        blob.extend(data)
+        doc["bufferViews"].append({"buffer": 0, "byteOffset": len(blob), "byteLength": array.nbytes, "target": target})
+        blob.extend(array.tobytes())
         return len(doc["bufferViews"]) - 1
 
-    for name, mesh in parts.items():
+    triangles = 0
+    for name, mesh in true_size().items():
         points, normals, faces = mesh.arrays()
-        points = (points * MM).astype("<f4"); normals = normals.astype("<f4"); faces = faces.astype("<u2")
+        points = ((points * MM) @ inverse[:3, :3].T + inverse[:3, 3]).astype("<f4")       # into the node's own frame
+        normals = (normals @ inverse[:3, :3].T).astype("<f4"); faces = faces.astype("<u2").reshape(-1)
         doc["materials"].append(MATERIALS[name])
-        accessors = []
-        for data, kind, target, extra in ((points, "VEC3", 34962, {"min": points.min(0).tolist(), "max": points.max(0).tolist()}),
-                                          (normals, "VEC3", 34962, {}), (faces.reshape(-1), "SCALAR", 34963, {})):
-            doc["accessors"].append({"bufferView": view(data.tobytes(), target), "componentType": 5123 if kind == "SCALAR" else 5126,
-                                     "count": len(data), "type": kind, **extra})
-            accessors.append(len(doc["accessors"]) - 1)
-        doc["meshes"][0]["primitives"].append({"attributes": {"POSITION": accessors[0], "NORMAL": accessors[1]}, "indices": accessors[2],
-                                               "material": len(doc["materials"]) - 1})
+        made = []
+        for array, kind, target, extra in ((points, "VEC3", 34962, {"min": points.min(0).tolist(), "max": points.max(0).tolist()}),
+                                           (normals, "VEC3", 34962, {}), (faces, "SCALAR", 34963, {})):
+            doc["accessors"].append({"bufferView": view(array, target), "componentType": 5123 if kind == "SCALAR" else 5126,
+                                     "count": len(array), "type": kind, **extra})
+            made.append(len(doc["accessors"]) - 1)
+        doc["meshes"][node["mesh"]]["primitives"].append({"attributes": {"POSITION": made[0], "NORMAL": made[1]}, "indices": made[2],
+                                                          "material": len(doc["materials"]) - 1})
+        triangles += len(faces) // 3
     while len(blob) % 4: blob.append(0)
     doc["buffers"][0]["byteLength"] = len(blob)
-    text = json.dumps(doc, separators=(",", ":")).encode()
+    text = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode("utf8")
     text += b" " * (-len(text) % 4)
-    total = 12 + 8 + len(text) + 8 + len(blob)
-    path.write_bytes(struct.pack("<III", 0x46546C67, 2, total) + struct.pack("<II", len(text), 0x4E4F534A) + text
-                     + struct.pack("<II", len(blob), 0x004E4942) + bytes(blob))
-    return total
+    out = (struct.pack("<III", 0x46546C67, 2, 28 + len(text) + len(blob)) + struct.pack("<II", len(text), 0x4E4F534A) + text
+           + struct.pack("<II", len(blob), 0x004E4942) + bytes(blob))
+    path.write_bytes(out)
+    print(f"{path.name}: {triangles} triangles added to {BOARD_NODE}; {len(out)} bytes, sha256 {hashlib.sha256(out).hexdigest()}")
 
 
 if __name__ == "__main__":
-    OUT.mkdir(exist_ok=True)
-    for name, parts in variants().items():
-        print(f"beacon-example/{name}.glb", write(OUT / f"{name}.glb", parts), "bytes")
+    add_to_model()
