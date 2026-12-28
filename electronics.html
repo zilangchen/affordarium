@@ -12,12 +12,15 @@
   <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
   <link rel="stylesheet" href="styles.css?v=cd2a19840a46">
   <link rel="stylesheet" href="home.css?v=2f356dc33547">
-  <link rel="stylesheet" href="electronics.css?v=fbc4d5dbca24">
+  <link rel="stylesheet" href="electronics.css?v=669ddcf9e847">
+  <link rel="stylesheet" href="circuit.css?v=7258fc0bf52a">
   <script src="electronics.js?v=9e9c7761a8c3" defer></script>
+  <script src="circuit-data.js?v=f20a6a51419f" defer></script>
+  <script src="circuit.js?v=54a5e4d7ecaf" defer></script>
 <link rel="stylesheet" href="page-rail.css?v=a8fd9f9bef84"><script defer src="page-rail.js?v=a93f61337b92"></script>
   <link rel="stylesheet" href="site.css?v=7f52a3d8d5a8">
-  <link rel="stylesheet" href="sections.css?v=3c1e0abf5e4d">
-  <link rel="stylesheet" href="theme/dark.css?v=d6fda102bc59">
+  <link rel="stylesheet" href="sections.css?v=18f510d78dad">
+  <link rel="stylesheet" href="theme/dark.css?v=45203a9b508a">
 </head>
 <body class="electronics-page rail-fixed has-subbar section-page">
   <a class="skip-link" href="#content">Skip to content</a>
@@ -83,42 +86,95 @@
 </section>
 <section aria-labelledby="i2c-title" class="connection-band" id="i2c">
 <div class="wrap wire-layout">
-<div class="ch-head"><p class="ch-num">02 / 04</p><h2 id="i2c-title">One shared I²C bus for the sensors, a separate one for the referee</h2></div>
-<p class="section-intro">Most sensors share one I²C bus. The referee’s Top Hat board has its own. The light sensors, wheel encoders and servos plug straight into the main board.</p>
-<div aria-label="Wired connections from the motion controller" class="connection-tree">
-<div class="tree-root">Motion controller <span>YD-ESP32-S3</span></div>
-<ul class="tree-branches">
-<li>
-<h3>Sensor I²C</h3><p class="tree-port">GPIO8 / 9 · 100 kHz</p>
-<ul class="tree-nodes">
-<li><a href="#camera">Gripper camera</a> <span>0x52</span></li>
-<li><a href="#range">Six range sensors</a> <span>0x30–0x35</span></li>
-<li><strong>MCP23017</strong> <span>0x27 on R6</span>
-<ul class="expander-outputs"><li>Port A → motor direction</li><li>Port B → six XSHUT lines</li></ul>
-</li>
-</ul>
-</li>
-<li>
-<h3>Referee I²C</h3><p class="tree-port">GPIO5 / 6 · 40 kHz</p>
-<ul class="tree-nodes"><li><a href="#tophat">Top Hat</a> <span>0x28</span><p>Separate battery, common signal ground.</p></li></ul>
-</li>
-<li>
-<h3>Optical inputs</h3><p class="tree-port">Direct GPIO · pulse timing</p>
-<ul class="tree-nodes">
-<li><a href="#localization">Vive 0 / Vive 1</a> <span>GPIO17 / 20</span></li>
-<li><a href="#beacon">IR beacon</a> <span>GPIO18</span></li>
-</ul>
-</li>
-<li>
-<h3>Motion I/O</h3><p class="tree-port">Direct GPIO · drive and servos</p>
-<ul class="tree-nodes">
-<li><a href="#drive">D24A motor driver</a><p>Four PWM outputs and a shared standby. Four encoder pairs return to the controller.</p></li>
-<li><strong>Four servos</strong><p>Two jaws, gripper tilt and the tackle paddle.</p></li>
-</ul>
-</li>
-</ul>
+<div class="ch-head"><p class="ch-num">02 / 04</p><h2 id="i2c-title">Power runs from the battery, signals run to the main board</h2></div>
+<p class="section-intro">The drive battery feeds the motor driver, which makes 5 V for both boards and the servos. The referee’s Top Hat has its own power bank and its own I²C bus. Most sensors share a second bus; receivers, encoders and servos have their own pins.</p>
+<ul class="cir-key"><li><svg width="46" height="10" viewBox="0 0 46 10" aria-hidden="true"><line class="cir-k-power" x1="0" y1="5" x2="46" y2="5"/></svg>Power</li><li><svg width="46" height="10" viewBox="0 0 46 10" aria-hidden="true"><line class="cir-k-signal" x1="0" y1="5" x2="38" y2="5"/><path class="cir-k-head" d="M36 1l8 4-8 4z"/></svg>Signal</li><li class="cir-ground">All boards share one ground, which is not drawn.</li></ul>
+<p class="cir-hint">Tap a part to trace its power and its signals.</p>
+<div class="circuit" id="circuit">
+<div class="cir-wide" role="group" aria-label="Connection diagram of R6. Twelve parts; choose one to trace its power route and its signal routes."></div>
+<div class="cir-ladder">
+<div class="cir-row" data-part="bat">
+<button type="button" class="cir-head" aria-expanded="false"><strong>Drive battery</strong><small><span>HOOVO 3S pack · 11.1 V</span></small><span class="cir-tags"><span><i class="p">Power</i><span>source · 11.1 V</span></span><span><i class="s">Signal</i><span>none</span></span></span></button>
+<div class="cir-more"><h3 class="p">Power</h3><p>The source of all power on the car except the Top Hat: 11.1 V nominal, 2200 mAh.</p><h3 class="s">Signal</h3><p>None.</p></div>
 </div>
-
+<div class="cir-row" data-part="d24">
+<button type="button" class="cir-head" aria-expanded="false"><strong>D24A motor driver</strong><small><span>two TB6612FNG bridges</span> <span>and a 5 V regulator</span></small><span class="cir-tags"><span><i class="p">Power</i><span>11.1 V in · makes 5 V</span></span><span><i class="s">Signal</i><span>PWM ×4, standby, direction ×8</span></span></span></button>
+<div class="cir-more"><h3 class="p">Power</h3><p>11.1 V from the drive battery. It switches that voltage to the four motors and makes the shared 5 V supply. The car’s power switch is on this board.</p><h3 class="s">Signal</h3><p>From the main board: four PWM lines at 10 kHz (GPIO39, 10, 1, 4) and one standby line (GPIO16). From the MCP23017: eight direction lines.</p><p class="cir-go"><a href="#drive">Read about this part</a></p></div>
+</div>
+<div class="cir-row" data-part="mot">
+<button type="button" class="cir-head" aria-expanded="false"><strong>Four motors</strong><small><span>each with an encoder</span></small><span class="cir-tags"><span><i class="p">Power</i><span>battery voltage, switched</span></span><span><i class="s">Signal</i><span>encoder A/B ×4 to the main board</span></span></span></button>
+<div class="cir-more"><h3 class="p">Power</h3><p>Battery voltage from the D24A bridges, switched by PWM. The encoders take 3.3 V from the main board’s extension board, through the same wheel plug.</p><h3 class="s">Signal</h3><p>The driver gets one PWM line and two direction lines per motor. Each encoder returns an A and a B line to the main board: 60,000 counts per wheel revolution.</p><p class="cir-go"><a href="#drive">Read about this part</a></p></div>
+</div>
+<div class="cir-row" data-part="main">
+<button type="button" class="cir-head" aria-expanded="false"><strong>Main board</strong><small><span>YD-ESP32-S3</span> <span>motion controller</span></small><span class="cir-tags"><span><i class="p">Power</i><span>5 V</span></span><span><i class="s">Signal</i><span>where the signals meet</span></span></span></button>
+<div class="cir-more"><h3 class="p">Power</h3><p>5 V from the D24A’s shared output, at the board’s 5V pin. The receivers, encoders and range sensors take 3.3 V from its extension board.</p><h3 class="s">Signal</h3><p>Where the signals meet: two I²C buses, PWM and standby to the driver, four servo pulses, four encoder pairs, two Vive inputs and the beacon input. The phone reaches it over WiFi.</p><p class="cir-go"><a href="#controller">Read about this part</a></p></div>
+</div>
+<div class="cir-row" data-part="srv">
+<button type="button" class="cir-head" aria-expanded="false"><strong>Four servos</strong><small><span>two jaws · tilt · paddle</span></small><span class="cir-tags"><span><i class="p">Power</i><span>5 V</span></span><span><i class="s">Signal</i><span>pulse ×4 at 50 Hz</span></span></span></button>
+<div class="cir-more"><h3 class="p">Power</h3><p>5 V from the D24A’s shared output.</p><h3 class="s">Signal</h3><p>One pulse line each, straight from the main board at 50 Hz: GPIO47 and GPIO11 for the jaws, GPIO12 for the tilt, GPIO3 for the paddle.</p><p class="cir-go"><a href="fabrication.html#gripper">Read about this part</a></p></div>
+</div>
+<div class="cir-row" data-part="cam">
+<button type="button" class="cir-head" aria-expanded="false"><strong>Gripper camera</strong><small><span>ESP32-S3 board with camera</span></small><span class="cir-tags"><span><i class="p">Power</i><span>5 V</span></span><span><i class="s">Signal</i><span>sensor I²C · 0x52</span></span></span></button>
+<div class="cir-more"><h3 class="p">Power</h3><p>5 V from the D24A’s shared output.</p><h3 class="s">Signal</h3><p>On the sensor I²C bus at address 0x52. The main board sends a request and reads back a box around each cube found. Four wires in all: 5 V, ground, SDA and SCL.</p><p class="cir-go"><a href="#camera">Read about this part</a></p></div>
+</div>
+<div class="cir-row" data-part="mcp">
+<button type="button" class="cir-head" aria-expanded="false"><strong>MCP23017 expander</strong><small><span>I²C address 0x27</span></small><span class="cir-tags"><span><i class="p">Power</i><span>3.3 V</span></span><span><i class="s">Signal</i><span>sensor I²C · 0x27</span></span></span></button>
+<div class="cir-more"><h3 class="p">Power</h3><p>3.3 V.</p><h3 class="s">Signal</h3><p>On the sensor I²C bus at address 0x27. Port A sets the eight motor direction lines. Port B holds the six XSHUT lines that release the range sensors one at a time.</p></div>
+</div>
+<div class="cir-row" data-part="tof">
+<button type="button" class="cir-head" aria-expanded="false"><strong>Range sensors × 6</strong><small><span>VL53L0X</span></small><span class="cir-tags"><span><i class="p">Power</i><span>3.3 V</span></span><span><i class="s">Signal</i><span>sensor I²C · 0x30 to 0x35 · XSHUT</span></span></span></button>
+<div class="cir-more"><h3 class="p">Power</h3><p>3.3 V from the main board’s extension board.</p><h3 class="s">Signal</h3><p>On the sensor I²C bus at addresses 0x30 to 0x35. Each also has an XSHUT line from the MCP23017, so the main board can release them one by one at power-up and give each its address.</p><p class="cir-go"><a href="#range">Read about this part</a></p></div>
+</div>
+<div class="cir-row" data-part="vive">
+<button type="button" class="cir-head" aria-expanded="false"><strong>Vive receivers × 2</strong><small><span>front right · rear left</span></small><span class="cir-tags"><span><i class="p">Power</i><span>3.3 V</span></span><span><i class="s">Signal</i><span>GPIO17 and GPIO20</span></span></span></button>
+<div class="cir-more"><h3 class="p">Power</h3><p>3.3 V from the main board’s extension board.</p><h3 class="s">Signal</h3><p>One pulse output each, to main board GPIO17 (front right) and GPIO20 (rear left). The main board times the sweeps of light from the Vive base stations.</p><p class="cir-go"><a href="#vive">Read about this part</a></p></div>
+</div>
+<div class="cir-row" data-part="bcn">
+<button type="button" class="cir-head" aria-expanded="false"><strong>Beacon receiver</strong><small><span>phototransistor · TLV272</span></small><span class="cir-tags"><span><i class="p">Power</i><span>3.3 V</span></span><span><i class="s">Signal</i><span>GPIO18</span></span></span></button>
+<div class="cir-more"><h3 class="p">Power</h3><p>3.3 V from the main board’s extension board.</p><h3 class="s">Signal</h3><p>Comparator output to main board GPIO18. The main board times the rising edges and tells the beacon’s 25 Hz from its 662 Hz.</p><p class="cir-go"><a href="#beacon">Read about this part</a></p></div>
+</div>
+<div class="cir-row" data-part="hat">
+<button type="button" class="cir-head" aria-expanded="false"><strong>Top Hat</strong><small><span>referee board · LED ring</span></small><span class="cir-tags"><span><i class="p">Power</i><span>own 5 V power bank</span></span><span><i class="s">Signal</i><span>referee I²C · 0x28</span></span></span></button>
+<div class="cir-more"><h3 class="p">Power</h3><p>Its own USB power bank, 5 V. Only ground is shared with the car.</p><h3 class="s">Signal</h3><p>Alone on the referee I²C bus at address 0x28: main board GPIO5 and GPIO6, 40 kHz. Every 500 ms the main board reports its packet count and reads back the stamina.</p><p class="cir-go"><a href="#tophat">Read about this part</a></p></div>
+</div>
+<div class="cir-row" data-part="bank">
+<button type="button" class="cir-head" aria-expanded="false"><strong>USB power bank</strong><small><span>5 V</span></small><span class="cir-tags"><span><i class="p">Power</i><span>source · 5 V USB</span></span></span></button>
+<div class="cir-more"><h3 class="p">Power</h3><p>The course’s USB power bank. It powers the Top Hat only.</p><h3 class="s">Signal</h3><p>None.</p></div>
+</div>
+</div>
+<div class="cir-readout" aria-live="polite"><p class="cir-idle">Point at a part, tap it or tab to it. Its power route and its signal routes light up, and this line says the same in words.</p></div>
+<ul class="cir-labels" hidden><li data-l="bat">11.1 V</li><li data-l="5v">5 V</li><li data-l="rail">5 V rail</li><li data-l="usb">5 V USB</li><li data-l="motor.1">switched</li><li data-l="motor.2">battery V</li><li data-l="pwm.1">PWM ×4</li><li data-l="pwm.2">+ standby</li><li data-l="dir">direction ×8</li><li data-l="enc">encoder A/B ×4</li><li data-l="srv.1">pulse ×4</li><li data-l="srv.2">50 Hz</li><li data-l="i2c">I²C</li><li data-l="bus.1">Sensor I²C</li><li data-l="bus.2">GPIO8 / 9</li><li data-l="bus.3">100 kHz</li><li data-l="ref.1">Referee I²C</li><li data-l="ref.2">40 kHz</li><li data-l="xshut">XSHUT ×6</li><li data-l="vive">GPIO17 / 20</li><li data-l="bcn">GPIO18</li><li data-l="u33.1">3.3 V</li><li data-l="uenc.2">3.3 V</li><li data-l="switch">power switch</li></ul>
+</div>
+<details class="cir-table"><summary>The same connections as a table</summary><div class="cir-scroll"><table class="stack"><thead><tr><th scope="col">Part</th><th scope="col">Powered from</th><th scope="col">Voltage</th><th scope="col">Signals to</th><th scope="col">Pin or bus</th><th scope="col">Note</th></tr></thead><tbody>
+<tr><th scope="row">Drive battery (HOOVO 3S pack)</th><td>—</td><td>11.1 V nominal, 12.6 V full</td><td>none</td><td>—</td><td>2200 mAh. Powers everything on the car except the Top Hat. Bottom deck.</td></tr>
+<tr><th scope="row">D24A motor driver</th><td>Drive battery</td><td>11.1 V nominal</td><td>Main board, MCP23017</td><td>PWM ×4 at 10 kHz on GPIO39, 10, 1, 4; standby on GPIO16; direction ×8 from MCP23017 port A</td><td>Two TB6612FNG bridges. The car’s power switch is on this board. A pull-down on the standby line holds the motors off while the main board starts.</td></tr>
+<tr><th scope="row">5 V output of the D24A</th><td>D24A regulator</td><td>5 V, 3 A continuous</td><td>none</td><td>—</td><td>One shared output for the main board, the gripper camera and the four servos. Measured at 5 V on R6.</td></tr>
+<tr><th scope="row">3.3 V supply</th><td>Main board’s extension board</td><td>3.3 V</td><td>none</td><td>—</td><td>Feeds the two Vive receivers, the beacon receiver, the four encoders and the six range sensors. The MCP23017 also runs on 3.3 V.</td></tr>
+<tr><th scope="row">Ground</th><td>—</td><td>—</td><td>none</td><td>—</td><td>One common ground for every board, the Top Hat included.</td></tr>
+<tr><th scope="row">Main board (YD-ESP32-S3)</th><td>D24A 5 V output</td><td>5 V</td><td>Every part below; the phone</td><td>See each row; WiFi to the phone</td><td>Middle deck. The receivers, encoders and range sensors take 3.3 V from its extension board.</td></tr>
+<tr><th scope="row">Gripper camera (ESP32S3-CAM)</th><td>D24A 5 V output</td><td>5 V</td><td>Main board</td><td>Sensor I²C, address 0x52; GPIO47 (SDA) and GPIO48 (SCL) at the camera end</td><td>Four wires: 5 V, ground, SDA, SCL.</td></tr>
+<tr><th scope="row">MCP23017 expander</th><td>—</td><td>3.3 V</td><td>Main board, D24A, range sensors</td><td>Sensor I²C, address 0x27; port A: direction ×8; port B: XSHUT ×6 on PB6, PB0, PB5, PB4, PB1, PB2</td><td>PB3 and PB7 are spare.</td></tr>
+<tr><th scope="row">Motor and encoder, front left</th><td>D24A channel C; encoder: main board’s extension board, through the same plug</td><td>Battery voltage, switched; encoder: 3.3 V</td><td>D24A (drive), main board (encoder)</td><td>PWM GPIO39; direction PA6 / PA7; encoder A / B on GPIO21 / GPIO19</td><td>MG513P30, 30:1. 60,000 counts per wheel revolution.</td></tr>
+<tr><th scope="row">Motor and encoder, front right</th><td>D24A channel B; encoder: main board’s extension board, through the same plug</td><td>Battery voltage, switched; encoder: 3.3 V</td><td>D24A (drive), main board (encoder)</td><td>PWM GPIO10; direction PA4 / PA5; encoder A / B on GPIO13 / GPIO14</td><td>MG513P30, 30:1. 60,000 counts per wheel revolution.</td></tr>
+<tr><th scope="row">Motor and encoder, rear left</th><td>D24A channel D; encoder: main board’s extension board, through the same plug</td><td>Battery voltage, switched; encoder: 3.3 V</td><td>D24A (drive), main board (encoder)</td><td>PWM GPIO1; direction PA2 / PA3; encoder A / B on GPIO41 / GPIO40</td><td>MG513P30, 30:1. 60,000 counts per wheel revolution.</td></tr>
+<tr><th scope="row">Motor and encoder, rear right</th><td>D24A channel A; encoder: main board’s extension board, through the same plug</td><td>Battery voltage, switched; encoder: 3.3 V</td><td>D24A (drive), main board (encoder)</td><td>PWM GPIO4; direction PA0 / PA1; encoder A / B on GPIO7 / GPIO15</td><td>MG513P30, 30:1. 60,000 counts per wheel revolution.</td></tr>
+<tr><th scope="row">Servo, left jaw</th><td>D24A 5 V output</td><td>5 V</td><td>Main board</td><td>GPIO47, 50 Hz pulse</td><td>MG90D.</td></tr>
+<tr><th scope="row">Servo, right jaw</th><td>D24A 5 V output</td><td>5 V</td><td>Main board</td><td>GPIO11, 50 Hz pulse</td><td>MG90D.</td></tr>
+<tr><th scope="row">Servo, gripper tilt</th><td>D24A 5 V output</td><td>5 V</td><td>Main board</td><td>GPIO12, 50 Hz pulse</td><td>MG996R.</td></tr>
+<tr><th scope="row">Servo, tackle paddle</th><td>D24A 5 V output</td><td>5 V</td><td>Main board</td><td>GPIO3, 50 Hz pulse</td><td>MG996R.</td></tr>
+<tr><th scope="row">Range sensor 0, front left, facing forward</th><td>Main board’s extension board</td><td>3.3 V</td><td>Main board, MCP23017</td><td>Sensor I²C, address 0x30; XSHUT from PB6</td><td>VL53L0X.</td></tr>
+<tr><th scope="row">Range sensor 1, front right, facing forward</th><td>Main board’s extension board</td><td>3.3 V</td><td>Main board, MCP23017</td><td>Sensor I²C, address 0x31; XSHUT from PB0</td><td>VL53L0X.</td></tr>
+<tr><th scope="row">Range sensor 2, left side, front</th><td>Main board’s extension board</td><td>3.3 V</td><td>Main board, MCP23017</td><td>Sensor I²C, address 0x32; XSHUT from PB5</td><td>VL53L0X.</td></tr>
+<tr><th scope="row">Range sensor 3, left side, rear</th><td>Main board’s extension board</td><td>3.3 V</td><td>Main board, MCP23017</td><td>Sensor I²C, address 0x33; XSHUT from PB4</td><td>VL53L0X.</td></tr>
+<tr><th scope="row">Range sensor 4, right side, front</th><td>Main board’s extension board</td><td>3.3 V</td><td>Main board, MCP23017</td><td>Sensor I²C, address 0x34; XSHUT from PB1</td><td>VL53L0X.</td></tr>
+<tr><th scope="row">Range sensor 5, right side, rear</th><td>Main board’s extension board</td><td>3.3 V</td><td>Main board, MCP23017</td><td>Sensor I²C, address 0x35; XSHUT from PB2</td><td>VL53L0X.</td></tr>
+<tr><th scope="row">Vive receiver 0, front right</th><td>Main board’s extension board</td><td>3.3 V</td><td>Main board</td><td>GPIO17, pulse timing</td><td>Top deck.</td></tr>
+<tr><th scope="row">Vive receiver 1, rear left</th><td>Main board’s extension board</td><td>3.3 V</td><td>Main board</td><td>GPIO20, pulse timing</td><td>Top deck.</td></tr>
+<tr><th scope="row">Beacon receiver</th><td>Main board’s extension board</td><td>3.3 V</td><td>Main board</td><td>GPIO18, pulse timing: 25 Hz or 662 Hz</td><td>LTR-4206E phototransistor and a TLV272.</td></tr>
+<tr><th scope="row">Top Hat</th><td>Its own USB power bank</td><td>5 V</td><td>Main board</td><td>Referee I²C, address 0x28</td><td>Shares only ground with the car.</td></tr>
+<tr><th scope="row">Sensor I²C bus</th><td>Pull-ups to 3.3 V</td><td>3.3 V</td><td>Main board</td><td>GPIO8 (SDA) and GPIO9 (SCL), 100 kHz</td><td>Eight devices: 0x27, 0x52 and 0x30 to 0x35.</td></tr>
+<tr><th scope="row">Referee I²C bus</th><td>Pull-ups to 3.3 V</td><td>3.3 V</td><td>Main board</td><td>GPIO5 (SDA) and GPIO6 (SCL), 40 kHz</td><td>One device: the Top Hat, 0x28.</td></tr>
+</tbody></table></div></details>
 </div>
 </section>
 <section class="wrap chapter" id="sensors"><div class="ch-head"><p class="ch-num">03 / 04</p><h2>Three kinds of sensor: walls, position, beacon</h2></div><div class="strip three"><article class="strip-card" id="range"><figure class="guide-figure"><a href="media/photos/gallery/front-tof.jpg"><img alt="The front of the car: the camera board, and below it the two forward range sensors in their black mounts." height="1000" loading="lazy" sizes="(max-width:600px) 29vw, (max-width:1180px) 30vw, 335px" src="media/photos/gallery/front-tof.jpg" width="1500" srcset="media/photos/gallery/front-tof-480w.jpg 480w, media/photos/gallery/front-tof-800w.jpg 800w, media/photos/gallery/front-tof-1200w.jpg 1200w, media/photos/gallery/front-tof.jpg 1500w"/></a><figcaption>The two forward sensors sit under the camera board · <time datetime="2026-11-29">29 November</time></figcaption></figure><h3>Six range sensors</h3><p class="system-intro">Six laser distance sensors. Two face forward. Two on each side measure the walls beside the wheels.</p><p>See where they sit in the <a href="fabrication.html?cad=v5&amp;part=tof200c-range-sensor-fe419d2&amp;instance=all&amp;view=locate#assembly">3D assembly</a>, or <a href="field-replay/?t=37">watch all six readings during a real sideways drive</a>.</p></article><article class="strip-card" id="localization"><figure class="guide-figure"><a href="media/photos/gallery/vive-receiver.jpg"><img alt="A hand-soldered Vive receiver on perfboard: the small light sensor at the bottom left and an eight-pin amplifier chip in the middle, with a few resistors around it." height="1000" loading="lazy" sizes="(max-width:600px) 29vw, (max-width:1180px) 30vw, 335px" src="media/photos/gallery/vive-receiver.jpg" width="1500" srcset="media/photos/gallery/vive-receiver-480w.jpg 480w, media/photos/gallery/vive-receiver-800w.jpg 800w, media/photos/gallery/vive-receiver-1200w.jpg 1200w, media/photos/gallery/vive-receiver.jpg 1500w"/></a><figcaption>One of the two receiver boards · light sensor at the bottom left</figcaption></figure><h3><span id="vive">Vive localization</span></h3><p class="system-intro">Two receivers time the sweeps of light from the Vive base stations. In V12.4 the car checks this pose against wheel travel and the walls. <a href="field.html#competition-fit">See the competition calibration</a>.</p></article><article class="strip-card" id="beacon"><figure class="guide-figure">

@@ -1,0 +1,125 @@
+/* Electronics chapter 02: the connection diagram (circuit.js draws it from circuit-data.js and the words in the page).
+   The band stays navy by day and by night; the night values of the part cards are at the end of this sheet, written by
+   hand, so the sheet is not in theme/build_dark.py. */
+.connection-band {--cir-power:#ffb057; --cir-signal:#8fc0ff; --cir-unknown:#a9b1c6; --cir-ring:#fff; --cir-card:#e1e5ee; --cir-ink:#1c2233; --cir-quiet:#4a5268; --cir-line:#aeb6c8;
+  --cir-rule:#33426b; --cir-soft:#b9c2d8; --cir-mono:"SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace; --cir-sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;}
+
+/* key */
+.cir-key {display:flex; flex-wrap:wrap; gap:8px 26px; align-items:center; margin:clamp(18px,2.2vw,26px) 0 14px; padding:0; list-style:none;
+  font-family:var(--cir-mono); font-size:var(--t-label); font-weight:600; line-height:1.3; letter-spacing:.08em; text-transform:uppercase; color:var(--pale);}
+.cir-key li {display:flex; align-items:center; gap:9px; margin:0;}
+.cir-key svg {flex:none;}
+.cir-k-power {stroke:var(--cir-power); stroke-width:3.5;}
+.cir-k-signal {stroke:var(--cir-signal); stroke-width:1.6;}
+.cir-k-head {fill:var(--cir-signal);}
+.cir-key .cir-ground {font-family:var(--cir-sans); font-size:var(--t-small); font-weight:400; letter-spacing:0; text-transform:none; color:var(--cir-soft);}
+.cir-hint {display:none; margin:0 0 14px; font-size:var(--t-small); line-height:1.4; color:var(--cir-soft);}
+.connection-band.cir-on-ladder .cir-hint {display:block;}
+
+/* which of the two shows: the wide drawing with its read-out, or the ladder of cards */
+.cir-wide, .cir-readout, .circuit .cir-labels, .cir-spines {display:none;}
+.circuit.is-wide .cir-wide {display:block;}
+.circuit.is-wide .cir-readout {display:grid;}
+.circuit.is-wide .cir-ladder {display:none;}
+.circuit.is-ladder .cir-spines {display:block;}
+
+/* the wide drawing; --k is 1 / scale, so words keep their size on screen while the geometry shrinks */
+.cir-svg {display:block; width:100%; height:auto; overflow:visible;}
+.cir-w {fill:none; stroke-linejoin:round; stroke-linecap:butt; transition:opacity .18s ease;}
+.cir-w.power {stroke:var(--cir-power); stroke-width:3.5;}
+.cir-w.signal {stroke:var(--cir-signal); stroke-width:1.6;}
+.cir-w.unknown {stroke:var(--cir-unknown); stroke-width:1.6; stroke-dasharray:5 5;}
+.cir-arrow {fill:var(--cir-signal);}
+.cir-flow {fill:none; stroke-linejoin:round; opacity:0; pointer-events:none;}
+.cir-flow.power {stroke:#fff3df; stroke-width:1.6; stroke-dasharray:10 14;}
+.cir-flow.signal {stroke:#fff; stroke-width:3.2; stroke-linecap:round; stroke-dasharray:.1 13;}
+.cir-lab {font-family:var(--cir-mono); font-size:calc(12px * var(--k,1)); font-weight:600; letter-spacing:.02em; fill:var(--pale); transition:opacity .18s ease;}
+.cir-lab.p {fill:var(--cir-power);}
+.cir-lab.u {fill:var(--cir-unknown);}
+.cir-svg.is-compact .lv2 {display:none;}
+.cir-dot {transition:opacity .18s ease;}
+.cir-dot.power {fill:var(--cir-power);}
+.cir-dot.signal {fill:var(--cir-signal);}
+.cir-ring {fill:var(--deep); stroke:var(--cir-unknown); stroke-width:1.6;}
+.cir-node {cursor:pointer; outline:none; transition:opacity .18s ease;}
+.cir-box {fill:var(--cir-card); stroke:var(--cir-line); stroke-width:1;}
+.cir-t {font-family:var(--cir-sans); font-size:calc(15px * var(--k,1)); font-weight:700; letter-spacing:-.01em; fill:var(--cir-ink);}
+.cir-s {font-family:var(--cir-sans); font-size:calc(13px * var(--k,1)); font-weight:400; fill:var(--cir-quiet);}
+.cir-chip {fill:none; stroke:var(--cir-quiet); stroke-width:1;}
+.cir-ct {font-family:var(--cir-mono); font-size:calc(10.5px * var(--k,1)); font-weight:600; fill:var(--cir-ink);}
+.cir-node:focus-visible .cir-box, .cir-node.is-sel .cir-box {stroke:var(--cir-ring); stroke-width:3;}
+@media (hover:hover) {.cir-node:hover .cir-box {stroke:var(--cir-ring); stroke-width:2;} .cir-node.is-sel:hover .cir-box {stroke-width:3;}}
+
+/* a part is chosen: the rest falls back, its routes light and flow */
+.circuit.has-sel .cir-w, .circuit.has-sel .cir-lab, .circuit.has-sel .cir-node, .circuit.has-sel .cir-dot, .circuit.has-sel .cir-ring {opacity:.2;}
+.circuit.has-sel .cir-w.on, .circuit.has-sel .cir-lab.on, .circuit.has-sel .cir-node.on, .circuit.has-sel .cir-dot.on, .circuit.has-sel .cir-ring.on {opacity:1;}
+.circuit.has-sel .cir-flow.on {opacity:1; animation:cir-run 1.1s linear infinite;}
+.circuit.has-sel .cir-flow.signal.on {animation:cir-dots 1.3s linear infinite;}
+.circuit.has-sel .cir-flow.signal.both.on {animation:cir-both 2.6s linear infinite;}
+.circuit.has-sel .cir-flow.rev.on {animation-direction:reverse;}
+@keyframes cir-run {to {stroke-dashoffset:-24;}}
+@keyframes cir-dots {to {stroke-dashoffset:-13.1;}}
+@keyframes cir-both {0% {stroke-dashoffset:0;} 50% {stroke-dashoffset:-26.2;} 100% {stroke-dashoffset:0;}}
+@media (prefers-reduced-motion:reduce) {
+  .circuit.has-sel .cir-flow.on, .circuit.has-sel .cir-flow.signal.on, .circuit.has-sel .cir-flow.signal.both.on {animation:none;}
+  .cir-w, .cir-lab, .cir-node, .cir-dot, .cir-row {transition:none;}
+}
+
+/* the read-out under the drawing */
+.cir-readout {grid-template-columns:1.1fr 1fr 1fr; gap:0 28px; margin-top:16px; padding-top:16px; border-top:1px solid var(--cir-rule); min-height:128px;}
+.cir-readout h3 {margin:0 0 6px; font-size:var(--t-sub); line-height:1.2; letter-spacing:-.02em; color:#fff;}
+.cir-readout p {margin:0; font-size:var(--t-small); line-height:1.45; color:var(--pale);}
+.cir-readout .cir-kind {display:block; margin-bottom:5px; font-family:var(--cir-mono); font-size:var(--t-label); font-weight:700; line-height:1; letter-spacing:.1em; text-transform:uppercase;}
+.cir-kind.p {color:var(--cir-power);}
+.cir-kind.s {color:var(--cir-signal);}
+.cir-readout .cir-idle {grid-column:1 / -1; max-width:62ch; font-size:var(--t-body); color:var(--pale);}
+.connection-band .cir-readout a {color:#fff; font-weight:700; text-underline-offset:3px;}
+.cir-readout .cir-go {margin-top:6px;}
+.cir-go a[href^="#"]::after {content:"\00a0↓";}
+.cir-go a:not([href^="#"])::after {content:"\00a0→";}
+
+/* the part cards. Without the script they are a plain open list; with it, the phone's ladder */
+.cir-ladder {position:relative;}
+.cir-row {position:relative; margin:0 0 14px; border:1px solid var(--cir-line); border-radius:4px; background:var(--cir-card); color:var(--cir-ink); transition:opacity .18s ease;}
+.cir-head {display:block; width:100%; min-height:62px; margin:0; padding:10px 12px 9px; border:0; border-radius:4px; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer;}
+.cir-head strong {display:block; font-size:var(--t-body); line-height:1.25; letter-spacing:-.01em;}
+.cir-head small {display:block; margin-top:2px; font-size:var(--t-small); line-height:1.3; color:var(--cir-quiet);}
+.cir-tags {display:grid; gap:3px; margin-top:8px; font-size:var(--t-small); line-height:1.3;}
+.cir-tags > span {display:grid; grid-template-columns:4.6em minmax(0,1fr); gap:8px; align-items:baseline;}
+.cir-tags i, .cir-more h3 {font-family:var(--cir-mono); font-size:var(--t-label); font-style:normal; font-weight:700; line-height:1.2; letter-spacing:.08em; text-transform:uppercase;}
+.cir-tags i.p, .cir-more h3.p {color:#8a4b00;}
+.cir-tags i.s, .cir-more h3.s {color:#0b3f91;}
+.cir-more {margin:0 12px; padding:9px 0 10px; border-top:1px solid var(--cir-line); font-size:var(--t-small); line-height:1.45;}
+.cir-more h3 {margin:0 0 3px;}
+.cir-more p {margin:0 0 8px; color:inherit;}
+.cir-more p:last-child {margin-bottom:0;}
+.connection-band .cir-more a {display:inline-flex; align-items:center; min-height:44px; color:inherit; font-weight:700; text-underline-offset:3px;}
+.cir-head:focus-visible {outline:3px solid var(--cir-ring); outline-offset:0;}
+.circuit.is-live .cir-more {display:none;}
+.circuit.is-live .cir-row.is-sel .cir-more {display:block;}
+.circuit.is-live .cir-row.is-sel {outline:3px solid var(--cir-ring); outline-offset:0;}
+.circuit.is-live .cir-row[data-part="bank"] {display:none;}          /* the Top Hat's card names its power bank; the bank has a box only in the wide drawing */
+.circuit.is-ladder .cir-ladder {max-width:620px; margin-inline:auto;}
+.circuit.is-ladder .cir-row {margin-inline:30px;}
+.circuit.is-ladder.has-sel .cir-row {opacity:.3;}
+.circuit.is-ladder.has-sel .cir-row.on {opacity:1;}
+.cir-spines {position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible;}
+
+/* the same connections as a table */
+.cir-table {margin-top:18px;}
+.cir-table > summary {display:inline-flex; align-items:center; min-height:44px; cursor:pointer; font-size:var(--t-body); font-weight:700; color:#fff; text-decoration:underline; text-underline-offset:3px;}
+.cir-scroll {overflow-x:auto;}
+.cir-table table {width:100%; margin-top:8px; border-collapse:collapse; font-size:var(--t-small); line-height:1.4; color:var(--pale);}
+.cir-table th, .cir-table td {padding:9px 14px 9px 0; border:0; border-top:1px solid var(--cir-rule); background:none; text-align:left; vertical-align:top; font-weight:400;}
+.cir-table tbody th {font-weight:700; color:#fff;}
+.cir-table thead th {border-top:0; font-family:var(--cir-mono); font-size:var(--t-label); font-weight:700; line-height:1.2; letter-spacing:.1em; text-transform:uppercase; color:#fff; white-space:nowrap;}
+@media (max-width:700px), (max-width:1000px) and (orientation:portrait), (max-height:500px) and (orientation:landscape) {
+  html .section-page .cir-table table.stack tr {border-top-color:var(--cir-rule);}
+  html .section-page .cir-table table.stack tr > * {border:0;}
+  html .section-page .cir-table table.stack tr > :not(:first-child)::before {color:var(--cir-soft);}
+}
+
+/* night: the band stays navy, the cards turn dark blue, the line colours do not change */
+:root[data-theme="dark"] .connection-band {--cir-card:#1b2a52; --cir-ink:#f0f2f8; --cir-quiet:#b9c2d8; --cir-line:#3a4b7a;}
+:root[data-theme="dark"] .cir-tags i.p, :root[data-theme="dark"] .cir-more h3.p {color:var(--cir-power);}
+:root[data-theme="dark"] .cir-tags i.s, :root[data-theme="dark"] .cir-more h3.s {color:var(--cir-signal);}

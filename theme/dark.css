@@ -284,22 +284,10 @@
 :root[data-theme="dark"] .guide-figure figcaption{color:var(--muted)}
 :root[data-theme="dark"] .connection-band{background:#0f1e40;color:#efefef}
 :root[data-theme="dark"] .connection-band .section-intro{color:var(--pale)}
-:root[data-theme="dark"] .tree-root{border:1px solid #4e586c;color:#f8f8f8}
-:root[data-theme="dark"] .tree-root span{color:var(--pale)}
-:root[data-theme="dark"] .tree-root::after{border-left:1px solid #4d5568}
-:root[data-theme="dark"] .tree-branches::before{border-top:1px solid #4d5568}
-:root[data-theme="dark"] .tree-branches > li{border-top:2px solid #515a6d;background:#1a1d23;color:var(--ink)}
-:root[data-theme="dark"] .tree-branches > li::before{border-left:1px solid #4d5568}
-:root[data-theme="dark"] .tree-port{color:#c8c8c8}
-:root[data-theme="dark"] .tree-nodes{border-left:1px solid #454c5b}
-:root[data-theme="dark"] .tree-nodes > li::before{border-top:1px solid #6b7588}
-:root[data-theme="dark"] .tree-nodes span,:root[data-theme="dark"] .tree-nodes p{color:#c4c4c4}
-:root[data-theme="dark"] .expander-outputs{border-left:1px solid #454c5b}
 :root[data-theme="dark"] .wire-layout > .fold > summary{color:#e0e0e0}
 :root[data-theme="dark"] .wire-layout .fold-body{background:var(--paper)}
 :root[data-theme="dark"] .pictured-optics .system{border-top:1px solid var(--line)}
 :root[data-theme="dark"] .pinout-plate img,:root[data-theme="dark"] .circuit-plate img{background:#121212}
-@media (max-width: 900px){:root[data-theme="dark"] .tree-branches{border-left:1px solid #4d5568}:root[data-theme="dark"] .tree-branches > li::before{border-top:1px solid #4d5568}}
 @media (max-width: 540px){:root[data-theme="dark"] .survey-pair{background:#191b21}}
 :root[data-theme="dark"] .sys-row{border-top:1px solid #2e3139}
 :root[data-theme="dark"] .sys-media .guide-figure img{background:#1b1d22}

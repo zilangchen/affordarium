@@ -459,19 +459,6 @@ html .orbit-start,html .orbit-tools button,html .orbit-status{font-size:var(--t-
 /* Vision: lift check photographs, one row of four per class */
 @media (min-width:861px){.section-page .lift-grid{grid-template-columns:minmax(0,1fr);gap:26px}}
 .section-page .lift-row ul{max-width:none;gap:12px}
-/* Electronics: wiring tree, two rows of two boxes on a centre trunk from 901 px up */
-@media (min-width:901px){
-  .section-page .tree-root{margin-bottom:0}
-  .section-page .tree-root::after{height:26px;bottom:-26px}
-  .section-page .tree-branches{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;row-gap:20px;padding-top:26px}
-  .section-page .tree-branches::before{top:0;bottom:60px;left:50%;right:auto;border-top:0;border-left:1px solid #9ea8bd}
-  .section-page .tree-branches > li{padding:20px 24px 22px}
-  .section-page .tree-branches > li::before{top:34px;height:0;width:28px;border-left:0;border-top:1px solid #9ea8bd}
-  .section-page .tree-branches > li:nth-child(odd)::before{left:auto;right:-28px}
-  .section-page .tree-branches > li:nth-child(even)::before{left:-28px}
-  .section-page .tree-nodes{margin-top:14px}
-  .section-page .tree-nodes > li{margin-bottom:11px}
-}
 
 /* ---- page furniture on the same scale (the header rules are in site.css: the Overview has the same header) ---- */
 .section-page .group-tabs a,.section-page .rail-mobile summary,.section-page .rail-mobile nav a{font-size:var(--t-small)}
