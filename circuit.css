@@ -26,13 +26,13 @@
 /* the wide drawing; --k is 1 / scale, so words keep their size on screen while the geometry shrinks */
 .cir-svg {display:block; width:100%; height:auto; overflow:visible;}
 .cir-w {fill:none; stroke-linejoin:round; stroke-linecap:butt; transition:opacity .18s ease;}
-.cir-w.power {stroke:var(--cir-power); stroke-width:3.5;}
-.cir-w.signal {stroke:var(--cir-signal); stroke-width:1.6;}
-.cir-w.unknown {stroke:var(--cir-unknown); stroke-width:1.6; stroke-dasharray:5 5;}
+.cir-w.power {stroke:var(--cir-power); stroke-width:var(--w-power,3.5px);}
+.cir-w.signal {stroke:var(--cir-signal); stroke-width:var(--w-signal,1.6px);}
+.cir-w.unknown {stroke:var(--cir-unknown); stroke-width:var(--w-signal,1.6px); stroke-dasharray:5 5;}
 .cir-arrow {fill:var(--cir-signal);}
 .cir-flow {fill:none; stroke-linejoin:round; opacity:0; pointer-events:none;}
-.cir-flow.power {stroke:#fff3df; stroke-width:1.6; stroke-dasharray:10 14;}
-.cir-flow.signal {stroke:#fff; stroke-width:3.2; stroke-linecap:round; stroke-dasharray:.1 13;}
+.cir-flow.power {stroke:#fff3df; stroke-width:var(--w-signal,1.6px); stroke-dasharray:10 14;}
+.cir-flow.signal {stroke:#fff; stroke-width:var(--w-flow,3.2px); stroke-linecap:round; stroke-dasharray:.1 13;}
 .cir-lab {font-family:var(--cir-mono); font-size:calc(12px * var(--k,1)); font-weight:600; letter-spacing:.02em; fill:var(--pale); transition:opacity .18s ease;}
 .cir-lab.p {fill:var(--cir-power);}
 .cir-lab.u {fill:var(--cir-unknown);}
@@ -46,7 +46,7 @@
 .cir-t {font-family:var(--cir-sans); font-size:calc(15px * var(--k,1)); font-weight:700; letter-spacing:-.01em; fill:var(--cir-ink);}
 .cir-s {font-family:var(--cir-sans); font-size:calc(13px * var(--k,1)); font-weight:400; fill:var(--cir-quiet);}
 .cir-chip {fill:none; stroke:var(--cir-quiet); stroke-width:1;}
-.cir-ct {font-family:var(--cir-mono); font-size:calc(10.5px * var(--k,1)); font-weight:600; fill:var(--cir-ink);}
+.cir-ct {font-family:var(--cir-mono); font-size:calc(12px * var(--k,1)); font-weight:600; fill:var(--cir-ink);}
 .cir-node:focus-visible .cir-box, .cir-node.is-sel .cir-box {stroke:var(--cir-ring); stroke-width:3;}
 @media (hover:hover) {.cir-node:hover .cir-box {stroke:var(--cir-ring); stroke-width:2;} .cir-node.is-sel:hover .cir-box {stroke-width:3;}}
 

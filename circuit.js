@@ -85,6 +85,8 @@
   function layWide(scale) {
     const k = scale<1 ? 1/scale : 1, compact = scale<COMPACT;          // words keep their size on screen: they are drawn 1/scale larger
     svg.style.setProperty("--k",k.toFixed(4)); svg.classList.toggle("is-compact",compact);
+    // lines keep their weight on screen too (3.5 and 1.6 px at every scale)
+    for (const [name,px] of [["--w-power",3.5],["--w-signal",1.6],["--w-flow",3.2]]) svg.style.setProperty(name,(px*k).toFixed(3)+"px");
     edges = {};
     for (const [id,node] of Object.entries(nodes)) {
       const part = data.parts[id], t = words[id], [x,y0,w0,h0] = part.box;
@@ -107,7 +109,7 @@
         const cw = Math.max(part.chipWidth, (part.chipWidth<30 ? 18 : 32)*k), n = node.chips.length, gap = Math.max(3, Math.min(6, (w-2*pad-n*cw)/(n-1 || 1)));
         const top = part.chipsBeside ? y+(h0-22)/2 : base+(part.chipWidth>100 ? 12 : 10)*k;
         let cx = part.chipsBeside ? l+w-pad-n*cw-(n-1)*gap : l+pad;
-        for (const chip of node.chips) { chip.rect.setAttribute("x",cx); chip.rect.setAttribute("y",top); chip.rect.setAttribute("width",cw); chip.text.setAttribute("x",cx+cw/2); chip.text.setAttribute("y",top+11+3.6*k); cx += cw+gap; }
+        for (const chip of node.chips) { chip.rect.setAttribute("x",cx); chip.rect.setAttribute("y",top); chip.rect.setAttribute("width",cw); chip.text.setAttribute("x",cx+cw/2); chip.text.setAttribute("y",top+11+4.2*k); cx += cw+gap; }
         if (!part.chipsBeside) bottom = top+22+8;
       }
       const h = Math.max(h0, Math.ceil(bottom-y));
@@ -115,7 +117,7 @@
       edges[id] = {l, r:l+w, t:y, b:y+h};
     }
     for (const [id,made] of Object.entries(wires)) {
-      const d = data.wires[id].path.replace(/\{(\w+\.[lrtb])\}/g, (all,ref) => edge(ref));
+      const d = data.wires[id].path.replace(/\{(\w+\.[lrtb])([+-]\d+)?\}/g, (all,ref,offset) => edge(ref, offset ? +offset : 0));
       made.line.setAttribute("d",d); if (made.flow) made.flow.setAttribute("d",d);
       // the rows of one label keep their pitch on screen, so rows after the first move down as the scale falls
       const first = made.labels.length ? place(made.labels[0].y) : 0;
@@ -129,6 +131,8 @@
         label.second.textContent = two ? label.text.slice(cut+1) : ""; label.second.setAttribute("x",lx); label.second.setAttribute("y",ly+14*k);
       }
     }
+    // the drawing ends 40 under its lowest box (the XSHUT run passes 28 under the power bank), so a box that has moved down stays inside
+    svg.setAttribute("viewBox",`0 0 ${W} ${Math.max(H, ...Object.values(edges).map(e => Math.ceil(e.b)+40))}`);
   }
 
   // ---- the ladder of cards (phones, and any window too narrow for the drawing) ----

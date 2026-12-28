@@ -12,7 +12,7 @@
      `path` runs from the source to the load (power) or the way the data travels (signal). A signal line carries an
      arrowhead at its end; `both` puts one at each end (I2C), `arrow` ("start", "end", "none") overrides.
      Each stretch of a rail is one wire, drawn once.
-     `{d24.r}` in a path is a box's edge (l, r, t, b), so a line still meets a box that has grown.
+     `{d24.r}` in a path is a box's edge (l, r, t, b), so a line still meets a box that has grown; `{bank.b+28}` is an edge and an offset.
    - labels: [slot, x, y, anchor, level]. The words are in the page (the hidden list .cir-labels, slot = data-l).
      x and y may be a number, a box's edge with an offset ("hat.l-8"), or two edges for the point midway.
      Level 2 labels are details and leave the drawing in its compact state (scale under 0.92). A sixth entry
@@ -49,7 +49,7 @@ window.r6Circuit = {
       power:["p_bat","p_5a","p_5r1","p_5r2","p_5main","p_33","p_33m","p_33t"], signal:["s_busR","s_bus_tof","s_xshut"], near:["main","mcp"]},
     hat:{box:[820,459,170,62], grow:"left",
       power:["p_bank"], signal:["s_ref"], near:["bank","main"]},
-    bank:{box:[820,544,170,40], grow:"left", lineBeside:true, below:["hat",24,6],
+    bank:{box:[820,544,170,40], grow:"left", lineBeside:true, below:["hat",24,24],
       power:["p_bank"], signal:[], near:["hat"]}
   },
   wires:{
@@ -78,7 +78,7 @@ window.r6Circuit = {
     s_busR:{kind:"signal", both:true, arrow:"start", path:"M{main.r},300 H796", labels:[["bus.1",716,320,"start",1,794],["bus.2",716,334,"start",2],["bus.3",716,348,"start",2]]},
     s_bus_cam:{kind:"signal", both:true, arrow:"end", path:"M796,300 V275 H{cam.l}"},
     s_bus_tof:{kind:"signal", both:true, arrow:"end", path:"M796,300 V372 H{tof.l}"},
-    s_xshut:{kind:"signal", path:"M690,{mcp.b} V612 H1006 V395 H{tof.r}", labels:[["xshut",698,575,"start"]]},
+    s_xshut:{kind:"signal", path:"M690,{mcp.b} V{bank.b+28} H1006 V395 H{tof.r}", labels:[["xshut",698,575,"start"]]},
     s_vive:{kind:"signal", path:"M{vive.l},98 H{main.r}", labels:[["vive",["main.r","vive.l"],90,"middle"]]},
     s_bcn:{kind:"signal", path:"M{bcn.l},174 H{main.r}", labels:[["bcn",["main.r","bcn.l"],166,"middle"]]},
     s_ref:{kind:"signal", both:true, path:"M{main.r},385 H756 V490 H{hat.l}", labels:[["ref.1",764,444,"start"],["ref.2",764,458,"start",2]]}
