@@ -641,6 +641,13 @@
       onFrame(listener) { listeners.add(listener); return () => listeners.delete(listener); },
       redraw: schedule,
       /* A still of the current view as a data URL. */
+      /* Finish every move at once: each value stands where it was going, the highlight fully on or off. */
+      settle() {
+        for (const [key,track] of tracks) v[key] = track.to;
+        tracks.clear(); ghostAmount = ghostGoal; if (!ghostGoal) focusIds = null;
+        dimAmount = dimGoal; if (!dimGoal) strongIds = null;
+        schedule(); return stage;
+      },
       snapshot(type="image/webp", quality=.92) {
         // a still shows the settled state: no move half done, the highlight fully on or off
         tracks.clear(); ghostAmount = ghostGoal; if (!ghostGoal) focusIds = null;

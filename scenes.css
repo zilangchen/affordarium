@@ -147,26 +147,33 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 }
 
 /* ---- scene 2, Gripper: the real film in front of the car, the gripper keyed to it, one scrubber for both */
-.ov-delivery {position:absolute; inset:0; --dh:min(calc(100% - 122px), 640px); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .25s ease, visibility 0s .25s;}
+/* Gripper view: two windows of one height, 28 px apart. Left, the 3D model in a frame that cuts the canvas; right, the film,
+   whole. Their words stand under them. scenes.js (layDelivery) works out the sizes and hands them over as --d-* lengths. */
+.ov-delivery {position:absolute; inset:0; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .25s ease, visibility 0s .25s;}
 .overview[data-stage="gripper"] .ov-delivery {opacity:1; visibility:visible; transition:opacity .4s ease .3s, visibility 0s;}
-.ov-d-side {position:absolute; left:44px; top:24px; z-index:3; display:flex; flex-direction:column; gap:12px; max-width:min(215px, var(--side-w,215px));}   /* never wider than the column beside the film */
-.ov-d-cap {margin:0; color:var(--quiet); line-height:1.5;}
-.ov-d-reads {display:grid; grid-template-columns:auto 1fr; gap:7px 16px; margin:0; align-items:baseline; font-family:var(--mono); text-transform:uppercase;}
+.ov-d-inset {position:absolute; left:28px; top:var(--d-top,14px); z-index:1; width:var(--d-gw,300px); height:var(--d-fh,400px); border:1px solid var(--rule); border-radius:4px; pointer-events:none;}
+.ov-d-side {position:absolute; left:28px; top:var(--d-top,14px); z-index:3; width:var(--d-gw,300px); height:calc(var(--d-fh,400px) + var(--d-words,100px));}
+.ov-d-cap {position:absolute; left:0; top:calc(var(--d-fh,400px) + 9px); margin:0; color:var(--quiet); line-height:1.4; white-space:nowrap;}
+/* the two read-outs stand inside the window, on its lower left: one line, or two where the window is slim */
+.ov-d-reads {position:absolute; left:12px; bottom:calc(var(--d-words,100px) + 14px); display:flex; align-items:baseline; gap:0 10px; margin:0; font-family:var(--mono); text-transform:uppercase;}
 .ov-d-reads dt {font-size:var(--t-label); font-weight:600; letter-spacing:.1em; color:var(--quiet);}
-.ov-d-reads dd {margin:0; font-size:var(--t-body); font-weight:600; letter-spacing:.06em; color:var(--blue-figure);}
+.ov-d-reads dd {margin:0 14px 0 0; font-size:var(--t-body); font-weight:600; letter-spacing:.06em; color:var(--blue-figure);}
+.ov-d-side.is-slim .ov-d-reads {display:grid; grid-template-columns:auto 1fr; gap:6px 10px;}
 /* two sliders move the gripper by hand while the film is paused */
-.ov-d-hand {display:grid; gap:0; width:min(200px, var(--side-w,128px)); transition:opacity .2s ease;}
+.ov-d-hand {position:absolute; left:0; top:calc(var(--d-fh,400px) + 30px); display:grid; gap:0; width:min(100%, 320px); transition:opacity .2s ease;}
 .overview[data-stage="gripper"] .ov-d-hand {pointer-events:auto;}
 .ov-d-hand.is-held {opacity:.4;}
 .ov-d-hand label {display:grid; grid-template-columns:3.6em minmax(0,1fr); align-items:center; gap:10px; font-family:var(--mono); font-size:var(--t-label); font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--quiet);}
-.ov-d-inset {display:none;}
-.ov-d-film {position:absolute; right:112px; top:50%; transform:translateY(-54%); z-index:2; display:grid; grid-template-rows:minmax(0,1fr) auto; width:max-content; height:var(--dh); margin:0;}
-.ov-d-picture {position:relative; min-width:calc((var(--dh) - 64px) * 9 / 16); border:1px solid var(--rule); border-radius:4px; overflow:hidden; background:#0e1524; cursor:pointer;}
+.ov-d-film {position:absolute; left:var(--d-fl,356px); top:var(--d-top,14px); z-index:2; width:var(--d-fw,225px); margin:0;}
+.ov-d-picture {position:relative; width:100%; height:var(--d-fh,400px); border:1px solid var(--rule); border-radius:4px; overflow:hidden; background:#0e1524; cursor:pointer;}
 .overview[data-stage="gripper"] .ov-d-picture {pointer-events:auto;}
 .ov-d-picture video {position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover;}
 .ov-d-film figcaption {display:flex; flex-direction:column; margin-top:9px; color:var(--quiet);}
-.ov-d-film figcaption .ov-mono {white-space:nowrap;}
-.ov-d-note {margin-top:4px; max-width:34ch; font-size:var(--t-small); line-height:1.35;}
+/* Without the 3D model the film stands alone, in the middle. */
+.overview.is-flat .ov-d-film {left:50%; transform:translateX(-50%);}
+/* The canvas shows through the model's window only; the class comes and goes with the fade between views. */
+.overview.is-windowed .ov-stage canvas {clip-path:inset(var(--it,0px) var(--ir,0px) var(--ib,0px) var(--il,0px) round 4px);}
+.ov-d-note {margin-top:4px; font-size:var(--t-small); line-height:1.35;}
 .overview[data-stage="gripper"] .ov-stage canvas, .overview[data-stage="wheels"] .ov-stage canvas, .overview[data-stage="see"] .ov-stage canvas {pointer-events:none;}
 .ov-scrub {display:flex; align-items:center; gap:14px; margin-top:20px;}
 .ov-scrub-play {position:relative; display:grid; place-items:center; flex:none; width:36px; height:36px; padding:0; border:1px solid var(--penn-blue); border-radius:50%; background:var(--page); color:var(--penn-blue); cursor:pointer;}
@@ -188,7 +195,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 @media (min-width:701px) and (orientation:landscape) and (min-height:501px), (min-width:1001px) and (min-height:501px) {
   /* The scrubber belongs to the text panel (reading order) and lies along the foot of the pinned stage. */
   .overview .ov-panel[data-scene="2"] .ov-text {position:relative; z-index:6; transform:none!important;}   /* a transform here would take the fixed scrubber with it */
-  .ov-scrub {position:fixed; left:var(--stage-l,50%); right:calc(var(--stage-r,0px) + 84px); bottom:22px; margin:0; pointer-events:none;}
+  .ov-scrub {position:fixed; left:calc(var(--stage-l,50%) + 28px); right:calc(var(--stage-r,0px) + 112px); bottom:var(--scrub-b,22px); margin:0; pointer-events:none;}
   .overview[data-stage="gripper"] .ov-scrub {pointer-events:auto;}
 }
 
@@ -281,6 +288,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 /* Pointing at a ring shows the part's name beside it, and no more. */
 .hs-name {position:absolute; left:15px; top:-12px; padding:3px 8px; border:1px solid var(--rule); border-radius:5px; background:var(--page); color:var(--text);
   font-size:var(--t-small); line-height:1.3; font-weight:700; letter-spacing:-.01em; white-space:nowrap; pointer-events:none; opacity:0; transition:opacity .14s ease; z-index:2;}
+.hs-name.is-left {left:auto; right:15px;}      /* near the rail the name stands on the ring's other side */
 .hs-dot:focus-visible ~ .hs-name {opacity:1;}
 @media (hover:hover) {.hs-dot:hover ~ .hs-name {opacity:1;}}
 .hs.is-pinned .hs-name {opacity:0 !important;}
@@ -464,17 +472,6 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .ov-player-note {margin:12px 0 0; font-size:var(--t-small); color:var(--quiet);}
 .ov-team {margin-top:clamp(40px,7vh,80px); font-size:var(--t-small); line-height:1.6; color:var(--quiet);}
 
-/* Where the stage is too narrow for the car beside the film (under 680 px), the gripper view shows the film alone in the
-   middle, with the model in a small window on it, as on a phone. scenes.js sets is-narrow2 and tells where the picture lies. */
-.overview.is-narrow2 .ov-delivery {z-index:-1;}
-.overview.is-narrow2 .ov-d-film, .overview.is-flat .ov-d-film {right:auto; left:50%; transform:translate(-50%,-54%); z-index:auto;}
-.overview.is-narrow2 .ov-d-cap, .overview.is-narrow2 .ov-d-hand {display:none;}
-.overview.is-narrow2 .ov-d-inset {display:block; position:absolute; left:calc(var(--film-l,0px) + 10px); bottom:calc(var(--film-b,0px) + 10px); z-index:1; width:100px; height:100px; border:1px solid var(--rule); border-radius:4px; background:var(--page);}
-.overview.is-narrow2 .ov-d-side {left:calc(var(--film-l,0px) + 120px); top:auto; bottom:calc(var(--film-b,0px) + 10px); z-index:1; max-width:none; padding:7px 10px; border-radius:3px; background:rgba(14,21,36,.82);}
-.overview.is-narrow2 .ov-d-reads {gap:3px 9px;}
-.overview.is-narrow2 .ov-d-reads dt {color:#c8ccd5;}
-.overview.is-narrow2 .ov-d-reads dd {font-size:var(--t-label); color:#fff;}
-.overview.is-narrow2[data-stage="gripper"] .ov-stage canvas {clip-path:inset(var(--it,0px) var(--ir,0px) var(--ib,0px) var(--il,0px) round 4px);}
 /* The plan's inner labels need room: under 480 px the path would run through them. */
 .pl-labels.is-tight text:nth-child(-n+4) {display:none;}
 /* A portrait tablet takes the phone frame; its text column does not run the full width. */
@@ -523,19 +520,19 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .ov-rail a .ov-rail-t, .ov-rail-n {display:none!important;}
   .overview[data-scene="6"] .ov-rail {opacity:1; pointer-events:auto;}
   .ov-tour-stop {display:none;}
-  /* Gripper: the film first, the keyed model in a small window on its corner */
-  .ov-delivery {z-index:-1; display:grid; padding:14px var(--gutter) 30px;}
-  .ov-d-film {position:static; z-index:auto; transform:none; width:auto; height:100%; min-height:0;}
-  .ov-d-picture {min-width:0;}
-  .ov-d-film figcaption {margin-top:5px;}
+  /* Gripper: the film across the top with nothing on it; under it a row with the model's window and, beside that, the
+     read-outs and the film's caption. The row is as tall as its words need (layDelivery measures them). */
+  .ov-delivery {--d-g:18px; z-index:-1;}
+  .ov-d-film {left:var(--d-g); right:var(--d-g); top:10px; width:auto;}
+  .ov-d-film figcaption {position:absolute; left:182px; right:0; top:calc(var(--d-fh,206px) + 10px + var(--d-reads,40px) + 6px); margin:0;}
   .ov-d-film figcaption .ov-mono {white-space:normal;}
-  .ov-d-note, .ov-d-cap, .ov-d-hand {display:none;}
-  .ov-d-inset {display:block; position:absolute; left:calc(var(--gutter) + 10px); bottom:62px; z-index:1; width:100px; height:100px; border:1px solid var(--rule); border-radius:4px; background:var(--page);}
-  .ov-d-side {left:calc(var(--gutter) + 120px); top:auto; bottom:62px; z-index:1; max-width:none; padding:7px 10px; border-radius:3px; background:rgba(14,21,36,.82);}
-  .ov-d-reads {gap:3px 9px;}
-  .ov-d-reads dt {color:#c8ccd5;}
-  .ov-d-reads dd {font-size:var(--t-label); color:#fff;}
-  .overview[data-stage="gripper"] .ov-stage canvas {clip-path:inset(var(--it,0px) var(--ir,0px) var(--ib,0px) var(--il,0px) round 4px);}
+  .ov-d-note, .ov-d-cap, .ov-d-hand, .ov-d-inset .ov-tag {display:none;}
+  .ov-d-inset {left:var(--d-g); top:calc(18px + var(--d-fh,206px)); width:168px; height:108px;}
+  .ov-d-side {left:calc(var(--d-g) + 182px); right:var(--d-g); top:calc(20px + var(--d-fh,206px)); width:auto; height:auto;}
+  .ov-d-reads, .ov-d-side.is-slim .ov-d-reads {position:static; display:grid; grid-template-columns:auto 1fr; gap:2px 10px;}
+  .ov-d-reads dd {margin:0; font-size:var(--t-small);}
+  .overview.is-flat .ov-d-film {left:var(--d-g); transform:none;}
+  .overview.is-flat .ov-d-film figcaption {left:0; top:calc(var(--d-fh,206px) + 8px);}
   .ov-scrub {display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 14px; margin-top:14px;}
   .ov-scrub-play {width:44px; height:44px;}
   .ov-track {height:44px;}
@@ -640,10 +637,9 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .ov-panel[data-scene="1"] {grid-row:1;} .ov-panel[data-scene="2"] {grid-row:2;} .ov-panel[data-scene="3"] {grid-row:3;} .ov-panel[data-scene="4"] {grid-row:4;} .ov-panel[data-scene="5"] {grid-row:5;}
   .ov-rail {position:sticky; top:0; left:auto; right:auto; height:12px; margin:0 calc(var(--stage-w) + 18px + env(safe-area-inset-right)) -12px max(var(--gutter), env(safe-area-inset-left)); padding:0; background:var(--page);}
   .ov-caption, .ov-status {left:14px; right:14px;}
-  .ov-delivery, .ov-see {padding-inline:0; left:14px; right:14px;}
+  .ov-see {padding-inline:0; left:14px; right:14px;}
   .ov-pair {padding-inline:0; left:18px; right:18px;}                  /* the plan's outer labels need the 18 px */
-  .ov-delivery {padding-inline:14px; left:0; right:0;}
-  .ov-d-inset {left:24px;} .ov-d-side {left:134px;}
+  .ov-delivery {--d-g:14px;}
   /* the short screen on its side: the sheet lies under the text column, beside the stage */
   .ov-sheet:not([hidden]) {right:calc(var(--stage-w) + env(safe-area-inset-right)); max-height:60vh; padding-left:max(var(--gutter), env(safe-area-inset-left));}
   .ov-see-thumbs {--thumb:clamp(64px, calc((var(--stage-w) - 28px - 150px - 24px) / 2), 88px);}

@@ -38,8 +38,8 @@
   const VIEWS = {
     // size is the base; the stage widens the view by 1 + .74 x explode, so an opening car keeps its outline.
     hero:{yaw:2.36, pitch:.40, size:.41, at:[.017,-.004,-.018]},
-    // The gripper view is placed by deliveryView(): span is how many metres the reference picture of the spec is tall.
-    delivery:{yaw:4.46, pitch:.16, at:[0,.0199,-.0393], span:.2988},
+    // The gripper view is sized and placed by deliveryView(), from the model's window beside the film.
+    delivery:{yaw:4.15, pitch:.30, at:[0,.0199,-.0393]},
     wheels:{yaw:1.9, pitch:.26, size:.46, at:[.003,.012,-.021]},
     decks:{yaw:2.2, pitch:.42, size:.42, at:[.018,.012,-.005]},
     electrical:{yaw:2.40, pitch:.68, size:.42, at:[.018,.012,-.005]},      // from above, the main board in clear view (Henry's angle)
@@ -150,7 +150,7 @@
      and a drawn car on the plan. Everything else on the page works the same. */
   const stillImage = $("still"), flatNotes = $("flat-notes");
   const STILL = {hero:"hero", wheels:"wheels", decks:"decks", electrical:"electrical"};
-  function flatten() { flat = true; body.classList.add("is-flat"); flatStage(); syncFloor(); }
+  function flatten() { flat = true; body.classList.add("is-flat"); flatStage(); syncFloor(); if (mode==="gripper") layDelivery(); }
   function flatStage() {
     if (!flat) return;
     const name = STILL[mode], src = stillImage.getAttribute("src").replace(/[^/]+\.webp$/, (name||"hero")+".webp");
@@ -245,6 +245,7 @@
     ability() { run++; pausePair(); },
   };
   /* Put on the stage what the scene and its chosen view ask for. */
+  let cutRun = 0, cutFade = null;
   function setMode(force) {
     const next = modeOf();
     if (next===mode && !force) return;
@@ -252,8 +253,22 @@
     if (previous && leave[previous]) leave[previous](next);
     mode = next; body.dataset.stage = next;
     hotspots.classList.toggle("is-on", next==="electrical");
-    // Reduced motion: the stage changes at once, under a short fade, with no travel.
-    if (reduced.matches && previous && live) canvas.animate([{opacity:0},{opacity:1}],{duration:150});
+    /* In and out of the Gripper view the car cannot travel, because it would pass outside its window. The canvas fades
+       out, the view and the window change at once, and the canvas fades in. With reduced motion there is no fade. */
+    const windowed = next==="gripper", cut = !!previous && live && (windowed || previous==="gripper");
+    const my = ++cutRun; if (cutFade) { cutFade.cancel(); cutFade = null; }
+    if (cut && !reduced.matches) {
+      cutFade = canvas.animate([{opacity:1},{opacity:0}],{duration:150, fill:"forwards"});
+      setTimeout(() => {
+        if (my!==cutRun) return;
+        body.classList.toggle("is-windowed",windowed); stage.settle();
+        cutFade.cancel(); cutFade = canvas.animate([{opacity:0},{opacity:1}],{duration:200});
+      },150);
+    } else {
+      body.classList.toggle("is-windowed",windowed);
+      // Reduced motion: the stage changes at once, under a short fade, with no travel.
+      if (reduced.matches && previous && live && !cut) canvas.animate([{opacity:0},{opacity:1}],{duration:150});
+    }
     enter[next](previous);
     planWas = onPlan(next); body.dataset.plan = planWas ? "on" : "off";
     flatStage();
@@ -278,7 +293,9 @@
   let move = "sideways", moveRun = 0, moveDone = false, moveLeg = "";
   const moveEnd = name => { const m = MOVES[name], h = PARK.heading; return {fx:PARK.fx+Math.cos(h)*m.ahead+Math.sin(h)*m.right, fy:PARK.fy+Math.sin(h)*m.ahead-Math.cos(h)*m.right, heading:h+m.turn}; };
   // One view for all three: the car stays whole on the stage at home and at the far end of each move.
-  const wheelsView = () => keepInside(carView(VIEWS.wheels), {}, phone.matches ? {top:8, bottom:40} : {top:40, bottom:70}, [PARK, ...Object.keys(MOVES).map(moveEnd)]);
+  // On desktop the travel keeps 24 px clear of the rail's numbers; the room comes from the left, so the car need not shrink.
+  const railEdge = () => { const n = document.querySelector("#scene-rail .ov-rail-n"), b = box.getBoundingClientRect(); return n ? Math.max(104, b.right-n.getBoundingClientRect().left+24) : 104; };
+  const wheelsView = () => keepInside(carView(VIEWS.wheels), {}, phone.matches ? {top:8, bottom:40} : {top:40, bottom:70, right:railEdge()}, [PARK, ...Object.keys(MOVES).map(moveEnd)]);
   /* Which way each wheel spins on the way out (1 forward, -1 back): front left, front right, rear left, rear right.
      As the firmware mixes them (control_core.cpp, inverse()): a slide to the right turns the front left and rear right
      wheels forward; a turn to the right turns the two left wheels forward. On the way back all four reverse. */
@@ -500,6 +517,13 @@
     const name = document.createElement("span");
     name.className = "hs-name"; name.setAttribute("aria-hidden","true"); name.textContent = spot.dot.getAttribute("aria-label");
     spot.el.append(name);
+    // Near the rail the name stands left of its ring, so that it never runs under the rail's words.
+    const nameSide = () => {
+      name.classList.remove("is-left");
+      const railBox = phone.matches ? null : $("scene-rail").getBoundingClientRect();
+      if (railBox && name.getBoundingClientRect().right>railBox.left-12) name.classList.add("is-left");
+    };
+    spot.dot.addEventListener("pointerenter",nameSide); spot.dot.addEventListener("focus",nameSide);
     spot.dot.addEventListener("click",() => pin(spot));
   }
   sheetClose.addEventListener("click",closeCard);
@@ -529,7 +553,7 @@
 
   // ---- scene 2, Gripper: the real film, with the model's lift and jaws keyed to it
   const reel = $("delivery-video"), seek = $("delivery-time"), bar = seek.parentElement, clockText = $("delivery-clock"), reelPlay = $("delivery-play");
-  const chapterButtons = [...document.querySelectorAll(".ov-chapters button")], inset = document.querySelector(".ov-d-inset");
+  const chapterButtons = [...document.querySelectorAll(".ov-chapters button")], deliveryStage = $("delivery-stage");
   const handJaws = $("hand-jaws"), handLift = $("hand-lift"), hand = $("hand");
   const REEL = 24.3, GRIP = {raised:.61, down:-.35, stowed:1.57, held:.1, open:.5};
   const part = (t,a,b) => clamp((t-a)/(b-a),0,1), glide = (a,b,k) => a+(b-a)*k*k*(3-2*k);
@@ -542,34 +566,65 @@
       grip:t>12.4 && t<15.6 ? "open" : "closed",
     };
   }
-  /* Where the car stands in the gripper view. Desktop: the spec's 5:4 picture, .98 of the film block tall, its left edge
-     14 px outside the stage, the car's centre 10% of the half-width left of the picture's centre. Phone: the same picture
-     at the height of the small inset, of which the inset shows the left part. */
-  let narrow = false;
-  const small = () => phone.matches || narrow;
-  function deliveryView() {
-    const W = canvas.clientWidth, H = canvas.clientHeight, view = VIEWS.delivery;
-    let tall, left, top;
-    if (small()) { const r = inset.getBoundingClientRect(), b = box.getBoundingClientRect(); tall = r.height||100; left = r.left-b.left; top = r.top-b.top; }
-    else { const block = Math.min(H-122,640); tall = .98*block; left = -14; top = H/2-.393*block-70; }
-    const x = left+.45*1.25*tall, y = top+tall/2;
-    return {yaw:view.yaw+PARK.heading-Math.PI/2, pitch:view.pitch, size:Math.min(W,H)*view.span/tall,
-      shiftX:(x-W/2)/(W/2), shiftY:-(y-H/2)/(H/2), ...point(parkPoint(view.at))};
+  /* The gripper view is two windows of one height, side by side: the 3D model on the left, the film on the right, their
+     words under them and one time bar under both. Nothing is drawn on the film, and nothing of the model shows outside its
+     window. On phones the film lies across the top and the model's window stands under it beside the read-outs.
+     layDelivery() works the sizes out from the stage and hands them to the style sheet; it returns the model's window. */
+  const filmWords = document.querySelector(".ov-d-film figcaption"), reads = document.querySelector(".ov-d-reads"), side = document.querySelector(".ov-d-side");
+  {   // "3D model · pose keyed to the film" is one line of copy: the first half is the window's tag, the second its caption
+    const cap = document.querySelector(".ov-d-cap"), halves = cap.textContent.split("·").map(s => s.trim());
+    if (halves.length===2) { $("model-tag").textContent = halves[0]; cap.textContent = halves[1]; } else $("model-tag").hidden = true;
   }
-  /* On phone the model shows through a small window over the film: tell the canvas where that window is. */
-  function placeDelivery() {
-    const b = box.getBoundingClientRect();
-    if (narrow) {   // the small window sits on the picture's lower left corner: say where that is
-      const p = document.querySelector(".ov-d-picture").getBoundingClientRect();
-      box.style.setProperty("--film-l",(p.left-b.left).toFixed(1)+"px"); box.style.setProperty("--film-b",(b.bottom-p.bottom).toFixed(1)+"px");
+  const D = {left:28, right:112, gap:28, bar:52, least:220};      // desktop: the rail has the right 112 px; the model's window is never narrower than `least`
+  let modelWindow = {x:0, y:0, w:0, h:0};
+  function layDelivery() {
+    const b = box.getBoundingClientRect(), set = values => { for (const [key,value] of Object.entries(values)) box.style.setProperty(key,Math.round(value)+"px"); };
+    if (phone.matches) {
+      const g = parseFloat(getComputedStyle(deliveryStage).getPropertyValue("--d-g")) || 18, winW = 168, winH = 108;
+      set({"--d-reads":reads.offsetHeight});
+      const row = flat ? filmWords.offsetHeight : Math.max(winH, 2+reads.offsetHeight+6+filmWords.offsetHeight), fh = Math.max(120, b.height-10-8-row-8);
+      set({"--d-fh":fh});
+      modelWindow = {x:g, y:10+fh+8, w:winW, h:winH};
+    } else {
+      const free = b.width-D.left-D.right;
+      let fw = 0, fh = 0, words = 100;
+      for (let pass = 0; pass<3; pass++) {              // the caption's height depends on the film's width, and the film's height on the caption
+        fh = Math.min(b.height-D.bar-words-28, 640, free*.46*16/9); fw = fh*9/16;
+        if (free-fw-D.gap<D.least) { fw = Math.max(120, free-D.gap-D.least); fh = fw*16/9; }
+        fw = Math.round(fw); fh = Math.round(fh);
+        set({"--d-fw":fw, "--d-fh":fh});
+        words = Math.max(100, Math.ceil(filmWords.getBoundingClientRect().height)+9);
+      }
+      const top = Math.round(Math.max(14,(b.height-D.bar-fh-words)/2)), gw = Math.round(free-fw-D.gap);
+      set({"--d-top":top, "--d-gw":gw, "--d-fl":D.left+gw+D.gap, "--d-words":words});
+      side.classList.toggle("is-slim", gw<280);
+      // the time bar belongs to the text panel and is fixed to the window: 16 px under the words, from the window's left edge to the film's right
+      document.documentElement.style.setProperty("--scrub-b",Math.round(innerHeight-(b.top+top+fh+words+16+36))+"px");
+      modelWindow = {x:D.left, y:top, w:gw, h:fh};
     }
-    // the two hand sliders have the column between the stage's edge and the film
-    const picture = document.querySelector(".ov-d-picture").getBoundingClientRect();
-    box.style.setProperty("--side-w",Math.max(96,picture.left-b.left-44-14).toFixed(0)+"px");
-    const r = inset.getBoundingClientRect(), on = small() && r.width>0;
-    const sides = on ? {"--it":r.top-b.top, "--il":r.left-b.left, "--ir":b.right-r.right, "--ib":b.bottom-r.bottom} : {"--it":0, "--il":0, "--ir":0, "--ib":0};
-    for (const [key,value] of Object.entries(sides)) box.style.setProperty(key,value.toFixed(1)+"px");
+    const m = modelWindow;
+    set({"--it":m.y, "--il":m.x, "--ir":b.width-m.x-m.w, "--ib":b.height-m.y-m.h, "--win-t":m.y, "--win-l":m.x, "--win-w":m.w, "--win-h":m.h});
+    return m;
   }
+  /* The view in the window: a three-quarter view from the front left. The gripper (jaws, body, servos, camera) takes a set
+     share of the window's width and stands at a set place in it, where it stays inside the window in every pose. */
+  const NOT_GRIPPER = {test:name => !/^(Gripper_body|Jaws-1@|MG90D-|MG90D_horn|Camera-1@|996R_Hron)/.test(name)};
+  function deliveryView() {
+    const W = canvas.clientWidth, H = canvas.clientHeight, view = VIEWS.delivery, m = modelWindow;
+    const [share, across, down] = phone.matches ? [.46,.36,.58] : [.60,.40,.62];
+    const out = {yaw:view.yaw+PARK.heading-Math.PI/2, pitch:view.pitch, size:.3, shiftX:0, shiftY:0, ...point(parkPoint(view.at))};
+    if (!m.w) return out;
+    for (let pass = 0; pass<8; pass++) {
+      let g = stage.extent({...PARK, ...out, explode:0}, NOT_GRIPPER);
+      if (!g || !(g.width>0)) break;
+      out.size *= g.width/(m.w*share);
+      g = stage.extent({...PARK, ...out, explode:0}, NOT_GRIPPER);
+      out.shiftX += (m.x+m.w*across-(g.left+g.width/2))/(W/2); out.shiftY -= (m.y+m.h*down-(g.top+g.height/2))/(H/2);
+    }
+    return out;
+  }
+  function placeDelivery() { layDelivery(); }
+  document.fonts?.ready.then(() => { if (mode==="gripper") { layDelivery(); if (live) stage.set(deliveryView()); } });   // the words' height sets the sizes
   let moment = 0, poseFrom = 0, autoPlayed = false, reelRun = 0, wanted = null, byHand = false;
   const stamp = t => Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
   /* The words of the two read-outs, from a pose: by the film's clock, or from the sliders when the gripper is moved by hand. */
@@ -1078,7 +1133,6 @@
     // The gripper scrubber is laid along the foot of the stage from its text panel, so it needs the stage's sides.
     const b = box.getBoundingClientRect();
     root.style.setProperty("--stage-l",b.left.toFixed(1)+"px"); root.style.setProperty("--stage-r",(root.clientWidth-b.right).toFixed(1)+"px");
-    narrow = !phone.matches && b.width<680; body.classList.toggle("is-narrow2",narrow);
     // "Drag to turn" stands above the hero caption however many lines the caption takes.
     const heroCap = box.querySelector('.ov-caption[data-for="hero"]'); if (heroCap && heroCap.offsetHeight) box.style.setProperty("--hero-cap",heroCap.offsetHeight+"px");
   }
