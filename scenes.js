@@ -26,7 +26,7 @@
     range:{match:/^TOF200C-/, anchor:/^TOF200C-5@/},
     vive:{match:/^vive-/, anchor:/^vive-1@/, offset:[-.012,.003,0]},                                   // on the receiver's face, clear of the post beside it
     beacon:{match:/^beacon_receiver/},
-    board:{match:/^(YD-ESP32-S3|ESP32_S3 GPIO)/, anchor:/^ESP32_S3 GPIO/, offset:[.035,0,-.005]},     // the edge of the blue board that shows beside the Top Hat stacked on it
+    board:{match:/^(YD-ESP32-S3|ESP32_S3 GPIO)/, anchor:/^YD-ESP32-S3/, offset:[0,.006,.0155]},        // on top of the ESP32 module itself, which the scene's view shows in the clear
     wheels:{match:/^motor assembly_/, anchor:/^motor assembly_right-1@.*\/75mm/},
     jaws:{match:/^(Gripper_body|Jaws-1@|MG90D|996R_Hron|Servo_rack|MG996R Servo Motor - 3D Model-3@)/, anchor:/^Jaws-1@/},
     deckTop:{match:/^base3-/}, deckMiddle:{match:/^base2-/}, deckBottom:{match:/^base1-/},
@@ -42,7 +42,7 @@
     delivery:{yaw:4.46, pitch:.16, at:[0,.0199,-.0393], span:.2988},
     wheels:{yaw:1.9, pitch:.26, size:.46, at:[.003,.012,-.021]},
     decks:{yaw:2.2, pitch:.42, size:.42, at:[.018,.012,-.005]},
-    electrical:{yaw:2.2, pitch:.42, size:.42, at:[.018,.012,-.005]},
+    electrical:{yaw:2.40, pitch:.68, size:.42, at:[.018,.012,-.005]},      // from above, the main board in clear view (Henry's angle)
     see:{yaw:2.2, pitch:.42, size:.42, at:[.018,.012,-.005]},
   };
   const FIELD = {length:3.6, width:1.45};
@@ -220,7 +220,7 @@
     },
     electrical(previous) {
       stage.turn(0).highlight(ELECTRONICS).interactive(true);
-      toCar(electricalView(false), {explode:0, jaws:0, tilt:0}, previous);
+      toCar(electricalView(false), {explode:0, jaws:0, tilt:0}, previous);      // entering the scene is the one place its view starts over
       ringsAfter(onPlanWas(previous) ? 1300 : 900);
       drawBeams(onPlanWas(previous) ? 1200 : 700);
     },
@@ -236,7 +236,7 @@
   const leave = {
     gripper() { leaveDelivery(); },
     wheels() { moveRun++; floorGhost.classList.remove("is-on"); },
-    electrical() { release(false); note(null); clearTimeout(ringTimer); hotspots.classList.remove("is-ready"); },
+    electrical() { release(); clearTimeout(ringTimer); hotspots.classList.remove("is-ready"); },
     locate() { run++; },
     decide() { run++; },
     ability() { run++; pausePair(); },
@@ -353,12 +353,13 @@
   // ---- scene 3, Electrical: what the sensors look at, five hotspots, one card
   const spots = [...document.querySelectorAll(".hs")].map(el => ({el, part:el.dataset.part, dot:el.querySelector(".hs-dot"), note:el.querySelector(".hs-note")}));
   const hotspots = $("hotspots"), sheet = $("sheet"), senseBox = $("sense"), senseToggle = $("sense-toggle");
-  /* The car of scene 3. While a card is open it sits 7 % left and 10 % lower at .8 scale (phone: 13 % higher), clear of the card. */
-  function electricalView(open) {
-    const view = carView(VIEWS.electrical), card = open && !sheet.hidden ? sheet.offsetHeight : 0;
-    if (phone.matches) return fitSense(view, {left:16, right:16, top:14, bottom:open ? Math.max(120,card+10) : 34});
-    // the car and its sketch keep clear of the card (top left) and of the rail's label (right)
-    return fitSense(view, {left:40, right:176, top:open ? Math.max(170,sheet.offsetTop+card+22) : 30, bottom:60});
+  /* The car of scene 3. `keep` holds the angle the visitor turned it to (a resize refits size and place, never the angle).
+     Nothing a hotspot does moves the car: its card opens in the text column, or on a phone at the foot of the screen. */
+  function electricalView(keep) {
+    const view = carView(VIEWS.electrical);
+    if (keep) { view.yaw = stage.values.yaw; view.pitch = stage.values.pitch; }
+    if (phone.matches) return fitSense(view, {left:16, right:16, top:14, bottom:34});
+    return fitSense(view, {left:40, right:176, top:30, bottom:60});      // clear of the rail's label (right)
   }
   /* Fit the car together with the sketch of what it senses into a rectangle of the stage: smaller if it must be, then centred. */
   function fitSense(view, safe) {
@@ -443,62 +444,38 @@
     for (const spot of spots) {
       const at = stage.anchor(spot.part,{occlusion:check});
       spot.el.style.transform = `translate(${at.x.toFixed(1)}px,${at.y.toFixed(1)}px)`;
-      spot.el.classList.toggle("is-covered", at.covered && pinned!==spot);
+      spot.el.classList.toggle("is-covered", at.covered && pinned!==spot);      // a ring behind the car stays where it is, hollow, and can still be pressed
     }
-    placeLeader();
   }
-  // The card has one place on the stage; it shows the pinned part, or the one under the pointer or the focus.
-  const leader = $("leader"), leaderLine = $("leader-line"), leaderReach = $("leader-reach");
-  let noted = null, hovered = null, backTimer = 0, carOpen = false;
-  function note(spot) {
-    if (spot===noted) return;
-    if (noted) { noted.el.classList.remove("is-open"); noted.dot.setAttribute("aria-expanded","false"); }
-    noted = spot;
-    sheet.hidden = !spot; leader.classList.toggle("is-on", !!spot);
-    if (spot) sheet.innerHTML = spot.note.innerHTML;
-    // The car makes room for an open card, and comes back a moment after the last card has closed.
-    clearTimeout(backTimer);
-    if (spot) makeRoom(true); else backTimer = setTimeout(() => makeRoom(false), 350);
-    if (!spot) return;
-    spot.el.classList.add("is-open"); spot.dot.setAttribute("aria-expanded","true");
-    placeSpots(false);
-  }
-  function makeRoom(open) {
-    if (mode!=="electrical") { carOpen = false; return; }
-    carOpen = open;
-    stage.to(electricalView(open), 600);
-  }
-  /* The leader leaves the hairline straight above the ring where it can, and ends at the ring's edge. */
-  function placeLeader() {
-    if (!noted || phone.matches) return;
-    // One horizontal stroke and one vertical: where the ring is not under the hairline, the hairline reaches out to it.
-    const at = stage.anchor(noted.part), y0 = sheet.offsetTop+sheet.offsetHeight-.5, x = Math.round(at.x)+.5;
-    const from = sheet.offsetLeft, to = from+sheet.offsetWidth, edge = x>to ? to : x<from ? from : x;
-    for (const [key,value] of Object.entries({x1:edge, y1:y0, x2:x, y2:y0})) leaderReach.setAttribute(key,value.toFixed(1));
-    for (const [key,value] of Object.entries({x1:x, y1:y0, x2:x, y2:Math.max(y0, at.y-9)})) leaderLine.setAttribute(key,value.toFixed(1));
-  }
+  /* A pressed part opens its card: in the text column, or on a phone as a sheet at the foot of the screen. The car does not move for it.
+     The pressed part keeps its colour and the other electronics dim to half. */
+  const sheetBody = $("sheet-body"), sheetClose = $("sheet-close");
   function pin(spot) {
-    if (pinned===spot) { release(true); return; }
-    release(false);
-    pinned = spot; spot.el.classList.add("is-pinned"); note(spot);
+    if (pinned===spot) { release(); return; }
+    release();
+    pinned = spot; spot.el.classList.add("is-pinned"); spot.dot.setAttribute("aria-expanded","true");
+    sheetBody.innerHTML = spot.note.innerHTML; sheet.hidden = false;
     senseBox.dataset.pin = spot.part;                          // the pinned sensor's own beam, or the fan, thickens
+    hotspots.classList.add("has-pin"); stage.emphasize([spot.part]);
+    placeSpots(false);
   }
   function release() {
     if (!pinned) return;
-    pinned.el.classList.remove("is-pinned");
-    pinned = null; delete senseBox.dataset.pin; note(hovered);
+    pinned.el.classList.remove("is-pinned"); pinned.dot.setAttribute("aria-expanded","false");
+    pinned = null; delete senseBox.dataset.pin; sheet.hidden = true;
+    hotspots.classList.remove("has-pin"); stage.emphasize(null);
   }
+  const closeCard = () => { if (!pinned) return; const dot = pinned.dot; release(); dot.focus({preventScroll:true}); };
   for (const spot of spots) {
     spot.dot.setAttribute("aria-controls","sheet");
-    const over = () => { hovered = spot; if (!pinned && !phone.matches) note(spot); };
-    const out = () => { if (hovered===spot) hovered = null; if (!pinned) note(null); };
-    spot.dot.addEventListener("pointerenter",e => { if (e.pointerType==="mouse") over(); });
-    spot.dot.addEventListener("pointerleave",out);
-    spot.dot.addEventListener("focus",() => { if (spot.dot.matches(":focus-visible")) over(); });
-    spot.dot.addEventListener("blur",out);
+    // Pointing at a ring or reaching it with Tab shows the part's name beside it, and no more.
+    const name = document.createElement("span");
+    name.className = "hs-name"; name.setAttribute("aria-hidden","true"); name.textContent = spot.dot.getAttribute("aria-label");
+    spot.el.append(name);
     spot.dot.addEventListener("click",() => pin(spot));
   }
-  addEventListener("keydown",e => { if (e.key==="Escape" && pinned) { const dot = pinned.dot; release(); dot.focus({preventScroll:true}); } });
+  sheetClose.addEventListener("click",closeCard);
+  addEventListener("keydown",e => { if (e.key==="Escape" && pinned) closeCard(); });
   canvas.addEventListener("stage-pick",e => {
     if (mode!=="electrical") return;
     const hit = e.detail, spot = hit && spots.find(s => hit.groups.includes(s.part));
@@ -506,7 +483,7 @@
   });
   canvas.addEventListener("stage-orbit",() => { turned = true; clearTimeout(turnTimer); $("drag-hint").hidden = true; });
   canvas.addEventListener("stage-home",() => {
-    if (mode==="hero") stage.to(keepInside(carView(VIEWS.hero))); else if (mode==="electrical") stage.to(electricalView(carOpen)); else if (mode==="decks") stage.to(decksView());
+    if (mode==="hero") stage.to(keepInside(carView(VIEWS.hero))); else if (mode==="electrical") stage.to(electricalView(false)); else if (mode==="decks") stage.to(decksView());
   });
 
   stage.onFrame(() => {
@@ -1105,7 +1082,7 @@
     if (onPlan(mode)) stage.set(placeField());
     else if (mode==="gripper") { placeDelivery(); stage.set(deliveryView()); }
     else if (mode==="wheels") stage.set(wheelsView()); else if (mode==="decks") stage.set(decksView());
-    else if (mode==="electrical") stage.set(electricalView(carOpen)); else if (mode==="see") stage.set(seeView());
+    else if (mode==="electrical") stage.set(electricalView(true)); else if (mode==="see") stage.set(seeView());
     else if (mode==="hero") stage.to({shiftX:-railRoom()},200);
     syncFloor(); placeSense(); placeDecks(); queue();
   }

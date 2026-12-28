@@ -9,10 +9,10 @@
 <title>Affordarium · 宾夕法尼亚大学自主取块投篮机器人 R6</title>
 <link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=cd2a19840a46" rel="stylesheet"/><link href="home.css?v=2f356dc33547" rel="stylesheet"/><link href="site.css?v=7f52a3d8d5a8" rel="stylesheet"/><link href="scenes.css?v=ec0de7521cb1" rel="stylesheet"/>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=cd2a19840a46" rel="stylesheet"/><link href="home.css?v=2f356dc33547" rel="stylesheet"/><link href="site.css?v=7f52a3d8d5a8" rel="stylesheet"/><link href="scenes.css?v=f797e733de56" rel="stylesheet"/>
 <link as="image" fetchpriority="high" href="vehicle-v5/stills/hero.webp" rel="preload"/>
-<script defer="" src="stage.js?v=a618c0bd1200"></script><script defer="" src="budget.js?v=3fd4d43cfac1"></script><script defer="" src="scenes.js?v=fd888ed29dee"></script>
-<link href="theme/dark.css?v=09e70c078b90" rel="stylesheet"/><link href="scenes-night.css?v=d5aa8b836f4b" rel="stylesheet"/>
+<script defer="" src="stage.js?v=f4cfa42dbe8f"></script><script defer="" src="budget.js?v=3fd4d43cfac1"></script><script defer="" src="scenes.js?v=9edd62ec3251"></script>
+<link href="theme/dark.css?v=ef646d0c8099" rel="stylesheet"/><link href="scenes-night.css?v=d5aa8b836f4b" rel="stylesheet"/>
 </head>
 <body class="home overview" data-scene="1">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -90,7 +90,7 @@
 </div>
 </div>
 <div data-view="decks" hidden="">
-<p class="ov-body">三层板，用 1/8 英寸亚克力激光切割。电机和轮子挂在底层下面，电路板在中层，电池在顶层。</p>
+<p class="ov-body">三层板，用 1/8 英寸亚克力激光切割。电池、电机驱动板和电机在底层，主控板在中层，接收器在顶层。</p>
 <div class="ov-slider"><label for="open-up">爆炸视图</label><input aria-valuetext="85%" id="open-up" max="100" min="0" step="5" type="range" value="85"/><output for="open-up" id="open-up-value">85%</output></div>
 </div>
 </div>
@@ -105,6 +105,7 @@
 <p class="ov-body">主控板每秒控制轮子 100 次。早期测试里相机识别一次约 1.2 秒，所以相机在夹爪上单独用一块板。</p>
 <button aria-pressed="true" class="ov-pill" id="sense-toggle" type="button"><span data-word="hide">隐藏感知范围</span><span data-word="show" hidden="">显示感知范围</span></button>
 <a class="ov-more" href="electronics.zh.html">电子 <span aria-hidden="true">→</span></a>
+<div class="ov-sheet" hidden="" id="sheet"><div id="sheet-body" role="status"></div><button aria-label="关闭" class="ov-sheet-close" id="sheet-close" type="button"></button></div>
 </div>
 </section>
 <section aria-labelledby="algorithms-title" class="ov-panel" data-scene="4" id="algorithms">
@@ -151,7 +152,7 @@
 <label class="ov-task is-on"><input checked="" name="task" type="radio" value="1"/><span class="ov-task-n">1</span><span class="ov-task-name" id="task-name-1">沿墙绕场一圈</span><span class="ov-task-res">贴着外墙绕一圈，包括坡道。</span></label>
 <label class="ov-task"><input name="task" type="radio" value="2"/><span class="ov-task-n">2</span><span class="ov-task-name" id="task-name-2">把方块送进高篮</span><span class="ov-task-res">上坡，放下方块，从横杆下推进去。</span></label>
 <label class="ov-task"><input name="task" type="radio" value="3"/><span class="ov-task-n">3</span><span class="ov-task-name" id="task-name-3">寻找并取回散落的方块</span><span class="ov-task-res">用相机搜索，夹起方块并带走。</span></label>
-<label class="ov-task"><input name="task" type="radio" value="4"/><span class="ov-task-n">4</span><span class="ov-task-name" id="task-name-4">读信标，选篮 <span class="ov-tag is-sim ov-task-tag">仿真</span></span><span class="ov-task-res">662 Hz 投高篮，25 Hz 投低篮。 <span class="ov-simonly">仅有仿真：这项任务没有实车录像。</span></span></label>
+<label class="ov-task"><input name="task" type="radio" value="4"/><span class="ov-task-n">4</span><span class="ov-task-name" id="task-name-4">读信标，选篮 <span class="ov-tag is-sim ov-task-tag">Simulation</span></span><span class="ov-task-res">662 Hz 投高篮，25 Hz 投低篮。 <span class="ov-simonly">Simulation only: we have no real-car film of this task.</span></span></label>
 </div>
 <button aria-label="下一个任务" class="ov-step-button" id="task-next" type="button"><span aria-hidden="true">›</span></button>
 </div>
@@ -178,8 +179,6 @@
 <div class="hs" data-part="beacon"><button aria-expanded="false" aria-label="信标接收器" class="hs-dot" type="button"></button>
 <div class="hs-note" id="hs-beacon"><h3>信标接收器</h3><p>手工焊接。它分辨信标的两种闪烁频率：25 Hz 指低篮，662 Hz 指高篮。</p><a href="electronics.zh.html#beacon">电子 <span aria-hidden="true">→</span></a></div></div>
 </div>
-<svg aria-hidden="true" class="ov-leader" focusable="false" id="leader"><line id="leader-reach" x1="0" x2="0" y1="0" y2="0"></line><line id="leader-line" x1="0" x2="0" y1="0" y2="0"></line></svg>
-<div class="ov-sheet" hidden="" id="sheet" role="status"></div>
 <ul class="ov-flat-notes" hidden="" id="flat-notes"></ul>
 <p class="ov-hint" hidden="" id="drag-hint"><svg aria-hidden="true" viewbox="0 0 22 12"><path d="M1 6h20M5 2 1 6l4 4M17 2l4 4-4 4"></path></svg><span>拖动旋转</span></p>
 <p class="ov-caption" data-for="hero">R6 · V5 装配体 · 25 × 21 厘米，高 27 厘米</p>
@@ -191,9 +190,9 @@
 <svg aria-hidden="true" class="ov-wheels" focusable="false" id="wheel-sketch" viewbox="0 0 150 120"></svg>
 <svg aria-hidden="true" class="ov-deck-lines" focusable="false" id="deck-lines"><line></line><line></line><line></line></svg>
 <div aria-hidden="true" class="ov-decks" id="deck-labels">
-<p class="ov-deck" data-deck="top"><b>顶层</b><span class="ov-deck-note">电池组</span><span class="ov-deck-short">电池</span></p>
+<p class="ov-deck" data-deck="top"><b>顶层</b><span class="ov-deck-note">接收器和裁判灯板</span><span class="ov-deck-short">接收器</span></p>
 <p class="ov-deck" data-deck="middle"><b>中层板</b><span class="ov-deck-note">电路板和接线</span><span class="ov-deck-short">电路板、线束</span></p>
-<p class="ov-deck" data-deck="bottom"><b>底层</b><span class="ov-deck-note">电机和轮子挂在下面</span><span class="ov-deck-short">电机、轮子</span></p>
+<p class="ov-deck" data-deck="bottom"><b>底层</b><span class="ov-deck-note">电池、驱动板和电机</span><span class="ov-deck-short">电池、电机</span></p>
 </div>
 <div class="ov-delivery" id="delivery-stage">
 <div class="ov-d-side">
@@ -239,7 +238,7 @@
 <dl class="ov-decide-figs">
 <div><dt>需要</dt><dd id="fig-needs">35.966 s</dd></div>
 <div><dt>剩余</dt><dd id="fig-has">39.940 s</dd></div>
-<div><dt id="fig-word"><span data-word="spare">富余</span><span data-word="short" hidden="">还差</span></dt><dd id="fig-margin">3.974 s</dd></div>
+<div><dt id="fig-word"><span data-word="spare">余量</span><span data-word="short" hidden="">还差</span></dt><dd id="fig-margin">3.974 s</dd></div>
 </dl>
 </div>
 <p class="ov-caption ov-caption-task" data-for="locate">仿真 · 记录的路径 · 47.3 秒，加速播放</p>

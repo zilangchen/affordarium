@@ -105,6 +105,7 @@
     const tracks = new Map();                                 // key -> {from, to, start, ms, ease}
     let turnRate = 0, lastFrame = 0;
     let focusIds = null, ghostAmount = 0, ghostGoal = 0, posed = null;
+    let strongIds = null, dimAmount = 0, dimGoal = 0;         // among the solid parts, the ones that stay solid while the others dim to half
     const covered = new Map();
     const stats = {frames:0, lastDrawMs:0, fetchMs:0, buildMs:0, bytes:0, triangles:0, nodes:0, drawCalls:0, calls:0, pickPasses:0, pixelRatio:1, pixels:0};
     const listeners = new Set();
@@ -384,12 +385,27 @@
           }
         }
       };
-      if (picking) drawItems(current.items,2);
+      if (picking) {
+        // Picking follows what is seen: while parts are highlighted they are drawn over the pale ones, so they are also hit through them.
+        const seen = focusIds && ghostAmount>.5 ? focusIds : null;
+        if (seen) {
+          drawItems(current.items.filter(i => !seen.has(i.node.id)),2);
+          gl.clear(gl.DEPTH_BUFFER_BIT);
+          drawItems(current.items.filter(i => seen.has(i.node.id)),2);
+        } else drawItems(current.items,2);
+      }
       else if (focus) {
         // Ghosts first, then the chosen parts over a cleared depth so they read through whatever stood in front.
         drawItems(current.items.filter(i => !focus.has(i.node.id)),1);
         if (ghostAmount>.5) gl.clear(gl.DEPTH_BUFFER_BIT);
-        drawItems(current.items.filter(i => focus.has(i.node.id)),0);
+        const strong = strongIds && dimAmount>0 ? strongIds : null;
+        if (strong) {
+          // One part is being read: the other solid parts step back to half strength.
+          gl.uniform1f(uniforms.ghost,.5*dimAmount);
+          drawItems(current.items.filter(i => focus.has(i.node.id) && !strong.has(i.node.id)),1);
+          gl.uniform1f(uniforms.ghost,ghostAmount);
+        }
+        drawItems(current.items.filter(i => focus.has(i.node.id) && (!strong || strong.has(i.node.id))),0);
       } else drawItems(current.items,0);
       if (picking) stats.pickPasses++; else stats.calls = calls;
       gl.bindVertexArray(null);
@@ -420,6 +436,12 @@
         if (ghostAmount===0) focusIds = null;
         moving = moving || ghostAmount!==ghostGoal;
       }
+      if (dimAmount!==dimGoal) {
+        dimAmount = reduced.matches ? dimGoal : clamp(dimAmount+Math.sign(dimGoal-dimAmount)*.12,0,1);
+        if (Math.abs(dimAmount-dimGoal)<.01) dimAmount = dimGoal;
+        if (dimAmount===0) strongIds = null;
+        moving = moving || dimAmount!==dimGoal;
+      }
       lastFrame = now;
       return moving;
     }
@@ -447,7 +469,7 @@
       if (options.measure) { gl.finish(); gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,onePixel); }   // waits for the GPU, so the time is the whole frame
       stats.lastDrawMs = performance.now()-started; stats.frames++;
       for (const listener of listeners) listener(stage, moving);
-      if (moving) schedule(tracks.size===0 && ghostAmount===ghostGoal);
+      if (moving) schedule(tracks.size===0 && ghostAmount===ghostGoal && dimAmount===dimGoal);
     }
     // A soft request is the turn asking for its next frame; anything else must be drawn on the next frame.
     let urgent = false, painted = 0;
@@ -537,6 +559,16 @@
         } else ghostGoal = 0;
         schedule(); return stage;
       },
+      /* Among the highlighted groups, keep these at full strength and draw the others at half; null gives all of them full strength again. */
+      emphasize(names) {
+        const list = names==null ? [] : [].concat(names);
+        if (list.length && scene) {
+          strongIds = new Set();
+          for (const name of list) for (const id of scene.groups.get(name)?.ids||[]) strongIds.add(id);
+          dimGoal = 1;
+        } else dimGoal = 0;
+        schedule(); return stage;
+      },
       /* A point of the car, given in the CAD frame, as a world point for tx, ty, tz. */
       carPoint(local=[0,.02,-.04]) { return apply(worldMatrix(), local); },
       /* World position of a group's anchor, and how big the group is. */
@@ -585,6 +617,7 @@
       snapshot(type="image/webp", quality=.92) {
         // a still shows the settled state: no move half done, the highlight fully on or off
         tracks.clear(); ghostAmount = ghostGoal; if (!ghostGoal) focusIds = null;
+        dimAmount = dimGoal; if (!dimGoal) strongIds = null;
         draw(); return canvas.toDataURL(type,quality);
       },
       dispose() { disposed = true; release(scene); discardPick(); scene = null; },

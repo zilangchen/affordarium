@@ -8,10 +8,10 @@
   <title>Affordarium · R6, an autonomous cube-scoring robot at Penn</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=cd2a19840a46"><link rel="stylesheet" href="home.css?v=2f356dc33547"><link rel="stylesheet" href="site.css?v=7f52a3d8d5a8"><link rel="stylesheet" href="scenes.css?v=ec0de7521cb1">
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=cd2a19840a46"><link rel="stylesheet" href="home.css?v=2f356dc33547"><link rel="stylesheet" href="site.css?v=7f52a3d8d5a8"><link rel="stylesheet" href="scenes.css?v=f797e733de56">
   <link rel="preload" as="image" href="vehicle-v5/stills/hero.webp" fetchpriority="high">
-  <script src="stage.js?v=a618c0bd1200" defer></script><script src="budget.js?v=3fd4d43cfac1" defer></script><script src="scenes.js?v=fd888ed29dee" defer></script>
-  <link rel="stylesheet" href="theme/dark.css?v=09e70c078b90"><link rel="stylesheet" href="scenes-night.css?v=d5aa8b836f4b">
+  <script src="stage.js?v=f4cfa42dbe8f" defer></script><script src="budget.js?v=3fd4d43cfac1" defer></script><script src="scenes.js?v=9edd62ec3251" defer></script>
+  <link rel="stylesheet" href="theme/dark.css?v=ef646d0c8099"><link rel="stylesheet" href="scenes-night.css?v=d5aa8b836f4b">
 </head>
 <body class="home overview" data-scene="1">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -91,7 +91,7 @@
             </div>
           </div>
           <div data-view="decks" hidden>
-            <p class="ov-body">Three decks, laser-cut from 1/8 in acrylic. Motors and wheels hang under the bottom one, the boards sit in the middle and the battery rides on top.</p>
+            <p class="ov-body">Three decks, laser-cut from 1/8 in acrylic. Battery, motor driver and motors sit on the bottom one, the main board in the middle, receivers on top.</p>
             <div class="ov-slider"><label for="open-up">Exploded view</label><input type="range" id="open-up" min="0" max="100" step="5" value="85" aria-valuetext="85%"><output id="open-up-value" for="open-up">85%</output></div>
           </div>
         </div>
@@ -107,6 +107,7 @@
         <p class="ov-body">The main board runs the wheels 100 times a second. A camera check took about 1.2 s in early tests, so the camera has its own board in the gripper.</p>
         <button type="button" class="ov-pill" id="sense-toggle" aria-pressed="true"><span data-word="hide">Hide what it senses</span><span data-word="show" hidden>Show what it senses</span></button>
         <a class="ov-more" href="electronics.html">Electronics <span aria-hidden="true">→</span></a>
+        <div class="ov-sheet" id="sheet" hidden><div id="sheet-body" role="status"></div><button type="button" class="ov-sheet-close" id="sheet-close" aria-label="Close"></button></div>
       </div>
     </section>
 
@@ -183,8 +184,6 @@
         <div class="hs" data-part="beacon"><button type="button" class="hs-dot" aria-expanded="false" aria-label="Beacon receiver"></button>
           <div class="hs-note" id="hs-beacon"><h3>Beacon receiver</h3><p>Hand-soldered. It tells the beacon’s two blink rates apart: 25 Hz names the low basket, 662 Hz the high one.</p><a href="electronics.html#beacon">Electronics <span aria-hidden="true">→</span></a></div></div>
       </div>
-      <svg class="ov-leader" id="leader" aria-hidden="true" focusable="false"><line id="leader-reach" x1="0" y1="0" x2="0" y2="0"/><line id="leader-line" x1="0" y1="0" x2="0" y2="0"/></svg>
-      <div class="ov-sheet" id="sheet" role="status" hidden></div>
       <ul class="ov-flat-notes" id="flat-notes" hidden></ul>
       <p class="ov-hint" id="drag-hint" hidden><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h20M5 2 1 6l4 4M17 2l4 4-4 4"/></svg><span>Drag to turn</span></p>
       <p class="ov-caption" data-for="hero">R6 · V5 assembly · 25 × 21 cm, 27 cm tall</p>
@@ -196,9 +195,9 @@
       <svg class="ov-wheels" id="wheel-sketch" viewBox="0 0 150 120" aria-hidden="true" focusable="false"></svg>
       <svg class="ov-deck-lines" id="deck-lines" aria-hidden="true" focusable="false"><line/><line/><line/></svg>
       <div class="ov-decks" id="deck-labels" aria-hidden="true">
-        <p class="ov-deck" data-deck="top"><b>Top deck</b><span class="ov-deck-note">Battery pack</span><span class="ov-deck-short">Battery</span></p>
+        <p class="ov-deck" data-deck="top"><b>Top deck</b><span class="ov-deck-note">Receivers and referee light</span><span class="ov-deck-short">Receivers</span></p>
         <p class="ov-deck" data-deck="middle"><b>Middle deck</b><span class="ov-deck-note">Boards and wiring</span><span class="ov-deck-short">Boards, wiring</span></p>
-        <p class="ov-deck" data-deck="bottom"><b>Bottom deck</b><span class="ov-deck-note">Motors and wheels underneath</span><span class="ov-deck-short">Motors, wheels</span></p>
+        <p class="ov-deck" data-deck="bottom"><b>Bottom deck</b><span class="ov-deck-note">Battery, driver and motors</span><span class="ov-deck-short">Battery, drive</span></p>
       </div>
       <div class="ov-delivery" id="delivery-stage">
         <div class="ov-d-side">

@@ -268,21 +268,32 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .hs.is-pinned .hs-dot::before {background:var(--penn-blue);}
 .hs-dot:focus-visible {outline:none;}
 .hs-dot:focus-visible::before {outline:3px solid var(--focus); outline-offset:3px;}
-.hs.is-covered {opacity:.3;}
-.hs.is-covered .hs-dot::before {background:none;}
-.overview[data-stage="electrical"] .ov-hotspots.is-ready .hs.is-covered .hs-dot {pointer-events:none;}
-.hs.is-open .hs-dot::before {transform:scale(1.25);}
+/* A ring behind the car stays at its true place: hollow, at 40 % strength, and it can still be pressed. */
+.hs.is-covered .hs-dot::before {background:none; opacity:.4;}
+/* The pressed ring: filled, with a ring around it. The other rings step back. */
+.hs.is-pinned .hs-dot::before {box-shadow:0 0 0 3px var(--page), 0 0 0 4.5px var(--penn-blue);}
+.ov-hotspots.has-pin .hs:not(.is-pinned) .hs-dot::before {opacity:.5;}
+/* Pointing at a ring shows the part's name beside it, and no more. */
+.hs-name {position:absolute; left:15px; top:-12px; padding:3px 8px; border:1px solid var(--rule); border-radius:5px; background:var(--page); color:var(--text);
+  font-size:var(--t-small); line-height:1.3; font-weight:700; letter-spacing:-.01em; white-space:nowrap; pointer-events:none; opacity:0; transition:opacity .14s ease; z-index:2;}
+.hs-dot:focus-visible ~ .hs-name {opacity:1;}
+@media (hover:hover) {.hs-dot:hover ~ .hs-name {opacity:1;}}
+.hs.is-pinned .hs-name {opacity:0 !important;}
 .hs-note {display:none;}
-/* The card has one place, top left of the stage: a text block, a hairline under it and one leader to the ring. */
-.ov-sheet {position:absolute; left:44px; top:26px; width:min(430px, calc(100% - 190px)); padding-bottom:11px; border-bottom:1px solid var(--penn-blue); z-index:4;}
+/* The card of a pressed part. It opens in the text column under the scene's link and hangs below the text, so neither the text nor the car moves for it. */
+.ov-sheet {position:absolute; left:0; top:calc(100% + 20px); width:min(100%, 420px); box-sizing:border-box; padding:14px 44px 6px 0; border-top:1px solid var(--penn-blue);}
+/* Room for the card is kept under the scene's text at all times, so the text stands where it is when a card opens and the card fits a 720 px window. */
+.ov-panel[data-scene="3"] .ov-text {margin-bottom:170px;}
 .ov-sheet[hidden] {display:none;}
 .ov-sheet h3 {font-size:var(--t-sub); line-height:1.2; letter-spacing:-.025em; font-weight:700; margin:0;}
-.ov-sheet p {max-width:46ch; margin-top:5px; font-size:var(--t-body); line-height:1.45; color:var(--quiet);}
-.overview .ov-sheet a {display:inline-flex; align-items:center; min-height:36px; margin-top:2px; font-size:var(--t-small); font-weight:700; color:var(--blue-figure); text-underline-offset:3px;}
-.ov-leader {position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; opacity:0; transition:opacity .16s ease; z-index:3;}
-.ov-leader.is-on {opacity:1;}
-.ov-leader line {stroke:var(--penn-blue); stroke-width:1; shape-rendering:crispEdges;}
-.overview:not([data-stage="electrical"]) .ov-sheet, .overview:not([data-stage="electrical"]) .ov-leader {display:none;}
+.ov-sheet p {max-width:46ch; margin-top:6px; font-size:var(--t-small); line-height:1.5; color:var(--quiet);}
+.overview .ov-sheet a {display:inline-flex; align-items:center; gap:.3em; min-height:36px; margin-top:2px; font-size:var(--t-small); font-weight:700; color:var(--blue-figure); text-underline-offset:3px;}
+.ov-sheet-close {position:absolute; right:-6px; top:6px; width:36px; height:36px; padding:0; border:0; border-radius:50%; background:none; color:var(--penn-blue); cursor:pointer;}
+.ov-sheet-close::before, .ov-sheet-close::after {content:""; position:absolute; left:50%; top:50%; width:15px; height:1.5px; margin:-.75px 0 0 -7.5px; background:currentColor; transform:rotate(45deg);}
+.ov-sheet-close::after {transform:rotate(-45deg);}
+.ov-sheet-close:focus-visible {outline:3px solid var(--focus); outline-offset:1px;}
+@media (hover:hover) {.ov-sheet-close:hover {background:rgba(127,137,160,.18);}}
+.overview:not([data-stage="electrical"]) .ov-sheet {display:none;}
 
 /* Scene 4, See: a camera frame with the recorded box, four frames to choose from */
 .ov-see {position:absolute; left:44px; top:22px; right:112px; display:grid; grid-template-columns:222px auto; justify-content:start; gap:10px 18px; opacity:0; visibility:hidden; transition:opacity .25s ease, visibility 0s .25s;}
@@ -529,10 +540,13 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .ov-wheels {right:30px; top:14px; width:128px; height:98px;}   /* the sideways arrow reaches 14 px past the sketch: it ends 16 px inside the edge */
   .ov-deck-note {display:none;}
   .ov-deck-short {display:inline;}
-  /* Electrical: the card is a band under the picture */
-  .ov-sheet:not([hidden]) {left:0; right:0; top:auto; bottom:0; width:auto; padding:10px var(--gutter) 6px; background:var(--page); border-bottom:0; border-top:1px solid var(--penn-blue); z-index:6;}
-  .ov-sheet p {margin-top:3px; line-height:1.4;}
-  .ov-leader {display:none;}
+  /* Electrical: the card is a sheet pinned to the foot of the screen, over the text and never over the stage.
+     The scene's text takes no transform here: one would hold the pinned sheet inside the text block. */
+  .overview .ov-panel[data-scene="3"] .ov-text {transform:none!important; margin-bottom:0;}
+  .ov-sheet:not([hidden]) {position:fixed; left:0; right:0; top:auto; bottom:0; width:auto; max-height:calc(100vh - var(--bar) - var(--stage-h) - 8px); overflow:auto;
+    padding:12px 60px calc(8px + env(safe-area-inset-bottom)) var(--gutter); background:var(--page); border-top:1px solid var(--penn-blue); box-shadow:0 -10px 24px rgba(8,16,40,.08); z-index:30;}
+  .ov-sheet p {margin-top:4px; line-height:1.45;}
+  .ov-sheet-close {right:8px; top:4px; width:44px; height:44px;}
   /* See: frame 150 px, four frames beside it sized to the width, the car below, the caption at the foot */
   .ov-see {left:var(--gutter); right:var(--gutter); top:16px; bottom:8px; grid-template-columns:150px auto; grid-template-rows:auto minmax(0,1fr); gap:0 12px;}
   .ov-see-frame {width:150px; height:150px;}
@@ -625,7 +639,8 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .ov-pair {padding-inline:0; left:18px; right:18px;}                  /* the plan's outer labels need the 18 px */
   .ov-delivery {padding-inline:14px; left:0; right:0;}
   .ov-d-inset {left:24px;} .ov-d-side {left:134px;}
-  .ov-sheet:not([hidden]) {padding-inline:14px;}
+  /* the short screen on its side: the sheet lies under the text column, beside the stage */
+  .ov-sheet:not([hidden]) {right:calc(var(--stage-w) + env(safe-area-inset-right)); max-height:60vh; padding-left:max(var(--gutter), env(safe-area-inset-left));}
   .ov-see-thumbs {--thumb:clamp(64px, calc((var(--stage-w) - 28px - 150px - 24px) / 2), 88px);}
   .ov-doors {padding-block:40px;}
   .ov-door-list {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:28px; margin-top:22px;}
