@@ -8,10 +8,10 @@
   <title>Affordarium · R6, an autonomous cube-scoring robot at Penn</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=cd2a19840a46"><link rel="stylesheet" href="home.css?v=2f356dc33547"><link rel="stylesheet" href="site.css?v=7f52a3d8d5a8"><link rel="stylesheet" href="scenes.css?v=281d34d094ff">
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=cd2a19840a46"><link rel="stylesheet" href="home.css?v=2f356dc33547"><link rel="stylesheet" href="site.css?v=7f52a3d8d5a8"><link rel="stylesheet" href="scenes.css?v=74621489cabd">
   <link rel="preload" as="image" href="vehicle-v5/stills/hero.webp" fetchpriority="high">
-  <script src="stage.js?v=0824573265f2" defer></script><script src="budget.js?v=3fd4d43cfac1" defer></script><script src="scenes.js?v=5f77cec88526" defer></script>
-  <link rel="stylesheet" href="theme/dark.css?v=45203a9b508a"><link rel="stylesheet" href="scenes-night.css?v=d5aa8b836f4b">
+  <script src="stage.js?v=0824573265f2" defer></script><script src="budget.js?v=3fd4d43cfac1" defer></script><script src="scenes.js?v=ac9e5da54d8e" defer></script>
+  <link rel="stylesheet" href="theme/dark.css?v=fed6513cf75b"><link rel="stylesheet" href="scenes-night.css?v=654ca7fa0013">
 </head>
 <body class="home overview" data-scene="1">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -31,11 +31,12 @@
 
 <nav class="ov-rail" id="scene-rail" aria-label="Scenes">
   <a href="#overview" aria-current="true"><span class="ov-rail-n">01</span><span class="ov-rail-t">R6</span></a>
-  <a href="#mechanical"><span class="ov-rail-n">02</span><span class="ov-rail-t">Mechanical</span></a>
-  <a href="#electrical"><span class="ov-rail-n">03</span><span class="ov-rail-t">Electrical</span></a>
-  <a href="#algorithms"><span class="ov-rail-n">04</span><span class="ov-rail-t">Algorithms</span></a>
-  <a href="#ability"><span class="ov-rail-n">05</span><span class="ov-rail-t">Ability</span></a>
-  <a href="#sections"><span class="ov-rail-n">06</span><span class="ov-rail-t">Sections</span></a>
+  <a href="#task"><span class="ov-rail-n">02</span><span class="ov-rail-t">Task</span></a>
+  <a href="#mechanical"><span class="ov-rail-n">03</span><span class="ov-rail-t">Mechanical</span></a>
+  <a href="#electrical"><span class="ov-rail-n">04</span><span class="ov-rail-t">Electrical</span></a>
+  <a href="#algorithms"><span class="ov-rail-n">05</span><span class="ov-rail-t">Algorithms</span></a>
+  <a href="#ability"><span class="ov-rail-n">06</span><span class="ov-rail-t">Ability</span></a>
+  <a href="#sections"><span class="ov-rail-n">07</span><span class="ov-rail-t">Sections</span></a>
   <button type="button" class="ov-tour-stop" id="tour-stop" aria-label="Stop the tour" title="Stop the tour" hidden></button>
 </nav>
 <main id="main">
@@ -45,14 +46,13 @@
         <p class="ov-kicker">MEAM 5100 · Penn Engineering · Fall 2026</p>
         <h1 id="name">Affordarium</h1>
         <p class="ov-lead">R6 is a small robot car that drives itself. It finds foam cubes, lifts them and scores them in baskets.</p>
-        <p class="ov-game">On a 3.60 × 1.45 m field, cubes go in a low basket in an end wall or a high one up a ramp. A blinking beacon says which.</p>
         <p class="ov-byline">Zilang Chen <i>·</i> Xi Chen <i>·</i> Hengrun Zhao</p>
         <div class="ov-actions">
-          <a class="ov-primary" id="tour" href="#mechanical"><span data-word="start">Start <span aria-hidden="true">↓</span></span><span data-word="tour" hidden>Take the tour · 60 s <span aria-hidden="true">▶</span></span><span data-word="stop" hidden>Stop the tour <span aria-hidden="true">■</span></span></a>
+          <a class="ov-primary" id="tour" href="#task"><span data-word="start">Start <span aria-hidden="true">↓</span></span><span data-word="tour" hidden>Take the tour · 60 s <span aria-hidden="true">▶</span></span><span data-word="stop" hidden>Stop the tour <span aria-hidden="true">■</span></span></a>
           <a class="ov-quiet" id="watch-film" href="media/r6-story.mp4">Project film · 1 min</a>
         </div>
         <p class="ov-sr" id="tour-status" role="status"></p>
-        <div id="tour-words" hidden><p data-word="started">Tour started. Six scenes, about one minute. Press Escape to stop.</p><p data-word="stopped">Tour stopped.</p><p data-word="finished">Tour finished.</p></div>
+        <div id="tour-words" hidden><p data-word="started">Tour started. Seven scenes, about one minute. Press Escape to stop.</p><p data-word="stopped">Tour stopped.</p><p data-word="finished">Tour finished.</p></div>
         <dl class="ov-facts">
           <div><dt>Footprint, 27 cm tall</dt><dd>25 × 21 cm</dd></div>
           <div><dt>Mecanum wheels, 75 mm</dt><dd>4</dd></div>
@@ -62,10 +62,52 @@
       </div>
     </section>
 
-    <section class="ov-panel" id="mechanical" data-scene="2" aria-labelledby="mechanical-title">
+    <section class="ov-panel" id="task" data-scene="2" aria-labelledby="task-title">
+      <span class="ov-anchor" id="task-scoring"></span><span class="ov-anchor" id="task-checkoff"></span>
+      <div class="ov-text">
+        <p class="ov-kicker">02 · Task</p>
+        <h2 id="task-title">Score cubes where the beacon says</h2>
+        <div class="ov-switch" id="task-switch" role="group" aria-labelledby="task-title">
+          <button type="button" aria-pressed="true" data-view="field">Field</button><button type="button" aria-pressed="false" data-view="scoring">Scoring</button><button type="button" aria-pressed="false" data-view="checkoff">Checkoff</button>
+        </div>
+        <div class="ov-views" aria-live="polite">
+          <div data-view="field">
+            <p class="ov-body">In SportsBall, the course&#x27;s final project, two teams of robot cars score foam cubes in baskets. A match is 30 s with no drivers, then 150 s in which drivers may step in.</p>
+            <a class="ov-more" href="field.html">Navigation <span aria-hidden="true">→</span></a>
+          </div>
+          <div data-view="scoring" hidden>
+            <p class="ov-body">A cube in a basket scores one point. In the live basket, the one the beacon marks, it scores five. The live kind, high or low, is the same at both ends of the field.</p>
+            <div class="tk-home" id="task-match-home"><p class="tk-match" id="task-match">In the final competition R6 scored in the live high basket in two matches, five points each time.</p></div>
+          </div>
+          <div data-view="checkoff" hidden>
+            <p class="ov-body">The checkoff on 10 December was the course&#x27;s graded demonstration: each task run on its own, for points. In these seven tasks the car drives with no one at the controls.</p>
+            <div class="tk-home" id="task-check-home"><div class="tk-check" id="task-check">
+              <table class="tk-table">
+                <thead><tr><th scope="col">Task</th><th scope="col" class="tk-n">Worth</th><th scope="col">R6 earned</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Drive to three set points</th><td class="tk-n">9</td><td class="tk-r"><span class="tk-bar" aria-hidden="true"><b></b></span>9/9</td></tr>
+                  <tr><th scope="row">Lap the field along the wall</th><td class="tk-n">10</td><td class="tk-r"><span class="tk-bar" aria-hidden="true"><b></b></span>10/10</td></tr>
+                  <tr><th scope="row">Score in the low basket</th><td class="tk-n">3</td><td class="tk-r"><span class="tk-bar" aria-hidden="true"><b></b></span>3/3</td></tr>
+                  <tr><th scope="row">Score in the high basket</th><td class="tk-n">3</td><td class="tk-r"><span class="tk-bar" aria-hidden="true"><b></b></span>3/3</td></tr>
+                  <tr><th scope="row">Find and read the beacon</th><td class="tk-n">3</td><td class="tk-r"><span class="tk-bar" aria-hidden="true"><b></b></span>3/3</td></tr>
+                  <tr><th scope="row">Find and score three cubes</th><td class="tk-n">12</td><td class="tk-r"><span class="tk-bar" aria-hidden="true"><b></b></span>12/12</td></tr>
+                  <tr><th scope="row"><span>Beacon, then live basket</span><span class="tk-why">Not attempted: the session ended first</span></th><td class="tk-n">4</td><td class="tk-r"><span class="tk-bar" aria-hidden="true"><b></b></span>0/4</td></tr>
+                </tbody>
+              </table>
+              <p class="tk-sum">Sum of these seven rows: 40 of 44 points</p>
+              <p class="tk-total">56 of 65 points at the checkoff</p>
+              <p class="tk-total-note">The total also counts six items outside these rows: attendance, soldered electronics, manual pickup, ramp, read beacon, moving robot.</p>
+            </div></div>
+            <a class="ov-more" href="real-car.html#checkoff">Real car <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ov-panel" id="mechanical" data-scene="3" aria-labelledby="mechanical-title">
       <span class="ov-anchor" id="delivery"></span><span class="ov-anchor" id="mechanical-wheels"></span><span class="ov-anchor" id="mechanical-decks"></span>
       <div class="ov-text">
-        <p class="ov-kicker">02 · Mechanical</p>
+        <p class="ov-kicker">03 · Mechanical</p>
         <h2 id="mechanical-title">Gripper, four wheels, three decks</h2>
         <div class="ov-switch" id="mech-switch" role="group" aria-labelledby="mechanical-title">
           <button type="button" aria-pressed="true" data-view="gripper">Gripper</button><button type="button" aria-pressed="false" data-view="wheels">Wheels</button><button type="button" aria-pressed="false" data-view="decks">Decks</button>
@@ -99,10 +141,10 @@
       </div>
     </section>
 
-    <section class="ov-panel" id="electrical" data-scene="3" aria-labelledby="electrical-title">
+    <section class="ov-panel" id="electrical" data-scene="4" aria-labelledby="electrical-title">
       <span class="ov-anchor" id="inside"></span><span class="ov-anchor" id="robot"></span>
       <div class="ov-text">
-        <p class="ov-kicker">03 · Electrical</p>
+        <p class="ov-kicker">04 · Electrical</p>
         <h2 id="electrical-title">One board drives, the other sees</h2>
         <p class="ov-body">The main board runs the wheels 100 times a second. A camera check took about 1.2 s in early tests, so the camera has its own board in the gripper.</p>
         <button type="button" class="ov-pill" id="sense-toggle" aria-pressed="true"><span data-word="hide">Hide what it senses</span><span data-word="show" hidden>Show what it senses</span></button>
@@ -111,10 +153,10 @@
       </div>
     </section>
 
-    <section class="ov-panel" id="algorithms" data-scene="4" aria-labelledby="algorithms-title">
+    <section class="ov-panel" id="algorithms" data-scene="5" aria-labelledby="algorithms-title">
       <span class="ov-anchor" id="algorithms-locate"></span><span class="ov-anchor" id="algorithms-decide"></span>
       <div class="ov-text">
-        <p class="ov-kicker">04 · Algorithms</p>
+        <p class="ov-kicker">05 · Algorithms</p>
         <h2 id="algorithms-title">See, locate, decide</h2>
         <div class="ov-switch" id="algo-switch" role="group" aria-labelledby="algorithms-title">
           <button type="button" aria-pressed="true" data-view="see">See</button><button type="button" aria-pressed="false" data-view="locate">Locate</button><button type="button" aria-pressed="false" data-view="decide">Decide</button>
@@ -140,10 +182,10 @@
       </div>
     </section>
 
-    <section class="ov-panel" id="ability" data-scene="5" aria-labelledby="ability-title">
+    <section class="ov-panel" id="ability" data-scene="6" aria-labelledby="ability-title">
       <span class="ov-anchor" id="tasks"></span><span class="ov-anchor" id="abilities"></span>
       <div class="ov-text">
-        <p class="ov-kicker">05 · Ability</p>
+        <p class="ov-kicker">06 · Ability</p>
         <h2 id="ability-title">The same task, real and simulated</h2>
         <p class="ov-body">Before a release went on the car, each task ran 300 times in the simulator. Play the real film beside the simulated run of the same task.</p>
         <div class="ov-switch" id="side-switch" role="group" aria-labelledby="ability-title">
@@ -153,10 +195,10 @@
           <button type="button" class="ov-step-button" id="task-prev" aria-label="Previous task"><span aria-hidden="true">‹</span></button>
           <div class="ov-tasks" id="task-list" role="radiogroup" aria-labelledby="ability-title">
             <p class="ov-mono ov-step" id="task-step">Task 1 of 4</p>
-            <label class="ov-task is-on"><input type="radio" name="task" value="1" checked><span class="ov-task-n">1</span><span class="ov-task-name" id="task-name-1">Lap the field along the wall</span><span class="ov-task-res">Once around the outer wall, ramp included.</span></label>
-            <label class="ov-task"><input type="radio" name="task" value="2"><span class="ov-task-n">2</span><span class="ov-task-name" id="task-name-2">Carry a cube to the high basket</span><span class="ov-task-res">Up the ramp, set it down, push it under the rail.</span></label>
-            <label class="ov-task"><input type="radio" name="task" value="3"><span class="ov-task-n">3</span><span class="ov-task-name" id="task-name-3">Find and fetch loose cubes</span><span class="ov-task-res">Searches with the camera, grabs a cube and carries it.</span></label>
-            <label class="ov-task"><input type="radio" name="task" value="4"><span class="ov-task-n">4</span><span class="ov-task-name" id="task-name-4">Read the beacon, pick the basket <span class="ov-tag is-sim ov-task-tag">Simulation</span></span><span class="ov-task-res">662 Hz means the high basket, 25 Hz the low one. <span class="ov-simonly">Simulation only: we have no real-car film of this task.</span></span></label>
+            <label class="ov-task is-on"><input type="radio" name="task" value="1" checked><span class="ov-task-n">1</span><span class="ov-task-name" id="task-name-1">Lap the field along the wall</span><span class="ov-task-res"><span>Once around the outer wall, ramp included.</span><span class="ov-task-check">10 of 10 points at the checkoff</span></span></label>
+            <label class="ov-task"><input type="radio" name="task" value="2"><span class="ov-task-n">2</span><span class="ov-task-name" id="task-name-2">Score in the high basket</span><span class="ov-task-res"><span>Up the ramp, set it down, push it under the rail.</span><span class="ov-task-check">3 of 3 points at the checkoff</span></span></label>
+            <label class="ov-task"><input type="radio" name="task" value="3"><span class="ov-task-n">3</span><span class="ov-task-name" id="task-name-3">Find and score three cubes</span><span class="ov-task-res"><span>Searches with the camera, grabs a cube and carries it.</span><span class="ov-task-check">12 of 12 points at the checkoff</span></span></label>
+            <label class="ov-task"><input type="radio" name="task" value="4"><span class="ov-task-n">4</span><span class="ov-task-name" id="task-name-4">Beacon, then live basket <span class="ov-tag is-sim ov-task-tag">Simulation</span></span><span class="ov-task-res"><span>Reads the beacon, then scores a cube in the live basket.</span> <span class="ov-simonly">Simulation only: we have no real-car film of this task.</span><span class="ov-task-check is-none">Not attempted at the checkoff</span></span></label>
           </div>
           <button type="button" class="ov-step-button" id="task-next" aria-label="Next task"><span aria-hidden="true">›</span></button>
         </div>
@@ -182,7 +224,7 @@
         <div class="hs" data-part="vive"><button type="button" class="hs-dot" aria-expanded="false" aria-label="Vive receivers × 2"></button>
           <div class="hs-note" id="hs-vive"><h3>Vive receivers × 2</h3><p>Hand-soldered. They time the sweeps of light from the Vive base stations, which gives the car its position.</p><a href="electronics.html#localization">Electronics <span aria-hidden="true">→</span></a></div></div>
         <div class="hs" data-part="beacon"><button type="button" class="hs-dot" aria-expanded="false" aria-label="Beacon receiver"></button>
-          <div class="hs-note" id="hs-beacon"><h3>Beacon receiver</h3><p>Hand-soldered. It tells the beacon’s two blink rates apart: 25 Hz names the low basket, 662 Hz the high one.</p><a href="electronics.html#beacon">Electronics <span aria-hidden="true">→</span></a></div></div>
+          <div class="hs-note" id="hs-beacon"><h3>Beacon receiver</h3><p>Hand-soldered. It tells the beacon’s two blink rates apart: 25 Hz means the low baskets are live, 662 Hz the high ones.</p><a href="electronics.html#beacon">Electronics <span aria-hidden="true">→</span></a></div></div>
       </div>
       <ul class="ov-flat-notes" id="flat-notes" hidden></ul>
       <p class="ov-hint" id="drag-hint" hidden><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h20M5 2 1 6l4 4M17 2l4 4-4 4"/></svg><span>Drag to turn</span></p>
@@ -229,7 +271,7 @@
       </div>
       <div class="ov-field" id="field" hidden>
         <p class="ov-caption ov-caption-top">Field · 3.60 × 1.45 m · from above</p>
-        <p id="plan-names" hidden><span>Ramp</span><span>Deck</span><span>Ramp</span><span>High baskets</span><span>Low basket</span><span>Low basket</span><span>Start</span></p>
+        <p id="plan-names" hidden><span>Ramp</span><span>Deck</span><span>Ramp</span><span>High baskets</span><span>Low basket</span><span>Low basket</span><span>Start box</span></p>
         <p class="ov-mono ov-route-label" id="route-label">Planned route, not a recorded run</p>
         <dl class="ov-reads" id="reads">
           <div><dt>Elapsed</dt><dd><span id="read-time">0.0</span><small>s</small></dd></div>
@@ -248,6 +290,30 @@
         </div>
         <p class="ov-caption ov-caption-task" data-for="locate">Simulation · recorded path · 47.3 s, shown faster</p>
       </div>
+      <div class="tk" id="task-stage">
+        <p class="ov-mono tk-cap" id="task-cap">Field from above · 3.60 × 1.45 m · beacon as in the simulator</p>
+        <div class="tk-panel" data-view="field">
+          <div class="tk-chips" id="task-chips" role="group" aria-label="Field">
+            <button type="button" class="tk-chip" aria-pressed="false" data-place="start"><i aria-hidden="true">1</i><span>Start box</span></button><button type="button" class="tk-chip" aria-pressed="false" data-place="cubes"><i aria-hidden="true">2</i><span>Cubes</span></button><button type="button" class="tk-chip" aria-pressed="false" data-place="low"><i aria-hidden="true">3</i><span>Low basket</span></button><button type="button" class="tk-chip" aria-pressed="false" data-place="ramp"><i aria-hidden="true">4</i><span>Ramp and deck</span></button><button type="button" class="tk-chip" aria-pressed="false" data-place="high"><i aria-hidden="true">5</i><span>High basket</span></button><button type="button" class="tk-chip" aria-pressed="false" data-place="beacon"><i aria-hidden="true">6</i><span>Beacon</span></button>
+          </div>
+          <div class="tk-def" id="task-def" role="status">
+            <p class="is-hint" data-place="">Choose a place on the plan to see what it is.</p>
+            <p data-place="start" hidden>A taped box at each end wall. A car starts inside one.</p>
+            <p data-place="cubes" hidden>Foam cubes about 5 cm a side, placed at random in the middle of the field.</p>
+            <p data-place="low" hidden>A notch in each end wall, 128 mm wide. A cube is lifted in over its sill.</p>
+            <p data-place="ramp" hidden>Two ramps, one from each end, climb 22 cm to a level deck along one side wall.</p>
+            <p data-place="high" hidden>Two baskets at the edge of the deck. A cube is set on the deck and pushed in under a rail.</p>
+            <p data-place="beacon" hidden>An infrared beacon. Its blink rate tells the cars which baskets, high or low, score more.</p>
+          </div>
+        </div>
+        <div class="tk-panel" data-view="scoring" hidden>
+          <div class="tk-ctl"><span class="ov-mono" id="beacon-says">Beacon says</span><div class="ov-switch" id="beacon-switch" role="group" aria-labelledby="beacon-says"><button type="button" aria-pressed="true" data-kind="high">High</button><button type="button" aria-pressed="false" data-kind="low">Low</button></div></div>
+          <p class="ov-mono tk-note">662 Hz means high · 25 Hz means low</p>
+          <div class="tk-slot" id="task-match-slot"></div>
+        </div>
+        <div class="tk-panel" data-view="checkoff" hidden><div class="tk-slot" id="task-check-slot"></div></div>
+        <p id="task-words" hidden><span data-k="five">5 points</span><span data-k="one">1 point</span></p>
+      </div>
       <div class="ov-pair" id="pair">
         <figure class="ov-real" id="real-box"><span class="ov-tag">Real car</span><video id="real-video" muted playsinline preload="none" width="1280" height="720" aria-labelledby="task-name-1"></video></figure>
         <div class="ov-pair-row" id="pair-row">
@@ -265,7 +331,7 @@
         <div class="ov-pair-foot" id="pair-foot"><p class="ov-mono ov-pair-cap" id="sim-cap"></p><span class="ov-clock" id="sim-clock"></span></div>
       </div>
       <div id="pair-words" hidden>
-        <p data-task="1"><span data-k="real">Real car · 6 December · 60 s</span><span data-k="sim">Simulation · recorded path · 47.3 s</span><span data-k="m1">Leave the start box</span><span data-k="m2">Drive onto the ramp</span><span data-k="m3">Pass the obstacle boxes</span></p>
+        <p data-task="1"><span data-k="real">Real car · 6 December · 60 s</span><span data-k="sim">Simulation · recorded path · 47.3 s</span><span data-k="m1">Leave the start box</span><span data-k="m2">Drive onto the ramp</span><span data-k="m3">Pass the obstacles</span></p>
         <p data-task="2"><span data-k="real">Real car · 6 December · 83 s, cube picked up from the floor</span><span data-k="sim">Simulation film · 5 December build · 21.1 s, cube preloaded</span><span data-k="m1">Pick up the cube</span><span data-k="m2">Climb the ramp</span><span data-k="m3">Set it down and push</span></p>
         <p data-task="3"><span data-k="real">Real car · 6 December · 116 s, one cube</span><span data-k="sim">Simulation film · 5 December build · 92.0 s, three cubes</span><span data-k="m1">Start the search</span><span data-k="m2">Line up on a cube</span><span data-k="m3">Grab the cube</span></p>
         <p data-task="4"><span data-k="sim">Simulation · recorded path · 48.8 s</span></p>
@@ -274,8 +340,8 @@
     </div>
   </div>
 
-  <section class="ov-doors wrap" id="sections" data-scene="6" aria-labelledby="sections-title">
-    <p class="ov-kicker">06 · Go deeper</p>
+  <section class="ov-doors wrap" id="sections" data-scene="7" aria-labelledby="sections-title">
+    <p class="ov-kicker">07 · Go deeper</p>
     <h2 id="sections-title" tabindex="-1">Read the detail by section</h2>
     <ul class="ov-door-list">
       <li><a href="robot.html"><strong>Robot</strong><span>Mechanics, electronics, vision and navigation, one system at a time.</span><i aria-hidden="true">→</i></a></li>

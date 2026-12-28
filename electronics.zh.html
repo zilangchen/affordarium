@@ -21,7 +21,7 @@
 <link href="page-rail.css?v=a8fd9f9bef84" rel="stylesheet"/><script defer="" src="page-rail.js?v=a93f61337b92"></script>
 <link href="site.css?v=7f52a3d8d5a8" rel="stylesheet"/>
 <link href="sections.css?v=18f510d78dad" rel="stylesheet"/>
-<link href="theme/dark.css?v=45203a9b508a" rel="stylesheet"/>
+<link href="theme/dark.css?v=fed6513cf75b" rel="stylesheet"/>
 </head>
 <body class="electronics-page rail-fixed has-subbar section-page">
 <a class="skip-link" href="#content">跳到正文</a>
@@ -41,7 +41,7 @@
 <script defer="" src="navigation.js?v=5a2b07fb7048"></script>
 <script defer="" src="sections.js?v=a2957192efb4"></script>
 <nav aria-label="机器人各页" class="robot-tabs group-tabs"><div class="wrap"><a href="robot.zh.html">一览</a><a href="fabrication.zh.html">机械</a><a aria-current="page" href="electronics.zh.html">电子</a><a href="vision.zh.html">视觉</a><a href="field.zh.html">导航</a></div></nav>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#boards">两块板</a><a href="#i2c">接线树</a><a href="#sensors">传感器</a><a href="#motion">驱动和裁判通信</a><a class="rail-band" href="#deeper">深入了解</a><a class="rail-band" href="#history">之前的版本</a><a class="rail-band" href="#files">文件</a></nav></aside>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#boards">两块板</a><a href="#i2c">接线</a><a href="#sensors">传感器</a><a href="#motion">驱动和裁判通信</a><a class="rail-band" href="#deeper">深入了解</a><a class="rail-band" href="#history">之前的版本</a><a class="rail-band" href="#files">文件</a></nav></aside>
 <div class="rail-mobile"><span class="rm-page">电子</span><details><summary>两块板</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="content">
 <header class="wrap page-head split" id="top">
@@ -208,7 +208,7 @@
 <p>相机板有 8 MB 闪存和 8 MB PSRAM。比赛版主控发出 23 字节的请求，标明拍摄编号和夹爪姿态。回传数据每页 32 字节，主控核对两项信息后才采用结果。<a href="vision.zh.html#competition-vision">为什么姿态很重要</a>？下方原理图和 11 月固件链接记录的是早期配置。</p>
 <p>团队在 2026 年 11 月 29 日拍下了装车后的相机。<a href="media/electronics/camera.jpg">产品照片</a>和器件记录都能确认 OV3660 标识。<a href="media/photos/sources.json">照片来源</a></p>
 <div class="resource-links"><a href="media/electronics/camera-schematic.pdf">相机板原理图（PDF）</a></div>
-</div></details><details class="deep-row" id="i2c-specs"><summary><span class="deep-tag">接线树</span><span class="deep-text"><strong>总线速率、地址和接线</strong><span>传感器总线 100 kHz，裁判总线 40 kHz，以及全部地址。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+</div></details><details class="deep-row" id="i2c-specs"><summary><span class="deep-tag">接线</span><span class="deep-text"><strong>总线速率、地址和接线</strong><span>传感器总线 100 kHz，裁判总线 40 kHz，以及全部地址。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
 <dl class="signal-list">
 <div><dt>传感器总线 · 100 kHz</dt><dd>控制器 GPIO8（SDA）和 GPIO9（SCL）连接相机，地址 <code>0x52</code>，六个 VL53L0X，地址 <code>0x30–0x35</code> ，以及 MCP23017，地址 <code>0x27</code> （本车）。相机一端用 GPIO47（SDA）和 GPIO48（SCL）。</dd></div>
 <div><dt>裁判总线 · 40 kHz</dt><dd>控制器 GPIO5（SDA）和 GPIO6（SCL）接到 Top Hat，地址 <code>0x28</code>。这块板由课程电池单独供电，地线相连。</dd></div>

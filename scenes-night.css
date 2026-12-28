@@ -47,3 +47,7 @@
 @media (hover:hover) {:root[data-theme="dark"] .ov-tour-stop:hover {background:#1d3466;}}
 :root[data-theme="dark"] .ov-tour-stop:focus-visible::before {background:#d9e5fe;}
 @media (hover:hover) {:root[data-theme="dark"] .ov-tour-stop:hover::before {background:#d9e5fe;}}
+/* Task: the chips' and the bars' hairlines need more than the night rule colour */
+:root[data-theme="dark"] .tk-chip {border-color:#4a505c;}
+:root[data-theme="dark"] .tk-chip.is-on, :root[data-theme="dark"] .tk-chip[aria-pressed="true"] {border-color:var(--penn-blue);}
+:root[data-theme="dark"] .tk-bar {background:#3a404b;}

@@ -21,15 +21,16 @@ html.overview-page {--bar:101px; --stage-h:calc(100vh - var(--bar)); scroll-snap
 /* Frame */
 .overview .ov {display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); position:relative; width:auto; max-width:none; margin:0; padding-left:max(var(--gutter), calc((100% - 1530px) / 2));}
 .ov-panel {grid-column:1; min-height:var(--stage-h); position:relative; display:flex; align-items:center; scroll-snap-align:start; padding:36px 36px 48px 0;}
-.ov-panel[data-scene="1"] {grid-row:1;} .ov-panel[data-scene="2"] {grid-row:2;} .ov-panel[data-scene="3"] {grid-row:3;} .ov-panel[data-scene="4"] {grid-row:4;} .ov-panel[data-scene="5"] {grid-row:5;}
+.ov-panel[data-scene="1"] {grid-row:1;} .ov-panel[data-scene="2"] {grid-row:2;} .ov-panel[data-scene="3"] {grid-row:3;} .ov-panel[data-scene="4"] {grid-row:4;} .ov-panel[data-scene="5"] {grid-row:5;} .ov-panel[data-scene="6"] {grid-row:6;}
 .ov-text {position:relative; z-index:2; width:100%; transition:opacity .28s ease-out, transform .28s ease-out;}
-/* With the script running, only the panel of the scene on stage is shown; the last scene keeps panel 5. */
+/* With the script running, only the panel of the scene on stage is shown; the last scene keeps panel 6. */
 .overview.is-staged:not([data-scene="1"]) .ov-panel[data-scene="1"] .ov-text,
 .overview.is-staged:not([data-scene="2"]) .ov-panel[data-scene="2"] .ov-text,
 .overview.is-staged:not([data-scene="3"]) .ov-panel[data-scene="3"] .ov-text,
 .overview.is-staged:not([data-scene="4"]) .ov-panel[data-scene="4"] .ov-text,
-.overview.is-staged:not([data-scene="5"]):not([data-scene="6"]) .ov-panel[data-scene="5"] .ov-text {opacity:0; transform:translateY(8px); transition-duration:.16s;}
-.ov-stage {grid-column:2; grid-row:1 / span 5; position:sticky; top:var(--bar); height:var(--stage-h); align-self:start; min-width:0; overflow:hidden;}
+.overview.is-staged:not([data-scene="5"]) .ov-panel[data-scene="5"] .ov-text,
+.overview.is-staged:not([data-scene="6"]):not([data-scene="7"]) .ov-panel[data-scene="6"] .ov-text {opacity:0; transform:translateY(8px); transition-duration:.16s;}
+.ov-stage {grid-column:2; grid-row:1 / span 6; position:sticky; top:var(--bar); height:var(--stage-h); align-self:start; min-width:0; overflow:hidden;}
 .ov-stage canvas, .ov-still, .ov-floor, .ov-sense, .ov-deck-lines {position:absolute; inset:0; width:100%; height:100%; display:block;}
 .ov-floor, .ov-sense, .ov-deck-lines {overflow:visible; pointer-events:none;}
 .ov-car-rim {display:none; fill:none;}
@@ -59,8 +60,7 @@ html.overview-page {--bar:101px; --stage-h:calc(100vh - var(--bar)); scroll-snap
 .overview .ov-panel h1 {font-size:var(--t-display); line-height:.98; letter-spacing:-.055em; font-weight:700; margin:0;}
 .overview .ov-panel h2, .overview .ov-doors h2 {font-size:var(--t-title); line-height:1.05; letter-spacing:-.045em; font-weight:700; margin:0; text-wrap:balance;}
 .ov-lead {font-size:var(--t-sub); line-height:1.38; letter-spacing:-.015em; margin-top:18px; max-width:32ch;}
-.ov-body, .ov-game {font-size:var(--t-body); line-height:1.5; letter-spacing:-.005em; margin-top:18px; max-width:40ch; color:var(--text);}
-.ov-game {margin-top:12px; color:var(--quiet);}
+.ov-body {font-size:var(--t-body); line-height:1.5; letter-spacing:-.005em; margin-top:18px; max-width:40ch; color:var(--text);}
 .ov-byline {margin-top:14px; color:var(--quiet); font-size:var(--t-small);}
 .ov-byline i {font-style:normal; margin:0 .35em; color:#9da5b7;}
 .ov-actions {display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; margin-top:24px;}
@@ -129,7 +129,9 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .ov-task-res {grid-column:2; max-height:0; overflow:hidden; font-weight:400; font-size:var(--t-small); line-height:1.35; color:var(--quiet); transition:max-height .28s ease, margin .28s ease;}
 .ov-task.is-on {color:var(--blue-figure);}
 @media (hover:hover) {.ov-task:hover {color:var(--blue-figure);}}
-.ov-task.is-on .ov-task-res {max-height:5.6em; margin-top:4px;}
+.ov-task.is-on .ov-task-res {max-height:7.6em; margin-top:4px;}
+.ov-task-check {display:block; margin-top:6px; font:600 var(--t-label)/1.3 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--blue-figure);}
+.ov-task-check.is-none {color:var(--quiet);}
 .ov-task:has(input:focus-visible) {outline:3px solid var(--focus); outline-offset:2px;}
 .ov-simonly {display:block;}
 .ov-task .ov-task-tag {position:static; display:inline-block; margin-left:6px; vertical-align:2px;}
@@ -197,7 +199,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .ov-time {min-width:6.4em; text-align:right;}
 @media (min-width:701px) and (orientation:landscape) and (min-height:501px), (min-width:1001px) and (min-height:501px) {
   /* The scrubber belongs to the text panel (reading order) and lies along the foot of the pinned stage. */
-  .overview .ov-panel[data-scene="2"] .ov-text {position:relative; z-index:6; transform:none!important;}   /* a transform here would take the fixed scrubber with it */
+  .overview .ov-panel[data-scene="3"] .ov-text {position:relative; z-index:6; transform:none!important;}   /* a transform here would take the fixed scrubber with it */
   .ov-scrub {position:fixed; left:calc(var(--stage-l,50%) + 28px); right:calc(var(--stage-r,0px) + var(--d-r,112px)); bottom:var(--scrub-b,22px); margin:0; pointer-events:none;}
   .overview[data-stage="gripper"] .ov-scrub {pointer-events:auto;}
 }
@@ -299,7 +301,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 /* The card of a pressed part. It opens in the text column under the scene's link and hangs below the text, so neither the text nor the car moves for it. */
 .ov-sheet {position:absolute; left:0; top:calc(100% + 20px); width:min(100%, 420px); box-sizing:border-box; padding:14px 44px 6px 0; border-top:1px solid var(--penn-blue);}
 /* Room for the card is kept under the scene's text at all times, so the text stands where it is when a card opens and the card fits a 720 px window. */
-.ov-panel[data-scene="3"] .ov-text {margin-bottom:170px;}
+.ov-panel[data-scene="4"] .ov-text {margin-bottom:170px;}
 .ov-sheet[hidden] {display:none;}
 .ov-sheet h3 {font-size:var(--t-sub); line-height:1.2; letter-spacing:-.025em; font-weight:700; margin:0;}
 .ov-sheet p {max-width:46ch; margin-top:6px; font-size:var(--t-small); line-height:1.5; color:var(--quiet);}
@@ -434,8 +436,8 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 @media (hover:hover) {.overview .ov-rail a:hover {color:var(--penn-blue);}}
 .ov-rail a[aria-current="true"]::after {width:30px;}
 /* where a film, the plan or the driving car runs to the stage's right edge, the current entry keeps its number and drops its name */
-.overview[data-stage="gripper"] .ov-rail a .ov-rail-t, .overview[data-stage="wheels"] .ov-rail a .ov-rail-t, .overview[data-stage="decks"] .ov-rail a .ov-rail-t, .overview[data-stage="locate"] .ov-rail a .ov-rail-t, .overview[data-stage="decide"] .ov-rail a .ov-rail-t, .overview[data-stage="ability"] .ov-rail a .ov-rail-t {display:none;}
-.overview[data-scene="6"] .ov-rail {opacity:0; pointer-events:none;}
+.overview[data-stage="task"] .ov-rail a .ov-rail-t, .overview[data-stage="gripper"] .ov-rail a .ov-rail-t, .overview[data-stage="wheels"] .ov-rail a .ov-rail-t, .overview[data-stage="decks"] .ov-rail a .ov-rail-t, .overview[data-stage="locate"] .ov-rail a .ov-rail-t, .overview[data-stage="decide"] .ov-rail a .ov-rail-t, .overview[data-stage="ability"] .ov-rail a .ov-rail-t {display:none;}
+.overview[data-scene="7"] .ov-rail {opacity:0; pointer-events:none;}
 
 /* Scene 6: doors */
 .ov-doors {padding-block:clamp(56px,11vh,130px) clamp(56px,9vh,110px); scroll-snap-align:start;}
@@ -455,7 +457,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .ov-features i {grid-column:2; grid-row:1 / span 2; font-style:normal; font-size:var(--t-heading); color:var(--penn-blue); transition:transform .16s ease;}
 @media (hover:hover) {.ov-features a:hover i {transform:translateX(6px);}}
 /* the last line of scene 5 passes under the header here: a hairline says where the header ends */
-.overview[data-scene="6"] .project-nav {box-shadow:0 1px 0 var(--rule);}
+.overview[data-scene="7"] .project-nav {box-shadow:0 1px 0 var(--rule);}
 @media (hover:hover) {.ov-features a:hover strong {color:var(--blue-figure); text-decoration:underline; text-underline-offset:4px;}}
 .ov-anchor {position:absolute; top:0; left:0; width:0; height:0; scroll-margin-top:inherit;}
 .ov-player {width:min(1080px, calc(100vw - 2 * var(--gutter))); max-width:none; max-height:calc(100vh - 32px); max-height:calc(100svh - 32px); padding:22px 26px 24px; border:1px solid var(--rule); border-radius:6px; background:var(--page); color:var(--text); overflow:auto;}
@@ -475,6 +477,76 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .ov-player-note {margin:12px 0 0; font-size:var(--t-small); color:var(--quiet);}
 .ov-team {margin-top:clamp(40px,7vh,80px); font-size:var(--t-small); line-height:1.6; color:var(--quiet);}
 
+/* Scene 2, Task: the field plan between its caption and a panel as wide as the plan (taskBox() in scenes.js sets --tk-*).
+   Three views: Field (six named places), Scoring (the beacon's switch), Checkoff (the table). */
+.tk {position:absolute; inset:0; z-index:4; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .3s ease, visibility 0s .3s;}
+.overview[data-stage="task"] .tk {opacity:1; visibility:visible; transition:opacity .3s ease .7s, visibility 0s;}
+.overview[data-stage="task"] .ov-stage canvas {pointer-events:none;}          /* the marks on the plan, under the canvas, take the pointer */
+.tk-cap {position:absolute; left:var(--tk-l,34px); top:var(--tk-c,0); width:var(--tk-cw,400px); margin:0; color:var(--quiet);}
+.tk-panel {position:absolute; left:var(--tk-l,34px); top:var(--tk-t,60%); width:var(--tk-w,400px); pointer-events:auto;}
+.tk-panel[hidden] {display:none;}
+.tk-chips {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}
+.tk-chip {display:flex; align-items:center; gap:8px; min-height:36px; padding:0 12px 0 9px; border:1px solid var(--rule); border-radius:18px; background:none; color:var(--text); font:inherit; font-size:var(--t-body); font-weight:400; line-height:1.15; text-align:left; cursor:pointer; transition:background-color .16s ease, border-color .16s ease, color .16s ease;}
+.tk-chip i {flex:none; width:18px; height:18px; border-radius:50%; background:var(--penn-blue); color:var(--page); font:700 12px/18px var(--mono); font-style:normal; text-align:center;}
+.tk-chip.is-on, .tk-chip[aria-pressed="true"] {background:var(--penn-blue); border-color:var(--penn-blue); color:var(--page);}
+.tk-chip.is-on i, .tk-chip[aria-pressed="true"] i {background:var(--page); color:var(--penn-blue);}
+.tk-chip:focus-visible {outline:3px solid var(--focus); outline-offset:2px;}
+@media (hover:hover) {.tk-chip:hover {border-color:var(--penn-blue);}}
+.tk.is-tight .tk-chip {font-size:var(--t-small);}
+.tk-def {margin-top:14px; font-size:var(--t-body); line-height:1.45; color:var(--text);}
+.tk-def p {margin:0;}
+.tk-def p[hidden] {display:none;}
+.tk-def .is-hint {color:var(--quiet);}
+.tk-ctl {display:flex; align-items:center; gap:14px;}
+.tk-ctl .ov-switch {margin:0;}
+.tk-ctl .ov-mono {color:var(--quiet);}
+.tk-note {margin:10px 0 0; color:var(--quiet); letter-spacing:.08em;}
+.tk-match {margin:16px 0 0; padding-top:14px; border-top:1px solid var(--rule); font-size:var(--t-small); line-height:1.45;}
+.tk-table {width:100%; border-collapse:collapse; font-size:var(--t-small);}
+.tk-table thead th {padding:0 0 7px; font:600 var(--t-label)/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--quiet); text-align:left;}
+.tk-table tbody th, .tk-table td {padding:5px 0; border-top:1px solid var(--rule); vertical-align:top; font-weight:400; line-height:1.3; text-align:left;}
+.tk-why {display:block; color:var(--quiet);}
+.tk-table .tk-n {width:4.6em; padding-right:22px; font-family:var(--mono); text-align:right;}
+.tk-table .tk-r {width:150px; font-family:var(--mono); color:var(--blue-figure); white-space:nowrap;}
+.tk-bar {display:inline-block; width:76px; height:6px; margin-right:10px; border-radius:3px; background:var(--rule); overflow:hidden; vertical-align:middle;}
+.tk-bar b {display:block; width:0; height:100%; background:var(--penn-blue);}
+.tk-sum {margin:0; padding:7px 0 0; border-top:1px solid var(--text); font-size:var(--t-small); font-weight:600; text-align:right;}
+.tk-total {margin:12px 0 0; font-size:var(--t-sub); font-weight:700; letter-spacing:-.02em;}
+.tk-total-note {margin:4px 0 0; font-size:var(--t-small); line-height:1.4; color:var(--quiet);}
+/* On the plan. The plan's own small labels give way to the numbered marks; cubes, beacon and marks belong to this scene only. */
+.overview[data-stage="task"] .pl-labels {display:none;}
+.tk-only {opacity:0; visibility:hidden; transition:opacity .2s ease, visibility 0s .2s;}
+.overview[data-stage="task"] .tk-only {opacity:1; visibility:visible; transition:opacity .3s ease .5s, visibility 0s;}
+.tk-area {fill:none; stroke:none;}
+.tk-cube {fill:var(--page); stroke:var(--text); stroke-width:1.2; vector-effect:non-scaling-stroke;}
+.tk-beacon {fill:var(--penn-red);}
+.tk-ring {fill:none; stroke:var(--penn-red); stroke-width:1.2; vector-effect:non-scaling-stroke;}
+.tk-rings {opacity:0; transition:opacity .2s ease;}
+.overview[data-stage="task"]:not([data-beacon="off"]) .tk-rings {opacity:.6;}
+/* The rings pulse faster for High than for Low. A sign only: these are not the beacon's rates. */
+.overview[data-stage="task"][data-beacon="high"] .tk-ring {animation:tk-pulse .6s ease-in-out infinite;}
+.overview[data-stage="task"][data-beacon="low"] .tk-ring {animation:tk-pulse 1.5s ease-in-out infinite;}
+.overview[data-stage="task"] .tk-ring:first-child {animation-delay:-.2s;}
+@keyframes tk-pulse {0%, 100% {opacity:1;} 50% {opacity:.2;}}
+#floor-plan [data-place] {transition:fill .2s ease, stroke .2s ease;}
+.overview[data-stage="task"] #floor-plan [data-place].is-lit {fill:rgba(4,44,131,.16); stroke:var(--penn-blue); stroke-width:2; stroke-dasharray:none; vector-effect:non-scaling-stroke;}
+.overview[data-stage="task"] #floor-plan .tk-beacon.is-lit {fill:var(--penn-red);}
+.overview[data-stage="task"] #floor-plan [data-place].is-live {fill:var(--penn-blue); stroke:var(--penn-blue);}
+.tk-mark {transform:translate(var(--x,0),var(--y,0)) scale(var(--mm,6.5));}
+.tk-disc {cursor:pointer; pointer-events:auto; transition:opacity .16s ease;}
+.tk-disc.is-dim {opacity:.3;}
+.tk-disc circle {fill:var(--penn-blue); stroke:var(--page); stroke-width:2;}
+.tk-disc text, .tk-pill text {font:700 12px var(--mono); text-anchor:middle;}
+.tk-disc text {fill:var(--page);}
+.tk-pill rect {fill:var(--page); stroke:var(--quiet); stroke-width:1;}
+.tk-pill text {fill:var(--text); letter-spacing:.04em;}
+.tk-pill.is-live rect {fill:var(--penn-blue); stroke:var(--penn-blue);}
+.tk-pill.is-live text {fill:var(--page);}
+.overview:not([data-brief="field"]) .tk-disc, .overview:not([data-brief="scoring"]) .tk-pill {display:none;}
+@media (prefers-reduced-motion:reduce) {.overview .tk-ring {animation:none!important;}}
+/* In the text column (phones): the competition line and the table follow the paragraph. Empty on desktop. */
+.tk-home:empty {display:none;}
+
 /* The plan's inner labels need room: under 480 px the path would run through them. */
 .pl-labels.is-tight text:nth-child(-n+4) {display:none;}
 /* A portrait tablet takes the phone frame; its text column does not run the full width. */
@@ -491,14 +563,14 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
    panels scroll beneath it. A short screen on its side (further down) puts the same small stage on the right. */
 @media (max-width:700px), (max-width:1000px) and (orientation:portrait), (max-height:500px) and (orientation:landscape) {
   /* The stage is 46% of the screen, at least 340 px (a phone with the browser's bars showing is about 664 px tall) and
-     never more than 58%. One height for all six scenes. Inside it everything stacks from the top; nothing is placed by a
+     never more than 58%. One height for all seven scenes. Inside it everything stacks from the top; nothing is placed by a
      share of the height. */
   html.overview-page {--bar:55px; --stage-h:min(max(46vh, 340px), 58vh); --sw:100vw; --sg:var(--gutter); scroll-snap-type:none;}
   @supports (height:1svh) {html.overview-page {--stage-h:min(max(46svh, 340px), 58svh);}}
   .overview .ov {grid-template-columns:minmax(0,1fr); grid-template-rows:var(--stage-h); padding-inline:var(--gutter);}
-  .ov-stage {grid-column:1; grid-row:1 / span 6; z-index:5; background:var(--page); border-bottom:1px solid var(--rule); margin-inline:calc(var(--gutter) * -1); width:auto;}
+  .ov-stage {grid-column:1; grid-row:1 / span 7; z-index:5; background:var(--page); border-bottom:1px solid var(--rule); margin-inline:calc(var(--gutter) * -1); width:auto;}
   .ov-panel {grid-column:1; min-height:72vh; min-height:72svh; align-items:flex-start; padding:22px 0 40px; scroll-margin-top:var(--stage-h);}
-  .ov-panel[data-scene="1"] {grid-row:2;} .ov-panel[data-scene="2"] {grid-row:3;} .ov-panel[data-scene="3"] {grid-row:4;} .ov-panel[data-scene="4"] {grid-row:5;} .ov-panel[data-scene="5"] {grid-row:6;}
+  .ov-panel[data-scene="1"] {grid-row:2;} .ov-panel[data-scene="2"] {grid-row:3;} .ov-panel[data-scene="3"] {grid-row:4;} .ov-panel[data-scene="4"] {grid-row:5;} .ov-panel[data-scene="5"] {grid-row:6;} .ov-panel[data-scene="6"] {grid-row:7;}
   .ov-kicker {margin-bottom:10px;}
   .ov-lead, .ov-body {margin-top:14px;}
   /* The team's names stand under the four facts here, so they do not push Start further down the first screen. */
@@ -521,7 +593,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .ov-rail a::after {display:block; width:auto; height:2px; border-radius:2px;}
   .ov-rail a[aria-current="true"]::after {width:auto;}
   .ov-rail a .ov-rail-t, .ov-rail-n {display:none!important;}
-  .overview[data-scene="6"] .ov-rail {opacity:1; pointer-events:auto;}
+  .overview[data-scene="7"] .ov-rail {opacity:1; pointer-events:auto;}
   .ov-tour-stop {display:none;}
   /* Gripper: the film across the top with nothing on it; under it a row with the model's window and, beside that, the
      read-outs and the film's caption. The row is as tall as its words need (layDelivery measures them). */
@@ -547,7 +619,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .ov-deck-short {display:inline;}
   /* Electrical: the card is a sheet pinned to the foot of the screen, over the text and never over the stage.
      The scene's text takes no transform here: one would hold the pinned sheet inside the text block. */
-  .overview .ov-panel[data-scene="3"] .ov-text {transform:none!important; margin-bottom:0;}
+  .overview .ov-panel[data-scene="4"] .ov-text {transform:none!important; margin-bottom:0;}
   .ov-sheet:not([hidden]) {position:fixed; left:0; right:0; top:auto; bottom:0; width:auto; max-height:calc(100vh - var(--bar) - var(--stage-h) - 8px); overflow:auto;
     padding:12px 60px calc(8px + env(safe-area-inset-bottom)) var(--gutter); background:var(--page); border-top:1px solid var(--penn-blue); box-shadow:0 -10px 24px rgba(8,16,40,.08); z-index:30;}
   .ov-sheet p {margin-top:4px; line-height:1.45;}
@@ -620,6 +692,18 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .ov-task-n {display:none;}
   .ov-task-res {grid-column:1;}
   .ov-task input {pointer-events:none;}
+  /* Task: chips three to a row with the number above the name; the table in the text, with a short bar */
+  .tk-cap {display:none;}
+  .tk-chips {gap:6px;}
+  .tk-chip {flex-direction:column; justify-content:center; gap:4px; min-height:52px; padding:6px 4px; border-radius:10px; font-size:var(--t-small); text-align:center;}
+  .tk-def {margin-top:10px; line-height:1.4;}
+  .tk-ctl {gap:10px;}
+  .tk-ctl .ov-switch button {min-height:44px;}
+  .tk-home {margin-top:16px;}
+  .tk-home .tk-match {margin-top:0;}
+  .tk-table .tk-n {width:3.6em; padding-right:12px;}
+  .tk-table .tk-r {width:96px;}
+  .tk-bar {width:36px; margin-right:8px;}
   /* doors */
   .overview .ov-door-list a {grid-template-columns:minmax(0,1fr) auto; row-gap:6px;}
   .ov-door-list strong {grid-column:1; grid-row:1;}
@@ -629,15 +713,15 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .overview .ov-features a + a {padding-left:0; border-left:0; border-top:1px solid var(--rule);}
 }
 /* ---- A phone on its side (a short, wide screen): the same small stage, pinned on the right at the screen's height,
-   the text scrolling on the left. The header scrolls away above it; the six-segment line stays on top of the text. */
+   the text scrolling on the left. The header scrolls away above it; the seven-segment line stays on top of the text. */
 @media (max-height:500px) and (orientation:landscape) {
   html.overview-page {--stage-h:100vh; --stage-w:min(100vh, 50vw); --sw:var(--stage-w); --sg:18px; scroll-padding-top:12px;}
   @supports (height:1svh) {html.overview-page {--stage-h:100svh; --stage-w:min(100svh, 50vw);}}
   .overview .project-nav {position:static;}
   .overview .ov {grid-template-columns:minmax(0,1fr) var(--stage-w); grid-template-rows:none; padding-inline:max(var(--gutter), env(safe-area-inset-left)) env(safe-area-inset-right); column-gap:18px;}
-  .ov-stage {grid-column:2; grid-row:1 / span 5; top:0; margin-inline:0; border-bottom:0; border-left:1px solid var(--rule);}
+  .ov-stage {grid-column:2; grid-row:1 / span 6; top:0; margin-inline:0; border-bottom:0; border-left:1px solid var(--rule);}
   .ov-panel {min-height:100vh; min-height:100svh; padding:26px 0 30px; scroll-margin-top:12px;}
-  .ov-panel[data-scene="1"] {grid-row:1;} .ov-panel[data-scene="2"] {grid-row:2;} .ov-panel[data-scene="3"] {grid-row:3;} .ov-panel[data-scene="4"] {grid-row:4;} .ov-panel[data-scene="5"] {grid-row:5;}
+  .ov-panel[data-scene="1"] {grid-row:1;} .ov-panel[data-scene="2"] {grid-row:2;} .ov-panel[data-scene="3"] {grid-row:3;} .ov-panel[data-scene="4"] {grid-row:4;} .ov-panel[data-scene="5"] {grid-row:5;} .ov-panel[data-scene="6"] {grid-row:6;}
   .ov-rail {position:sticky; top:0; left:auto; right:auto; height:12px; margin:0 calc(var(--stage-w) + 18px + env(safe-area-inset-right)) -12px max(var(--gutter), env(safe-area-inset-left)); padding:0; background:var(--page);}
   .ov-caption, .ov-status {left:14px; right:14px;}
   .ov-see {padding-inline:0; left:14px; right:14px;}
@@ -652,13 +736,6 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 @media (prefers-reduced-motion:reduce) {
   html.overview-page {scroll-snap-type:none;}
   .overview *, .overview *::before, .overview *::after {transition-duration:.01ms!important;}
-}
-/* Short upright phones (Design F1): the buttons come straight after the first sentence and the second paragraph follows them,
-   so Start stands whole on the first screen at 390 x 664 and 360 x 640. */
-@media (max-width:700px) and (max-height:700px) and (orientation:portrait) {
-  .ov-panel[data-scene="1"] .ov-actions {order:1;}
-  .ov-panel[data-scene="1"] .ov-game {order:2; margin-top:18px;}
-  .ov-panel[data-scene="1"] .ov-facts, .ov-panel[data-scene="1"] #tour-status, .ov-panel[data-scene="1"] #tour-words {order:3;}
 }
 /* Under 375 px wide the first line (course, school, term) took two rows and pushed Start off a 360 x 640 screen: closer letters keep it on one. */
 @media (max-width:374px) {.ov-panel[data-scene="1"] .ov-kicker {letter-spacing:.06em;}}

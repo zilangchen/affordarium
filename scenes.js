@@ -1,6 +1,6 @@
 /* Overview scenes: one pinned stage, and a controller that moves it to each scene's state.
- * Six scenes (R6, Mechanical, Electrical, Algorithms, Ability, Sections); three of them hold views of their own,
- * chosen with a switch. What stands on the stage is a "mode": hero, gripper, wheels, decks, electrical, see,
+ * Seven scenes (R6, Task, Mechanical, Electrical, Algorithms, Ability, Sections); four of them hold views of their
+ * own, chosen with a switch. What stands on the stage is a "mode": hero, task, gripper, wheels, decks, electrical, see,
  * locate, decide or ability. Changes are states, not scrubbing: a change starts one eased move, and every value
  * eases from wherever it is, so a fast scroll simply lands on the last state.
  */
@@ -88,11 +88,13 @@
   // On desktop the scene rail has the right 104 px of the stage to itself, so the car sits a little left of centre.
   const railRoom = () => phone.matches ? 0 : 84/Math.max(1,canvas.clientWidth);   // 42 px, the same shift the still has in CSS
   const gutter = () => parseFloat(getComputedStyle($("ov")).paddingLeft) || 18;
-  /* Where the field plan lies on the stage, in CSS pixels of the canvas. In scene 5 the page's own layout says where
-     (the lower picture of the pair); in scene 4 the plan has the stage to itself. */
+  /* Where the field plan lies on the stage, in CSS pixels of the canvas. In Ability the page's own layout says where
+     (the lower picture of the pair); in Locate and Decide the plan has the stage to itself; in scene 2 it stands
+     between its caption and its panel (taskBox). */
   const lower = $("pair-lower");
   function fieldBox() {
     const W = canvas.clientWidth, H = canvas.clientHeight, ratio = FIELD.length/FIELD.width;
+    if (mode==="task") return taskBox();
     if (mode==="ability") {
       const r = lower.getBoundingClientRect(), b = box.getBoundingClientRect();
       if (r.width>0 && r.height>0) {
@@ -125,14 +127,16 @@
     plane.setAttribute("transform","matrix("+m.map(n => n.toFixed(4)).join(" ")+")");
     const at = stand(v.fx,v.fy,v.heading);
     floorCar.setAttribute("transform",at); floorRim.setAttribute("transform",at);
+    // Marks drawn on the plan keep their size on screen: --mm is how many of the plan's millimetres one pixel takes now.
+    if (mode==="task") { const mm = (1000/Math.max(1,Math.hypot(m[0],m[1]))).toFixed(2); if (mm!==planMm) { planMm = mm; plan.style.setProperty("--mm",mm); } }
     floorCar.style.opacity = mode==="gripper" || mode==="see" ? "0" : String(clamp(1.6-v.size,0,1)*(1-.6*clamp(v.explode*1.8,0,1)));   // an opened car still stands on something
   }
 
   // ---- state: the scene, the view inside each scene that has views, and what stands on the stage
-  let scene = 0, mode = "", mech = "gripper", algo = "see", live = false, turned = false, flat = false;
-  const PLAN = new Set(["locate","decide"]);
+  let scene = 0, mode = "", brief = "field", mech = "gripper", algo = "see", live = false, turned = false, flat = false, planMm = "";
+  const PLAN = new Set(["task","locate","decide"]);
   const onPlan = name => PLAN.has(name) || (name==="ability" && planShown());
-  const modeOf = () => scene===1 ? "hero" : scene===2 ? mech : scene===3 ? "electrical" : scene===4 ? algo : scene===5 ? "ability" : mode || "hero";
+  const modeOf = () => scene===1 ? "hero" : scene===2 ? "task" : scene===3 ? mech : scene===4 ? "electrical" : scene===5 ? algo : scene===6 ? "ability" : mode || "hero";
 
   /* Leaving the plan for a car view: the car grows first, then the camera tilts, then the pose settles. */
   function fromField(view, pose) {
@@ -198,7 +202,7 @@
     }
   }
   // A view chosen by hand gets its address, so the link can be copied; the first view has the scene's own.
-  const ADDRESS = {wheels:"#mechanical-wheels", decks:"#mechanical-decks", locate:"#algorithms-locate", decide:"#algorithms-decide", gripper:"#mechanical", see:"#algorithms"};
+  const ADDRESS = {field:"#task", scoring:"#task-scoring", checkoff:"#task-checkoff", wheels:"#mechanical-wheels", decks:"#mechanical-decks", locate:"#algorithms-locate", decide:"#algorithms-decide", gripper:"#mechanical", see:"#algorithms"};
   const address = name => { try { history.replaceState(null,"",location.pathname+location.search+ADDRESS[name]); } catch (error) {} };
 
   // ---- entering and leaving a mode
@@ -209,6 +213,7 @@
       toCar(view,pose,previous);
       turnLater((onPlanWas(previous) ? 1300 : 700)+1200);
     },
+    task(previous) { stage.turn(0).highlight(null).interactive(false); showBrief(); enterPlan(previous, () => {}); },
     gripper(previous) { stage.turn(0).highlight(["jaws","camera"]).interactive(false); enterDelivery(previous); },
     wheels(previous) {
       stage.turn(0).highlight(["wheels","jaws"]).interactive(false);
@@ -237,6 +242,7 @@
     ability(previous) { stage.turn(0).highlight(null).interactive(false); enterAbility(previous); },
   };
   const leave = {
+    task() { run++; },
     gripper() { leaveDelivery(); },
     wheels() { moveRun++; floorGhost.classList.remove("is-on"); setTimeout(() => { if (mode!=="wheels") stage.roll(null); },1500); },   // the wheels roll the car home first
     electrical() { release(); clearTimeout(ringTimer); hotspots.classList.remove("is-ready"); },
@@ -281,12 +287,12 @@
       if (link.hash===sceneHash[next-1]) link.setAttribute("aria-current","true"); else link.removeAttribute("aria-current");
       link.classList.toggle("is-done", sceneHash.indexOf(link.hash)<next-1);
     }
-    if (next===6) { pausePair(); reel.pause(); }
+    if (next===7) { pausePair(); reel.pause(); }
     else setMode();
     nearby();
   }
 
-  // ---- scene 2, Wheels: a sketch from above, and the motion played out and back on the stage, over and over
+  // ---- Mechanical, Wheels: a sketch from above, and the motion played out and back on the stage, over and over
   const MOVES = {forward:{ahead:.12, right:0, turn:0}, sideways:{ahead:0, right:.12, turn:0}, turn:{ahead:0, right:0, turn:-Math.PI/4}};
   const LEG = 1600, REST = 500;                       // each way, and the stand at either end, in milliseconds
   const sketch = $("wheel-sketch");
@@ -350,7 +356,7 @@
     else playMove(move);
   });
 
-  // ---- scene 2, Decks: the exploded view, three decks named beside it
+  // ---- Mechanical, Decks: the exploded view, three decks named beside it
   const openUp = $("open-up"), openUpValue = $("open-up-value");
   const explodeAmount = () => Number(openUp.value)/100;
   const deckLabels = [...document.querySelectorAll("#deck-labels .ov-deck")], deckLines = [...document.querySelectorAll("#deck-lines line")];
@@ -395,10 +401,10 @@
     });
   }
 
-  // ---- scene 3, Electrical: what the sensors look at, five hotspots, one card
+  // ---- Electrical: what the sensors look at, five hotspots, one card
   const spots = [...document.querySelectorAll(".hs")].map(el => ({el, part:el.dataset.part, dot:el.querySelector(".hs-dot"), note:el.querySelector(".hs-note")}));
   const hotspots = $("hotspots"), sheet = $("sheet"), senseBox = $("sense"), senseToggle = $("sense-toggle");
-  /* The car of scene 3. `keep` holds the angle the visitor turned it to (a resize refits size and place, never the angle).
+  /* The car of the Electrical scene. `keep` holds the angle the visitor turned it to (a resize refits size and place, never the angle).
      Nothing a hotspot does moves the car: its card opens in the text column, or on a phone at the foot of the screen. */
   function electricalView(keep) {
     const view = carView(VIEWS.electrical);
@@ -551,7 +557,7 @@
     settle = setTimeout(() => placeSpots(true),180);   // one exact check once the car is still
   });
 
-  // ---- scene 2, Gripper: the real film, with the model's lift and jaws keyed to it
+  // ---- Mechanical, Gripper: the real film, with the model's lift and jaws keyed to it
   const reel = $("delivery-video"), seek = $("delivery-time"), bar = seek.parentElement, clockText = $("delivery-clock"), reelPlay = $("delivery-play");
   const chapterButtons = [...document.querySelectorAll(".ov-chapters button")], deliveryStage = $("delivery-stage");
   const handJaws = $("hand-jaws"), handLift = $("hand-lift"), hand = $("hand");
@@ -587,10 +593,7 @@
       modelWindow = {x:g, y:10+fh+8, w:winW, h:winH};
     } else {
       // the rail's current entry stands further left than the others; the film keeps 24 px clear of its number and gives up the width
-      // (its place is worked out from the entry's right edge, which stands still, because its 30 px rule grows over .2 s on a scene change)
-      const now = document.querySelector("#scene-rail a .ov-rail-n"), entry = now && now.offsetWidth ? now.parentElement : null;
-      const numberLeft = entry ? entry.getBoundingClientRect().right-30-(parseFloat(getComputedStyle(entry).columnGap) || 9)-now.offsetWidth : Infinity;
-      const right = Math.max(D.right, Math.round(b.right-numberLeft+24)), free = b.width-D.left-right;
+      const right = Math.max(D.right, Math.round(b.right-railNumberLeft()+24)), free = b.width-D.left-right;
       document.documentElement.style.setProperty("--d-r",right+"px");
       let fw = 0, fh = 0, words = 100;
       for (let pass = 0; pass<3; pass++) {              // the caption's height depends on the film's width, and the film's height on the caption
@@ -693,7 +696,7 @@
   });
   for (const button of chapterButtons) button.addEventListener("click",() => { seekTo(Number(button.dataset.time)); playReel(); });
   // The scrubber stands at the foot of the stage on desktop while its panel is elsewhere: bring the panel along on focus.
-  $("scrub").addEventListener("focusin",() => { if (scene!==2) $("mechanical").scrollIntoView(); });
+  $("scrub").addEventListener("focusin",() => { if (scene!==3) $("mechanical").scrollIntoView(); });
   function enterDelivery(previous) {
     placeDelivery();
     byHand = false;
@@ -704,12 +707,12 @@
     // The film plays once by itself, the first time the view is on stage; after that only when asked.
     const my = ++reelRun;
     if (!autoPlayed && !reduced.matches && !saver() && !query.has("calm") && !phone.matches)
-      setTimeout(() => { if (mode==="gripper" && scene===2 && my===reelRun && reel.paused && !autoPlayed) { autoPlayed = true; playReel(); } }, 400);
+      setTimeout(() => { if (mode==="gripper" && scene===3 && my===reelRun && reel.paused && !autoPlayed) { autoPlayed = true; playReel(); } }, 400);
   }
   function leaveDelivery() { reelRun++; reel.pause(); }
   showMoment(0); reelState();
 
-  // ---- scene 4, See: real camera frames with the box the record holds for each
+  // ---- Algorithms, See: real camera frames with the box the record holds for each
   // Frames and boxes are those of vision/field-data.js (the Vision page's camera view), layer "integer": x0, y0, x1, y1 in the 240 px frame.
   const FRAMES = [[[96,88,160,152]], [[104,48,152,96]], [[84,108,172,196]], [[32,56,80,104],[152,56,208,112]]];
   const seeImage = $("see-img"), seeBoxes = $("see-box"), thumbs = [...document.querySelectorAll("#see-thumbs button")];
@@ -730,11 +733,12 @@
   const frames = choice($("see-thumbs"),"frame",name => showFrame(Number(name)));
   showFrame(0);
 
-  // ---- the field from above: the plan, the recorded paths, the car as a glyph on it (Locate, Decide and scene 5)
+  // ---- the field from above: the plan, the recorded paths, the car as a glyph on it (Task, Locate, Decide and Ability)
   const field = $("field"), plan = $("floor-plan");
   let run = 0, settleAt = 0, traces = null, loading = null, planDrawn = false, lapDone = false;
   /* The plan, in millimetres with north up, from the surveyed layout (ramp 390 to 3235 along the north wall,
      deck 1330 to 2295, baskets under the rail, low-basket notches in the end walls, the two start boxes). */
+  const BEACON = {x:1812.5, y:1450-854, r:76}, CUBES = [[1480,990],[1720,1130],[1960,960],[2170,1090],[1610,1260],[2020,1280]];
   function drawPlan() {
     if (planDrawn) return; planDrawn = true;
     const Y = y => 1450-y, L = [];
@@ -746,19 +750,27 @@
     L.push(`<path class="pl-thin" d="M560 ${Y(1190)}h560m-70 -45 70 45-70 45M3065 ${Y(1190)}h-560m70 -45-70 45 70 45"/>`);
     L.push(`<rect class="pl-thin" x="1330" y="${Y(930)}" width="965" height="20"/>`);
     for (const [a,b] of [[1357,1393],[1643,1679],[1947,1983],[2232,2268]]) L.push(`<rect class="pl-post" x="${a}" y="${Y(930)}" width="${b-a}" height="20"/>`);
-    L.push(`<rect class="pl-basket is-red" x="1410" y="${Y(930)}" width="205" height="130"/><rect class="pl-basket is-blue" x="2010" y="${Y(930)}" width="205" height="130"/>`);
-    L.push(`<rect class="pl-dash" x="0" y="${Y(910)}" width="259" height="586"/><rect class="pl-dash" x="3341" y="${Y(973)}" width="259" height="617"/>`);
+    // Scene 2 names six places. Each part of a place carries data-place, so it can be lit; the raised strip and the two notches are drawn only when lit.
+    L.push(`<rect class="tk-area" data-place="ramp" x="390" y="0" width="2845" height="${Y(930)}"/>`);
+    L.push(`<rect class="tk-area" data-place="low" x="-70" y="${Y(789)}" width="70" height="128"/><rect class="tk-area" data-place="low" x="3600" y="${Y(789)}" width="70" height="128"/>`);
+    L.push(`<rect class="pl-basket is-red" data-place="high" x="1410" y="${Y(930)}" width="205" height="130"/><rect class="pl-basket is-blue" data-place="high" x="2010" y="${Y(930)}" width="205" height="130"/>`);
+    L.push(`<rect class="pl-dash" data-place="start" x="0" y="${Y(910)}" width="259" height="586"/><rect class="pl-dash" data-place="start" x="3341" y="${Y(973)}" width="259" height="617"/>`);
+    // Loose cubes (a sketch: the rules place them at random and give no count) and the beacon where the simulator has it (sim-live/data/scene.json, field.beacon).
+    L.push('<g class="tk-only">');
+    for (const [x,y] of CUBES) L.push(`<rect class="tk-cube" data-place="cubes" x="${x-32}" y="${y-32}" width="64" height="64" rx="10" transform="rotate(${(x*7)%40-20} ${x} ${y})"/>`);
+    L.push(`<g class="tk-rings"><circle class="tk-ring" cx="${BEACON.x}" cy="${BEACON.y}" r="150"/><circle class="tk-ring" cx="${BEACON.x}" cy="${BEACON.y}" r="112"/></g>`);
+    L.push(`<circle class="tk-beacon" data-place="beacon" cx="${BEACON.x}" cy="${BEACON.y}" r="${BEACON.r}"/></g>`);
     L.push('<g class="pl-labels" id="plan-labels">');
     L.push('<text x="860" y="440" text-anchor="middle">Ramp</text><text x="1812" y="440" text-anchor="middle">Deck</text><text x="2765" y="440" text-anchor="middle">Ramp</text>');
     L.push(`<text class="pl-name-high" x="1812" y="${Y(930)+190}" text-anchor="middle">High baskets</text>`);
-    L.push(`<text x="-96" y="${Y(725)}" text-anchor="middle" transform="rotate(-90 -96 ${Y(725)})">Low basket</text><text x="3696" y="${Y(725)}" text-anchor="middle" transform="rotate(90 3696 ${Y(725)})">Low basket</text>`);
-    // Outside the wall, beside the lower end of the start box: inside the field the lap's path ran through the word.
-    L.push('<text x="-96" y="1170" text-anchor="end" transform="rotate(-90 -96 1170)">Start</text>');
+    L.push(`<text class="pl-name-low" x="-96" y="${Y(725)}" text-anchor="middle" transform="rotate(-90 -96 ${Y(725)})">Low basket</text><text class="pl-name-low" x="3696" y="${Y(725)}" text-anchor="middle" transform="rotate(90 3696 ${Y(725)})">Low basket</text>`);
+    // Outside the wall, up from the field's lower corner: inside the field the lap's path ran through the word.
+    L.push('<text x="-96" y="1450" text-anchor="start" transform="rotate(-90 -96 1450)">Start box</text>');
     L.push('</g></g>');
     L.push('<g clip-path="url(#plan-reveal)">');
     L.push(`<path class="pl-wall" d="M0 ${Y(789)}V0H3600V${Y(789)}M3600 ${Y(661)}V1450H0V${Y(661)}"/>`);
     L.push(`<path class="pl-wall" d="M0 ${Y(789)}h-70v128h70M3600 ${Y(789)}h70v128h-70"/>`);
-    L.push('</g><g id="plan-route"></g><polyline class="pl-path" id="plan-trace" points=""/><g id="plan-dots"></g>');
+    L.push('</g><g id="plan-route"></g><polyline class="pl-path" id="plan-trace" points=""/><g id="plan-dots"></g><g class="tk-only" id="plan-marks"></g>');
     plan.innerHTML = L.join("");
     // The plan's words come from the page (a hidden list), so the Chinese page names them through the usual build.
     const names = [...document.querySelectorAll("#plan-names span")].map(el => el.textContent);
@@ -784,7 +796,16 @@
   function placeField() {
     const b = fieldBox();
     for (const [key,value] of Object.entries({"--fl":b.left, "--ft":b.top, "--fw":b.width, "--fh":b.height})) field.style.setProperty(key,value.toFixed(1)+"px");
-    const labels = $("plan-labels"); if (labels) { labels.setAttribute("font-size",(clamp(8.6/b.scale,.03,.11)*1000).toFixed(0)); labels.classList.toggle("is-tight",b.width<480); }
+    const labels = $("plan-labels");
+    if (labels) {
+      const tight = b.width<480;
+      labels.setAttribute("font-size",(clamp(8.6/b.scale,.03,.11)*1000).toFixed(0)); labels.classList.toggle("is-tight",tight);
+      // On a small plan the words are long beside the wall: "Low basket" then stands above its notch, clear of "Start box" below it.
+      labels.querySelectorAll(".pl-name-low").forEach((text,i) => {
+        const y = tight ? 631 : 725, x = i ? 3696 : -96;
+        text.setAttribute("y",y); text.setAttribute("text-anchor",!tight ? "middle" : i ? "end" : "start"); text.setAttribute("transform",`rotate(${i ? 90 : -90} ${x} ${y})`);
+      });
+    }
     plan.style.setProperty("--dot",(2.2/b.scale*1000).toFixed(1));
     return fieldView();
   }
@@ -832,7 +853,7 @@
   // The plan and its furniture are in the page from the start (invisible), so their first appearance can fade like every later one.
   field.hidden = false; drawPlan();
 
-  // ---- scene 4, Locate: the recorded lap, replayed with its read-out
+  // ---- Algorithms, Locate: the recorded lap, replayed with its read-out
   function showLap(play) {
     const my = ++run; lapDone = false;
     clearPath();
@@ -851,7 +872,7 @@
     requestAnimationFrame(step);
   }
 
-  // ---- scene 4, Decide: Navigation's time budget from starting position 1, and the route the choice plans
+  // ---- Algorithms, Decide: Navigation's time budget from starting position 1, and the route the choice plans
   const BUDGET = globalThis.R6Budget, FIRST = BUDGET.first;
   const DECIDE_FROM = {fx:FIRST.position[0], fy:FIRST.position[1], heading:0};
   // Planned routes in millimetres: up the near ramp and along the deck to the far high basket (the basket the recorded
@@ -881,7 +902,139 @@
   const times = choice($("time-picks"),"left",name => { timeLeft = Number(name); routeDone = false; showCall(); });
   showCall();
 
-  // ---- scene 5, Ability: the real film and the simulated run of the same task, side by side
+  // ---- scene 2, Task: the plan with six named places (Field), the beacon's switch (Scoring) and the checkoff table
+  const tk = $("task-stage"), tkCap = $("task-cap"), tkDef = $("task-def"), tkChips = [...document.querySelectorAll("#task-chips .tk-chip")];
+  /* Where each place's numbered mark stands on the plan, in its millimetres. The low baskets' marks stand outside the end
+     walls, 11 px beyond the notch (a third number is an offset in pixels of the screen, so the mark clears the notch at every size). */
+  const NOTCH = 70, DISC = 11;                                   // the notch's depth in millimetres; a disc's radius with its ring, in pixels
+  const PLACES = {start:{n:1, at:[[130,1050],[3470,1020]]}, cubes:{n:2, at:[[1845,1045]]}, low:{n:3, at:[[-NOTCH,725,-DISC],[3600+NOTCH,725,DISC]]},
+    ramp:{n:4, at:[[1812,250]]}, high:{n:5, at:[[1512,770],[2112,770]]}, beacon:{n:6, at:[[1812.5,770]]}};
+  let shownPlace = "", pinnedPlace = "", liveKind = "high";
+  const SVG = "http://www.w3.org/2000/svg";
+  // The rail's current entry stands further left than the others. Its number's place is worked out from the entry's right
+  // edge, which stands still (the entry's 30 px rule grows over .2 s on a scene change).
+  function railNumberLeft() {
+    const now = document.querySelector("#scene-rail a .ov-rail-n"), entry = now && now.offsetWidth ? now.parentElement : null;
+    return entry ? entry.getBoundingClientRect().right-30-(parseFloat(getComputedStyle(entry).columnGap) || 9)-now.offsetWidth : Infinity;
+  }
+  /* The group on the stage: the caption, the plan, and a panel as wide as the plan, centred in the stage's height.
+     The marks at the low baskets reach past the end walls by the notch and two discs' radii: they keep 3 px from the
+     stage's left edge and 12 px from the rail's numbers, and the plan gives up the width. The panel takes the height it
+     needs and the plan what is left, so in Checkoff the plan is small above the table (never under 55 % of its full width). */
+  function taskBox() {
+    const W = canvas.clientWidth, H = canvas.clientHeight, ratio = FIELD.length/FIELD.width, small = phone.matches, b = box.getBoundingClientRect();
+    const edge = small ? 3 : Math.max(102, b.right-railNumberLeft()+12);                        // what the right-hand mark keeps clear
+    const full = Math.max(160, Math.floor((W-3-edge-4*DISC)/(1+2*NOTCH/(FIELD.length*1000)))), left = Math.round(3+2*DISC+full*NOTCH/(FIELD.length*1000));
+    tk.style.setProperty("--tk-l",left+"px"); tk.style.setProperty("--tk-w",full.toFixed(1)+"px");
+    tk.classList.toggle("is-tight", !small && full<480);                   // a narrow desktop stage: the chips' names go down one step
+    tk.style.setProperty("--tk-cw",(W-left-edge).toFixed(1)+"px");       // the caption may run on past the plan's corner, as far as the right-hand mark does
+    const panel = tk.querySelector(`.tk-panel[data-view="${brief}"]`);
+    // Field: the line under the chips keeps the height of the longest definition at this width, so choosing a place moves nothing.
+    if (brief==="field") {
+      const lines = [...tkDef.children], was = lines.map(line => line.hidden);
+      tkDef.style.minHeight = "0"; for (const line of lines) line.hidden = false;
+      const tallest = Math.max(...lines.map(line => line.offsetHeight));
+      lines.forEach((line,i) => { line.hidden = was[i]; }); tkDef.style.minHeight = tallest+"px";
+    }
+    const capH = small ? 0 : tkCap.offsetHeight+12, panelH = panel ? panel.offsetHeight : 0, gap = !panelH ? 0 : small ? 12 : brief==="checkoff" ? 18 : 26;
+    const room = H-capH-gap-panelH-(small ? 16 : 36);
+    const width = Math.max(Math.min(full, room*ratio), full*.55), height = width/ratio;
+    const top = Math.max(small ? 8 : 16, (H-capH-height-gap-panelH)/2)+capH;
+    tk.style.setProperty("--tk-c",(top-capH).toFixed(1)+"px"); tk.style.setProperty("--tk-t",(top+height+gap).toFixed(1)+"px");
+    return {left:left+(full-width)/2, top, width, height, scale:width/FIELD.length};
+  }
+  /* The marks of the chosen view, drawn on the plan in pixels of the screen (each stands at --x, --y and is scaled by --mm):
+     numbered discs in Field, point pills in Scoring, none in Checkoff. */
+  const taskWord = key => document.querySelector(`#task-words [data-k="${key}"]`)?.textContent || "";
+  function drawMarks() {
+    const holder = $("plan-marks"); if (!holder) return;
+    holder.textContent = "";
+    const mark = (cls, x, y) => { const g = document.createElementNS(SVG,"g"); g.setAttribute("class","tk-mark "+cls); g.style.setProperty("--x",x+"px"); g.style.setProperty("--y",y+"px"); holder.append(g); return g; };
+    if (brief==="field") for (const [name,spec] of Object.entries(PLACES)) for (const [x,y,dx=0] of spec.at) {
+      const g = mark("tk-disc",x,y); g.dataset.mark = name;
+      g.innerHTML = `<circle r="10" cx="${dx}"/><text x="${dx}" y="4.2">${spec.n}</text>`;
+    }
+    if (brief==="scoring") {
+      const high = liveKind==="high";
+      for (const [x,y,live,align] of [[BEACON.x,790,high,"middle"],[40,890,!high,"start"],[3560,890,!high,"end"]]) {
+        const g = mark("tk-pill"+(live ? " is-live" : ""),x,y); g.dataset.align = align;
+        g.innerHTML = '<rect height="22" rx="11"/><text y="15.2"></text>'; g.lastChild.textContent = taskWord(live ? "five" : "one");
+      }
+      sizePills();
+      if (!reduced.matches && mode==="task") holder.animate([{opacity:0},{opacity:1}],{duration:200});
+    }
+    for (const el of plan.querySelectorAll("[data-place]")) {
+      el.classList.toggle("is-live", brief==="scoring" && el.dataset.place===liveKind);
+      el.classList.toggle("is-lit", brief==="field" && !!shownPlace && el.dataset.place===shownPlace);
+    }
+    for (const disc of holder.querySelectorAll(".tk-disc")) disc.classList.toggle("is-dim", !!shownPlace && disc.dataset.mark!==shownPlace);
+    body.dataset.beacon = brief==="scoring" ? liveKind : brief==="field" && shownPlace==="beacon" ? "lit" : "off";
+  }
+  // A pill is as wide as its words, which differ between the two languages and arrive with the fonts.
+  function sizePills() {
+    for (const g of document.querySelectorAll("#plan-marks .tk-pill")) {
+      const text = g.lastChild, rect = g.firstChild, w = Math.ceil(text.getComputedTextLength())+16, x = {middle:-w/2, start:0, end:-w}[g.dataset.align];
+      rect.setAttribute("width",w); rect.setAttribute("x",x); text.setAttribute("x",x+w/2);
+    }
+  }
+  document.fonts?.ready.then(sizePills);
+  /* Field: a place is shown while the pointer or the focus is on its chip or its mark, and stays when it is pinned
+     (click, tap, Enter or Space). The same chip again, or Escape, lets go. */
+  function lightPlace(name) {
+    shownPlace = name || "";
+    for (const chip of tkChips) chip.classList.toggle("is-on", chip.dataset.place===shownPlace);
+    for (const line of tkDef.children) line.hidden = line.dataset.place!==shownPlace;
+    for (const el of plan.querySelectorAll("[data-place]")) el.classList.toggle("is-lit", brief==="field" && !!shownPlace && el.dataset.place===shownPlace);
+    for (const disc of document.querySelectorAll("#plan-marks .tk-disc")) disc.classList.toggle("is-dim", !!shownPlace && disc.dataset.mark!==shownPlace);
+    body.dataset.beacon = brief==="scoring" ? liveKind : brief==="field" && shownPlace==="beacon" ? "lit" : "off";
+  }
+  function pinPlace(name) {
+    pinnedPlace = name || "";
+    for (const chip of tkChips) chip.setAttribute("aria-pressed",String(chip.dataset.place===pinnedPlace));
+    lightPlace(pinnedPlace);
+  }
+  for (const chip of tkChips) {
+    const name = chip.dataset.place;
+    chip.addEventListener("pointerenter",e => { if (e.pointerType==="mouse") lightPlace(name); });
+    chip.addEventListener("pointerleave",e => { if (e.pointerType==="mouse") lightPlace(pinnedPlace); });
+    chip.addEventListener("focus",() => { if (chip.matches(":focus-visible")) lightPlace(name); });
+    chip.addEventListener("blur",() => lightPlace(pinnedPlace));
+    chip.addEventListener("click",() => pinPlace(pinnedPlace===name ? "" : name));
+  }
+  plan.addEventListener("pointerover",e => { const disc = e.target.closest?.(".tk-disc"); if (disc && e.pointerType==="mouse") lightPlace(disc.dataset.mark); });
+  plan.addEventListener("pointerout",e => { if (e.target.closest?.(".tk-disc") && e.pointerType==="mouse") lightPlace(pinnedPlace); });
+  plan.addEventListener("click",e => { const disc = e.target.closest?.(".tk-disc"); if (disc) pinPlace(pinnedPlace===disc.dataset.mark ? "" : disc.dataset.mark); });
+  addEventListener("keydown",e => { if (e.key==="Escape" && mode==="task" && (pinnedPlace || shownPlace)) pinPlace(""); });
+  /* Scoring: the visitor says what the beacon says. The live kind of basket fills at both ends and takes the five. */
+  const beaconSwitch = choice($("beacon-switch"),"kind",name => { liveKind = name; drawMarks(); });
+  /* Checkoff: each bar is filled by its own fraction, read from the row. */
+  for (const cell of document.querySelectorAll("#task-check .tk-r")) {
+    const [got,of] = cell.textContent.split("/").map(Number), bar = cell.querySelector(".tk-bar b");
+    if (bar && of) bar.style.width = (got/of*100).toFixed(0)+"%";
+  }
+  /* The table and the competition line stand in the stage's panel on desktop and in the text on phones, where the stage is small. */
+  function homeBrief() {
+    const small = phone.matches;
+    $(small ? "task-check-home" : "task-check-slot").append($("task-check"));
+    $(small ? "task-match-home" : "task-match-slot").append($("task-match"));
+  }
+  homeBrief();
+  /* Show the chosen view: its panel, its marks, and the plan at the size that view leaves it. */
+  function showBrief(moved) {
+    body.dataset.brief = brief;
+    for (const panel of tk.querySelectorAll(".tk-panel")) panel.hidden = panel.dataset.view!==brief;
+    drawMarks();
+    if (moved && mode==="task") {
+      const view = placeField();
+      if (reduced.matches) { stage.set(view); return; }
+      stage.to(view,400);
+      // the plan changes size under the new panel: the panel waits for it
+      tk.querySelector(`.tk-panel[data-view="${brief}"]`)?.animate([{opacity:0},{opacity:0, offset:.6},{opacity:1}],{duration:500});
+    }
+  }
+  const taskSwitch = choice($("task-switch"),"view",(name,by) => { brief = name; showView("task",name); if (by==="hand") address(name); showBrief(true); });
+
+  // ---- Ability: the real film and the simulated run of the same task, side by side
   const REAL = "media/real-car/2026-12/", SHOW = "simulation-results/iterations/2026-12-05-showcase-7e4e12b2/";
   /* What the repo holds for each task. `open` is the window a film opens on (seconds), `marks` its seek marks; both were
      read from the films to the second. A simulated side is a recorded path (drawn on the plan) or a film. */
@@ -927,7 +1080,7 @@
     posters();
   }
   function posters() {
-    if (scene<4) return;
+    if (scene<5) return;
     for (const side of Object.values(sides)) if (side.video.dataset.film && !side.video.poster) side.video.poster = side.video.dataset.film+".jpg";
   }
   /* Play a film from a time, to a bound or to its end. The browser fetches from that time on, not the whole file. */
@@ -1084,11 +1237,11 @@
     if (mode==="ability") stageForTask("ability", wasPlan);
   });
 
-  // ---- the two scene switches
-  const mechSwitch = choice($("mech-switch"),"view",(name,by) => { mech = name; showView("mechanical",name); if (by==="hand") address(name); if (scene===2) setMode(); });
-  const algoSwitch = choice($("algo-switch"),"view",(name,by) => { algo = name; showView("algorithms",name); if (by==="hand") address(name); if (scene===4) setMode(); });
+  // ---- the scene switches (scene 2 has its own above)
+  const mechSwitch = choice($("mech-switch"),"view",(name,by) => { mech = name; showView("mechanical",name); if (by==="hand") address(name); if (scene===3) setMode(); });
+  const algoSwitch = choice($("algo-switch"),"view",(name,by) => { algo = name; showView("algorithms",name); if (by==="hand") address(name); if (scene===5) setMode(); });
 
-  // ---- the project film: a player over the page, opened from scene 1, scene 6 and the old #summary address
+  // ---- the project film: a player over the page, opened from scene 1, the last scene and the old #summary address
   const player = $("summary"), playerVideo = $("player-video"), playerButtons = [...player.querySelectorAll("[data-time]")];
   let playerFrom = null;
   function openPlayer(from) {
@@ -1118,7 +1271,8 @@
   /* Addresses. The scenes were renamed in the rework and the old names still arrive; a view inside a scene has an
      address of its own; #summary was the film and #drive the simulator card. */
   const FORWARD = {"#delivery":"#mechanical", "#inside":"#electrical", "#robot":"#electrical", "#tasks":"#ability", "#abilities":"#ability"};
-  const VIEW_AT = {"#mechanical-wheels":[() => mechSwitch,"wheels","mechanical"], "#mechanical-decks":[() => mechSwitch,"decks","mechanical"],
+  const VIEW_AT = {"#task-scoring":[() => taskSwitch,"scoring","task"], "#task-checkoff":[() => taskSwitch,"checkoff","task"],
+    "#mechanical-wheels":[() => mechSwitch,"wheels","mechanical"], "#mechanical-decks":[() => mechSwitch,"decks","mechanical"],
     "#algorithms-locate":[() => algoSwitch,"locate","algorithms"], "#algorithms-decide":[() => algoSwitch,"decide","algorithms"]};
   function land() {
     const hash = location.hash;
@@ -1157,7 +1311,7 @@
     let next = 1;
     for (const panel of panels) {
       const n = Number(panel.dataset.scene), top = panel.getBoundingClientRect().top;
-      if (top<=(n===6 ? (stacked ? b.top+b.height : innerHeight*.62) : line)) next = n;
+      if (top<=(n===7 ? (stacked ? b.top+b.height : innerHeight*.62) : line)) next = n;
     }
     if (scrollY<=2) next = 1;
     setScene(next);
@@ -1175,21 +1329,21 @@
     syncFloor(); placeSense(); placeDecks(); queue();
   }
   addEventListener("resize",refit);
-  phone.addEventListener("change",() => { setMode(true); offerTour(); queue(); });
+  phone.addEventListener("change",() => { homeBrief(); setMode(true); offerTour(); queue(); });
   reduced.addEventListener("change",() => offerTour());
   if (header) new ResizeObserver(measure).observe(header);
   let boxSize = "";
   new ResizeObserver(() => { const size = box.clientWidth+"x"+box.clientHeight; if (size!==boxSize) { boxSize = size; if (scene) refit(); } }).observe(box);
   new ResizeObserver(queue).observe($("ov"));
-  /* Scene 5 asks for nothing until scene 4 is on stage; the camera frames and the recorded paths wait for scene 3. */
+  /* Ability asks for nothing until Algorithms is on stage; the camera frames and the recorded paths wait for Electrical. */
   function nearby() {
-    if (scene>=3 && scene<6) { loadFrames(); loadTraces(); }
-    if (scene>=4) posters();
+    if (scene>=4 && scene<7) { loadFrames(); loadTraces(); }
+    if (scene>=5) posters();
   }
 
-  /* ---- the tour: the visitor's own actions, pressed by a clock (spec rev 5, section 10). It moves to a scene, plays twelve
-     seconds of the gripper film, chooses Wheels and Decks, lets the sensor sketch draw, chooses a camera frame, Locate and
-     Decide, and plays scene 5 at true speed; nothing else. Each step waits for the page to finish the one before (with a limit, so
+  /* ---- the tour: the visitor's own actions, pressed by a clock (round 03, task-scene.md section 7; 57.2 s). It shows the
+     field and flips the beacon, plays nine and a half seconds of the gripper film, chooses Wheels and Decks, lets the sensor
+     sketch draw, chooses a camera frame, Locate and Decide, and plays Ability at true speed; nothing else. Each step waits for the page to finish the one before (with a limit, so
      it cannot hang). Any input stops it, and the input still does what it would have done.
      Offered on the desktop frame with a live stage and motion allowed; ?tour=0 ships the plain Start link. */
   const tourButton = $("tour"), tourStop = $("tour-stop");
@@ -1236,28 +1390,40 @@
     tourStop.hidden = false; tourStop.animate([{opacity:0},{opacity:1}],{duration:200});
     tourTop = scrollY; armReel();
     if (!await hold(1200)) return;
-    // 1: Gripper, the film from 0:09 to 0:21
+    // 1: Task, the field: the plan and its six marks appear
     stepAt = performance.now();
-    autoPlayed = true; reel.pause(); mechSwitch.pick("gripper","tour"); seekTo(9);
-    jump($("mechanical"));
+    pinPlace(""); beaconSwitch.pick("high","tour"); taskSwitch.pick("field","tour");
+    jump($("task"));
     await settled(2);
+    if (!on() || !await hold(2000-since())) return;
+    // 2: Scoring, and after 1.2 s the beacon says Low
+    stepAt = performance.now();
+    taskSwitch.pick("scoring","tour");
+    if (!await hold(1200)) return;
+    beaconSwitch.pick("low","tour");
+    if (!await hold(3000-since())) return;
+    // 3: Gripper, the film from 0:11.5 to 0:21
+    stepAt = performance.now();
+    autoPlayed = true; reel.pause(); mechSwitch.pick("gripper","tour"); seekTo(11.5);
+    jump($("mechanical"));
+    await settled(3);
     await until(() => !on() || !!reel.error || reel.readyState>=3, Math.max(0,2500-since()));
     if (!on()) return;
     let playing = false;
-    if (reel.readyState>=3 && !reel.error) { seekTo(9); playReel(); playing = await until(() => !on() || !reel.paused, 1500); }
+    if (reel.readyState>=3 && !reel.error) { seekTo(11.5); playReel(); playing = await until(() => !on() || !reel.paused, 1500); }
     if (!on()) return;
     if (playing) {
       await until(() => !on() || reel.currentTime>=21 || reel.ended || !!reel.error, 16000);
       if (!on()) return;
       reel.pause();
     } else if (!await hold(4000)) return;                       // no film: the view holds on its poster
-    // 2: Wheels, the sideways slide out and back once (0.75 s to arrive, 3.7 s of motion)
+    // 4: Wheels, the sideways slide out and back once (0.75 s to arrive, 3.7 s of motion)
     stepAt = performance.now();
     move = "sideways"; mechSwitch.pick("wheels","tour");
     await pause(60); await until(() => !on() || moveDone, 5500);
     if (!on() || !await hold(4450-since())) return;
     const late = Math.max(0,since()-4450);                                // a slow machine's share; Electrical gives it back too
-    // 3: Decks, the slider runs from 0 to 85 %
+    // 5: Decks, the slider runs from 0 to 85 %
     stepAt = performance.now();
     setExplode(0); mechSwitch.pick("decks","tour");
     await pause(700); if (!on()) return;
@@ -1267,44 +1433,44 @@
       requestAnimationFrame(step);
     });
     if (!on() || !await hold(4000-since())) return;
-    // 4: Electrical, the beams and the fan draw
+    // 6: Electrical, the beams and the fan draw
     stepAt = performance.now();
     if (!senseOn) showSense(true);
     jump($("electrical"));
-    await settled(3); await until(() => !on() || drawn>=1, 2500);
-    if (!on() || !await hold(6550-late-since())) return;                   // gives back the 0.45 s the wheels took
-    // 5: See, then the fourth frame
+    await settled(4); await until(() => !on() || drawn>=1, 2500);
+    if (!on() || !await hold(5050-late-since())) return;                   // gives back the 0.45 s the wheels took
+    // 7: See, then the fourth frame
     stepAt = performance.now();
     algoSwitch.pick("see","tour"); frames.pick("0","tour"); jump($("algorithms"));
-    await settled(4);
+    await settled(5);
     if (!on() || !await hold(2500-since())) return;
     frames.pick("3","tour");
     if (!await hold(5000-since())) return;
-    // 6: Locate, the lap draws once
+    // 8: Locate, the lap draws once
     stepAt = performance.now();
     algoSwitch.pick("locate","tour");
     await pause(60); await until(() => !on() || lapDone, 8000);
     if (!on() || !await hold(Math.max(700,6000-since()))) return;
-    // 7: Decide at 40 s, then 35 s
+    // 9: Decide at 40 s, then 35 s
     stepAt = performance.now();
     times.pick("40","tour"); algoSwitch.pick("decide","tour");
     await pause(60); await until(() => !on() || (!stage.moving && routeDone), 2500);
     if (!on() || !await hold(2500-since())) return;
     times.pick("35","tour"); await until(() => !on() || routeDone, 2500);
     if (!on() || !await hold(5500-since())) return;
-    // 8: Ability, task 1, both sides at true speed
+    // 10: Ability, task 1, both sides at true speed
     stepAt = performance.now();
     pickTask(1); sideSwitch.pick("both","tour");
     jump($("ability"));
-    await settled(5);
+    await settled(6);
     if (!on()) return;
     speeds.pick("1","tour"); pressPlay();
     const real = sides.real.video, asked = performance.now();
     const ready = await until(() => !on() || real.readyState>=3 || !!real.error, 2500);
     if (!on()) return;
     // The real film did not come in time: the simulated side plays alone for six seconds.
-    if (!await hold(ready && real.readyState>=3 ? 9000 : 6000-(performance.now()-asked))) return;
-    // 9 and 10: both pause, the speed goes back to 1x, the stage is seen leaving, then the doors
+    if (!await hold(ready && real.readyState>=3 ? 8000 : 6000-(performance.now()-asked))) return;
+    // 11 and 12: both pause, the speed goes back to 1x, the stage is seen leaving, then the doors
     pausePair();
     const from = scrollY, to = Math.min(document.documentElement.scrollHeight-innerHeight, Math.round($("sections").getBoundingClientRect().top+scrollY-(header ? header.offsetHeight : 0)));
     tourGlide = {from, to};
@@ -1431,7 +1597,7 @@
     get live() { return live; }, get scene() { return scene; }, get mode() { return mode; },
     /* For a test: put a scene on stage without scrolling, as a wrong first reading of the layout would. */
     force(n) { setScene(n); },
-    get state() { return {scene, mode, mech, algo, task, side:sideNow(), speed, move, moveDone, moveLeg, lapDone, routeDone, drawn, senseOn, timeLeft, frame, touring:!!touring,
+    get state() { return {scene, mode, brief, place:shownPlace, pinned:pinnedPlace, liveKind, mech, algo, task, side:sideNow(), speed, move, moveDone, moveLeg, lapDone, routeDone, drawn, senseOn, timeLeft, frame, touring:!!touring,
       playing:anyPlaying(), held:!!heldSide(), simAt:sides.sim.at}; },
     /* Render a named view as a square still with a clear background. */
     still(name, px=1200, pose={}) {

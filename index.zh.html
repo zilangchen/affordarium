@@ -9,10 +9,10 @@
 <title>Affordarium · 宾夕法尼亚大学自主取块投篮机器人 R6</title>
 <link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
-<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=cd2a19840a46" rel="stylesheet"/><link href="home.css?v=2f356dc33547" rel="stylesheet"/><link href="site.css?v=7f52a3d8d5a8" rel="stylesheet"/><link href="scenes.css?v=281d34d094ff" rel="stylesheet"/>
+<link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=cd2a19840a46" rel="stylesheet"/><link href="home.css?v=2f356dc33547" rel="stylesheet"/><link href="site.css?v=7f52a3d8d5a8" rel="stylesheet"/><link href="scenes.css?v=74621489cabd" rel="stylesheet"/>
 <link as="image" fetchpriority="high" href="vehicle-v5/stills/hero.webp" rel="preload"/>
-<script defer="" src="stage.js?v=0824573265f2"></script><script defer="" src="budget.js?v=3fd4d43cfac1"></script><script defer="" src="scenes.js?v=5f77cec88526"></script>
-<link href="theme/dark.css?v=45203a9b508a" rel="stylesheet"/><link href="scenes-night.css?v=d5aa8b836f4b" rel="stylesheet"/>
+<script defer="" src="stage.js?v=0824573265f2"></script><script defer="" src="budget.js?v=3fd4d43cfac1"></script><script defer="" src="scenes.js?v=ac9e5da54d8e"></script>
+<link href="theme/dark.css?v=fed6513cf75b" rel="stylesheet"/><link href="scenes-night.css?v=654ca7fa0013" rel="stylesheet"/>
 </head>
 <body class="home overview" data-scene="1">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -31,11 +31,12 @@
 <script defer="" src="navigation.js?v=5a2b07fb7048"></script>
 <nav aria-label="场景" class="ov-rail" id="scene-rail">
 <a aria-current="true" href="#overview"><span class="ov-rail-n">01</span><span class="ov-rail-t">R6</span></a>
-<a href="#mechanical"><span class="ov-rail-n">02</span><span class="ov-rail-t">机械</span></a>
-<a href="#electrical"><span class="ov-rail-n">03</span><span class="ov-rail-t">电气</span></a>
-<a href="#algorithms"><span class="ov-rail-n">04</span><span class="ov-rail-t">算法</span></a>
-<a href="#ability"><span class="ov-rail-n">05</span><span class="ov-rail-t">能力</span></a>
-<a href="#sections"><span class="ov-rail-n">06</span><span class="ov-rail-t">栏目</span></a>
+<a href="#task"><span class="ov-rail-n">02</span><span class="ov-rail-t">任务</span></a>
+<a href="#mechanical"><span class="ov-rail-n">03</span><span class="ov-rail-t">机械</span></a>
+<a href="#electrical"><span class="ov-rail-n">04</span><span class="ov-rail-t">电气</span></a>
+<a href="#algorithms"><span class="ov-rail-n">05</span><span class="ov-rail-t">算法</span></a>
+<a href="#ability"><span class="ov-rail-n">06</span><span class="ov-rail-t">能力</span></a>
+<a href="#sections"><span class="ov-rail-n">07</span><span class="ov-rail-t">栏目</span></a>
 <button aria-label="停止导览" class="ov-tour-stop" hidden="" id="tour-stop" title="停止导览" type="button"></button>
 </nav>
 <main id="main">
@@ -45,14 +46,13 @@
 <p class="ov-kicker">MEAM 5100 · 宾夕法尼亚大学工程学院 · 2026 年秋季</p>
 <h1 id="name">Affordarium</h1>
 <p class="ov-lead">R6 是一辆自己行驶的小型机器人车。它找到泡沫方块，夹起来，再投进篮里。</p>
-<p class="ov-game">场地 3.60 × 1.45 米。方块投进端墙上的低篮，或坡道顶上的高篮；闪烁的信标指定投哪个。</p>
 <p class="ov-byline">Zilang Chen <i>·</i> Xi Chen <i>·</i> Hengrun Zhao</p>
 <div class="ov-actions">
-<a class="ov-primary" href="#mechanical" id="tour"><span data-word="start">开始 <span aria-hidden="true">↓</span></span><span data-word="tour" hidden="">60 秒导览 <span aria-hidden="true">▶</span></span><span data-word="stop" hidden="">停止导览 <span aria-hidden="true">■</span></span></a>
+<a class="ov-primary" href="#task" id="tour"><span data-word="start">开始 <span aria-hidden="true">↓</span></span><span data-word="tour" hidden="">60 秒导览 <span aria-hidden="true">▶</span></span><span data-word="stop" hidden="">停止导览 <span aria-hidden="true">■</span></span></a>
 <a class="ov-quiet" href="media/r6-story.mp4" id="watch-film">项目短片 · 1 分钟</a>
 </div>
 <p class="ov-sr" id="tour-status" role="status"></p>
-<div hidden="" id="tour-words"><p data-word="started">导览已开始，共六幕，约一分钟。按 Esc 键可停止。</p><p data-word="stopped">导览已停止。</p><p data-word="finished">导览结束。</p></div>
+<div hidden="" id="tour-words"><p data-word="started">导览已开始，共七幕，约一分钟。按 Esc 键可停止。</p><p data-word="stopped">导览已停止。</p><p data-word="finished">导览结束。</p></div>
 <dl class="ov-facts">
 <div><dt>占地，高 27 厘米</dt><dd>25 × 21 厘米</dd></div>
 <div><dt>麦克纳姆轮，75 毫米</dt><dd>4</dd></div>
@@ -61,10 +61,51 @@
 </dl>
 </div>
 </section>
-<section aria-labelledby="mechanical-title" class="ov-panel" data-scene="2" id="mechanical">
+<section aria-labelledby="task-title" class="ov-panel" data-scene="2" id="task">
+<span class="ov-anchor" id="task-scoring"></span><span class="ov-anchor" id="task-checkoff"></span>
+<div class="ov-text">
+<p class="ov-kicker">02 · 任务</p>
+<h2 id="task-title">把方块投进信标指定的篮</h2>
+<div aria-labelledby="task-title" class="ov-switch" id="task-switch" role="group">
+<button aria-pressed="true" data-view="field" type="button">场地</button><button aria-pressed="false" data-view="scoring" type="button">计分</button><button aria-pressed="false" data-view="checkoff" type="button">验收</button>
+</div>
+<div aria-live="polite" class="ov-views">
+<div data-view="field">
+<p class="ov-body">SportsBall 是这门课的期末项目：两队机器人车把泡沫方块投进篮里。一场比赛先有 30 秒无人操控，之后 150 秒车手可以介入。</p>
+<a class="ov-more" href="field.zh.html">导航 <span aria-hidden="true">→</span></a>
+</div>
+<div data-view="scoring" hidden="">
+<p class="ov-body">方块进篮得 1 分，进信标指定的有效篮得 5 分。哪一种篮有效，高篮还是低篮，场地两端相同。</p>
+<div class="tk-home" id="task-match-home"><p class="tk-match" id="task-match">最终比赛中，R6 有两场把方块投进了有效高篮，每次得 5 分。</p></div>
+</div>
+<div data-view="checkoff" hidden="">
+<p class="ov-body">12 月 10 日的验收是课程的评分演示：各项任务单独进行，按项计分。下面这七项任务中，车在无人操控的情况下自己行驶。</p>
+<div class="tk-home" id="task-check-home"><div class="tk-check" id="task-check">
+<table class="tk-table">
+<thead><tr><th scope="col">任务</th><th class="tk-n" scope="col">分值</th><th scope="col">R6 得分</th></tr></thead>
+<tbody>
+<tr><th scope="row">到达三个指定点</th><td class="tk-n">9</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>9/9</td></tr>
+<tr><th scope="row">沿墙绕场一圈</th><td class="tk-n">10</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>10/10</td></tr>
+<tr><th scope="row">低篮投块</th><td class="tk-n">3</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>3/3</td></tr>
+<tr><th scope="row">高篮投块</th><td class="tk-n">3</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>3/3</td></tr>
+<tr><th scope="row">找到并读取信标</th><td class="tk-n">3</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>3/3</td></tr>
+<tr><th scope="row">自主找块投放三次</th><td class="tk-n">12</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>12/12</td></tr>
+<tr><th scope="row"><span>读信标后投指定篮</span><span class="tk-why">未尝试：验收时间先到了</span></th><td class="tk-n">4</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>0/4</td></tr>
+</tbody>
+</table>
+<p class="tk-sum">以上七项合计：44 分中得 40 分</p>
+<p class="tk-total">验收总分：65 分中得 56 分</p>
+<p class="tk-total-note">总分还包括表外的六项：出勤、焊接电路、手动取块投篮、坡道、读取信标、移动中的对手。</p>
+</div></div>
+<a class="ov-more" href="real-car.zh.html#checkoff">实车 <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="mechanical-title" class="ov-panel" data-scene="3" id="mechanical">
 <span class="ov-anchor" id="delivery"></span><span class="ov-anchor" id="mechanical-wheels"></span><span class="ov-anchor" id="mechanical-decks"></span>
 <div class="ov-text">
-<p class="ov-kicker">02 · 机械</p>
+<p class="ov-kicker">03 · 机械</p>
 <h2 id="mechanical-title">一个夹爪，四个轮子，三层板</h2>
 <div aria-labelledby="mechanical-title" class="ov-switch" id="mech-switch" role="group">
 <button aria-pressed="true" data-view="gripper" type="button">夹爪</button><button aria-pressed="false" data-view="wheels" type="button">轮子</button><button aria-pressed="false" data-view="decks" type="button">层板</button>
@@ -97,10 +138,10 @@
 <a class="ov-more" href="fabrication.zh.html">机械 <span aria-hidden="true">→</span></a>
 </div>
 </section>
-<section aria-labelledby="electrical-title" class="ov-panel" data-scene="3" id="electrical">
+<section aria-labelledby="electrical-title" class="ov-panel" data-scene="4" id="electrical">
 <span class="ov-anchor" id="inside"></span><span class="ov-anchor" id="robot"></span>
 <div class="ov-text">
-<p class="ov-kicker">03 · 电气</p>
+<p class="ov-kicker">04 · 电气</p>
 <h2 id="electrical-title">一块板开车，一块板看路</h2>
 <p class="ov-body">主控板每秒控制轮子 100 次。早期测试里相机识别一次约 1.2 秒，所以相机在夹爪上单独用一块板。</p>
 <button aria-pressed="true" class="ov-pill" id="sense-toggle" type="button"><span data-word="hide">隐藏感知范围</span><span data-word="show" hidden="">显示感知范围</span></button>
@@ -108,10 +149,10 @@
 <div class="ov-sheet" hidden="" id="sheet"><div id="sheet-body" role="status"></div><button aria-label="关闭" class="ov-sheet-close" id="sheet-close" type="button"></button></div>
 </div>
 </section>
-<section aria-labelledby="algorithms-title" class="ov-panel" data-scene="4" id="algorithms">
+<section aria-labelledby="algorithms-title" class="ov-panel" data-scene="5" id="algorithms">
 <span class="ov-anchor" id="algorithms-locate"></span><span class="ov-anchor" id="algorithms-decide"></span>
 <div class="ov-text">
-<p class="ov-kicker">04 · 算法</p>
+<p class="ov-kicker">05 · 算法</p>
 <h2 id="algorithms-title">看见，定位，决策</h2>
 <div aria-labelledby="algorithms-title" class="ov-switch" id="algo-switch" role="group">
 <button aria-pressed="true" data-view="see" type="button">看见</button><button aria-pressed="false" data-view="locate" type="button">定位</button><button aria-pressed="false" data-view="decide" type="button">决策</button>
@@ -136,10 +177,10 @@
 </div>
 </div>
 </section>
-<section aria-labelledby="ability-title" class="ov-panel" data-scene="5" id="ability">
+<section aria-labelledby="ability-title" class="ov-panel" data-scene="6" id="ability">
 <span class="ov-anchor" id="tasks"></span><span class="ov-anchor" id="abilities"></span>
 <div class="ov-text">
-<p class="ov-kicker">05 · 能力</p>
+<p class="ov-kicker">06 · 能力</p>
 <h2 id="ability-title">同一个任务：实车与仿真</h2>
 <p class="ov-body">每个版本上车之前，每项任务都先在仿真里跑 300 次。同一项任务，实车录像和仿真可以并排播放。</p>
 <div aria-labelledby="ability-title" class="ov-switch" id="side-switch" role="group">
@@ -149,10 +190,10 @@
 <button aria-label="上一个任务" class="ov-step-button" id="task-prev" type="button"><span aria-hidden="true">‹</span></button>
 <div aria-labelledby="ability-title" class="ov-tasks" id="task-list" role="radiogroup">
 <p class="ov-mono ov-step" id="task-step">任务 1 / 4</p>
-<label class="ov-task is-on"><input checked="" name="task" type="radio" value="1"/><span class="ov-task-n">1</span><span class="ov-task-name" id="task-name-1">沿墙绕场一圈</span><span class="ov-task-res">贴着外墙绕一圈，包括坡道。</span></label>
-<label class="ov-task"><input name="task" type="radio" value="2"/><span class="ov-task-n">2</span><span class="ov-task-name" id="task-name-2">把方块送进高篮</span><span class="ov-task-res">上坡，放下方块，从横杆下推进去。</span></label>
-<label class="ov-task"><input name="task" type="radio" value="3"/><span class="ov-task-n">3</span><span class="ov-task-name" id="task-name-3">寻找并取回散落的方块</span><span class="ov-task-res">用相机搜索，夹起方块并带走。</span></label>
-<label class="ov-task"><input name="task" type="radio" value="4"/><span class="ov-task-n">4</span><span class="ov-task-name" id="task-name-4">读信标，选篮 <span class="ov-tag is-sim ov-task-tag">Simulation</span></span><span class="ov-task-res">662 Hz 投高篮，25 Hz 投低篮。 <span class="ov-simonly">Simulation only: we have no real-car film of this task.</span></span></label>
+<label class="ov-task is-on"><input checked="" name="task" type="radio" value="1"/><span class="ov-task-n">1</span><span class="ov-task-name" id="task-name-1">沿墙绕场一圈</span><span class="ov-task-res"><span>贴着外墙绕一圈，包括坡道。</span><span class="ov-task-check">验收得分 10/10</span></span></label>
+<label class="ov-task"><input name="task" type="radio" value="2"/><span class="ov-task-n">2</span><span class="ov-task-name" id="task-name-2">高篮投块</span><span class="ov-task-res"><span>上坡，放下方块，从横杆下推进去。</span><span class="ov-task-check">验收得分 3/3</span></span></label>
+<label class="ov-task"><input name="task" type="radio" value="3"/><span class="ov-task-n">3</span><span class="ov-task-name" id="task-name-3">自主找块投放三次</span><span class="ov-task-res"><span>用相机搜索，夹起方块并带走。</span><span class="ov-task-check">验收得分 12/12</span></span></label>
+<label class="ov-task"><input name="task" type="radio" value="4"/><span class="ov-task-n">4</span><span class="ov-task-name" id="task-name-4">读信标，再投有效篮 <span class="ov-tag is-sim ov-task-tag">Simulation</span></span><span class="ov-task-res"><span>先读信标，再把方块投进有效篮。</span> <span class="ov-simonly">仅有仿真：这项任务没有实车录像。</span><span class="ov-task-check is-none">验收中未尝试</span></span></label>
 </div>
 <button aria-label="下一个任务" class="ov-step-button" id="task-next" type="button"><span aria-hidden="true">›</span></button>
 </div>
@@ -177,7 +218,7 @@
 <div class="hs" data-part="vive"><button aria-expanded="false" aria-label="Vive 接收器 × 2" class="hs-dot" type="button"></button>
 <div class="hs-note" id="hs-vive"><h3>Vive 接收器 × 2</h3><p>手工焊接。Vive 基站用光束扫过场地，接收器记下扫到的时刻，由此算出车的位置。</p><a href="electronics.zh.html#localization">电子 <span aria-hidden="true">→</span></a></div></div>
 <div class="hs" data-part="beacon"><button aria-expanded="false" aria-label="信标接收器" class="hs-dot" type="button"></button>
-<div class="hs-note" id="hs-beacon"><h3>信标接收器</h3><p>手工焊接。它分辨信标的两种闪烁频率：25 Hz 指低篮，662 Hz 指高篮。</p><a href="electronics.zh.html#beacon">电子 <span aria-hidden="true">→</span></a></div></div>
+<div class="hs-note" id="hs-beacon"><h3>信标接收器</h3><p>手工焊接。它分辨信标的两种闪烁频率：25 Hz 表示低篮有效，662 Hz 表示高篮有效。</p><a href="electronics.zh.html#beacon">电子 <span aria-hidden="true">→</span></a></div></div>
 </div>
 <ul class="ov-flat-notes" hidden="" id="flat-notes"></ul>
 <p class="ov-hint" hidden="" id="drag-hint"><svg aria-hidden="true" viewbox="0 0 22 12"><path d="M1 6h20M5 2 1 6l4 4M17 2l4 4-4 4"></path></svg><span>拖动旋转</span></p>
@@ -243,6 +284,30 @@
 </div>
 <p class="ov-caption ov-caption-task" data-for="locate">仿真 · 记录的路径 · 47.3 秒，加速播放</p>
 </div>
+<div class="tk" id="task-stage">
+<p class="ov-mono tk-cap" id="task-cap">场地俯视 · 3.60 × 1.45 米 · 信标位置同仿真</p>
+<div class="tk-panel" data-view="field">
+<div aria-label="场地" class="tk-chips" id="task-chips" role="group">
+<button aria-pressed="false" class="tk-chip" data-place="start" type="button"><i aria-hidden="true">1</i><span>起始区</span></button><button aria-pressed="false" class="tk-chip" data-place="cubes" type="button"><i aria-hidden="true">2</i><span>方块</span></button><button aria-pressed="false" class="tk-chip" data-place="low" type="button"><i aria-hidden="true">3</i><span>低篮</span></button><button aria-pressed="false" class="tk-chip" data-place="ramp" type="button"><i aria-hidden="true">4</i><span>坡道和平台</span></button><button aria-pressed="false" class="tk-chip" data-place="high" type="button"><i aria-hidden="true">5</i><span>高篮</span></button><button aria-pressed="false" class="tk-chip" data-place="beacon" type="button"><i aria-hidden="true">6</i><span>信标</span></button>
+</div>
+<div class="tk-def" id="task-def" role="status">
+<p class="is-hint" data-place="">在平面图上选一个位置，看它是什么。</p>
+<p data-place="start" hidden="">两端墙边各有一个用胶带贴出的方框，车从框内出发。</p>
+<p data-place="cubes" hidden="">边长约 5 厘米的泡沫方块，随机放在场地中部。</p>
+<p data-place="low" hidden="">两端墙上各有一个 128 毫米宽的缺口，方块要抬过门槛放进去。</p>
+<p data-place="ramp" hidden="">两条坡道分别从两端升高 22 厘米，通到侧墙边的一段平台。</p>
+<p data-place="high" hidden="">平台边上有两个篮。方块先放在平台上，再从横杆下推进去。</p>
+<p data-place="beacon" hidden="">一个红外信标。它的闪烁频率告诉车，高篮和低篮哪一种得分更高。</p>
+</div>
+</div>
+<div class="tk-panel" data-view="scoring" hidden="">
+<div class="tk-ctl"><span class="ov-mono" id="beacon-says">信标指示</span><div aria-labelledby="beacon-says" class="ov-switch" id="beacon-switch" role="group"><button aria-pressed="true" data-kind="high" type="button">高篮</button><button aria-pressed="false" data-kind="low" type="button">低篮</button></div></div>
+<p class="ov-mono tk-note">662 Hz 表示高篮 · 25 Hz 表示低篮</p>
+<div class="tk-slot" id="task-match-slot"></div>
+</div>
+<div class="tk-panel" data-view="checkoff" hidden=""><div class="tk-slot" id="task-check-slot"></div></div>
+<p hidden="" id="task-words"><span data-k="five">5 分</span><span data-k="one">1 分</span></p>
+</div>
 <div class="ov-pair" id="pair">
 <figure class="ov-real" id="real-box"><span class="ov-tag">实车运行</span><video aria-labelledby="task-name-1" height="720" id="real-video" muted="" playsinline="" preload="none" width="1280"></video></figure>
 <div class="ov-pair-row" id="pair-row">
@@ -260,7 +325,7 @@
 <div class="ov-pair-foot" id="pair-foot"><p class="ov-mono ov-pair-cap" id="sim-cap"></p><span class="ov-clock" id="sim-clock"></span></div>
 </div>
 <div hidden="" id="pair-words">
-<p data-task="1"><span data-k="real">实车 · 12 月 6 日 · 60 秒</span><span data-k="sim">仿真 · 记录的路径 · 47.3 秒</span><span data-k="m1">驶出起始区</span><span data-k="m2">开上坡道</span><span data-k="m3">绕过障碍箱</span></p>
+<p data-task="1"><span data-k="real">实车 · 12 月 6 日 · 60 秒</span><span data-k="sim">仿真 · 记录的路径 · 47.3 秒</span><span data-k="m1">驶出起始区</span><span data-k="m2">开上坡道</span><span data-k="m3">绕过障碍物</span></p>
 <p data-task="2"><span data-k="real">实车 · 12 月 6 日 · 83 秒，从地面夹起方块</span><span data-k="sim">仿真录像 · 12 月 5 日版本 · 21.1 秒，方块预装</span><span data-k="m1">夹起方块</span><span data-k="m2">爬上坡道</span><span data-k="m3">放下方块，再推</span></p>
 <p data-task="3"><span data-k="real">实车 · 12 月 6 日 · 116 秒，一个方块</span><span data-k="sim">仿真录像 · 12 月 5 日版本 · 92.0 秒，三个方块</span><span data-k="m1">开始搜索</span><span data-k="m2">对准一个方块</span><span data-k="m3">夹住方块</span></p>
 <p data-task="4"><span data-k="sim">仿真 · 记录的路径 · 48.8 秒</span></p>
@@ -268,8 +333,8 @@
 <p class="ov-status" hidden="" id="stage-status" role="status">无法显示 3D 视图 · 现为渲染图</p>
 </div>
 </div>
-<section aria-labelledby="sections-title" class="ov-doors wrap" data-scene="6" id="sections">
-<p class="ov-kicker">06 · 深入了解</p>
+<section aria-labelledby="sections-title" class="ov-doors wrap" data-scene="7" id="sections">
+<p class="ov-kicker">07 · 深入了解</p>
 <h2 id="sections-title" tabindex="-1">按栏目看细节</h2>
 <ul class="ov-door-list">
 <li><a href="robot.zh.html"><strong>机器人</strong><span>机械、电子、视觉和导航，一个系统一个系统地看。</span><i aria-hidden="true">→</i></a></li>

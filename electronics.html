@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="page-rail.css?v=a8fd9f9bef84"><script defer src="page-rail.js?v=a93f61337b92"></script>
   <link rel="stylesheet" href="site.css?v=7f52a3d8d5a8">
   <link rel="stylesheet" href="sections.css?v=18f510d78dad">
-  <link rel="stylesheet" href="theme/dark.css?v=45203a9b508a">
+  <link rel="stylesheet" href="theme/dark.css?v=fed6513cf75b">
 </head>
 <body class="electronics-page rail-fixed has-subbar section-page">
   <a class="skip-link" href="#content">Skip to content</a>
@@ -40,7 +40,7 @@
 <script defer src="navigation.js?v=5a2b07fb7048"></script>
 <script defer src="sections.js?v=a2957192efb4"></script>
 <nav class="robot-tabs group-tabs" aria-label="Robot pages"><div class="wrap"><a href="robot.html">At a glance</a><a href="fabrication.html">Mechanical</a><a href="electronics.html" aria-current="page">Electronics</a><a href="vision.html">Vision</a><a href="field.html">Navigation</a></div></nav>
-<aside aria-label="On this page" class="rail-nav"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#boards">Two boards</a><a href="#i2c">Wiring tree</a><a href="#sensors">Sensors</a><a href="#motion">Drive and referee link</a><a class="rail-band" href="#deeper">Go deeper</a><a class="rail-band" href="#history">Earlier versions</a><a class="rail-band" href="#files">Files</a></nav></aside>
+<aside aria-label="On this page" class="rail-nav"><div class="rail-label">On this page</div><nav id="chapter-rail"><a href="#boards">Two boards</a><a href="#i2c">Wiring</a><a href="#sensors">Sensors</a><a href="#motion">Drive and referee link</a><a class="rail-band" href="#deeper">Go deeper</a><a class="rail-band" href="#history">Earlier versions</a><a class="rail-band" href="#files">Files</a></nav></aside>
 <div class="rail-mobile"><span class="rm-page">Electronics</span><details><summary>Two boards</summary><nav aria-label="Page chapters"></nav></details><span class="progress-line" aria-hidden="true"></span></div>
 
   <main id="content">
@@ -212,7 +212,7 @@
 <div class="resource-links">
 <a href="media/electronics/camera-schematic.pdf">Camera board schematic (PDF)</a>
 </div>
-</div></details><details class="deep-row" id="i2c-specs"><summary><span class="deep-tag">Wiring tree</span><span class="deep-text"><strong>Bus speeds, addresses and wiring</strong><span>Sensor bus at 100 kHz, referee bus at 40 kHz, every address.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+</div></details><details class="deep-row" id="i2c-specs"><summary><span class="deep-tag">Wiring</span><span class="deep-text"><strong>Bus speeds, addresses and wiring</strong><span>Sensor bus at 100 kHz, referee bus at 40 kHz, every address.</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
 <dl class="signal-list">
 <div><dt>Sensor bus · 100 kHz</dt><dd>Controller GPIO8 (SDA) and GPIO9 (SCL) connect to the camera at <code>0x52</code>, six VL53L0X units at <code>0x30–0x35</code> and the MCP23017 at <code>0x27</code> on this car. The camera end uses GPIO47 (SDA) and GPIO48 (SCL).</dd></div>
 <div><dt>Referee bus · 40 kHz</dt><dd>Controller GPIO5 (SDA) and GPIO6 (SCL) go to the Top Hat at <code>0x28</code>. The course battery powers this board separately. The grounds are connected.</dd></div>
