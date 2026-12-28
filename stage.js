@@ -137,6 +137,21 @@
       const start = 20+jsonLength;
       return {doc, bin:new Uint8Array(bytes,start+8,header.getUint32(start,true))};
     }
+    /* Add the nodes of a second, small GLB to a model that has been read: its meshes, materials and data move in behind the model's own. */
+    function addGlb(model, extra) {
+      const {doc} = model, more = extra.doc, at = (model.bin.length+3)&~3;
+      const bin = new Uint8Array(at+extra.bin.length); bin.set(model.bin); bin.set(extra.bin,at);
+      const views = doc.bufferViews.length, accessors = doc.accessors.length, meshes = doc.meshes.length, materials = (doc.materials ||= []).length;
+      for (const view of more.bufferViews) doc.bufferViews.push({...view, byteOffset:(view.byteOffset||0)+at});
+      for (const acc of more.accessors) doc.accessors.push({...acc, bufferView:acc.bufferView+views});
+      doc.materials.push(...(more.materials||[]));
+      for (const mesh of more.meshes) doc.meshes.push({primitives:mesh.primitives.map(p => ({...p, indices:p.indices+accessors,
+        attributes:Object.fromEntries(Object.entries(p.attributes).map(([name,id]) => [name,id+accessors])),
+        ...(p.material===undefined ? {} : {material:p.material+materials})}))});
+      const scene = doc.scenes[doc.scene||0];
+      for (const id of more.scenes[more.scene||0].nodes) { scene.nodes.push(doc.nodes.length); doc.nodes.push({...more.nodes[id], mesh:more.nodes[id].mesh+meshes}); }
+      return {doc, bin};
+    }
     const WIDTH = {5120:1, 5121:1, 5122:2, 5123:2, 5125:4, 5126:4};
     const GETTER = {5120:"getInt8", 5121:"getUint8", 5122:"getInt16", 5123:"getUint16", 5125:"getUint32", 5126:"getFloat32"};
     function upload({doc,bin}) {
@@ -462,7 +477,7 @@
       canvas, values:v, stats,
       get ready() { return !!scene; },
       get moving() { return tracks.size>0; },
-      async load(url, onProgress) {
+      async load(url, onProgress, extras=[]) {
         if (!gl) initialize();
         const started = performance.now(), response = await fetch(url);
         if (!response.ok) throw Error("The 3D model could not be loaded.");
@@ -475,7 +490,13 @@
           bytes = all.buffer;
         } else bytes = await response.arrayBuffer();
         stats.fetchMs = performance.now()-started; stats.bytes = bytes.byteLength;
-        const building = performance.now(), next = upload(readGlb(bytes));
+        let model = readGlb(bytes);
+        // Small files drawn with the model, such as an example of a part that is not in the CAD yet.
+        for (const extra of extras) {
+          const more = await fetch(extra);
+          if (more.ok) model = addGlb(model, readGlb(await more.arrayBuffer()));
+        }
+        const building = performance.now(), next = upload(model);
         release(scene); scene = next; posed = null;
         sizeCanvas(); draw(); gl.finish();
         stats.buildMs = performance.now()-building;

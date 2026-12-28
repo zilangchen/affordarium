@@ -1297,13 +1297,15 @@
   document.fonts?.ready.then(queue);
   const status = $("stage-status");
   const modelUrl = query.get("model") || canvas.dataset.model || "vehicle-v5/assembly-lite.glb";
+  // ?beacon=a, b, c or d adds an example of a phototransistor to the beacon receiver (vehicle-v5/beacon_example.py). Nothing loads without it.
+  const example = /^[abcd]$/.test(query.get("beacon")||"") ? [`vehicle-v5/beacon-example/${query.get("beacon")}.glb`] : [];
   const LIT = {gripper:["jaws","camera"], wheels:["wheels","jaws"], electrical:ELECTRONICS, see:["camera"]};
   async function start() {
     if (query.has("still-only") || saver()) { flatten(); return; }
     const opening = scene===1 && scrollY<40;
     try {
       if (query.has("no-webgl")) throw Error("3D switched off for a test");
-      await stage.load(modelUrl);
+      await stage.load(modelUrl, null, example);
     } catch (error) {
       flatten(); status.hidden = false;      // only a visitor who should have had 3D is told
       return;
@@ -1333,7 +1335,7 @@
      stage leaves the stills; its values followed every scene change meanwhile, so the car is where it should be. */
   canvas.addEventListener("stage-restored",async () => {
     if (!lost) return;
-    try { await stage.load(modelUrl); } catch (error) { return; }      // the stills stay
+    try { await stage.load(modelUrl, null, example); } catch (error) { return; }      // the stills stay
     if (!lost) return;
     lost = false; flat = false; live = true;
     body.classList.remove("is-flat","has-still"); flatNotes.hidden = true; hotspots.hidden = false; box.classList.add("is-live");
