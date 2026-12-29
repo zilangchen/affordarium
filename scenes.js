@@ -394,7 +394,7 @@
     rows.forEach((row,i) => { row.y = i ? Math.max(row.edge.y, rows[i-1].y+gap) : row.edge.y; });
     rows.forEach((row,i) => {
       const wide = row.label.offsetWidth;
-      const x = Math.min(Math.max(row.edge.x+30, clear), W-(phone.matches ? 8 : 112)-wide);   // desktop: left of the scene rail and the tour's stop control
+      const x = Math.min(Math.max(row.edge.x+30, clear), W-(phone.matches ? 8 : 112)-wide);   // desktop: left of the scene rail
       row.label.style.transform = `translate(${Math.round(x)}px,${Math.round(row.y-9)}px)`;   // whole pixels: the type stays sharp
       const line = deckLines[i];
       for (const [key,value] of Object.entries({x1:Math.min(row.edge.x+6,x-12), y1:row.y, x2:x-8, y2:row.y})) line.setAttribute(key,value.toFixed(1));
@@ -1256,7 +1256,7 @@
     const lang = document.documentElement.lang.startsWith("zh") ? "zh" : "en";
     for (const track of playerVideo.textTracks) if (track.kind==="captions") track.mode = track.language===lang && lang==="zh" ? "showing" : "disabled";
     if (playerVideo.preload==="none") playerVideo.preload = "metadata";
-    reel.pause(); pausePair(); endTour("stopped");
+    reel.pause(); pausePair();
     player.showModal(); $("player-close").focus();
     return true;
   }
@@ -1334,8 +1334,7 @@
     syncFloor(); placeSense(); placeDecks(); queue();
   }
   addEventListener("resize",refit);
-  phone.addEventListener("change",() => { homeBrief(); setMode(true); offerTour(); queue(); });
-  reduced.addEventListener("change",() => offerTour());
+  phone.addEventListener("change",() => { homeBrief(); setMode(true); queue(); });
   if (header) new ResizeObserver(measure).observe(header);
   let boxSize = "";
   new ResizeObserver(() => { const size = box.clientWidth+"x"+box.clientHeight; if (size!==boxSize) { boxSize = size; if (scene) refit(); } }).observe(box);
@@ -1346,177 +1345,6 @@
     if (scene>=5) posters();
   }
 
-  /* ---- the tour: the visitor's own actions, pressed by a clock (round 03, task-scene.md section 7; 57.2 s). It shows the
-     field and flips the beacon, plays nine and a half seconds of the gripper film, chooses Wheels and Decks, lets the sensor
-     sketch draw, chooses a camera frame, Locate and Decide, and plays Ability at true speed; nothing else. Each step waits for the page to finish the one before (with a limit, so
-     it cannot hang). Any input stops it, and the input still does what it would have done.
-     Offered on the desktop frame with a live stage and motion allowed; ?tour=0 ships the plain Start link. */
-  const tourButton = $("tour"), tourStop = $("tour-stop");
-  let touring = 0, tourRuns = 0, tourTop = 0, tourGlide = null;
-  const tourFits = () => live && !phone.matches && !reduced.matches && !saver() && query.get("tour")!=="0";
-  function offerTour() {
-    const on = tourFits();
-    if (!on && touring) { endTour("stopped"); return; }
-    if (on) { tourButton.setAttribute("role","button"); tourButton.setAttribute("aria-pressed",String(!!touring)); }
-    else { tourButton.removeAttribute("role"); tourButton.removeAttribute("aria-pressed"); }
-    const wordNow = !on ? "start" : touring ? "stop" : "tour";
-    for (const el of tourButton.querySelectorAll("[data-word]")) {
-      const show = el.dataset.word===wordNow;
-      if (show && el.hidden) el.animate([{opacity:0},{opacity:1}],{duration:150});
-      el.hidden = !show;
-    }
-  }
-  const tourSay = name => { $("tour-status").textContent = $("tour-words").querySelector(`[data-word="${name}"]`).textContent; };
-  function endTour(how, by) {
-    if (!touring) return;
-    touring = 0;
-    tourStop.animate([{opacity:1},{opacity:0}],{duration:200}).finished.then(() => { if (!touring) tourStop.hidden = true; });
-    offerTour(); tourSay(how);
-    // Stopped on the way to the last scene by something that does not scroll: the page goes on to the nearer of the two scenes.
-    if (tourGlide && how==="stopped" && by!=="wheel" && by!=="touchstart" && by!=="scroll")
-      scrollTo({top:Math.abs(scrollY-tourGlide.from)<Math.abs(scrollY-tourGlide.to) ? tourGlide.from : tourGlide.to, behavior:"smooth"});
-    tourGlide = null;
-    if (how==="finished") $("sections-title").focus({preventScroll:true});
-  }
-  const pause = ms => new Promise(done => setTimeout(done,ms));
-  /* Wait until the page says so, or until the limit. */
-  async function until(test, limit) {
-    const end = performance.now()+limit;
-    while (performance.now()<end) { if (test()) return true; await pause(40); }
-    return test();
-  }
-  async function runTour() {
-    const my = touring = ++tourRuns, on = () => touring===my;
-    const hold = async ms => { await pause(Math.max(0,ms)); return on(); };
-    const jump = el => { el.scrollIntoView({behavior:"instant", block:"start"}); tourTop = scrollY; };
-    const since = () => performance.now()-stepAt; let stepAt = performance.now();
-    const settled = n => until(() => !on() || (scene===n && !stage.moving), 2500);
-    offerTour(); tourSay("started");
-    tourStop.hidden = false; tourStop.animate([{opacity:0},{opacity:1}],{duration:200});
-    tourTop = scrollY; armReel();
-    if (!await hold(1200)) return;
-    // 1: Task, the field: the plan and its six marks appear
-    stepAt = performance.now();
-    pinPlace(""); beaconSwitch.pick("high","tour"); taskSwitch.pick("field","tour");
-    jump($("task"));
-    await settled(2);
-    if (!on() || !await hold(2000-since())) return;
-    // 2: Scoring, and after 1.2 s the beacon says Low
-    stepAt = performance.now();
-    taskSwitch.pick("scoring","tour");
-    if (!await hold(1200)) return;
-    beaconSwitch.pick("low","tour");
-    if (!await hold(3000-since())) return;
-    // 3: Gripper, the film from 0:11.5 to 0:21
-    stepAt = performance.now();
-    autoPlayed = true; reel.pause(); mechSwitch.pick("gripper","tour"); seekTo(11.5);
-    jump($("mechanical"));
-    await settled(3);
-    await until(() => !on() || !!reel.error || reel.readyState>=3, Math.max(0,2500-since()));
-    if (!on()) return;
-    let playing = false;
-    if (reel.readyState>=3 && !reel.error) { seekTo(11.5); playReel(); playing = await until(() => !on() || !reel.paused, 1500); }
-    if (!on()) return;
-    if (playing) {
-      await until(() => !on() || reel.currentTime>=21 || reel.ended || !!reel.error, 16000);
-      if (!on()) return;
-      reel.pause();
-    } else if (!await hold(4000)) return;                       // no film: the view holds on its poster
-    // 4: Wheels, the sideways slide out and back once (0.75 s to arrive, 3.7 s of motion)
-    stepAt = performance.now();
-    move = "sideways"; mechSwitch.pick("wheels","tour");
-    await pause(60); await until(() => !on() || moveDone, 5500);
-    if (!on() || !await hold(4450-since())) return;
-    const late = Math.max(0,since()-4450);                                // a slow machine's share; Electrical gives it back too
-    // 5: Decks, the slider runs from 0 to 85 %
-    stepAt = performance.now();
-    setExplode(0); mechSwitch.pick("decks","tour");
-    await pause(700); if (!on()) return;
-    await new Promise(done => {
-      const begin = performance.now();
-      const step = now => { if (!on()) { done(); return; } const u = clamp((now-begin)/2000,0,1); setExplode(85*u,"hand"); if (u<1) requestAnimationFrame(step); else done(); };
-      requestAnimationFrame(step);
-    });
-    if (!on() || !await hold(4000-since())) return;
-    // 6: Electrical, the beams and the fan draw
-    stepAt = performance.now();
-    if (!senseOn) showSense(true);
-    jump($("electrical"));
-    await settled(4); await until(() => !on() || drawn>=1, 2500);
-    if (!on() || !await hold(5050-late-since())) return;                   // gives back the 0.45 s the wheels took
-    // 7: See, then the fourth frame
-    stepAt = performance.now();
-    algoSwitch.pick("see","tour"); frames.pick("0","tour"); jump($("algorithms"));
-    await settled(5);
-    if (!on() || !await hold(2500-since())) return;
-    frames.pick("3","tour");
-    if (!await hold(5000-since())) return;
-    // 8: Locate, the lap draws once
-    stepAt = performance.now();
-    algoSwitch.pick("locate","tour");
-    await pause(60); await until(() => !on() || lapDone, 8000);
-    if (!on() || !await hold(Math.max(700,6000-since()))) return;
-    // 9: Decide at 40 s, then 35 s
-    stepAt = performance.now();
-    times.pick("40","tour"); algoSwitch.pick("decide","tour");
-    await pause(60); await until(() => !on() || (!stage.moving && routeDone), 2500);
-    if (!on() || !await hold(2500-since())) return;
-    times.pick("35","tour"); await until(() => !on() || routeDone, 2500);
-    if (!on() || !await hold(5500-since())) return;
-    // 10: Ability, task 1, both sides at true speed
-    stepAt = performance.now();
-    pickTask(1); sideSwitch.pick("both","tour");
-    jump($("ability"));
-    await settled(6);
-    if (!on()) return;
-    speeds.pick("1","tour"); pressPlay();
-    const real = sides.real.video, asked = performance.now();
-    const ready = await until(() => !on() || real.readyState>=3 || !!real.error, 2500);
-    if (!on()) return;
-    // The real film did not come in time: the simulated side plays alone for six seconds.
-    if (!await hold(ready && real.readyState>=3 ? 8000 : 6000-(performance.now()-asked))) return;
-    // 11 and 12: both pause, the speed goes back to 1x, the stage is seen leaving, then the doors
-    pausePair();
-    const from = scrollY, to = Math.min(document.documentElement.scrollHeight-innerHeight, Math.round($("sections").getBoundingClientRect().top+scrollY-(header ? header.offsetHeight : 0)));
-    tourGlide = {from, to};
-    await new Promise(done => {
-      const begin = performance.now();
-      const step = now => {
-        if (!on()) { done(); return; }
-        const u = clamp((now-begin)/800,0,1);
-        scrollTo({top:from+(to-from)*globalThis.R6Stage.EASE.standard(u), behavior:"instant"}); tourTop = scrollY;
-        if (u<1) requestAnimationFrame(step); else done();
-      };
-      requestAnimationFrame(step);
-    });
-    if (!on()) return;
-    tourGlide = null;
-    if (Math.abs(scrollY-to)>2) jump($("sections"));
-    endTour("finished");
-  }
-  tourButton.addEventListener("click", e => {
-    if (touring) { e.preventDefault(); endTour("stopped"); return; }
-    if (!tourFits()) return;                                     // the plain Start link
-    e.preventDefault(); runTour();
-  });
-  tourButton.addEventListener("keydown", e => { if (e.key===" " && tourButton.getAttribute("role")==="button") { e.preventDefault(); tourButton.click(); } });
-  tourStop.addEventListener("click",() => endTour("stopped"));
-  const stopTour = e => {
-    if (!touring) return;
-    if (e.type==="keydown") {
-      if (["Shift","Control","Alt","Meta","AltGraph","CapsLock"].includes(e.key)) return;
-      // Enter or Space on the tour's own two buttons: their click stops it, once
-      if ((e.key==="Enter" || e.key===" ") && (e.target===tourButton || e.target===tourStop)) return;
-    }
-    if (e.type==="pointerdown" && (tourButton.contains(e.target) || tourStop.contains(e.target))) return;
-    if (e.type==="scroll" && Math.abs(scrollY-tourTop)<=4) return;   // the tour's own scrolling
-    endTour("stopped", e.type);
-  };
-  for (const type of ["wheel","touchstart","pointerdown","keydown"]) addEventListener(type,stopTour,{capture:true, passive:true});
-  addEventListener("scroll",stopTour,{passive:true});
-  addEventListener("resize",stopTour);
-  addEventListener("blur",stopTour);
-  document.addEventListener("visibilitychange",() => { if (document.hidden) endTour("stopped"); });
 
   // ---- first paint: the still stands in until the mesh is drawn at the same view
   measure();
@@ -1545,7 +1373,7 @@
       flatten(); status.hidden = false;      // only a visitor who should have had 3D is told
       return;
     }
-    live = true; hotspots.hidden = false; offerTour();
+    live = true; hotspots.hidden = false;
     // A page opened on a later scene set its view before the car's size was known: set it again, now fitted.
     if (mode!=="hero") { const keep = planWas; setMode(true); planWas = keep; }
     requestAnimationFrame(() => {
@@ -1564,7 +1392,7 @@
   canvas.addEventListener("stage-lost",() => {
     if (!live) return;
     live = false; lost = true; clearTimeout(turnTimer); hotspots.hidden = true; box.classList.remove("is-live");
-    flatten(); offerTour();
+    flatten();
   });
   /* When the context comes back it is empty. The model is read again (from the browser's cache) and the
      stage leaves the stills; its values followed every scene change meanwhile, so the car is where it should be. */
@@ -1575,7 +1403,7 @@
     lost = false; flat = false; live = true;
     body.classList.remove("is-flat","has-still"); flatNotes.hidden = true; hotspots.hidden = false; box.classList.add("is-live");
     stage.highlight(LIT[mode]||null);
-    syncFloor(); placeSpots(true); placeSense(); placeDecks(); offerTour();
+    syncFloor(); placeSpots(true); placeSense(); placeDecks();
   });
   const idle = globalThis.requestIdleCallback || (f => setTimeout(f,200));
   if (document.readyState==="complete") idle(start); else addEventListener("load",() => idle(start,{timeout:1200}));
@@ -1602,7 +1430,7 @@
     get live() { return live; }, get scene() { return scene; }, get mode() { return mode; },
     /* For a test: put a scene on stage without scrolling, as a wrong first reading of the layout would. */
     force(n) { setScene(n); },
-    get state() { return {scene, mode, brief, place:shownPlace, pinned:pinnedPlace, liveKind, mech, algo, task, side:sideNow(), speed, move, moveDone, moveLeg, lapDone, routeDone, drawn, senseOn, timeLeft, frame, touring:!!touring,
+    get state() { return {scene, mode, brief, place:shownPlace, pinned:pinnedPlace, liveKind, mech, algo, task, side:sideNow(), speed, move, moveDone, moveLeg, lapDone, routeDone, drawn, senseOn, timeLeft, frame,
       playing:anyPlaying(), held:!!heldSide(), simAt:sides.sim.at}; },
     /* Render a named view as a square still with a clear background. */
     still(name, px=1200, pose={}) {

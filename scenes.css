@@ -66,24 +66,13 @@ html.overview-page {--bar:101px; --stage-h:calc(100vh - var(--bar)); scroll-snap
 .ov-actions {display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; margin-top:24px;}
 .overview a.ov-primary {display:inline-flex; align-items:center; gap:14px; min-height:46px; padding:0 20px; border-radius:4px; background:var(--fill); color:#fff; font-weight:700; font-size:var(--t-small); text-decoration:none; transition:background-color .16s ease;}
 @media (hover:hover) {.overview a.ov-primary:hover {background:#0a2f7a;}}
-/* The tour: one button, three labels; its width is set from the start so nothing moves when the label changes. */
-.overview a.ov-primary {min-width:13.6em;}
-.ov-primary [data-word] {display:flex; align-items:center; justify-content:space-between; gap:14px; width:100%;}
-.ov-primary [data-word][hidden] {display:none;}
 /* Chinese headings break between clauses only, never inside a term. */
 .ov-keep {white-space:nowrap;}
 html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word-break:keep-all;}
 .ov-sr, .ov-vh {position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
-.ov-tour-stop {position:absolute; right:0; top:calc(100% + 26px); width:36px; height:36px; padding:0; display:grid; place-items:center; border:1px solid var(--penn-blue); border-radius:50%; background:var(--page); cursor:pointer; transition:background-color .16s ease;}
-.ov-tour-stop[hidden] {display:none;}
-.ov-tour-stop::before {content:""; width:8px; height:8px; background:var(--penn-blue); transition:background-color .16s ease;}
-.ov-tour-stop:focus-visible {background:var(--penn-blue);}
-@media (hover:hover) {.ov-tour-stop:hover {background:var(--penn-blue);}}
-.ov-tour-stop:focus-visible::before {background:#fff;}
-@media (hover:hover) {.ov-tour-stop:hover::before {background:#fff;}}
 .ov-quiet, .ov-more {font-weight:700; font-size:var(--t-small); text-underline-offset:4px; text-decoration-thickness:1px;}
 .ov-more {display:inline-flex; align-items:center; min-height:36px; margin-top:12px;}
-.ov-more span {display:inline-block; margin-left:.3em; transition:transform .16s ease;}
+.ov-more span, .ov-quiet span {display:inline-block; margin-left:.3em; transition:transform .16s ease;}
 @media (hover:hover) {.ov-more:hover span {transform:translateX(4px);}}
 .ov-links {display:flex; flex-wrap:wrap; gap:0 22px; margin:8px 0 0;}
 /* The views of one scene share one place: the column is as tall as its tallest view whichever is shown, so the kicker,
@@ -512,7 +501,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .tk-note {margin:10px 0 0; color:var(--quiet); letter-spacing:.08em;}
 .tk-match {margin:16px 0 0; padding-top:14px; border-top:1px solid var(--rule); font-size:var(--t-small); line-height:1.45;}
 .tk-table {width:100%; border-collapse:collapse; font-size:var(--t-small);}
-.tk-table thead th {padding:0 0 7px; font:600 var(--t-label)/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--quiet); text-align:left;}
+.tk-table thead th {padding:0 0 7px; font:700 var(--t-label)/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--text); text-align:left;}
 .tk-table tbody th, .tk-table td {padding:5px 0; border-top:1px solid var(--rule); vertical-align:top; font-weight:400; line-height:1.3; text-align:left;}
 .tk-why {display:block; color:var(--quiet);}
 .tk-table .tk-n {width:4.6em; padding-right:22px; font-family:var(--mono); text-align:right;}
@@ -604,7 +593,6 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .ov-rail a[aria-current="true"]::after {width:auto;}
   .ov-rail a .ov-rail-t, .ov-rail-n {display:none!important;}
   .overview[data-scene="7"] .ov-rail {opacity:1; pointer-events:auto;}
-  .ov-tour-stop {display:none;}
   /* Gripper: the film across the top with nothing on it; under it a row with the model's window and, beside that, the
      read-outs and the film's caption. The row is as tall as its words need (layDelivery measures them). */
   .ov-delivery {--d-g:18px; z-index:-1;}

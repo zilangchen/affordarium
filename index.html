@@ -8,10 +8,10 @@
   <title>Affordarium · R6, an autonomous cube-scoring robot at Penn</title>
   <link rel="alternate" data-lang="en" hreflang="en" href="index.html">
   <link rel="alternate" data-lang="zh" hreflang="zh-CN" href="index.zh.html">
-  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=cd2a19840a46"><link rel="stylesheet" href="home.css?v=2f356dc33547"><link rel="stylesheet" href="site.css?v=7f52a3d8d5a8"><link rel="stylesheet" href="scenes.css?v=58a4a656857b">
+  <link rel="icon" href="brand/r6-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=cd2a19840a46"><link rel="stylesheet" href="home.css?v=2f356dc33547"><link rel="stylesheet" href="site.css?v=7f52a3d8d5a8"><link rel="stylesheet" href="scenes.css?v=d738f7b1b0b5">
   <link rel="preload" as="image" href="vehicle-v5/stills/hero.webp" fetchpriority="high">
-  <script src="stage.js?v=0824573265f2" defer></script><script src="budget.js?v=3fd4d43cfac1" defer></script><script src="scenes.js?v=f7a6837dc215" defer></script>
-  <link rel="stylesheet" href="theme/dark.css?v=cc629a2839d7"><link rel="stylesheet" href="scenes-night.css?v=654ca7fa0013">
+  <script src="stage.js?v=0824573265f2" defer></script><script src="budget.js?v=3fd4d43cfac1" defer></script><script src="scenes.js?v=966b3eea3a5a" defer></script>
+  <link rel="stylesheet" href="theme/dark.css?v=0dde4b3f6cb0"><link rel="stylesheet" href="scenes-night.css?v=ba6d55f72122">
 </head>
 <body class="home overview" data-scene="1">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -37,7 +37,6 @@
   <a href="#algorithms"><span class="ov-rail-n">05</span><span class="ov-rail-t">Algorithms</span></a>
   <a href="#ability"><span class="ov-rail-n">06</span><span class="ov-rail-t">Ability</span></a>
   <a href="#sections"><span class="ov-rail-n">07</span><span class="ov-rail-t">Sections</span></a>
-  <button type="button" class="ov-tour-stop" id="tour-stop" aria-label="Stop the tour" title="Stop the tour" hidden></button>
 </nav>
 <main id="main">
   <div class="ov wrap" id="ov">
@@ -48,11 +47,9 @@
         <p class="ov-lead">R6 is a small robot car that drives itself. It finds foam cubes, lifts them and scores them in baskets.</p>
         <p class="ov-byline">Zilang Chen <i>·</i> Xi Chen <i>·</i> Hengrun Zhao</p>
         <div class="ov-actions">
-          <a class="ov-primary" id="tour" href="#task"><span data-word="start">Start <span aria-hidden="true">↓</span></span><span data-word="tour" hidden>Take the tour · 60 s <span aria-hidden="true">▶</span></span><span data-word="stop" hidden>Stop the tour <span aria-hidden="true">■</span></span></a>
-          <a class="ov-quiet" id="watch-film" href="media/r6-story.mp4">Project film · 1 min</a>
+          <a class="ov-primary" id="watch-film" href="media/r6-story.mp4"><span>Project film · 1 min</span> <span aria-hidden="true">▶</span></a>
+          <a class="ov-quiet" id="start" href="#task">Start <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="ov-sr" id="tour-status" role="status"></p>
-        <div id="tour-words" hidden><p data-word="started">Tour started. Seven scenes, about one minute. Press Escape to stop.</p><p data-word="stopped">Tour stopped.</p><p data-word="finished">Tour finished.</p></div>
         <dl class="ov-facts">
           <div><dt>Footprint, 27 cm tall</dt><dd>25 × 21 cm</dd></div>
           <div><dt>Mecanum wheels, 75 mm</dt><dd>4</dd></div>
@@ -83,7 +80,7 @@
             <p class="ov-body">The checkoff on 10 December was the course&#x27;s graded demonstration: each task run on its own, for points. In these seven tasks the car drives with no one at the controls.</p>
             <div class="tk-home" id="task-check-home"><div class="tk-check" id="task-check">
               <table class="tk-table">
-                <thead><tr><th scope="col">Task</th><th scope="col" class="tk-n">Worth</th><th scope="col">R6 earned</th></tr></thead>
+                <thead><tr><th scope="col">Autonomous task</th><th scope="col" class="tk-n">Worth</th><th scope="col">R6 earned</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">Drive to three set points</th><td class="tk-n">9</td><td class="tk-r"><span class="tk-bar" aria-hidden="true"><b></b></span>9/9</td></tr>
                   <tr><th scope="row">Lap the field along the wall</th><td class="tk-n">10</td><td class="tk-r"><span class="tk-bar" aria-hidden="true"><b></b></span>10/10</td></tr>
