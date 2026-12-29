@@ -116,7 +116,9 @@ html {-webkit-text-size-adjust:100%; text-size-adjust:100%;}
 }
 
 /* Units keep their own case inside a capital-letter label (cm, m, Hz, s, px): navigation.js wraps them in span.u on the English pages */
-.u {text-transform:none;}
+/* The unit's span is a plain run of its label's text and nothing else: inline, in its own case. A label rule that styles
+   every span inside it (".lead-facts span") must not reach it, whatever its weight, so everything is unset here first. */
+.u {all:unset !important; text-transform:none !important;}
 /* Chinese pages (round 04, Design Z2 and Z4): labels take no capitals rule, so Latin names and units read as written (Vive, Top Hat, cm, Hz);
    short texts balance their lines, so no single character is left alone on the last one */
 html[lang^="zh"] body * {text-transform:none !important;}

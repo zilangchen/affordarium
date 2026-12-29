@@ -9,7 +9,7 @@
 .lead-facts li:last-child{border:0;margin:0;padding-right:0}
 .lead-facts a{display:block;text-decoration:none;color:inherit}
 .lead-facts b{display:block;font-size:var(--t-heading);line-height:1.1;letter-spacing:-.035em;font-weight:700;color:var(--pb);white-space:nowrap}
-.lead-facts span{display:block;margin-top:5px;font:600 var(--t-label)/1.35 var(--site-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--site-quiet)}
+.lead-facts span:not(.u){display:block;margin-top:5px;font:600 var(--t-label)/1.35 var(--site-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--site-quiet)}
 @media (hover:hover) {.lead-facts a:hover b {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
 .lead-band{max-width:none!important}
 .lead-split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(24px,3.6vw,56px);align-items:center}
@@ -135,7 +135,7 @@ summary.band-head,a.band-head{cursor:pointer}
   .lead-facts{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start}
   .lead-facts li{padding:12px 14px 0 0;margin:0 14px 0 0}
   .lead-facts b{font-size:var(--t-heading);line-height:1.1;letter-spacing:-.035em}
-  .lead-facts span{font-size:var(--t-label);letter-spacing:.08em}
+  .lead-facts span:not(.u){font-size:var(--t-label);letter-spacing:.08em}
   .deep-text > span{display:none}
   .pager em{display:none}
 }
