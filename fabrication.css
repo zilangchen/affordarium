@@ -88,8 +88,20 @@
 .fab-selection label,.file-search { display:block; margin-bottom:3px; }
 .fab-selection>label:not(:first-child),#fab-instance-row { margin-top:9px; }
 .fab-selection input,.fab-selection select,.file-search input { width:100%; min-width:0; max-width:100%; height:37px; border:1px solid #a6aebe; border-radius:4px; padding:4px 9px; background:#fff; color:#242424; font:inherit; font-size:var(--t-small); }
-#fab-filter-note { display:block; color:#565656; font-size:var(--t-small); }
-#fab-filter-note:not(:empty) { margin-top:4px; }
+/* Find a part: the list of matching parts opens directly under the field, over what follows */
+.fab-finder { position:relative; }
+.fab-found { position:absolute; z-index:6; left:0; right:0; top:calc(100% + 4px); border:1px solid #a6aebe; border-radius:4px; background:#fff; box-shadow:0 10px 24px rgba(1,31,91,.16); overflow:hidden; }
+.fab-found[hidden],.fab-found ul[hidden] { display:none; }
+#fab-filter-note { display:block; padding:7px 10px; color:#565656; font-size:var(--t-small); line-height:1.3; }
+.fab-found ul { margin:0; padding:0; list-style:none; max-height:268px; overflow-y:auto; overscroll-behavior:contain; border-top:1px solid #c4c9d4; }
+.fab-found li { display:grid; gap:2px; align-content:center; margin:0; padding:7px 10px; border-top:1px solid #e4e7ee; line-height:1.25; cursor:pointer; }
+.fab-found li:first-child { border-top:0; }
+.fab-found li[aria-selected="true"] { background:#e8eefb; box-shadow:inset 3px 0 0 #011f5b; }
+@media (hover:hover) {.fab-found li:hover { background:#f0f2f6; }}
+.ff-name { color:#242424; font-size:var(--t-small); font-weight:600; }
+.ff-count { margin-left:.2em; color:#565656; font-weight:400; }
+.ff-group { color:#565656; font-size:var(--t-label); }
+@media (max-width:790px), (pointer:coarse) {.fab-found li { min-height:44px; } .fab-found ul { max-height:226px; }}
 #fab-inspection-mode { display:inline-flex; flex-wrap:wrap; gap:4px; margin-top:10px; }
 #fab-inspection-mode button { border:1px solid #abb1c0; border-radius:4px; background:white; padding:6px 9px; color:#383838; font:inherit; font-weight:650; font-size:var(--t-small); cursor:pointer; }
 .selected-component { margin-top:15px; border-top:1px solid #c9cdd7; padding-top:13px; }

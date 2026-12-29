@@ -13,10 +13,10 @@
 <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
 <link href="styles.css?v=cd2a19840a46" rel="stylesheet"/>
 <link href="home.css?v=2f356dc33547" rel="stylesheet"/>
-<link href="fabrication.css?v=f87919fcb75b" rel="stylesheet"/>
+<link href="fabrication.css?v=8f92035fa446" rel="stylesheet"/>
 <link href="sections.css?v=6e1a2b95e2d2" rel="stylesheet"/>
-<link href="theme/dark.css?v=0dde4b3f6cb0" rel="stylesheet"/>
-<script defer="" src="fabrication-glb.js?v=e5c24ad30deb"></script><script defer="" src="fabrication.js?v=97b3973a924a"></script><script defer="" src="orbit.js?v=8306d0f89f51"></script>
+<link href="theme/dark.css?v=cf6a3c52d38c" rel="stylesheet"/>
+<script defer="" src="fabrication-glb.js?v=e5c24ad30deb"></script><script defer="" src="fabrication.js?v=8115a4ac87be"></script><script defer="" src="orbit.js?v=8306d0f89f51"></script>
 <link href="page-rail.css?v=a8fd9f9bef84" rel="stylesheet"/><link href="site.css?v=7f52a3d8d5a8" rel="stylesheet"/>
 <script defer="" src="page-rail.js?v=a93f61337b92"></script>
 </head>
@@ -74,9 +74,8 @@
 <span>前部模块</span><div><button data-spot="Jaws" type="button">夹指</button><button data-spot="Gripper_body.step" type="button">夹爪本体</button><button data-spot="Servo_rack" type="button">舵机架</button><button data-spot="Camera" type="button">相机</button><button data-all="" data-spot="MG90D" type="button">微型舵机 ×2</button></div>
 <span>底盘和传感</span><div><button data-spot="base1" type="button">下层板</button><button data-spot="base2" type="button">中层板</button><button data-spot="base3" type="button">上层板</button><button data-all="" data-spot="TOF200C" type="button">ToF ×6</button><button data-all="" data-spot="vive" type="button">Vive ×2</button></div>
 </div>
-<label for="fab-find">查找零件</label><input autocomplete="off" id="fab-find" placeholder="轮子、相机、铜柱…" type="search"/>
-<label for="fab-type">零件或子装配</label><select aria-describedby="fab-filter-note" id="fab-type"><option value="">完整 v5 整车</option></select>
-<span id="fab-filter-note" role="status"></span>
+<label for="fab-find">查找零件</label><div class="fab-finder"><input aria-autocomplete="list" aria-controls="fab-found" aria-expanded="false" autocomplete="off" id="fab-find" placeholder="轮子、相机、铜柱…" role="combobox" type="search"/><div class="fab-found" hidden="" id="fab-found-box"><span id="fab-filter-note" role="status"></span><ul aria-label="匹配的零件" id="fab-found" role="listbox"></ul></div></div>
+<label for="fab-type">零件或子装配</label><select id="fab-type"><option value="">完整 v5 整车</option></select>
 <div hidden="" id="fab-instance-row"><label for="fab-instance">保存的实例</label><select id="fab-instance"></select></div>
 <div aria-label="零件显示" hidden="" id="fab-inspection-mode" role="group"><button aria-pressed="true" id="fab-isolate" type="button">只看零件</button><button aria-pressed="false" id="fab-locate" type="button">在整车里定位</button></div>
 </div>
@@ -225,5 +224,5 @@
       });
     }
   </script>
-<script defer="" src="i18n/live.zh.js?v=ddbbc6fcd753"></script></body>
+<script defer="" src="i18n/live.zh.js?v=274cd73d6cb3"></script></body>
 </html>

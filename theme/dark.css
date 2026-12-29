@@ -325,7 +325,15 @@
 :root[data-theme="dark"] .part-inspector{border-left:1px solid #30343c}
 :root[data-theme="dark"] .inspector-heading button{background:transparent;color:#e1e1e1}
 :root[data-theme="dark"] .fab-selection input,:root[data-theme="dark"] .fab-selection select,:root[data-theme="dark"] .file-search input{border:1px solid #484f5d;background:#121212;color:#f1f1f1}
+:root[data-theme="dark"] .fab-found{border:1px solid #484f5d;background:#121212}
 :root[data-theme="dark"] #fab-filter-note{color:#c0c0c0}
+:root[data-theme="dark"] .fab-found ul{border-top:1px solid #30343c}
+:root[data-theme="dark"] .fab-found li{border-top:1px solid #1b1e22}
+:root[data-theme="dark"] .fab-found li[aria-selected="true"]{background:#161a23}
+@media (hover:hover){:root[data-theme="dark"] .fab-found li:hover{background:#16181a}}
+:root[data-theme="dark"] .ff-name{color:#f1f1f1}
+:root[data-theme="dark"] .ff-count{color:#c0c0c0}
+:root[data-theme="dark"] .ff-group{color:#c0c0c0}
 :root[data-theme="dark"] #fab-inspection-mode button{border:1px solid #464b57;background:#121212;color:#e3e3e3}
 :root[data-theme="dark"] .selected-component{border-top:1px solid #2d3038}
 :root[data-theme="dark"] .selected-component p{color:#c9c9c9}

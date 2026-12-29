@@ -12,10 +12,10 @@
   <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
   <link rel="stylesheet" href="styles.css?v=cd2a19840a46">
   <link rel="stylesheet" href="home.css?v=2f356dc33547">
-  <link rel="stylesheet" href="fabrication.css?v=f87919fcb75b">
+  <link rel="stylesheet" href="fabrication.css?v=8f92035fa446">
   <link rel="stylesheet" href="sections.css?v=6e1a2b95e2d2">
-  <link rel="stylesheet" href="theme/dark.css?v=0dde4b3f6cb0">
-  <script defer src="fabrication-glb.js?v=e5c24ad30deb"></script><script defer src="fabrication.js?v=97b3973a924a"></script><script defer src="orbit.js?v=8306d0f89f51"></script>
+  <link rel="stylesheet" href="theme/dark.css?v=cf6a3c52d38c">
+  <script defer src="fabrication-glb.js?v=e5c24ad30deb"></script><script defer src="fabrication.js?v=8115a4ac87be"></script><script defer src="orbit.js?v=8306d0f89f51"></script>
   <link rel="stylesheet" href="page-rail.css?v=a8fd9f9bef84"><link rel="stylesheet" href="site.css?v=7f52a3d8d5a8">
 <script src="page-rail.js?v=a93f61337b92" defer></script>
 </head>
@@ -74,9 +74,8 @@
 <span>Front module</span><div><button data-spot="Jaws" type="button">Jaws</button><button data-spot="Gripper_body.step" type="button">Gripper body</button><button data-spot="Servo_rack" type="button">Servo rack</button><button data-spot="Camera" type="button">Camera</button><button data-all="" data-spot="MG90D" type="button">Micro servos ×2</button></div>
 <span>Chassis &amp; sensing</span><div><button data-spot="base1" type="button">Lower deck</button><button data-spot="base2" type="button">Middle deck</button><button data-spot="base3" type="button">Upper deck</button><button data-all="" data-spot="TOF200C" type="button">ToF ×6</button><button data-all="" data-spot="vive" type="button">Vive ×2</button></div>
 </div>
-<label for="fab-find">Find a component</label><input autocomplete="off" id="fab-find" placeholder="Wheel, camera, standoff…" type="search"/>
-<label for="fab-type">Part or subassembly</label><select aria-describedby="fab-filter-note" id="fab-type"><option value="">Complete v5 vehicle</option></select>
-<span id="fab-filter-note" role="status"></span>
+<label for="fab-find">Find a part</label><div class="fab-finder"><input aria-autocomplete="list" aria-controls="fab-found" aria-expanded="false" autocomplete="off" id="fab-find" placeholder="Wheel, camera, standoff…" role="combobox" type="search"/><div class="fab-found" hidden="" id="fab-found-box"><span id="fab-filter-note" role="status"></span><ul aria-label="Matching parts" id="fab-found" role="listbox"></ul></div></div>
+<label for="fab-type">Part or subassembly</label><select id="fab-type"><option value="">Complete v5 vehicle</option></select>
 <div hidden="" id="fab-instance-row"><label for="fab-instance">Saved instance</label><select id="fab-instance"></select></div>
 <div aria-label="Part display" hidden="" id="fab-inspection-mode" role="group"><button aria-pressed="true" id="fab-isolate" type="button">Part only</button><button aria-pressed="false" id="fab-locate" type="button">Locate in vehicle</button></div>
 </div>
