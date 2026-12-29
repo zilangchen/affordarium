@@ -699,6 +699,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
   .tk-ctl .ov-switch button {min-height:44px;}
   .tk-home {margin-top:16px;}
   .tk-home .tk-match {margin-top:0;}
+  .tk-table thead th {font-size:max(12px,var(--t-label)) !important;}   /* Design H1: never under the 12 px floor (site.css sets 11 px with !important under 520 px) */
   .tk-table .tk-n {width:3.6em; padding-right:12px;}
   .tk-table .tk-r {width:96px;}
   .tk-bar {width:36px; margin-right:8px;}

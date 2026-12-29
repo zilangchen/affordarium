@@ -574,3 +574,69 @@ html .skip-link{min-height:44px;box-sizing:border-box;display:inline-flex;align-
   /* Mechanical, Final gripper: one photo a row, so no caption runs in a 164 px column (Lead) */
   html .section-page .gripper-photos{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Photo viewer (round 04, design/round-04/photo-viewer.md): a picture opens in a layer over the page. A sibling of the
+   Overview's film player: the same dimmed page, panel and Close pill. Script: the last block of sections.js. */
+.pv{--pv-blue:#011f5b;--pv-pad:14px;box-sizing:border-box;width:fit-content;min-width:min(420px,calc(100vw - 32px));max-width:none;max-height:none;margin:auto;padding:0 var(--pv-pad) var(--pv-pad);border:1px solid var(--site-rule);border-radius:6px;background:var(--site-page);color:var(--site-text);overflow:visible;touch-action:pan-x pan-y}
+:root[data-theme="dark"] .pv{--pv-blue:#d9e5fe}
+.pv::backdrop{background:rgba(14,21,36,.72)}
+:root[data-theme="dark"] .pv::backdrop{background:rgba(0,0,0,.78)}
+.pv:focus-visible{outline:none}
+.pv-head{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:56px}
+.pv-cap{flex:1 1 0;min-width:0;margin:0;font-size:var(--t-small);line-height:1.3;font-weight:700;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pv-tools{display:flex;align-items:center;gap:8px;flex:none}
+.pv-set{display:inline-flex;align-items:center;gap:4px}
+.pv-count{min-width:44px;text-align:center;font:var(--t-label)/1 var(--site-mono);letter-spacing:.06em;color:var(--site-quiet)}
+.pv button{box-sizing:border-box;min-height:36px;padding:0 14px;border:1px solid var(--pv-blue);border-radius:999px;background:none;color:var(--pv-blue);font:inherit;font-size:var(--t-small);font-weight:700;cursor:pointer;white-space:nowrap}
+.pv button.pv-step{width:36px;padding:0;display:grid;place-items:center}
+.pv button.pv-step svg{width:14px;height:14px}
+.pv button.pv-close{background:var(--pv-blue);color:var(--site-page)}
+.pv button[hidden],.pv-set[hidden]{display:none}
+@media (hover:hover){.pv button:hover{background:var(--pv-blue);color:var(--site-page)}.pv button.pv-close:hover{background:none;color:var(--pv-blue)}}
+.pv button:focus-visible,.pv-stage:focus-visible,.pv-foot a:focus-visible{outline:2px solid var(--pv-blue);outline-offset:2px}
+.pv-stage{position:relative;display:block;margin:0 auto;overflow:hidden;border-radius:4px;background:#0e1524;line-height:0;overscroll-behavior:contain}
+.pv-stage.on-paper{background:#fff}
+.pv-stage img{display:block;max-width:none;user-select:none;-webkit-user-drag:none}
+.pv-stage.can-zoom{cursor:zoom-in}
+.pv-stage.is-full{overflow:auto;cursor:grab;touch-action:pan-x pan-y}
+.pv-stage.is-full.is-held{cursor:grabbing}
+.pv-foot{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin:10px 0 -2px;line-height:1.3;color:var(--site-quiet)}
+.pv-foot .pv-size{font:var(--t-label)/1.3 var(--site-mono);letter-spacing:.04em;text-transform:uppercase}
+.pv-foot a{margin-left:auto;color:var(--site-text);font-size:var(--t-small);font-weight:700;text-underline-offset:3px}
+@keyframes pv-in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+@keyframes pv-shade{from{opacity:0}to{opacity:1}}
+.pv[open]{animation:pv-in .16s ease-out}
+.pv[open]::backdrop{animation:pv-shade .16s ease-out}
+.pv.is-leaving{opacity:0;transition:opacity .12s ease-in}
+.pv.is-leaving::backdrop{opacity:0;transition:opacity .12s ease-in}
+@media (prefers-reduced-motion:reduce){.pv[open],.pv[open]::backdrop{animation:none}.pv.is-leaving,.pv.is-leaving::backdrop{transition:none}}
+/* phones and short screens: the layer is the whole window */
+@media (max-width:600px),(max-height:500px){
+.pv{width:100vw;height:100vh;height:100svh;min-width:0;margin:0;padding:0;border:0;border-radius:0;display:none;grid-template-rows:auto 1fr auto}
+.pv[open]{display:grid}
+.pv-head{padding:6px 8px 6px 16px;gap:12px}
+.pv button{min-height:44px;padding:0 18px}
+.pv button.pv-step{width:44px}
+.pv-head .pv-tools>:not(.pv-close){display:none}
+.pv-stage{border-radius:0;display:grid;place-items:center;background:var(--site-page);min-height:0;margin:0}
+.pv-stage.on-paper{background:var(--site-page)}
+.pv-stage.on-paper img{background:#fff}
+.pv-stage.is-full{display:block}
+.pv-foot{margin:0;padding:5px 8px 6px;height:56px;box-sizing:border-box;align-items:center;border-top:1px solid var(--site-rule)}
+.pv-foot .pv-size,.pv-foot a{display:none}
+.pv-foot .pv-tools{display:flex;width:100%;justify-content:space-between}
+.pv-foot .pv-tools .pv-set{display:flex}
+.pv-foot .pv-tools .pv-set[hidden]{display:none}
+.pv-foot .pv-tools .pv-zoom{margin-left:auto}
+}
+@media (min-width:601px) and (min-height:501px){.pv-foot .pv-tools{display:none}}
+/* the mark on a picture that opens */
+a.pv-link.pv-photo{position:relative;display:block;cursor:zoom-in}
+a.pv-link.pv-photo::after{content:"";position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;background:rgba(241,243,247,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23011f5b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 2H12v3.5M12 2 8 6M5.5 12H2V8.5M2 12l4-4'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 0 0 1px rgba(1,31,91,.25);opacity:.9;transition:opacity .12s,transform .12s;pointer-events:none}
+figure.own-size > a.pv-link.pv-photo{display:inline-block;vertical-align:top;max-width:100%}
+figure.own-size > a.pv-link.pv-photo img{display:block;max-width:100%;height:auto}
+a.pv-link.pv-photo.pv-small::after{right:5px;bottom:5px;width:22px;height:22px;background-size:11px}
+a.pv-link.pv-photo:focus-visible::after{opacity:1;transform:scale(1.08)}
+@media (hover:hover){a.pv-link.pv-photo:hover::after{opacity:1;transform:scale(1.08)}}
+:root[data-theme="dark"] a.pv-link.pv-photo::after{background-color:rgba(22,23,26,.9);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23d9e5fe' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 2H12v3.5M12 2 8 6M5.5 12H2V8.5M2 12l4-4'/%3E%3C/svg%3E");box-shadow:0 0 0 1px rgba(217,229,254,.3)}
+html.pv-open{overflow:hidden}

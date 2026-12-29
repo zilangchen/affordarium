@@ -194,3 +194,202 @@
     scope.value = group; scope.dispatchEvent(new Event("change", {bubbles: true}));
   }
 })();
+
+/* Photo viewer (round 04, design/round-04/photo-viewer.md). A link to a picture file opens the picture in a layer over
+   the page: a native dialog, the sibling of the Overview's film player. It closes by Close, Escape, a press outside and
+   the browser's Back. A press on the picture shows it at full size, where it is dragged about; another press fits it
+   again. Pictures of one chapter are stepped through. Links with the download attribute are left alone, and without
+   this script every link opens its file as before. The words are English here; the Chinese page gets them from
+   i18n/live-zh.tsv. Each target's pixel size is written into the page by stamp_site.py (script#picture-sizes). */
+(() => {
+  const PICTURE = /\.(jpe?g|png|webp|gif|svg)$/i, PAPER = /\.(png|gif|svg)$/i, VECTOR = /\.svg$/i;
+  const links = [...document.querySelectorAll("main a[href], header a[href]")].filter(a => PICTURE.test(a.pathname) && !a.hasAttribute("download"));
+  if (!links.length || !window.HTMLDialogElement) return;
+  let sizes = {};
+  try { sizes = JSON.parse(document.getElementById("picture-sizes").textContent); } catch (error) {}
+  const fileOf = address => (address || "").split(/[?#]/)[0];
+  const sizeOf = a => sizes[fileOf(a.getAttribute("href"))] || null;
+  const reduced = matchMedia("(prefers-reduced-motion:reduce)"), small = matchMedia("(max-width:600px), (max-height:500px)");
+
+  /* The mark in a photo's corner, and the class the click handler looks for. */
+  function mark() {
+    for (const a of links) {
+      const picture = a.querySelector("img");
+      a.classList.add("pv-link"); a.classList.toggle("pv-photo", !!picture);
+      a.classList.toggle("pv-small", !!picture && picture.offsetWidth>0 && picture.offsetWidth<160);
+    }
+  }
+  mark(); addEventListener("resize",mark); addEventListener("load",mark);
+
+  /* The caption: the figure's own, without the pressed link's words when the link stands in it. A figure with more than
+     one picture speaks of "left" and "right", so there the pressed picture's description is the caption. */
+  function captionOf(a) {
+    const figure = a.closest("figure"), own = a.querySelector("img");
+    const shared = figure && figure.querySelectorAll("img").length>1;
+    const caption = figure && !shared && figure.querySelector("figcaption");
+    if (caption) {
+      const copy = caption.cloneNode(true);
+      for (const link of copy.querySelectorAll("a")) if (link.href===a.href) link.remove();
+      const words = copy.textContent.replace(/\s+/g," ").replace(/[\s·.,。，]+$/,"").trim();
+      if (words) return words;
+    }
+    const picture = own || (figure && !shared && figure.querySelector("img"));
+    return (picture && picture.alt) || a.textContent.replace(/\s+/g," ").trim();
+  }
+  /* The set to step through: the pictures of the same chapter or folded row, in page order, each file once. */
+  const groupOf = a => a.closest("details, section, .band, header");
+
+  const arrow = d => `<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const steps = `<span class="pv-set"><button type="button" class="pv-step" data-step="-1" aria-label="Previous picture">${arrow("M9 2 4 7l5 5")}</button><span class="pv-count"></span><button type="button" class="pv-step" data-step="1" aria-label="Next picture">${arrow("m5 2 5 5-5 5")}</button></span><button type="button" class="pv-zoom" aria-pressed="false">Full size</button>`;
+  const layer = document.createElement("dialog");
+  layer.className = "pv"; layer.setAttribute("aria-labelledby","pv-cap");
+  layer.innerHTML = `<div class="pv-head"><p class="pv-cap" id="pv-cap"></p><div class="pv-tools">${steps}<button type="button" class="pv-close">Close</button></div></div>`
+    + `<div class="pv-stage" tabindex="0"><img alt=""></div>`
+    + `<div class="pv-foot"><span class="pv-size"></span><a class="pv-file" target="_blank" rel="noopener">Open the file ↗</a><div class="pv-tools">${steps}</div></div>`;
+  document.body.append(layer);
+  const one = s => layer.querySelector(s), all = s => [...layer.querySelectorAll(s)];
+  const stage = one(".pv-stage"), shown = one(".pv-stage img"), head = one(".pv-head"), foot = one(".pv-foot");
+  let opener = null, set = [], at = 0, natural = {w:4, h:3, most:1}, fit = {w:0, h:0}, full = false, leaving = 0;
+
+  /* The room the picture may take: the window less the dimmed margin (24 px above and below, 16 to 40 px at the sides),
+     the panel's padding, its head and its foot. On phones the layer is the whole window. */
+  function room() {
+    if (small.matches) return {w:stage.clientWidth || innerWidth, h:stage.clientHeight || innerHeight-112};
+    const side = Math.max(16, Math.min(40, innerWidth*.03));
+    return {w:innerWidth-2*side-30, h:innerHeight-2*24-head.offsetHeight-14-foot.offsetHeight-10-2};
+  }
+  function layout() {
+    const r = room(), k = Math.min(r.w/natural.w, r.h/natural.h, natural.most);          // never beyond its own pixels (a drawing: three times its drawn size)
+    fit = {w:Math.max(1,Math.round(natural.w*k)), h:Math.max(1,Math.round(natural.h*k))};
+    const can = natural.most===1 && natural.w>fit.w*1.1;
+    if (!can) full = false;
+    stage.classList.toggle("can-zoom", can && !full); stage.classList.toggle("is-full", full);
+    shown.style.width = (full ? natural.w : fit.w)+"px"; shown.style.height = (full ? natural.h : fit.h)+"px";
+    if (small.matches) stage.style.width = stage.style.height = "";
+    else { stage.style.width = (full ? Math.min(natural.w,r.w) : fit.w)+"px"; stage.style.height = (full ? Math.min(natural.h,r.h) : fit.h)+"px"; }
+    for (const button of all(".pv-zoom")) { button.hidden = !can; button.textContent = full ? "Fit to window" : "Full size"; button.setAttribute("aria-pressed",String(full)); }
+  }
+  function show(i) {
+    at = (i+set.length)%set.length;
+    const a = set[at], file = fileOf(a.getAttribute("href")), known = sizeOf(a);
+    const thumb = a.querySelector("img") || [...document.querySelectorAll("main img, header img")].find(img => fileOf(img.getAttribute("src"))===file);
+    const same = thumb && fileOf(thumb.getAttribute("src"))===file;             // three thumbnails are details of their photograph: no stand-in then
+    full = false;
+    natural = VECTOR.test(file) ? {w:known ? known[0] : 300, h:known ? known[1] : 300, most:3}
+      : {w:known ? known[0] : same ? +thumb.getAttribute("width") || 4 : 4, h:known ? known[1] : same ? +thumb.getAttribute("height") || 3 : 3, most:1};
+    shown.alt = (a.querySelector("img") || (same ? thumb : null) || {alt:""}).alt || captionOf(a);
+    stage.classList.toggle("on-paper", PAPER.test(file));
+    shown.src = same && thumb.currentSrc ? thumb.currentSrc : a.href;
+    if (same) { const whole = new Image(); whole.onload = () => { if (layer.open && set[at]===a) shown.src = a.href; }; whole.src = a.href; }
+    shown.onload = () => { if (!known && !VECTOR.test(file) && shown.naturalWidth) { natural = {w:shown.naturalWidth, h:shown.naturalHeight, most:1}; layout(); } };
+    one(".pv-cap").textContent = captionOf(a); one(".pv-file").href = a.href;
+    one(".pv-size").textContent = known && !VECTOR.test(file) ? known[0]+" × "+known[1]+" px" : "";
+    for (const count of all(".pv-count")) count.textContent = (at+1)+" / "+set.length;
+    for (const group of all(".pv-set")) group.hidden = set.length<2;
+    layout();
+  }
+  function open(a) {
+    opener = a;
+    const group = groupOf(a), seen = new Set(), file = l => fileOf(l.getAttribute("href"));
+    set = links.filter(l => groupOf(l)===group && !seen.has(file(l)) && seen.add(file(l)));
+    // the pressed link stands for its file, so focus returns to it and its caption is the one shown
+    set = set.map(l => file(l)===file(a) ? a : l);
+    if (!set.includes(a)) set = [a];
+    const bar = innerWidth-document.documentElement.clientWidth;                 // the scrollbar's width is given back, so the page does not shift
+    document.documentElement.classList.add("pv-open"); document.documentElement.style.paddingRight = bar ? bar+"px" : "";
+    clearTimeout(leaving); leaving = 0; layer.classList.remove("is-leaving");
+    layer.showModal(); show(set.indexOf(a)); one(".pv-close").focus();
+    history.pushState({pictureLayer:true},"");                                   // Back closes the layer and leaves the page
+  }
+  function close(byBack) {
+    if (!layer.open || leaving) return;
+    if (!byBack && history.state && history.state.pictureLayer) history.back();
+    const done = () => {
+      leaving = 0; layer.close(); layer.classList.remove("is-leaving"); shown.removeAttribute("src");
+      document.documentElement.classList.remove("pv-open"); document.documentElement.style.paddingRight = "";
+      if (opener) opener.focus({preventScroll:true});
+    };
+    if (reduced.matches) done(); else { layer.classList.add("is-leaving"); leaving = setTimeout(done,120); }
+  }
+  /* Full size keeps the pressed point under the pointer. */
+  function zoom(to, x, y) {
+    const was = shown.getBoundingClientRect(), fx = x==null ? .5 : (x-was.left)/was.width, fy = y==null ? .5 : (y-was.top)/was.height;
+    full = to; layout();
+    if (!full) return;
+    const box = stage.getBoundingClientRect();                                    // the panel has grown: where the pointer now is in the stage
+    stage.scrollLeft = fx*shown.offsetWidth-(x==null ? stage.clientWidth/2 : x-box.left);
+    stage.scrollTop = fy*shown.offsetHeight-(y==null ? stage.clientHeight/2 : y-box.top);
+  }
+
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a.pv-link");
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // with a modifier the browser opens its new tab
+    e.preventDefault(); open(a);
+  });
+  layer.addEventListener("click", e => {
+    if (e.target===layer) { close(); return; }                                   // the dimmed page
+    const button = e.target.closest("button");
+    if (!button) return;
+    if (button.classList.contains("pv-close")) close();
+    else if (button.classList.contains("pv-zoom")) zoom(!full);
+    else if (button.dataset.step) show(at+Number(button.dataset.step));
+  });
+  layer.addEventListener("cancel", e => { e.preventDefault(); close(); });         // Escape
+  layer.addEventListener("keydown", e => {
+    if (full || set.length<2 || e.altKey || e.ctrlKey || e.metaKey) return;        // at full size the arrows move the picture
+    if (e.key==="ArrowLeft") { e.preventDefault(); show(at-1); }
+    if (e.key==="ArrowRight") { e.preventDefault(); show(at+1); }
+  });
+  addEventListener("popstate",() => close(true));
+  addEventListener("resize",() => { if (layer.open) layout(); });
+
+  /* A press on the picture: full size at that point, and back. Held and moved, it is dragged. Two fingers scale it
+     between fitted and full size inside the layer (the page itself never zooms); a double tap switches. */
+  let held = null, moved = 0, pinch = null, lastTap = 0;
+  const touches = new Map();
+  const label = () => { for (const button of all(".pv-zoom")) { button.textContent = full ? "Fit to window" : "Full size"; button.setAttribute("aria-pressed",String(full)); } };
+  stage.addEventListener("pointerdown", e => {
+    if (e.pointerType==="touch") {
+      touches.set(e.pointerId,e);
+      if (touches.size===2) { const [a,b] = [...touches.values()]; pinch = {d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY), w:shown.offsetWidth}; }
+      return;
+    }
+    if (e.button) return;
+    held = {x:e.clientX, y:e.clientY, l:stage.scrollLeft, t:stage.scrollTop}; moved = 0;
+    stage.setPointerCapture(e.pointerId); if (full) stage.classList.add("is-held");
+  });
+  stage.addEventListener("pointermove", e => {
+    if (e.pointerType==="touch") {
+      if (!touches.has(e.pointerId)) return;
+      touches.set(e.pointerId,e);
+      if (!pinch || touches.size!==2 || natural.most!==1) return;
+      const [a,b] = [...touches.values()], d = Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY), w = Math.max(fit.w, Math.min(natural.w, pinch.w*d/pinch.d));
+      const mx = (a.clientX+b.clientX)/2, my = (a.clientY+b.clientY)/2, r = shown.getBoundingClientRect(), fx = (mx-r.left)/r.width, fy = (my-r.top)/r.height, s = stage.getBoundingClientRect();
+      full = w>fit.w+1; stage.classList.toggle("is-full",full); stage.classList.toggle("can-zoom", !full && natural.w>fit.w*1.1);
+      shown.style.width = w+"px"; shown.style.height = w*natural.h/natural.w+"px";
+      stage.scrollLeft = fx*w-(mx-s.left); stage.scrollTop = fy*shown.offsetHeight-(my-s.top);
+      label();
+      return;
+    }
+    if (!held) return;
+    const dx = e.clientX-held.x, dy = e.clientY-held.y;
+    moved = Math.max(moved, Math.hypot(dx,dy));
+    if (full) { stage.scrollLeft = held.l-dx; stage.scrollTop = held.t-dy; }
+  });
+  const release = e => {
+    if (e.pointerType==="touch") {
+      const before = touches.size; touches.delete(e.pointerId); if (touches.size<2) pinch = null;
+      if (before===1 && e.type==="pointerup") {
+        const now = performance.now();
+        if (now-lastTap<320 && (full || stage.classList.contains("can-zoom"))) zoom(!full, e.clientX, e.clientY);
+        lastTap = now;
+      }
+      return;
+    }
+    if (!held) return;
+    stage.classList.remove("is-held");
+    const pressed = moved<4; held = null;
+    if (pressed && (full || stage.classList.contains("can-zoom"))) zoom(!full, e.clientX, e.clientY);
+  };
+  stage.addEventListener("pointerup",release); stage.addEventListener("pointercancel",release);
+})();

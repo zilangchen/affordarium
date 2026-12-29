@@ -396,3 +396,10 @@ Loading the saved assembly…	正在加载整车装配体…
 full model only	仅限完整模型
 This is a lightweight copy of the model. Drag to rotate. To pull the layers apart, load the full CAD model.	这是模型的轻量版。拖动可旋转。加载完整 CAD 模型后，才能把各层拆开。
 # file.	# 个文件。
+Close	关闭
+Full size	原始大小
+Fit to window	适应窗口
+Previous picture	上一张
+Next picture	下一张
+Open the file ↗	打开图片文件 ↗
+# × # px	# × # 像素

@@ -8,6 +8,7 @@
 The header is copied into each page by hand-free stamping, not built in the browser, so the pages
 work without script. After a run, rebuild the Chinese pages:  python3 i18n/build_zh.py
 """
+import json
 import hashlib, os, re, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -119,6 +120,47 @@ def loads(text, folder=""):
     return re.sub(r'<(?:link\b[^>]*rel="stylesheet"[^>]*|script\b[^>]*)>', loaded, text)
 
 
+PICTURE = re.compile(r'<a\b([^>]*?)\bhref="([^"?#:]+\.(?:jpe?g|png|webp|gif|svg))(?:\?v=[0-9a-f]+)?"([^>]*)>', re.I)
+SIZES = re.compile(r'<script type="application/json" id="picture-sizes">.*?</script>\n?', re.S)
+
+
+def picture_size(path):
+    """Pixel size of a picture file; for a drawing (svg) its drawn size from width and height, else from the viewBox."""
+    full = os.path.join(ROOT, path)
+    if path.lower().endswith(".svg"):
+        head = open(full, encoding="utf8", errors="replace").read(4000)
+        tag = re.search(r"<svg\b[^>]*>", head, re.S)
+        tag = tag.group(0) if tag else ""
+        w, h = re.search(r'\bwidth="([\d.]+)', tag), re.search(r'\bheight="([\d.]+)', tag)
+        if w and h:
+            return [round(float(w.group(1))), round(float(h.group(1)))]
+        box = re.search(r'viewBox="[\d.\-]+[ ,]+[\d.\-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"', tag)
+        return [round(float(box.group(1))), round(float(box.group(2)))] if box else None
+    from PIL import Image
+    with Image.open(full) as im:
+        return list(im.size)
+
+
+def pictures(text):
+    """The photo viewer (sections.js) wants each picture's size before the file has loaded, so the layer has the right
+    proportions from the first frame. One JSON block per page lists every picture file a link opens (links with the
+    download attribute are not the viewer's). A block, not an attribute on each link: some of the links stand inside
+    translated sentences, whose keys follow their markup."""
+    found = {}
+    for m in PICTURE.finditer(text):
+        if re.search(r"\bdownload\b", m.group(1) + m.group(3)) or m.group(2) in found:
+            continue
+        if os.path.isfile(os.path.join(ROOT, m.group(2))):
+            size = picture_size(m.group(2))
+            if size:
+                found[m.group(2)] = size
+    text = SIZES.sub("", text)
+    if not found or 'src="sections.js' not in text:
+        return text
+    block = '<script type="application/json" id="picture-sizes">%s</script>\n' % json.dumps(found, separators=(",", ":"), sort_keys=True)
+    return text.replace("</main>", block + "</main>", 1)
+
+
 def main():
     args = sys.argv[1:]
     tabs = args[args.index("--tabs") + 1] if "--tabs" in args else "five"
@@ -128,7 +170,7 @@ def main():
     for name in PAGES:
         path = os.path.join(ROOT, name + ".html")
         before = open(path, encoding="utf8").read()
-        after = hashes(header(before, name + ".html", tabs))
+        after = hashes(pictures(header(before, name + ".html", tabs)))
         if after != before:
             stale.append(name + ".html")
             if not check:
