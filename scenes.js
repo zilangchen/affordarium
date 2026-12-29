@@ -1076,8 +1076,8 @@
   };
   const pair = $("pair"), pairPlay = $("pair-play"), pairLength = $("pair-length"), markButtons = [...document.querySelectorAll("#pair-marks button")];
   const sides = {
-    real:{video:$("real-video"), clock:$("real-clock"), spec:null, bound:null, begun:false, held:false, fast:false, swap:null, resume:false, turn:0},
-    sim:{video:$("sim-video"), clock:$("sim-clock"), spec:null, bound:null, begun:false, held:false, fast:false, swap:null, resume:false, turn:0, at:0, running:false},
+    real:{video:$("real-video"), clock:$("real-clock"), spec:null, bound:null, begun:false, held:false, fast:false, swap:null, resume:false, turn:0, hold:null},
+    sim:{video:$("sim-video"), clock:$("sim-clock"), spec:null, bound:null, begun:false, held:false, fast:false, swap:null, resume:false, turn:0, hold:null, at:0, running:false},
   };
   /* The films at 4×. A browser asked for playback rate 4 may show nothing but key frames (Safari's engine did, and the
      picture stood still for seconds while the clock ran on). So no film here is ever played at another rate than 1: each
@@ -1087,6 +1087,28 @@
   const fileOf = (spec, fast) => spec.film+(fast ? "-overview-4x.mp4" : "-overview.mp4");
   const pace = side => side.fast ? 4 : 1;
   const filmTime = side => side.swap!==null ? side.swap : side.video.currentTime*pace(side);
+  /* While a side changes its file the picture on show stays, and it stays in the film's own element: that element is left
+     as it stands, paused on its frame, with a new one for the other file under it, and it is taken away when the new one
+     presents its frame. (A poster would not do: Safari's engine draws no poster on a film that has shown frames, and the box went dark for
+     the wait. A copy of the frame on a canvas would not do either: the real films are HLG recordings, and a canvas does not
+     show their colours as a film element does.) The new element takes over the id, the wiring and the side. */
+  function holdPicture(side) {
+    const old = side.video; dropPicture(side);
+    const v = old.cloneNode(false);
+    old.pause(); old.removeAttribute("id"); old.removeAttribute("aria-labelledby"); old.classList.add("ov-hold");
+    v.removeAttribute("poster"); v.removeAttribute("src"); old.before(v);          // under the old one: nothing of the new file shows before its frame at the right time is up
+    side.hold = old; side.video = v; wire(side,v);
+    return v;
+  }
+  function dropPicture(side) { const old = side.hold; if (old) { side.hold = null; old.removeAttribute("src"); old.load(); old.remove(); } }
+  /* Take the held element away on the first frame the new one presents within half a second of `seconds` of its file, or
+     after `most` ms where the browser cannot tell (no frame callback, or a paused film whose frame was up before we asked). */
+  function liftPicture(side, seconds, most) {
+    const v = side.video, still = side.hold; if (!still) return;
+    const drop = () => { if (side.hold===still) dropPicture(side); };
+    if (v.requestVideoFrameCallback) { let tries = 0; const seen = (now,frame) => { if (side.hold!==still) return; if (Math.abs(frame.mediaTime-seconds)>.5 && tries++<240) v.requestVideoFrameCallback(seen); else drop(); }; v.requestVideoFrameCallback(seen); }
+    if (most) setTimeout(drop,most);
+  }
   let task = 1, sideWish = "both", speed = 1, ticking = false, lastTick = 0;
   const SECONDS = document.querySelector("#reads small")?.textContent || "s";       // the page's own word for the unit (秒 on the Chinese page)
   /* Where a recorded path opens and where a seek mark puts it, in the run's own seconds. The film of the lap opens two
@@ -1112,46 +1134,48 @@
   /* Give a side its film. Nothing is fetched here: the film has preload none, and its poster waits until the scene is near. */
   function setFilm(side, spec) {
     const v = side.video;
-    v.pause(); side.spec = spec || null; side.bound = null; side.begun = false; side.held = false; side.swap = null; side.resume = false; side.turn++;
+    v.pause(); side.spec = spec || null; side.bound = null; side.begun = false; side.held = false; side.swap = null; side.resume = false; side.turn++; dropPicture(side);
     if (!spec || !spec.film) { if (v.dataset.film) { delete v.dataset.film; v.removeAttribute("src"); v.removeAttribute("poster"); v.load(); } return; }
     const fast = speed===4;
-    if (v.dataset.film!==spec.film || side.fast!==fast || v.poster.startsWith("data:")) { v.dataset.film = spec.film; side.fast = fast; v.preload = "none"; v.removeAttribute("poster"); v.src = fileOf(spec,fast); }
+    if (v.dataset.film!==spec.film || side.fast!==fast) { v.dataset.film = spec.film; side.fast = fast; v.preload = "none"; v.removeAttribute("poster"); v.src = fileOf(spec,fast); }
     posters();
   }
   function posters() {
     if (scene<5) return;
-    for (const side of Object.values(sides)) if (side.video.dataset.film && !side.video.poster) side.video.poster = side.video.dataset.film+".jpg";
+    for (const side of Object.values(sides)) if (side.video.dataset.film && !side.video.poster && !side.hold) side.video.poster = side.video.dataset.film+".jpg";
   }
   /* Play a film from a time, to a bound or to its end. The browser fetches from that time on, not the whole file. */
   function startFilm(side, from, bound) {
     const v = side.video; side.begun = true; side.held = false; side.bound = bound; side.swap = null; side.resume = false; side.turn++;
-    const go = () => { if (side.spec && v.dataset.film===side.spec.film) { v.playbackRate = 1; v.currentTime = from/pace(side); v.play().catch(() => {}); } };
+    const go = () => { if (side.spec && v.dataset.film===side.spec.film) { v.playbackRate = 1; v.currentTime = from/pace(side); liftPicture(side, from/pace(side), 4000); v.play().catch(() => {}); } };
     if (v.readyState>=1) go(); else { v.addEventListener("loadedmetadata",go,{once:true}); v.preload = "metadata"; v.load(); }
     tick();
   }
   const filmPlaying = side => !!side.spec?.film && ((!side.video.paused && !side.video.ended) || side.resume);
-  /* The other speed: the side's film goes on in its other file from the same film time. The picture on show stays, as the
-     poster, until the other file has a frame; a film that has not begun only changes its address, so nothing is fetched. */
+  /* The other speed: the side's film goes on in its other file from the same film time. The picture on show stays until
+     the other file presents a frame; a film that has not begun only changes its address, so nothing is fetched. */
   function changeSpeed() {
     for (const side of Object.values(sides)) {
-      const v = side.video, spec = side.spec, fast = speed===4;
-      v.playbackRate = 1;
+      const spec = side.spec, fast = speed===4;
+      side.video.playbackRate = 1;
       if (!spec?.film || side.fast===fast) continue;
-      const at = filmTime(side), playing = filmPlaying(side), over = v.ended, turn = ++side.turn;
+      const at = filmTime(side), playing = filmPlaying(side), over = side.video.ended, turn = ++side.turn;
       side.fast = fast;
-      if (!side.begun) { v.preload = "none"; v.src = fileOf(spec,fast); continue; }
-      try { if (v.readyState>=2 && v.videoWidth) { const still = document.createElement("canvas"); still.width = v.videoWidth; still.height = v.videoHeight; still.getContext("2d").drawImage(v,0,0); v.poster = still.toDataURL("image/jpeg",.85); } } catch (error) {}
+      if (!side.begun) { side.video.preload = "none"; side.video.src = fileOf(spec,fast); continue; }
+      // A film with a frame on show keeps it (see holdPicture); one that has none yet, or is itself still waiting over a held picture, just takes the other file.
+      const v = side.video.readyState>=2 && side.video.videoWidth ? holdPicture(side) : side.video;
       side.swap = at; side.resume = playing;
       const mine = () => turn===side.turn && side.spec===spec;
       v.addEventListener("loadedmetadata",() => {
         if (!mine()) return;
         // It plays on from the very time it lands on, so only once the seek is done (or after two seconds, should that event stay away).
         let landed = false;
-        const arrive = () => { if (landed || !mine()) return; landed = true; side.swap = null; if (side.resume) { side.resume = false; v.play().catch(() => {}); } clocks(); pairState(); };
+        const there = over ? v.duration : Math.min(at/pace(side), Math.max(0,v.duration-.05));
+        const arrive = () => { if (landed || !mine()) return; landed = true; side.swap = null; liftPicture(side, there, 1500); if (side.resume) { side.resume = false; v.play().catch(() => {}); } clocks(); pairState(); };
         v.addEventListener("seeked",arrive,{once:true}); setTimeout(arrive,2000);
-        v.currentTime = over ? v.duration : Math.min(at/pace(side), Math.max(0,v.duration-.05));
+        v.currentTime = there; liftPicture(side, there, 0);
       },{once:true});
-      v.addEventListener("error",() => { if (mine()) { side.swap = null; side.resume = false; pairState(); } },{once:true});
+      v.addEventListener("error",() => { if (mine()) { side.swap = null; side.resume = false; dropPicture(side); pairState(); } },{once:true});
       v.preload = "auto"; v.src = fileOf(spec,fast); v.load();
     }
     clocks(); pairState(); if (anyPlaying()) tick();
@@ -1228,10 +1252,15 @@
     const there = shows("sim") && sim.spec?.path && sim.spec.marks ? pathTime(simTrace(), sim.spec.marks[i]) : null;
     if (there!==null && simTrace()) { standSim(there); sim.begun = true; sim.running = true; tick(); }
   }));
+  // A side's film element can be replaced (holdPicture): its events count only while it is the side's element.
+  function wire(side, v) {
+    const mine = act => () => { if (side.video===v) act(); };
+    v.addEventListener("ended",mine(() => { side.held = false; pairState(); }));
+    v.addEventListener("pause",mine(pairState)); v.addEventListener("play",mine(() => { pairState(); tick(); }));
+    v.addEventListener("seeked",mine(() => { clocks(); pairState(); }));
+  }
   for (const side of Object.values(sides)) {
-    side.video.addEventListener("ended",() => { side.held = false; pairState(); });
-    side.video.addEventListener("pause",pairState); side.video.addEventListener("play",() => { pairState(); tick(); });
-    side.video.addEventListener("seeked",() => { clocks(); pairState(); });
+    wire(side, side.video);
     side.video.parentElement.addEventListener("click",() => { if (filmPlaying(side)) { side.resume = false; side.video.pause(); pairState(); } else pressPlay(); });
   }
   const speeds = choice($("pair-speed"),"speed",name => { speed = Number(name); changeSpeed(); });
