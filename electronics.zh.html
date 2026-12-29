@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="了解 R6 比赛机器人上的两块 ESP32-S3 板、驱动电路、裁判接口、Vive 定位和红外信标接收器。" name="description"/>
+<meta content="R6 比赛用车的电子系统：两块 ESP32-S3 板、驱动电路、裁判接口、Vive 定位和红外信标接收电路。" name="description"/>
 <meta content="#eceef2" name="theme-color"/>
 <title>电子与控制 · Affordarium</title>
 <link data-lang="en" href="electronics.html" hreflang="en" rel="alternate"/>
@@ -24,7 +24,7 @@
 <link href="theme/dark.css?v=cf6a3c52d38c" rel="stylesheet"/>
 </head>
 <body class="electronics-page rail-fixed has-subbar section-page">
-<a class="skip-link" href="#content">跳到正文</a>
+<a class="skip-link" href="#content">跳至正文</a>
 <div class="affil-bar"><div class="wrap affil-inner"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></div></div>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><img alt="" class="r6-mark" height="25" src="brand/r6-mark.svg" width="31"/>Affordarium</a>
@@ -35,19 +35,19 @@
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="electronics.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="electronics.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
 <div class="mobile-links"><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a class="sub" href="robot.zh.html">一览</a><a class="sub" href="fabrication.zh.html">机械</a><a aria-current="page" class="sub" href="electronics.zh.html">电子</a><a class="sub" href="vision.zh.html">视觉</a><a class="sub" href="field.zh.html">导航</a><a href="real-car.zh.html">结果</a><a class="sub" href="real-car.zh.html">实车运行</a><a class="sub" href="simulation.zh.html">仿真</a><a class="sub" href="simulation.zh.html#live">试驾</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">资源</a><a class="sub" href="docs.zh.html">文档</a><a class="sub" href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<a href="index.zh.html">概览</a><a aria-current="page" href="robot.zh.html">机器人</a><a class="sub" href="robot.zh.html">一览</a><a class="sub" href="fabrication.zh.html">机械</a><a aria-current="page" class="sub" href="electronics.zh.html">电子</a><a class="sub" href="vision.zh.html">视觉</a><a class="sub" href="field.zh.html">导航</a><a href="real-car.zh.html">结果</a><a class="sub" href="real-car.zh.html">实车运行</a><a class="sub" href="simulation.zh.html">仿真</a><a class="sub" href="simulation.zh.html#live">在线试驾</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">资源</a><a class="sub" href="docs.zh.html">文档</a><a class="sub" href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=5a2b07fb7048"></script>
 <script defer="" src="sections.js?v=8f68a6478b2f"></script>
 <nav aria-label="机器人各页" class="robot-tabs group-tabs"><div class="wrap"><a href="robot.zh.html">一览</a><a href="fabrication.zh.html">机械</a><a aria-current="page" href="electronics.zh.html">电子</a><a href="vision.zh.html">视觉</a><a href="field.zh.html">导航</a></div></nav>
-<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#boards">两块板</a><a href="#i2c">接线</a><a href="#sensors">传感器</a><a href="#motion">驱动和裁判通信</a><a class="rail-band" href="#deeper">深入了解</a><a class="rail-band" href="#history">之前的版本</a><a class="rail-band" href="#files">文件</a></nav></aside>
+<aside aria-label="本页目录" class="rail-nav"><div class="rail-label">本页目录</div><nav id="chapter-rail"><a href="#boards">两块板</a><a href="#i2c">接线</a><a href="#sensors">传感器</a><a href="#motion">驱动和裁判通信</a><a class="rail-band" href="#deeper">深入了解</a><a class="rail-band" href="#history">早期版本</a><a class="rail-band" href="#files">文件</a></nav></aside>
 <div class="rail-mobile"><span class="rm-page">电子</span><details><summary>两块板</summary><nav aria-label="本页章节"></nav></details><span aria-hidden="true" class="progress-line"></span></div>
 <main id="content">
 <header class="wrap page-head split" id="top">
 <div><p class="page-kicker">机器人 · 电子</p>
 <h1>电子与控制</h1>
-<p class="page-lead">一块 ESP32-S3 负责驱动整车；另一块装在夹爪上，找方块并告诉第一块方块在哪。</p><ul class="lead-facts"><li><a href="#boards"><b>2</b><span>块 ESP32-S3 板</span></a></li><li><a href="#range"><b>6</b><span>个激光测距传感器</span></a></li><li><a href="#software"><b>100 Hz</b><span>控制循环</span></a></li></ul></div>
+<p class="page-lead">一块 ESP32-S3 负责全车的行驶控制；另一块装在夹爪上，负责找方块，并把方块的位置告诉主控板。</p><ul class="lead-facts"><li><a href="#boards"><b>2</b><span>块 ESP32-S3 板</span></a></li><li><a href="#range"><b>6</b><span>个激光测距传感器</span></a></li><li><a href="#software"><b>100 Hz</b><span>控制频率</span></a></li></ul></div>
 <figure class="cover-figure">
 <div class="annotated-photo">
 <img alt="R6 正面：黑色相机板装在接好线的电子层板下方，两边是麦克纳姆轮。" fetchpriority="high" height="1440" sizes="(max-width:600px) 91vw, (max-width:1180px) 48vw, 543px" src="media/photos/camera-front.jpg" srcset="media/photos/camera-front-480w.jpg 480w, media/photos/camera-front-800w.jpg 800w, media/photos/camera-front-1200w.jpg 1200w, media/photos/camera-front.jpg 1920w" width="1920"/>
@@ -59,13 +59,13 @@
 </figure>
 </header>
 <section aria-labelledby="boards-title" class="wrap board-section" id="boards">
-<div class="ch-head"><p class="ch-num">01 / 04</p><h2 id="boards-title">两块板分工，轮子不用等相机</h2></div>
-<p class="section-intro">早期测试中，相机看一次约需 1.2 秒。这段时间里主控要更新约 120 次轮速。我们让另一块板单独运行检测模型，通过 <a href="#i2c">I²C</a> 把检测框传回主控。</p>
+<div class="ch-head"><p class="ch-num">01 / 04</p><h2 id="boards-title">两块板分工：轮子不必等相机</h2></div>
+<p class="section-intro">早期测试中，相机识别一帧约需 1.2 秒，而主控板在这段时间里要刷新约 120 次轮速。因此检测模型单独放在另一块板上运行，检测框经 <a href="#i2c">I²C</a> 传回主控板。</p>
 <div class="board-pair">
 <article aria-labelledby="controller-title" class="board" id="controller">
 <h3 id="controller-title">运动控制器</h3>
 <p class="role">YD-ESP32-S3 N16R8 · 主控板</p>
-<p>读取轮子、测距传感器和光学输入，驱动电机，并提供手机控制界面。</p>
+<p>读取编码器、测距传感器和光学接收器，驱动电机，并提供手机操控页面。</p>
 <figure class="guide-figure board-portrait">
 <a href="hardware-guide/controller-bench.jpg"><img alt="团队的单独 ESP32-S3 板，能看到 N16R8 金属屏蔽罩、复位和启动按钮以及两个 USB-C 口。" height="660" loading="lazy" sizes="(max-width:600px) 27vw, (max-width:1180px) 44vw, 500px" src="hardware-guide/controller-bench.jpg" srcset="hardware-guide/controller-bench-480w.jpg 480w, hardware-guide/controller-bench.jpg 880w" width="880"/></a>
 <figcaption>团队台架照片 · <time datetime="2026-11-03">11 月 3 日</time> · 安装前</figcaption>
@@ -73,8 +73,8 @@
 </article>
 <article aria-labelledby="camera-title" class="board" id="camera">
 <h3 id="camera-title">夹爪相机</h3>
-<p class="role">ESP32S3-CAM N8R8 · 夹爪摄像头</p>
-<p>随夹爪一起俯仰，运行 <a href="vision.zh.html#models">Sophie V3</a> 识别模型，把找到的每个方块的框发给主控板。</p>
+<p class="role">ESP32S3-CAM N8R8 · 夹爪相机</p>
+<p>随夹爪一起俯仰，运行 <a href="vision.zh.html#models">Sophie V3</a> 检测模型，把每个方块的检测框发给主控板。</p>
 <figure class="guide-figure board-portrait">
 <a href="media/photos/camera-front.jpg"><img alt="R6 前部装配上的相机镜头、ESP32S3-CAM 标记和有线接头。" height="660" loading="lazy" sizes="(max-width:600px) 27vw, (max-width:1180px) 44vw, 500px" src="hardware-guide/gripper-camera.jpg" srcset="hardware-guide/gripper-camera-480w.jpg 480w, hardware-guide/gripper-camera.jpg 880w" width="880"/></a>
 <figcaption>团队照片 · <time datetime="2026-11-29">11 月 29 日</time> · 装在 R6 上</figcaption>
@@ -84,93 +84,93 @@
 </section>
 <section aria-labelledby="i2c-title" class="connection-band" id="i2c">
 <div class="wrap wire-layout">
-<div class="ch-head"><p class="ch-num">02 / 04</p><h2 id="i2c-title">电从电池来，信号汇到主控板</h2></div>
-<p class="section-intro">主电池给电机驱动板供电，驱动板再输出 5 V 给两块板和舵机。裁判用的 Top Hat 板有自己的充电宝，也单独用一条 I²C 总线。大部分传感器共用另一条总线，接收器、编码器和舵机各自直接接在主控板的引脚上。</p>
-<ul class="cir-key"><li><svg aria-hidden="true" height="10" viewbox="0 0 46 10" width="46"><line class="cir-k-power" x1="0" x2="46" y1="5" y2="5"></line></svg>供电</li><li><svg aria-hidden="true" height="10" viewbox="0 0 46 10" width="46"><line class="cir-k-signal" x1="0" x2="38" y1="5" y2="5"></line><path class="cir-k-head" d="M36 1l8 4-8 4z"></path></svg>信号</li><li class="cir-ground">所有电路板共地，图中没有画地线。</li></ul>
-<p class="cir-hint">点一个部件，看它的供电和信号走向。</p>
+<div class="ch-head"><p class="ch-num">02 / 04</p><h2 id="i2c-title">电源出自电池，信号汇于主控板</h2></div>
+<p class="section-intro">主电池给电机驱动板供电，驱动板再输出 5 V，供两块板和舵机使用。裁判系统的 Top Hat 自带充电宝，独占一条 I²C 总线。多数传感器挂在另一条总线上；接收器、编码器和舵机则各占主控板的引脚。</p>
+<ul class="cir-key"><li><svg aria-hidden="true" height="10" viewbox="0 0 46 10" width="46"><line class="cir-k-power" x1="0" x2="46" y1="5" y2="5"></line></svg>供电</li><li><svg aria-hidden="true" height="10" viewbox="0 0 46 10" width="46"><line class="cir-k-signal" x1="0" x2="38" y1="5" y2="5"></line><path class="cir-k-head" d="M36 1l8 4-8 4z"></path></svg>信号</li><li class="cir-ground">所有电路板共地，地线未画出。</li></ul>
+<p class="cir-hint">点选一个部件，查看它的供电和信号走向。</p>
 <div class="circuit" id="circuit">
-<div aria-label="R6 的连接图。共十二个部件，选中一个可查看它的供电线路和信号线路。" class="cir-wide" role="group"></div>
+<div aria-label="R6 接线图，共十二个部件。选中一个部件，可查看它的供电路径和信号路径。" class="cir-wide" role="group"></div>
 <div class="cir-ladder">
 <div class="cir-row" data-part="bat">
 <button aria-expanded="false" class="cir-head" type="button"><strong>主电池</strong><small><span>HOOVO 3S 电池组 · 11.1 V</span></small><span class="cir-tags"><span><i class="p">供电</i><span>电源 · 11.1 V</span></span><span><i class="s">信号</i><span>无</span></span></span></button>
-<div class="cir-more"><h3 class="p">供电</h3><p>除 Top Hat 外，全车的电都来自它：标称 11.1 V，2200 mAh。</p><h3 class="s">信号</h3><p>无。</p></div>
+<div class="cir-more"><h3 class="p">供电</h3><p>除 Top Hat 外，全车由它供电：标称 11.1 V，2200 mAh。</p><h3 class="s">信号</h3><p>无。</p></div>
 </div>
 <div class="cir-row" data-part="d24">
-<button aria-expanded="false" class="cir-head" type="button"><strong>D24A 电机驱动</strong><small><span>两片 TB6612FNG 电桥</span> <span>和一路 5 V 稳压</span></small><span class="cir-tags"><span><i class="p">供电</i><span>输入 11.1 V · 输出 5 V</span></span><span><i class="s">信号</i><span>PWM ×4、待机、方向 ×8</span></span></span></button>
-<div class="cir-more"><h3 class="p">供电</h3><p>主电池送来 11.1 V。它把这路电压切换给四个电机，并输出共用的 5 V。全车的电源开关也在这块板上。</p><h3 class="s">信号</h3><p>来自主控板：四路 10 kHz 的 PWM（GPIO39、10、1、4）和一根待机线（GPIO16）。来自 MCP23017：八根方向线。</p><p class="cir-go"><a href="#drive">阅读这个部件的介绍</a></p></div>
+<button aria-expanded="false" class="cir-head" type="button"><strong>D24A 电机驱动</strong><small><span>两片 TB6612FNG H 桥</span> <span>和一路 5 V 稳压</span></small><span class="cir-tags"><span><i class="p">供电</i><span>输入 11.1 V · 输出 5 V</span></span><span><i class="s">信号</i><span>PWM ×4、待机、方向 ×8</span></span></span></button>
+<div class="cir-more"><h3 class="p">供电</h3><p>由主电池供 11.1 V。它用 H 桥把这路电压通断后送到四个电机，并稳压出共用的 5 V。全车的电源开关也在这块板上。</p><h3 class="s">信号</h3><p>主控板送来四路 10 kHz PWM（GPIO39、10、1、4）和一路待机信号（GPIO16）；MCP23017 送来八路方向信号。</p><p class="cir-go"><a href="#drive">查看该部件的说明</a></p></div>
 </div>
 <div class="cir-row" data-part="mot">
-<button aria-expanded="false" class="cir-head" type="button"><strong>四个电机</strong><small><span>每个都带编码器</span></small><span class="cir-tags"><span><i class="p">供电</i><span>切换后的电池电压</span></span><span><i class="s">信号</i><span>编码器 A/B ×4 回主控板</span></span></span></button>
-<div class="cir-more"><h3 class="p">供电</h3><p>电池电压经 D24A 的电桥，由 PWM 切换后送来。编码器用 3.3 V，来自主控板的扩展板，走同一个插头。</p><h3 class="s">信号</h3><p>每个电机在驱动板上有一路 PWM 和两根方向线。每个编码器把 A、B 两路信号送回主控板，车轮每转 60,000 个计数。</p><p class="cir-go"><a href="#drive">阅读这个部件的介绍</a></p></div>
+<button aria-expanded="false" class="cir-head" type="button"><strong>四个电机</strong><small><span>各带一个编码器</span></small><span class="cir-tags"><span><i class="p">供电</i><span>电池电压，经 H 桥通断</span></span><span><i class="s">信号</i><span>编码器 A/B ×4 回主控板</span></span></span></button>
+<div class="cir-more"><h3 class="p">供电</h3><p>电池电压经 D24A 的 H 桥、按 PWM 通断后送到电机。编码器用 3.3 V，取自主控板的扩展板，与电机共用一个插头。</p><h3 class="s">信号</h3><p>每个电机对应驱动板上的一路 PWM 和两路方向信号。每个编码器向主控板回传 A、B 两相，车轮每转一圈 60,000 个计数。</p><p class="cir-go"><a href="#drive">查看该部件的说明</a></p></div>
 </div>
 <div class="cir-row" data-part="main">
-<button aria-expanded="false" class="cir-head" type="button"><strong>主控板</strong><small><span>YD-ESP32-S3</span> <span>运动控制器</span></small><span class="cir-tags"><span><i class="p">供电</i><span>5 V</span></span><span><i class="s">信号</i><span>信号汇合处</span></span></span></button>
-<div class="cir-more"><h3 class="p">供电</h3><p>来自 D24A 共用的 5 V 输出，接在板上的 5V 引脚。接收器、编码器和测距传感器的 3.3 V 来自它的扩展板。</p><h3 class="s">信号</h3><p>信号在这里汇合：两条 I²C 总线、给驱动板的 PWM 和待机线、四路舵机脉冲、四对编码器信号、两路 Vive 输入和信标输入。手机通过 WiFi 与它相连。</p><p class="cir-go"><a href="#controller">阅读这个部件的介绍</a></p></div>
+<button aria-expanded="false" class="cir-head" type="button"><strong>主控板</strong><small><span>YD-ESP32-S3</span> <span>运动控制器</span></small><span class="cir-tags"><span><i class="p">供电</i><span>5 V</span></span><span><i class="s">信号</i><span>信号汇合点</span></span></span></button>
+<div class="cir-more"><h3 class="p">供电</h3><p>5 V 取自 D24A 的共用输出，接板上的 5V 引脚。接收器、编码器和测距传感器的 3.3 V 由它的扩展板提供。</p><h3 class="s">信号</h3><p>全车信号在此汇合：两条 I²C 总线、送往驱动板的 PWM 和待机信号、四路舵机脉冲、四组编码器信号、两路 Vive 输入和一路信标输入。手机通过 WiFi 连接主控板。</p><p class="cir-go"><a href="#controller">查看该部件的说明</a></p></div>
 </div>
 <div class="cir-row" data-part="srv">
-<button aria-expanded="false" class="cir-head" type="button"><strong>四个舵机</strong><small><span>两个夹指 · 俯仰 · 推板</span></small><span class="cir-tags"><span><i class="p">供电</i><span>5 V</span></span><span><i class="s">信号</i><span>脉冲 ×4，50 Hz</span></span></span></button>
-<div class="cir-more"><h3 class="p">供电</h3><p>来自 D24A 共用的 5 V 输出。</p><h3 class="s">信号</h3><p>每个舵机一根脉冲线，直接来自主控板，50 Hz：夹指用 GPIO47 和 GPIO11，俯仰用 GPIO12，推板用 GPIO3。</p><p class="cir-go"><a href="fabrication.zh.html#gripper">阅读这个部件的介绍</a></p></div>
+<button aria-expanded="false" class="cir-head" type="button"><strong>四个舵机</strong><small><span>两个夹指 · 俯仰 · 拨杆</span></small><span class="cir-tags"><span><i class="p">供电</i><span>5 V</span></span><span><i class="s">信号</i><span>脉冲 ×4，50 Hz</span></span></span></button>
+<div class="cir-more"><h3 class="p">供电</h3><p>5 V，取自 D24A 的共用输出。</p><h3 class="s">信号</h3><p>每个舵机一路 50 Hz 脉冲信号，由主控板直接输出：夹指用 GPIO47 和 GPIO11，俯仰用 GPIO12，拨杆用 GPIO3。</p><p class="cir-go"><a href="fabrication.zh.html#gripper">查看该部件的说明</a></p></div>
 </div>
 <div class="cir-row" data-part="cam">
 <button aria-expanded="false" class="cir-head" type="button"><strong>夹爪相机</strong><small><span>带相机的 ESP32-S3 板</span></small><span class="cir-tags"><span><i class="p">供电</i><span>5 V</span></span><span><i class="s">信号</i><span>传感器 I²C · 0x52</span></span></span></button>
-<div class="cir-more"><h3 class="p">供电</h3><p>来自 D24A 共用的 5 V 输出。</p><h3 class="s">信号</h3><p>接在传感器 I²C 总线上，地址 0x52。主控板发出请求，读回每个方块的检测框。一共四根线：5 V、地、SDA 和 SCL。</p><p class="cir-go"><a href="#camera">阅读这个部件的介绍</a></p></div>
+<div class="cir-more"><h3 class="p">供电</h3><p>5 V，取自 D24A 的共用输出。</p><h3 class="s">信号</h3><p>挂在传感器 I²C 总线上，地址 0x52。主控板发出请求，再读回每个方块的检测框。共四根线：5 V、地、SDA、SCL。</p><p class="cir-go"><a href="#camera">查看该部件的说明</a></p></div>
 </div>
 <div class="cir-row" data-part="mcp">
 <button aria-expanded="false" class="cir-head" type="button"><strong>MCP23017 扩展芯片</strong><small><span>I²C 地址 0x27</span></small><span class="cir-tags"><span><i class="p">供电</i><span>3.3 V</span></span><span><i class="s">信号</i><span>传感器 I²C · 0x27</span></span></span></button>
-<div class="cir-more"><h3 class="p">供电</h3><p>3.3 V。</p><h3 class="s">信号</h3><p>接在传感器 I²C 总线上，地址 0x27。A 口控制八根电机方向线，B 口控制六根 XSHUT 线，把测距传感器逐个唤醒。</p></div>
+<div class="cir-more"><h3 class="p">供电</h3><p>3.3 V。</p><h3 class="s">信号</h3><p>挂在传感器 I²C 总线上，地址 0x27。A 口输出八路电机方向信号；B 口控制六根 XSHUT 线，用来逐个启用测距传感器。</p></div>
 </div>
 <div class="cir-row" data-part="tof">
 <button aria-expanded="false" class="cir-head" type="button"><strong>测距传感器 × 6</strong><small><span>VL53L0X</span></small><span class="cir-tags"><span><i class="p">供电</i><span>3.3 V</span></span><span><i class="s">信号</i><span>传感器 I²C · 0x30 到 0x35 · XSHUT</span></span></span></button>
-<div class="cir-more"><h3 class="p">供电</h3><p>3.3 V，来自主控板的扩展板。</p><h3 class="s">信号</h3><p>接在传感器 I²C 总线上，地址 0x30 到 0x35。每个还有一根来自 MCP23017 的 XSHUT 线，上电时主控板逐个唤醒它们并分配地址。</p><p class="cir-go"><a href="#range">阅读这个部件的介绍</a></p></div>
+<div class="cir-more"><h3 class="p">供电</h3><p>3.3 V，取自主控板的扩展板。</p><h3 class="s">信号</h3><p>挂在传感器 I²C 总线上，地址 0x30 至 0x35。每个传感器另有一根来自 MCP23017 的 XSHUT 线；上电时主控板逐个启用它们，并依次分配地址。</p><p class="cir-go"><a href="#range">查看该部件的说明</a></p></div>
 </div>
 <div class="cir-row" data-part="vive">
 <button aria-expanded="false" class="cir-head" type="button"><strong>Vive 接收器 × 2</strong><small><span>右前 · 左后</span></small><span class="cir-tags"><span><i class="p">供电</i><span>3.3 V</span></span><span><i class="s">信号</i><span>GPIO17 和 GPIO20</span></span></span></button>
-<div class="cir-more"><h3 class="p">供电</h3><p>3.3 V，来自主控板的扩展板。</p><h3 class="s">信号</h3><p>每个接收器一路脉冲输出，接主控板 GPIO17（右前）和 GPIO20（左后）。主控板为 Vive 基站扫过的光计时。</p><p class="cir-go"><a href="#vive">阅读这个部件的介绍</a></p></div>
+<div class="cir-more"><h3 class="p">供电</h3><p>3.3 V，取自主控板的扩展板。</p><h3 class="s">信号</h3><p>每个接收器输出一路脉冲，分别接主控板 GPIO17（右前）和 GPIO20（左后）。主控板据此测出 Vive 基站光束扫过的时刻。</p><p class="cir-go"><a href="#vive">查看该部件的说明</a></p></div>
 </div>
 <div class="cir-row" data-part="bcn">
 <button aria-expanded="false" class="cir-head" type="button"><strong>信标接收器</strong><small><span>光电三极管 · TLV272</span></small><span class="cir-tags"><span><i class="p">供电</i><span>3.3 V</span></span><span><i class="s">信号</i><span>GPIO18</span></span></span></button>
-<div class="cir-more"><h3 class="p">供电</h3><p>3.3 V，来自主控板的扩展板。</p><h3 class="s">信号</h3><p>比较器输出接主控板 GPIO18。主控板为上升沿计时，分辨信标的 25 Hz 和 662 Hz。</p><p class="cir-go"><a href="#beacon">阅读这个部件的介绍</a></p></div>
+<div class="cir-more"><h3 class="p">供电</h3><p>3.3 V，取自主控板的扩展板。</p><h3 class="s">信号</h3><p>比较器输出接主控板 GPIO18。主控板对上升沿计时，区分信标的 25 Hz 和 662 Hz。</p><p class="cir-go"><a href="#beacon">查看该部件的说明</a></p></div>
 </div>
 <div class="cir-row" data-part="hat">
 <button aria-expanded="false" class="cir-head" type="button"><strong>Top Hat</strong><small><span>裁判板 · LED 灯环</span></small><span class="cir-tags"><span><i class="p">供电</i><span>自带 5 V 充电宝</span></span><span><i class="s">信号</i><span>裁判 I²C · 0x28</span></span></span></button>
-<div class="cir-more"><h3 class="p">供电</h3><p>自带 USB 充电宝，5 V。与车只共地。</p><h3 class="s">信号</h3><p>独占裁判 I²C 总线，地址 0x28：主控板 GPIO5 和 GPIO6，40 kHz。主控板每 500 毫秒上报一次收包数，并读回体力值。</p><p class="cir-go"><a href="#tophat">阅读这个部件的介绍</a></p></div>
+<div class="cir-more"><h3 class="p">供电</h3><p>由自带的 USB 充电宝供 5 V，与小车只共地。</p><h3 class="s">信号</h3><p>独占裁判 I²C 总线，地址 0x28，接主控板 GPIO5 和 GPIO6，速率 40 kHz。主控板每 500 ms 上报一次收包数，并读回体力值。</p><p class="cir-go"><a href="#tophat">查看该部件的说明</a></p></div>
 </div>
 <div class="cir-row" data-part="bank">
 <button aria-expanded="false" class="cir-head" type="button"><strong>USB 充电宝</strong><small><span>5 V</span></small><span class="cir-tags"><span><i class="p">供电</i><span>电源 · 5 V USB</span></span></span></button>
 <div class="cir-more"><h3 class="p">供电</h3><p>课程提供的 USB 充电宝，只给 Top Hat 供电。</p><h3 class="s">信号</h3><p>无。</p></div>
 </div>
 </div>
-<div aria-live="polite" class="cir-readout"><p class="cir-idle">把指针移到一个部件上，或点按、用 Tab 键选中它。它的供电线路和信号线路会亮起，这里用文字说明同样的内容。</p></div>
-<ul class="cir-labels" hidden=""><li data-l="bat">11.1 V</li><li data-l="5v">5 V</li><li data-l="rail">5 V 供电</li><li data-l="usb">5 V USB</li><li data-l="motor.1">经电桥切换</li><li data-l="motor.2">电池电压</li><li data-l="pwm.1">PWM ×4</li><li data-l="pwm.2">+ 待机</li><li data-l="dir">方向 ×8</li><li data-l="enc">编码器 A/B ×4</li><li data-l="srv.1">脉冲 ×4</li><li data-l="srv.2">50 Hz</li><li data-l="i2c">I²C</li><li data-l="bus.1">传感器 I²C</li><li data-l="bus.2">GPIO8 / 9</li><li data-l="bus.3">100 kHz</li><li data-l="ref.1">裁判 I²C</li><li data-l="ref.2">40 kHz</li><li data-l="xshut">XSHUT ×6</li><li data-l="vive">GPIO17 / 20</li><li data-l="bcn">GPIO18</li><li data-l="u33.1">3.3 V</li><li data-l="uenc.2">3.3 V</li><li data-l="switch">电源开关</li></ul>
+<div aria-live="polite" class="cir-readout"><p class="cir-idle">把指针移到部件上，或点选、用 Tab 键选中。它的供电路径和信号路径会亮起，本行同时给出文字说明。</p></div>
+<ul class="cir-labels" hidden=""><li data-l="bat">11.1 V</li><li data-l="5v">5 V</li><li data-l="rail">5 V 供电</li><li data-l="usb">5 V USB</li><li data-l="motor.1">经 H 桥通断</li><li data-l="motor.2">电池电压</li><li data-l="pwm.1">PWM ×4</li><li data-l="pwm.2">+ 待机</li><li data-l="dir">方向 ×8</li><li data-l="enc">编码器 A/B ×4</li><li data-l="srv.1">脉冲 ×4</li><li data-l="srv.2">50 Hz</li><li data-l="i2c">I²C</li><li data-l="bus.1">传感器 I²C</li><li data-l="bus.2">GPIO8 / 9</li><li data-l="bus.3">100 kHz</li><li data-l="ref.1">裁判 I²C</li><li data-l="ref.2">40 kHz</li><li data-l="xshut">XSHUT ×6</li><li data-l="vive">GPIO17 / 20</li><li data-l="bcn">GPIO18</li><li data-l="u33.1">3.3 V</li><li data-l="uenc.2">3.3 V</li><li data-l="switch">电源开关</li></ul>
 </div>
-<details class="cir-table"><summary>用表格看同样的连接</summary><div class="cir-scroll"><table class="stack"><thead><tr><th scope="col">零件</th><th scope="col">供电来自</th><th scope="col">电压</th><th scope="col">信号去向</th><th scope="col">引脚或总线</th><th scope="col">备注</th></tr></thead><tbody>
-<tr><th scope="row">主电池（HOOVO 3S 电池组）</th><td>—</td><td>标称 11.1 V，充满 12.6 V</td><td>无</td><td>—</td><td>2200 mAh。除 Top Hat 外全车的电源。在底层板上。</td></tr>
-<tr><th scope="row">D24A 电机驱动</th><td>主电池</td><td>标称 11.1 V</td><td>主控板、MCP23017</td><td>PWM ×4，10 kHz，GPIO39、10、1、4；待机线 GPIO16；方向线 ×8，来自 MCP23017 的 A 口</td><td>两片 TB6612FNG 电桥。全车的电源开关在这块板上。待机线上的下拉电阻在主控板启动时让电机保持关闭。</td></tr>
-<tr><th scope="row">D24A 的 5 V 输出</th><td>D24A 稳压</td><td>5 V，持续 3 A</td><td>无</td><td>—</td><td>一路共用输出，供主控板、夹爪相机和四个舵机。在 R6 上实测为 5 V。</td></tr>
-<tr><th scope="row">3.3 V 供电</th><td>主控板的扩展板</td><td>3.3 V</td><td>无</td><td>—</td><td>给两个 Vive 接收器、信标接收器、四个编码器和六个测距传感器供电。MCP23017 也用 3.3 V。</td></tr>
+<details class="cir-table"><summary>接线表（内容同上图）</summary><div class="cir-scroll"><table class="stack"><thead><tr><th scope="col">零件</th><th scope="col">电源来源</th><th scope="col">电压</th><th scope="col">信号去向</th><th scope="col">引脚或总线</th><th scope="col">备注</th></tr></thead><tbody>
+<tr><th scope="row">主电池（HOOVO 3S 电池组）</th><td>—</td><td>标称 11.1 V，充满 12.6 V</td><td>无</td><td>—</td><td>2200 mAh。除 Top Hat 外，全车由它供电。装在底层。</td></tr>
+<tr><th scope="row">D24A 电机驱动</th><td>主电池</td><td>标称 11.1 V</td><td>主控板、MCP23017</td><td>PWM ×4，10 kHz，GPIO39、10、1、4；待机线 GPIO16；方向线 ×8，来自 MCP23017 的 A 口</td><td>两片 TB6612FNG H 桥。全车的电源开关在这块板上。待机线上有下拉电阻，主控板启动期间电机保持关断。</td></tr>
+<tr><th scope="row">D24A 的 5 V 输出</th><td>D24A 稳压</td><td>5 V，持续 3 A</td><td>无</td><td>—</td><td>一路共用输出，供主控板、夹爪相机和四个舵机使用。在 R6 上实测为 5 V。</td></tr>
+<tr><th scope="row">3.3 V 供电</th><td>主控板的扩展板</td><td>3.3 V</td><td>无</td><td>—</td><td>为两个 Vive 接收器、信标接收器、四个编码器和六个测距传感器供电。MCP23017 也用 3.3 V。</td></tr>
 <tr><th scope="row">地</th><td>—</td><td>—</td><td>无</td><td>—</td><td>所有电路板共地，包括 Top Hat。</td></tr>
-<tr><th scope="row">主控板（YD-ESP32-S3）</th><td>D24A 的 5 V 输出</td><td>5 V</td><td>下面每个部件；手机</td><td>见各行；与手机用 WiFi</td><td>在中层板上。接收器、编码器和测距传感器的 3.3 V 来自它的扩展板。</td></tr>
+<tr><th scope="row">主控板（YD-ESP32-S3）</th><td>D24A 的 5 V 输出</td><td>5 V</td><td>下列各部件；手机</td><td>见各行；与手机走 WiFi</td><td>装在中层。接收器、编码器和测距传感器的 3.3 V 由它的扩展板提供。</td></tr>
 <tr><th scope="row">夹爪相机（ESP32S3-CAM）</th><td>D24A 的 5 V 输出</td><td>5 V</td><td>主控板</td><td>传感器 I²C，地址 0x52；相机一端用 GPIO47（SDA）和 GPIO48（SCL）</td><td>四根线：5 V、地、SDA、SCL。</td></tr>
 <tr><th scope="row">MCP23017 扩展芯片</th><td>—</td><td>3.3 V</td><td>主控板、D24A、测距传感器</td><td>传感器 I²C，地址 0x27；A 口：方向线 ×8；B 口：XSHUT ×6，PB6、PB0、PB5、PB4、PB1、PB2</td><td>PB3 和 PB7 空闲。</td></tr>
-<tr><th scope="row">左前电机和编码器</th><td>D24A 的 C 通道；编码器：主控板的扩展板，走同一个插头</td><td>切换后的电池电压；编码器：3.3 V</td><td>D24A（驱动）、主控板（编码器）</td><td>PWM GPIO39；方向线 PA6 / PA7；编码器 A / B 接 GPIO21 / GPIO19</td><td>MG513P30，减速比 30:1。车轮每转 60,000 个计数。</td></tr>
-<tr><th scope="row">右前电机和编码器</th><td>D24A 的 B 通道；编码器：主控板的扩展板，走同一个插头</td><td>切换后的电池电压；编码器：3.3 V</td><td>D24A（驱动）、主控板（编码器）</td><td>PWM GPIO10；方向线 PA4 / PA5；编码器 A / B 接 GPIO13 / GPIO14</td><td>MG513P30，减速比 30:1。车轮每转 60,000 个计数。</td></tr>
-<tr><th scope="row">左后电机和编码器</th><td>D24A 的 D 通道；编码器：主控板的扩展板，走同一个插头</td><td>切换后的电池电压；编码器：3.3 V</td><td>D24A（驱动）、主控板（编码器）</td><td>PWM GPIO1；方向线 PA2 / PA3；编码器 A / B 接 GPIO41 / GPIO40</td><td>MG513P30，减速比 30:1。车轮每转 60,000 个计数。</td></tr>
-<tr><th scope="row">右后电机和编码器</th><td>D24A 的 A 通道；编码器：主控板的扩展板，走同一个插头</td><td>切换后的电池电压；编码器：3.3 V</td><td>D24A（驱动）、主控板（编码器）</td><td>PWM GPIO4；方向线 PA0 / PA1；编码器 A / B 接 GPIO7 / GPIO15</td><td>MG513P30，减速比 30:1。车轮每转 60,000 个计数。</td></tr>
+<tr><th scope="row">左前电机和编码器</th><td>D24A 的 C 通道；编码器：主控板的扩展板，与电机共用插头</td><td>电池电压，经 H 桥通断；编码器：3.3 V</td><td>D24A（驱动）、主控板（编码器）</td><td>PWM GPIO39；方向线 PA6 / PA7；编码器 A / B 接 GPIO21 / GPIO19</td><td>MG513P30，减速比 30:1。车轮每转 60,000 个计数。</td></tr>
+<tr><th scope="row">右前电机和编码器</th><td>D24A 的 B 通道；编码器：主控板的扩展板，与电机共用插头</td><td>电池电压，经 H 桥通断；编码器：3.3 V</td><td>D24A（驱动）、主控板（编码器）</td><td>PWM GPIO10；方向线 PA4 / PA5；编码器 A / B 接 GPIO13 / GPIO14</td><td>MG513P30，减速比 30:1。车轮每转 60,000 个计数。</td></tr>
+<tr><th scope="row">左后电机和编码器</th><td>D24A 的 D 通道；编码器：主控板的扩展板，与电机共用插头</td><td>电池电压，经 H 桥通断；编码器：3.3 V</td><td>D24A（驱动）、主控板（编码器）</td><td>PWM GPIO1；方向线 PA2 / PA3；编码器 A / B 接 GPIO41 / GPIO40</td><td>MG513P30，减速比 30:1。车轮每转 60,000 个计数。</td></tr>
+<tr><th scope="row">右后电机和编码器</th><td>D24A 的 A 通道；编码器：主控板的扩展板，与电机共用插头</td><td>电池电压，经 H 桥通断；编码器：3.3 V</td><td>D24A（驱动）、主控板（编码器）</td><td>PWM GPIO4；方向线 PA0 / PA1；编码器 A / B 接 GPIO7 / GPIO15</td><td>MG513P30，减速比 30:1。车轮每转 60,000 个计数。</td></tr>
 <tr><th scope="row">左夹指舵机</th><td>D24A 的 5 V 输出</td><td>5 V</td><td>主控板</td><td>GPIO47，50 Hz 脉冲</td><td>MG90D。</td></tr>
 <tr><th scope="row">右夹指舵机</th><td>D24A 的 5 V 输出</td><td>5 V</td><td>主控板</td><td>GPIO11，50 Hz 脉冲</td><td>MG90D。</td></tr>
 <tr><th scope="row">夹爪俯仰舵机</th><td>D24A 的 5 V 输出</td><td>5 V</td><td>主控板</td><td>GPIO12，50 Hz 脉冲</td><td>MG996R。</td></tr>
-<tr><th scope="row">推板舵机</th><td>D24A 的 5 V 输出</td><td>5 V</td><td>主控板</td><td>GPIO3，50 Hz 脉冲</td><td>MG996R。</td></tr>
+<tr><th scope="row">拨杆舵机</th><td>D24A 的 5 V 输出</td><td>5 V</td><td>主控板</td><td>GPIO3，50 Hz 脉冲</td><td>MG996R。</td></tr>
 <tr><th scope="row">测距传感器 0，前方左侧，朝前</th><td>主控板的扩展板</td><td>3.3 V</td><td>主控板、MCP23017</td><td>传感器 I²C，地址 0x30；XSHUT 来自 PB6</td><td>VL53L0X。</td></tr>
 <tr><th scope="row">测距传感器 1，前方右侧，朝前</th><td>主控板的扩展板</td><td>3.3 V</td><td>主控板、MCP23017</td><td>传感器 I²C，地址 0x31；XSHUT 来自 PB0</td><td>VL53L0X。</td></tr>
 <tr><th scope="row">测距传感器 2，左侧前部</th><td>主控板的扩展板</td><td>3.3 V</td><td>主控板、MCP23017</td><td>传感器 I²C，地址 0x32；XSHUT 来自 PB5</td><td>VL53L0X。</td></tr>
 <tr><th scope="row">测距传感器 3，左侧后部</th><td>主控板的扩展板</td><td>3.3 V</td><td>主控板、MCP23017</td><td>传感器 I²C，地址 0x33；XSHUT 来自 PB4</td><td>VL53L0X。</td></tr>
 <tr><th scope="row">测距传感器 4，右侧前部</th><td>主控板的扩展板</td><td>3.3 V</td><td>主控板、MCP23017</td><td>传感器 I²C，地址 0x34；XSHUT 来自 PB1</td><td>VL53L0X。</td></tr>
 <tr><th scope="row">测距传感器 5，右侧后部</th><td>主控板的扩展板</td><td>3.3 V</td><td>主控板、MCP23017</td><td>传感器 I²C，地址 0x35；XSHUT 来自 PB2</td><td>VL53L0X。</td></tr>
-<tr><th scope="row">Vive 接收器 0，右前</th><td>主控板的扩展板</td><td>3.3 V</td><td>主控板</td><td>GPIO17，脉冲计时</td><td>在顶层板上。</td></tr>
-<tr><th scope="row">Vive 接收器 1，左后</th><td>主控板的扩展板</td><td>3.3 V</td><td>主控板</td><td>GPIO20，脉冲计时</td><td>在顶层板上。</td></tr>
+<tr><th scope="row">Vive 接收器 0，右前</th><td>主控板的扩展板</td><td>3.3 V</td><td>主控板</td><td>GPIO17，脉冲计时</td><td>装在顶层。</td></tr>
+<tr><th scope="row">Vive 接收器 1，左后</th><td>主控板的扩展板</td><td>3.3 V</td><td>主控板</td><td>GPIO20，脉冲计时</td><td>装在顶层。</td></tr>
 <tr><th scope="row">信标接收器</th><td>主控板的扩展板</td><td>3.3 V</td><td>主控板</td><td>GPIO18，脉冲计时：25 Hz 或 662 Hz</td><td>LTR-4206E 光电三极管和一片 TLV272。</td></tr>
-<tr><th scope="row">Top Hat</th><td>自带的 USB 充电宝</td><td>5 V</td><td>主控板</td><td>裁判 I²C，地址 0x28</td><td>与车只共地。</td></tr>
-<tr><th scope="row">传感器 I²C 总线</th><td>上拉到 3.3 V</td><td>3.3 V</td><td>主控板</td><td>GPIO8（SDA）和 GPIO9（SCL），100 kHz</td><td>八个设备：0x27、0x52 和 0x30 到 0x35。</td></tr>
+<tr><th scope="row">Top Hat</th><td>自带的 USB 充电宝</td><td>5 V</td><td>主控板</td><td>裁判 I²C，地址 0x28</td><td>与小车只共地。</td></tr>
+<tr><th scope="row">传感器 I²C 总线</th><td>上拉到 3.3 V</td><td>3.3 V</td><td>主控板</td><td>GPIO8（SDA）和 GPIO9（SCL），100 kHz</td><td>八个设备：0x27、0x52 和 0x30 至 0x35。</td></tr>
 <tr><th scope="row">裁判 I²C 总线</th><td>上拉到 3.3 V</td><td>3.3 V</td><td>主控板</td><td>GPIO5（SDA）和 GPIO6（SCL），40 kHz</td><td>一个设备：Top Hat，0x28。</td></tr>
 </tbody></table></div></details>
 </div>
@@ -178,13 +178,13 @@
 <section class="wrap chapter" id="sensors"><div class="ch-head"><p class="ch-num">03 / 04</p><h2>三类传感器：看墙、定位、读信标</h2></div><div class="strip three"><article class="strip-card" id="range"><figure class="guide-figure"><a href="media/photos/gallery/front-tof.jpg"><img alt="车头：相机板，下面是装在黑色支架里的两个前向测距传感器。" height="1000" loading="lazy" sizes="(max-width:600px) 29vw, (max-width:1180px) 30vw, 335px" src="media/photos/gallery/front-tof.jpg" srcset="media/photos/gallery/front-tof-480w.jpg 480w, media/photos/gallery/front-tof-800w.jpg 800w, media/photos/gallery/front-tof-1200w.jpg 1200w, media/photos/gallery/front-tof.jpg 1500w" width="1500"/></a><figcaption>两个前向传感器在相机板下面 · <time datetime="2026-11-29">11 月 29 日</time></figcaption></figure><h3>六个测距传感器</h3><p class="system-intro">六个激光测距传感器。两个朝前，两侧各两个测轮子旁边的墙。</p><p>看它们在<a href="fabrication.zh.html?cad=v5&amp;part=tof200c-range-sensor-fe419d2&amp;instance=all&amp;view=locate#assembly">三维装配</a>里的位置，或者<a href="field-replay/?t=37">看真实横移时六个读数的变化</a>。</p></article><article class="strip-card" id="localization"><figure class="guide-figure"><a href="media/photos/gallery/vive-receiver.jpg"><img alt="手焊在洞洞板上的 Vive 接收器：左下角是小小的光传感器，中间是八脚放大芯片，周围几个电阻。" height="1000" loading="lazy" sizes="(max-width:600px) 29vw, (max-width:1180px) 30vw, 335px" src="media/photos/gallery/vive-receiver.jpg" srcset="media/photos/gallery/vive-receiver-480w.jpg 480w, media/photos/gallery/vive-receiver-800w.jpg 800w, media/photos/gallery/vive-receiver-1200w.jpg 1200w, media/photos/gallery/vive-receiver.jpg 1500w" width="1500"/></a><figcaption>两块接收板之一 · 光传感器在左下角</figcaption></figure><h3><span id="vive">Vive 定位</span></h3><p class="system-intro">车顶两个接收器记录 Vive 基站光束扫过的时刻。V12.4 用轮子行程和墙距核对算出的位姿。<a href="field.zh.html#competition-fit">看比赛场地标定</a>。</p></article><article class="strip-card" id="beacon"><figure class="guide-figure">
 <a href="hardware-guide/beacon-lab4-board.jpg"><img alt="我们手焊的信标接收板：洞洞板上的黑色光电三极管、双运放芯片和白色跳线。" height="510" loading="lazy" sizes="(max-width:600px) 29vw, (max-width:1180px) 30vw, 335px" src="media/photos/gallery/beacon-receiver.jpg" srcset="media/photos/gallery/beacon-receiver-480w.jpg 480w, media/photos/gallery/beacon-receiver.jpg 765w" width="765"/></a>
 <figcaption>我们手焊的信标接收板</figcaption>
-</figure><h3>红外信标</h3><p class="system-intro">我们手工焊接的接收器能区分低篮的 25 Hz 和高篮的 662 Hz 信号。方块投入信号指定的篮筐得 5 分，投入另一个篮筐得 1 分。<a href="field.zh.html#decision">试试只剩 40 秒时的上坡决策</a>。</p></article></div></section><section class="wrap chapter" id="motion"><div class="ch-head"><p class="ch-num">04 / 04</p><h2>四个驱动轮，裁判可以让它们停下</h2></div><div class="strip two"><article class="strip-card" id="drive"><figure class="guide-figure drive-plate">
+</figure><h3>红外信标</h3><p class="system-intro">我们手工焊接的接收器能分辨 25 Hz（低篮）和 662 Hz（高篮）。方块投进信标指定的篮筐得 5 分，投进另一种得 1 分。<a href="field.zh.html#decision">试试还剩 40 秒时的上坡决策</a>。</p></article></div></section><section class="wrap chapter" id="motion"><div class="ch-head"><p class="ch-num">04 / 04</p><h2>四轮驱动，以及能叫停它们的裁判系统</h2></div><div class="strip two"><article class="strip-card" id="drive"><figure class="guide-figure drive-plate">
 <a href="media/photos/drive-bench.jpg"><img alt="四组轮子和减速电机围着 D24A 驱动板摆放，编码器线已接好。" height="1440" loading="lazy" sizes="(max-width:600px) 29vw, (max-width:1180px) 45vw, 519px" src="media/photos/drive-bench.jpg" srcset="media/photos/drive-bench-480w.jpg 480w, media/photos/drive-bench-800w.jpg 800w, media/photos/drive-bench-1200w.jpg 1200w, media/photos/drive-bench.jpg 1920w" width="1920"/></a>
 <figcaption>驱动台架 · 团队照片 · <time datetime="2026-11-03">11 月 3 日</time></figcaption>
 </figure><h3>电机驱动</h3><p class="system-intro">四个 MG513 减速电机带动四个麦克纳姆轮。一块 D24A 板给四个电机供电，每个轮子都有自己的磁编码器。</p><p><a href="field-replay/?t=37">看真实横移时四个轮子的速度</a>。</p></article><article class="strip-card" id="tophat"><figure class="guide-figure">
 <a href="media/photos/top-deck.jpg"><img alt="开发版本顶部团队 Top Hat 上亮着的红色光环和紧固件。" height="640" loading="lazy" sizes="(max-width:600px) 29vw, (max-width:1180px) 45vw, 519px" src="hardware-guide/tophat-bench.jpg" srcset="hardware-guide/tophat-bench-480w.jpg 480w, hardware-guide/tophat-bench.jpg 800w" width="800"/></a>
 <figcaption>通电的 Top Hat · 开发版本 · <time datetime="2026-11-17">11 月 17 日</time></figcaption>
-</figure><h3>Top Hat</h3><p class="system-intro">比赛时，车顶的 Top Hat 会报告剩余体力值（SP）。读到有效的零值，车就停下。读数失败时，剩余体力值未知。<a href="real-car.zh.html#competition">看赛场上的情况</a>。</p></article></div></section><section aria-labelledby="deeper-title" class="wrap band band-deep" id="deeper"><div class="band-head"><span class="band-kicker">深入了解</span><span class="band-title"><strong aria-level="2" id="deeper-title" role="heading">测量、引脚表和通信协议</strong><span class="band-intro">上面四章的依据。点开任意一行，就地展开。</span></span></div><div class="deep-list"><details class="deep-row" id="software"><summary><span class="deep-tag">固件</span><span class="deep-text"><strong>核心 1 上的 100 Hz 控制循环</strong><span>V12.4：主控用 PlatformIO，相机用 ESP-IDF 5.5.2。</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><p class="system-intro">比赛版主控在核心 1 上以 100 Hz 运行控制循环。每轮先把运动指令换成四个轮子的目标转速，再用各自的编码器反馈修正。核心 0 负责看门狗和 Top Hat 通信。</p><p>V12.4 主控用 PlatformIO 构建，运行 Sophie V3 的相机工程用 ESP-IDF 5.5.2。<a href="docs.zh.html#competition-build">追踪一条指令如何从手机传到车轮</a>。</p><details class="fold" id="firmware-specs">
+</figure><h3>Top Hat</h3><p class="system-intro">比赛中，Top Hat 上报剩余体力值（SP）。读到有效的零值，驱动即停止；一次读取失败，则剩余值未知。<a href="real-car.zh.html#competition">看比赛中的实际情况</a>。</p></article></div></section><section aria-labelledby="deeper-title" class="wrap band band-deep" id="deeper"><div class="band-head"><span class="band-kicker">深入了解</span><span class="band-title"><strong aria-level="2" id="deeper-title" role="heading">测量、引脚表和通信协议</strong><span class="band-intro">以上四章的支撑材料。每一行都可就地展开。</span></span></div><div class="deep-list"><details class="deep-row" id="software"><summary><span class="deep-tag">固件</span><span class="deep-text"><strong>核心 1 上的 100 Hz 控制循环</strong><span>V12.4：主控板用 PlatformIO，相机用 ESP-IDF 5.5.2。</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><p class="system-intro">比赛版控制程序在核心 1 上运行 100 Hz 的控制循环。每个周期先把运动指令换算成四个轮子的目标转速，再用各自的编码器反馈修正。看门狗和 Top Hat 由核心 0 处理。</p><p>V12.4 主控板用 PlatformIO 构建，运行 Sophie V3 的相机工程用 ESP-IDF 5.5.2。<a href="docs.zh.html#competition-build">追踪一条指令如何从手机传到车轮</a>。</p><details class="fold" id="firmware-specs">
 <summary>11 月的构建命令 · 两块板都用 PlatformIO</summary>
 <div class="fold-body">
 <div class="firmware-row">
@@ -197,7 +197,7 @@
 </div>
 <p class="source-line"><a href="vision.zh.html">相机测量与检测</a></p>
 </div>
-</details></div></details><details class="deep-row" id="controller-specs"><summary><span class="deep-tag">运动控制器</span><span class="deep-text"><strong>主控原理图和引脚图</strong><span>16 MB 闪存、8 MB PSRAM，以及厂家原理图。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+</details></div></details><details class="deep-row" id="controller-specs"><summary><span class="deep-tag">运动控制器</span><span class="deep-text"><strong>主控板原理图和引脚图</strong><span>16 MB 闪存、8 MB PSRAM，以及厂家原理图。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
 <p>这块板有 16 MB 闪存和 8 MB PSRAM。接上 R6 线束后，它的 CH343 USB 转串口仍然可用。</p>
 <figure class="reference-thumb"><a aria-label="打开厂家的 YD-ESP32-S3 板参考资料" href="media/electronics/controller.png"><img alt="VCC-GND 厂家的开发板示意图。" height="72" loading="lazy" src="media/electronics/controller.png" width="78"/></a><figcaption>厂家参考<br/><a href="media/electronics/controller.png">VCC-GND 开发板</a></figcaption></figure>
 <div class="resource-links">
@@ -205,38 +205,38 @@
 <a href="https://github.com/vcc-gnd/YD-ESP32-S3/blob/b4ac4d60d1845a554bbbc7c97806ccb97cf08941/5-public-YD-ESP32-S3-Hardware%20info/ESP32-S3-size-pcb-ad.PcbDoc">Altium 板框</a>
 </div>
 </div></details><details class="deep-row" id="camera-specs"><summary><span class="deep-tag">夹爪相机</span><span class="deep-text"><strong>相机原理图、帧格式和照片</strong><span>23 字节的请求、帧格式和电路板原理图。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
-<p>相机板有 8 MB 闪存和 8 MB PSRAM。比赛版主控发出 23 字节的请求，标明拍摄编号和夹爪姿态。回传数据每页 32 字节，主控核对两项信息后才采用结果。<a href="vision.zh.html#competition-vision">为什么姿态很重要</a>？下方原理图和 11 月固件链接记录的是早期配置。</p>
+<p>相机板有 8 MB 闪存和 8 MB PSRAM。比赛版主控板发出 23 字节的请求，标明拍摄编号和夹爪姿态。回传数据每页 32 字节，主控板核对两项信息后才采用结果。<a href="vision.zh.html#competition-vision">为什么姿态很重要</a>？下方原理图和 11 月固件链接记录的是早期配置。</p>
 <p>团队在 2026 年 11 月 29 日拍下了装车后的相机。<a href="media/electronics/camera.jpg">产品照片</a>和器件记录都能确认 OV3660 标识。<a href="media/photos/sources.json">照片来源</a></p>
 <div class="resource-links"><a href="media/electronics/camera-schematic.pdf">相机板原理图（PDF）</a></div>
 </div></details><details class="deep-row" id="i2c-specs"><summary><span class="deep-tag">接线</span><span class="deep-text"><strong>总线速率、地址和接线</strong><span>传感器总线 100 kHz，裁判总线 40 kHz，以及全部地址。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
 <dl class="signal-list">
-<div><dt>传感器总线 · 100 kHz</dt><dd>控制器 GPIO8（SDA）和 GPIO9（SCL）连接相机，地址 <code>0x52</code>，六个 VL53L0X，地址 <code>0x30–0x35</code> ，以及 MCP23017，地址 <code>0x27</code> （本车）。相机一端用 GPIO47（SDA）和 GPIO48（SCL）。</dd></div>
-<div><dt>裁判总线 · 40 kHz</dt><dd>控制器 GPIO5（SDA）和 GPIO6（SCL）接到 Top Hat，地址 <code>0x28</code>。这块板由课程电池单独供电，地线相连。</dd></div>
+<div><dt>传感器总线 · 100 kHz</dt><dd>主控板 GPIO8（SDA）和 GPIO9（SCL）连接相机，地址 <code>0x52</code>，六个 VL53L0X，地址 <code>0x30–0x35</code> ，以及 MCP23017，地址 <code>0x27</code> （本车）。相机一端用 GPIO47（SDA）和 GPIO48（SCL）。</dd></div>
+<div><dt>裁判总线 · 40 kHz</dt><dd>主控板 GPIO5（SDA）和 GPIO6（SCL）接到 Top Hat，地址 <code>0x28</code>。这块板由课程电池单独供电，地线相连。</dd></div>
 </dl>
-<p class="resource-links"><a href="development.zh.html#i2c-timing">阅读共享总线时序的案例</a></p>
+<p class="resource-links"><a href="development.zh.html#i2c-timing">查看共享总线的时序案例</a></p>
 </div></details><details class="deep-row" id="range-specs"><summary><span class="deep-tag">测距传感器</span><span class="deep-text"><strong>VL53L0X 安装和记录曲线</strong><span>每个传感器一条 XSHUT 线，以及六条实测曲线。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
-<p>每颗 VL53L0X 都有独立的 XSHUT 线接到扩展芯片，控制器可在启动时分别分配六个地址。保存的 v4 CAD 装配中可见三个 ToF 模块，夹爪被压缩。11 月 29 日的驻车扫描记录了实车全部六路电信号。</p>
+<p>每个 VL53L0X 在扩展芯片上各有一根 XSHUT 线，主控板可在启动时分配六个地址。保存的 v4 CAD 装配体中有三个 ToF 模块，夹爪处于压缩状态。11 月 29 日小车静止时的挡板扫描，记录了车上全部六个电气通道。</p>
 <div class="resource-links"><a href="field.zh.html#tof">查看六路记录曲线</a><a href="development.zh.html#wheel-clearance">左后支架和轮子间隙</a></div>
-</div></details><details class="deep-row" id="vive-specs"><summary><span class="deep-tag">Vive</span><span class="deep-text"><strong>11 月的接收器接线、自主模式与标定</strong><span>22 个标定点、接收器接线和 pilot 的几种模式。</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><p>每个接收器都是我们手焊的小板。光传感器接住扫过来的光，放大芯片把这点微弱的闪光变成干净的脉冲，主控据此计时。</p>
+</div></details><details class="deep-row" id="vive-specs"><summary><span class="deep-tag">Vive</span><span class="deep-text"><strong>11 月的接收器接线、pilot 模式和标定</strong><span>22 个标定点、接收器接线和 pilot 的几种模式。</span></span><i aria-hidden="true"></i></summary><div class="deep-body"><p>每个接收器都是我们手工焊接的小板。光传感器捕捉扫过的光束，放大芯片把这一下微弱的闪光整形成干净的脉冲，供主控板计时。</p>
 <figure class="guide-figure survey-art"><div class="survey-pair">
-<a aria-label="查看 22 个静止测量位姿" href="field.zh.html#survey"><img alt="四个角用于拟合。在 3.60 × 1.45 米的场地上，中心、H1 和 H2 提供留出位姿。" height="232" loading="lazy" src="hardware-guide/vive-field.svg" width="400"/></a>
-<a aria-label="放大拟合的接收器位置" href="hardware-guide/vive-installation.svg"><img alt="在实测车身轮廓上拟合的 Vive 位置：GPIO17 在右前，GPIO20 在左后，相距 232.7 毫米。" height="232" loading="lazy" src="hardware-guide/vive-installation.svg" width="230"/></a>
+<a aria-label="查看 22 个静止测量位姿" href="field.zh.html#survey"><img alt="四个角的位姿用于拟合。3.60 × 1.45 m 场地的中心、H1 和 H2 提供检验位姿。" height="232" loading="lazy" src="hardware-guide/vive-field.svg" width="400"/></a>
+<a aria-label="放大拟合的接收器位置" href="hardware-guide/vive-installation.svg"><img alt="在实测车身轮廓上拟合的 Vive 位置：GPIO17 在右前，GPIO20 在左后，相距 232.7 mm。" height="232" loading="lazy" src="hardware-guide/vive-installation.svg" width="230"/></a>
 </div><figcaption>左：标定时小车停住的 22 个位置。右：两个接收器在车上的位置 · <time datetime="2026-11-28">11 月 28 日</time></figcaption></figure>
-<p>两个接收器高度相同，把灯塔脉冲送到 GPIO17 和 GPIO20。解码器给每个轴打时间戳，场地标定把这一对映射成位姿。视觉惯性里程计（VIO）是另一种结合相机和 IMU 的方法，R6 记录下来的场地标定用的是 Vive。</p>
-<p>在课程的接收器设计里，光电二极管接高通滤波和放大级，比较器输出控制器计时用的数字边沿。MEAM 5100 第 21 讲第 30 页展示了一个教学版本，第 31 页是信号各级。R6 上装的两块接收器板的元件清单还不完整。<a href="hardware-guide/sources.json">接收器资料和测量来源</a>。</p>
-<p>在平地上 pilot 按 Vive 转向。如果一开始没有定位，可以输入起始位姿，1.3 秒后用它作为初始估计，之后靠轮速和墙面距离以较低速度继续推算。在坡道或高台上，只要两侧传感器和预测的墙距相差在 10 厘米以内，pilot 就可以沿外墙走。在高台其他位置，包括靠近敞开边缘的地方，它会等 Vive。</p>
+<p>两个接收器高度相同，把基站脉冲送到 GPIO17 和 GPIO20。解码器给每个轴的扫描打时间戳，场地标定再把这两路读数换算成位姿。视觉惯性里程计（VIO）是另一种方法，融合相机和 IMU 的测量；R6 记录在案的场地标定用的是 Vive。</p>
+<p>在课程的接收器设计里，光电二极管接高通滤波和放大级，比较器输出主控板计时用的数字边沿。MEAM 5100 第 21 讲第 30 页展示了一个教学版本，第 31 页是信号各级。R6 上装的两块接收器板的元件清单还不完整。<a href="hardware-guide/sources.json">接收器资料和测量来源</a>。</p>
+<p>在平地上 pilot 按 Vive 转向。如果一开始没有定位，可以输入起始位姿，1.3 秒后用它作为初始估计，之后靠轮速和墙面距离以较低速度继续推算。在坡道或平台上，只要两侧传感器和预测的墙距相差在 10 cm 以内，pilot 就可以沿外墙走。在平台其他位置，包括靠近敞开边缘的地方，它会等 Vive。</p>
 <details class="pilot-settings" id="pilot-modes"><summary>Pilot 行为和测试范围 · 11 月 30 日</summary>
 <p><span lang="zh-Hans">自主任务</span>标签页从任务卡片启动任务，并接受地图上的点目标。默认手机心跳中断 1.6 秒后车会停下。有一个可选模式让任务在手机关闭时继续运行，受车自己的时间、故障和比赛 SP 限制。传感器总线可恢复的中断后自动重启，仍需要任务页开着。指南记录了主机和板上测试结果，这些模式还没有上车试过。</p>
-<p>11 月 30 日的固件给开局任务加了单独的恢复。如果复位时开局 30 秒窗口内的 RTC 内存还在，控制器可以在重新拿到 Vive 和启动许可后恢复指令并重新规划。STOP、超时和移动检查都可以取消恢复。传感器总线中断仍需要任务页来重启。主机测试让固件经历了一次模拟复位，R6 掉电后的恢复还没有实测。</p>
+<p>11 月 30 日的固件给开局任务加了单独的恢复机制。如果复位时开局 30 秒窗口内的 RTC 内存还在，主控板可以在重新拿到 Vive 和启动许可后恢复指令并重新规划。STOP、超时和移动检查都可以取消恢复。传感器总线中断仍需要任务页来重启。主机测试让固件经历了一次模拟复位，R6 掉电后的恢复还没有实测。</p>
 <p>pilot 可以用三个编码器估计速度。当前车上配置要求四个，缺一个轮子信号就会停止驱动。</p>
 </details>
 <aside class="field-record" id="vive-calibration">
 <h3>车上场地标定</h3>
 <p>2026 年 11 月 28 日团队在 3.60 × 1.45 米场地上记录了 22 个静止位姿，其中六个不参与拟合。</p>
 <dl>
-<div><dt>留出位姿最大位置误差</dt><dd>4.9 厘米</dd></div>
+<div><dt>检验位姿最大位置误差</dt><dd>4.9 cm</dd></div>
 <div><dt>报告的最大朝向误差</dt><dd>2.1°</dd></div>
-<div><dt>拟合的接收器间距</dt><dd>232.7 毫米</dd></div>
+<div><dt>拟合的接收器间距</dt><dd>232.7 mm</dd></div>
 </dl>
 <div class="resource-links"><a href="field.zh.html#survey">查看全部 22 个位姿</a></div>
 </aside>
@@ -246,14 +246,14 @@
 <figcaption><a href="hardware-guide/beacon-lab4-circuit.pdf">打开完整电路（PDF）</a> · 团队报告，<time datetime="2026-11-13">11 月 13 日</time></figcaption>
 </figure>
 <h3>从光到数字脉冲</h3>
-<p>R6 零件清单按团队 Lab 2 接收器指定了 LTR-4206E 光电三极管和 TLV272 调理电路。R6 要求在 GPIO18 上是 3.3 V 数字逻辑，集成指南列出了在这个引脚检查输出电平和极性。</p>
-<p>焊好的 Lab 4.2 接收器用 3.3 V 电源。它的手机界面把 40.0 毫秒的脉冲周期判为 25 Hz，1.51 毫秒判为 662 Hz。这些读数来自早期的车。R6 接线表把接收器输出分配到 GPIO18。</p>
+<p>R6 的零件清单指定了 LTR-4206E 光电三极管和 TLV272 调理电路，沿用团队 Lab 2 的接收器。R6 要求 GPIO18 上是 3.3 V 数字逻辑电平；集成指南列有一项检查：核对该引脚的输出电平和极性。</p>
+<p>焊好的 Lab 4.2 接收器采用 3.3 V 供电。它的手机界面把 40.0 ms 的脉冲周期判为 25 Hz，把 1.51 ms 判为 662 Hz。这些读数来自早期的车。R6 的接线表把接收器输出接到 GPIO18。</p>
 <p class="resource-links"><a href="hardware-guide/sources.json">照片与电路资料来源</a></p>
 <h3>从脉冲到频率</h3>
-<p>输入中断给上升沿打时间戳。解码器要连续看到四次新的、一致的观测才报告 25 Hz 或 662 Hz。不确定和没有信号各有自己的状态。</p>
+<p>输入中断给上升沿打时间戳。解码器要得到四次新的、彼此一致的观测，才报告 25 Hz 或 662 Hz 频段。信号不明确和没有信号是两种不同的上报状态。</p>
 <p class="resource-links"><a href="#beacon-lab">Lab 2 原型和台架测量</a></p>
-</div></details><details class="deep-row" id="drive-specs"><summary><span class="deep-tag">电机驱动</span><span class="deep-text"><strong>驱动板、反馈和轮子引脚</strong><span>75 mm 轮子、30:1 电机、两片 TB6612FNG 驱动和引脚表。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
-<p>每个轮子直径 75 毫米。每个 12 V 电机有 30:1 减速和一个 GMR 编码器。D24A 底板上有两片 TB6612FNG 双 H 桥。</p>
+</div></details><details class="deep-row" id="drive-specs"><summary><span class="deep-tag">电机驱动</span><span class="deep-text"><strong>驱动板、反馈和轮子引脚</strong><span>75 mm 轮子、30:1 电机、两片 TB6612FNG H 桥和引脚表。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<p>每个轮子直径 75 mm。每个 12 V 电机有 30:1 减速和一个 GMR 编码器。D24A 底板上有两片 TB6612FNG 双 H 桥。</p>
 <p>ESP32-S3 发出四路 PWM，读取四对 A/B 编码器信号。MCP23017 设置八根方向线，GPIO16 上的一根共用待机线使能电机驱动。</p>
 <table class="wheel-table" id="wheel-pinout">
 <caption>本车的电机接口</caption>
@@ -269,33 +269,33 @@
 <figure class="reference-thumb"><a href="media/electronics/drive.jpg"><img alt="D24A 产品资料，标出了各控制排针。" height="72" loading="lazy" sizes="(max-width:600px) 20vw, (max-width:1180px) 8vw, 78px" src="media/electronics/drive.jpg" srcset="media/electronics/drive-480w.jpg 480w, media/electronics/drive-800w.jpg 800w, media/electronics/drive.jpg 1166w" width="78"/></a><figcaption>D24A 厂商资料<br/><a href="media/electronics/drive.jpg">引脚图</a></figcaption></figure>
 <figure class="reference-thumb"><a href="media/electronics/motor.jpg"><img alt="MG513 供应商尺寸图。" height="72" loading="lazy" sizes="(max-width:600px) 20vw, (max-width:1180px) 8vw, 78px" src="media/electronics/motor.jpg" srcset="media/electronics/motor-480w.jpg 480w, media/electronics/motor-800w.jpg 800w, media/electronics/motor.jpg 1280w" width="78"/></a><figcaption>MG513 厂商资料<br/><a href="media/electronics/motor.jpg">尺寸图</a></figcaption></figure>
 </aside>
-</div></details><details class="deep-row" id="hat-specs"><summary><span class="deep-tag">Top Hat</span><span class="deep-text"><strong>裁判协议、供电和来源</strong><span>500 毫秒通信检查、供电和 J1 引脚表。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
-<p>课程提供这块板和它的板载固件。车端驱动每 500 毫秒检查一次已完成的无线流量窗口，有计数时上报，并读取当前的 SP 字节。</p>
-<p>练习时手动和自主驾驶都默认关闭 SP 停车规则，驾驶者可以在控制页里打开。pilot 的比赛面板进入时打开这条规则，退出时恢复练习设置。</p>
+</div></details><details class="deep-row" id="hat-specs"><summary><span class="deep-tag">Top Hat</span><span class="deep-text"><strong>裁判协议、供电和来源</strong><span>500 ms 通信检查、供电和 J1 引脚表。</span></span><i aria-hidden="true"></i></summary><div class="deep-body">
+<p>这块板及其板载固件由课程提供。车端驱动每 500 ms 检查一次已结束的无线通信统计窗口，有计数时上报，并读取当前的 SP 字节。</p>
+<p>练习时，手动和自主行驶都默认关闭 SP 停车规则，操作者可以在控制页面上开启。pilot 的比赛面板在进入时开启该规则，退出时恢复练习设置。</p>
 <p>J1 上是 SDA、SCL 和地线。这块可拆的板还连接课程的触须开关。接线指南标出了独立电源和 I²C 总线。</p>
 <figure class="reference-thumb"><a href="media/electronics/tophat.png"><img alt="课程参考照片，标出了 Top Hat J1 的总线连接。" height="72" loading="lazy" sizes="(max-width:600px) 20vw, (max-width:1180px) 8vw, 78px" src="media/electronics/tophat.png" srcset="media/electronics/tophat-480w.jpg 480w, media/electronics/tophat-800w.jpg 800w, media/electronics/tophat-1200w.jpg 1200w, media/electronics/tophat.png 2046w" width="78"/></a><figcaption>课程 PCB 资料<br/><a href="media/electronics/tophat.png">Top Hat J1 引脚</a></figcaption></figure>
 <div class="resource-links"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/i2c.html">ESP32-S3 I²C 参考文档</a></div>
 </div></details></div></section>
 <section aria-labelledby="electronics-history-title" class="wrap history band band-earlier" id="history">
-<details class="band-fold"><summary class="band-head"><span class="band-kicker">之前的版本</span><span class="band-title"><strong aria-level="2" id="electronics-history-title" role="heading">工作台搭建和接收器测试</strong><span class="band-intro">11 月 3 日到 30 日的四条带日期记录，以及 Lab 2 的工作台参考。</span></span><i aria-hidden="true"></i></summary><div class="band-body"><p class="section-intro">早期台架配置和接收器测试。<a href="robot.zh.html#history">浏览项目历史</a>，或<a href="hardware-guide/sources.json">查看照片裁剪和示意图来源</a>。</p><details class="fold archive-entry" id="drive-bench"><summary>2026 年 11 月 3 日 · 台架上的四个电机</summary><figure><a class="plate" href="media/photos/drive-bench.jpg"><img alt="四个轮子电机和 D24A 驱动板摆在团队工作台上。" height="1440" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 74vw, 880px" src="media/photos/drive-bench.jpg" srcset="media/photos/drive-bench-480w.jpg 480w, media/photos/drive-bench-800w.jpg 800w, media/photos/drive-bench-1200w.jpg 1200w, media/photos/drive-bench.jpg 1920w" width="1920"/></a><figcaption>驱动开发时的团队照片。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details><details class="fold archive-entry" id="controller-bench"><summary>2026 年 11 月 16 日 · 主控接线检查</summary><figure><a class="plate" href="media/photos/wiring.jpg"><img alt="团队台架集成检查时的运动控制器和接线。" height="1920" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 74vw, 880px" src="media/photos/wiring.jpg" srcset="media/photos/wiring-480w.jpg 480w, media/photos/wiring-800w.jpg 800w, media/photos/wiring.jpg 1440w" width="1440"/></a><figcaption>线束集成时的团队照片。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details><details class="fold archive-entry" id="hat-bench"><summary>2026 年 11 月 17 日 · 上层板上的 Top Hat</summary><figure><a class="plate" href="media/photos/top-deck.jpg"><img alt="开发期间的上层电子板，亮着光环，线束已接好。" height="1920" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 74vw, 880px" src="media/photos/top-deck.jpg" srcset="media/photos/top-deck-480w.jpg 480w, media/photos/top-deck-800w.jpg 800w, media/photos/top-deck.jpg 1440w" width="1440"/></a><figcaption>通电上层板的团队照片。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details><details class="fold archive-entry camera-trace" id="camera-path"><summary>2026 年 11 月 30 日 · 从一张相机照片追到车轮</summary>
+<details class="band-fold"><summary class="band-head"><span class="band-kicker">早期版本</span><span class="band-title"><strong aria-level="2" id="electronics-history-title" role="heading">台架搭建和接收器测试</strong><span class="band-intro">11 月 3 日至 30 日的四份记录，以及 Lab 2 的台架参考。</span></span><i aria-hidden="true"></i></summary><div class="band-body"><p class="section-intro">早期台架配置和接收器测试。<a href="robot.zh.html#history">浏览项目历史</a>，或<a href="hardware-guide/sources.json">查看照片裁剪和示意图来源</a>。</p><details class="fold archive-entry" id="drive-bench"><summary>2026 年 11 月 3 日 · 台架上的四个电机</summary><figure><a class="plate" href="media/photos/drive-bench.jpg"><img alt="四个轮子电机和 D24A 驱动板摆在团队工作台上。" height="1440" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 74vw, 880px" src="media/photos/drive-bench.jpg" srcset="media/photos/drive-bench-480w.jpg 480w, media/photos/drive-bench-800w.jpg 800w, media/photos/drive-bench-1200w.jpg 1200w, media/photos/drive-bench.jpg 1920w" width="1920"/></a><figcaption>驱动开发时的团队照片。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details><details class="fold archive-entry" id="controller-bench"><summary>2026 年 11 月 16 日 · 主控板接线检查</summary><figure><a class="plate" href="media/photos/wiring.jpg"><img alt="团队台架集成检查时的运动控制器和接线。" height="1920" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 74vw, 880px" src="media/photos/wiring.jpg" srcset="media/photos/wiring-480w.jpg 480w, media/photos/wiring-800w.jpg 800w, media/photos/wiring.jpg 1440w" width="1440"/></a><figcaption>线束集成时的团队照片。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details><details class="fold archive-entry" id="hat-bench"><summary>2026 年 11 月 17 日 · 上层板上的 Top Hat</summary><figure><a class="plate" href="media/photos/top-deck.jpg"><img alt="开发期间的上层电子板，亮着光环，线束已接好。" height="1920" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 74vw, 880px" src="media/photos/top-deck.jpg" srcset="media/photos/top-deck-480w.jpg 480w, media/photos/top-deck-800w.jpg 800w, media/photos/top-deck.jpg 1440w" width="1440"/></a><figcaption>通电上层板的团队照片。<a href="media/photos/sources.json">照片记录</a></figcaption></figure></details><details class="fold archive-entry camera-trace" id="camera-path"><summary>2026 年 11 月 30 日 · 从一张相机照片追到车轮</summary>
 <div class="exposure-path-grid">
-<a class="exposure-original" href="vision.zh.html?frame=2026-11-30-19176#explorer"><img alt="第 19176 张夹爪相机图像，比赛地面上有一块白色方块。" height="240" loading="lazy" src="vision/frames/2026-11-30-19176.jpg" width="240"/><span>打开场地第 19176 帧 ↗</span></a>
+<a class="exposure-original" href="vision.zh.html?frame=2026-11-30-19176#explorer"><img alt="夹爪相机第 19176 号照片：比赛场地地面上的白色方块。" height="240" loading="lazy" src="vision/frames/2026-11-30-19176.jpg" width="240"/><span>打开场地第 19176 帧 ↗</span></a>
 <ol>
-<li><strong>相机图像</strong><p>相机拍下这张 240 × 240 的小照片时，方块在车前 33 厘米、偏左 3.5 厘米。</p></li>
-<li><strong>有线目标报告</strong><p>车上当时用的颜色规则在这张照片里没找到方块，所以主控板没有目标可去。</p></li>
-<li><strong>导航回放</strong><p>改喂人工画的框以后，主控板把方块算到了右边，而不是左边。我们就是这样发现图像左右反了。</p></li>
+<li><strong>相机图像</strong><p>相机拍下这张 240 × 240 的小照片时，方块在车前 33 cm、偏左 3.5 cm。</p></li>
+<li><strong>有线目标报告</strong><p>当时车上用的颜色规则没有在这张照片里找到方块，所以主控板没有可去的目标。</p></li>
+<li><strong>导航回放</strong><p>改为输入人工画的检测框后，主控板把方块算到了右侧而不是左侧。图像左右镜像的问题就是这样发现的。</p></li>
 </ol>
 </div>
-<div class="resource-links"><a href="development.zh.html#camera-handedness">阅读调试日志</a><a href="vision.zh.html#camera-fit">查看相机几何</a><a href="vision.zh.html#model-check">对比主机模型</a></div>
+<div class="resource-links"><a href="development.zh.html#camera-handedness">查看调试日志</a><a href="vision.zh.html#camera-fit">查看相机几何</a><a href="vision.zh.html#model-check">对比主机模型</a></div>
 </details><details class="fold archive-entry" id="beacon-lab"><summary>Lab 2 · 红外接收器台架参考</summary>
-<p>团队的 Lab 2 报告记录了一次室内测试：距离超过 1.5 米，发射器设为 662 Hz。在 TLV272 第 1 脚，通道 2 测得 658 Hz、周期 1.520 毫秒，输出约 4.88 V。R6 的输入规格要求在 GPIO18 上有单独验证过的 3.3 V 数字信号。<a href="media/photos/beacon-sources.json">Lab 2 图的来源</a></p>
+<p>团队的 Lab 2 报告记录了一次室内测试：距离超过 1.5 m，发射器设为 662 Hz。在 TLV272 第 1 脚，通道 2 测得 658 Hz、周期 1.520 ms，输出约 4.88 V。R6 的输入规格要求在 GPIO18 上有单独验证过的 3.3 V 数字信号。<a href="media/photos/beacon-sources.json">Lab 2 图的来源</a></p>
 <div class="bench-pictures">
 <figure><a aria-label="打开团队接收器原型原理图" class="plate" href="media/photos/beacon-lab2-schematic.png"><img alt="团队 Lab 2 红外接收器电路原理图，包括高通、放大和比较器各级。" height="638" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 36vw, 433px" src="media/photos/beacon-lab2-schematic.png" srcset="media/photos/beacon-lab2-schematic-480w.jpg 480w, media/photos/beacon-lab2-schematic-800w.jpg 800w, media/photos/beacon-lab2-schematic-1200w.jpg 1200w, media/photos/beacon-lab2-schematic.png 1800w" width="1800"/></a><figcaption>团队 Lab 2 接收器原型原理图。</figcaption></figure>
 <figure><a aria-label="打开团队实测的示波器截图" class="plate" href="media/photos/beacon-lab2-scope.jpg"><img alt="Lab 2 在 662 Hz 发射器测试中，TLV272 第 1 脚通道 2 的示波器照片。" height="1350" loading="lazy" sizes="(max-width:600px) 91vw, (max-width:1180px) 36vw, 433px" src="media/photos/beacon-lab2-scope.jpg" srcset="media/photos/beacon-lab2-scope-480w.jpg 480w, media/photos/beacon-lab2-scope-800w.jpg 800w, media/photos/beacon-lab2-scope-1200w.jpg 1200w, media/photos/beacon-lab2-scope.jpg 1800w" width="1800"/></a><figcaption>原型示波器照片，Lab 2 报告图 7。</figcaption></figure>
 </div>
-</details></div></details></section><section aria-labelledby="files-title" class="wrap band band-files" id="files"><details class="band-fold" open=""><summary class="band-head"><span class="band-kicker">文件</span><span class="band-title"><strong aria-level="2" id="files-title" role="heading">原理图和来源记录</strong><span class="band-intro">本页最常引用的文件。其余都在资料库。</span></span><i aria-hidden="true"></i></summary><div class="band-body"><ul class="file-list"><li><a href="media/electronics/camera-schematic.pdf"><strong>相机板原理图</strong><span>PDF</span><i aria-hidden="true">↓</i></a></li><li><a href="hardware-guide/beacon-lab4-circuit.pdf"><strong>信标接收电路，11 月 13 日团队报告</strong><span>PDF</span><i aria-hidden="true">↓</i></a></li><li><a download="" href="media/electronics/controller.png"><strong>主控板参考图</strong><span>PNG</span><i aria-hidden="true">↓</i></a></li><li><a download="" href="media/electronics/tophat.png"><strong>Top Hat J1 引脚图</strong><span>PNG</span><i aria-hidden="true">↓</i></a></li><li><a href="hardware-guide/sources.json"><strong>接收器参考和测量来源</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li></ul><p class="file-more"><a href="library.zh.html?group=design">资料库里的全部设计文件 →</a></p></div></details></section><div class="wrap pager-wrap"><nav aria-label="阅读顺序" class="pager"><a href="fabrication.zh.html" rel="prev"><span>← 上一页</span><strong>机械</strong><em>底盘、夹爪和 CAD</em></a><a href="vision.zh.html" rel="next"><span>下一页 →</span><strong>视觉</strong><em>方块识别模型和相机</em></a></nav></div>
+</details></div></details></section><section aria-labelledby="files-title" class="wrap band band-files" id="files"><details class="band-fold" open=""><summary class="band-head"><span class="band-kicker">文件</span><span class="band-title"><strong aria-level="2" id="files-title" role="heading">原理图和来源记录</strong><span class="band-intro">本页引用最多的文件。其余文件都在资料库。</span></span><i aria-hidden="true"></i></summary><div class="band-body"><ul class="file-list"><li><a href="media/electronics/camera-schematic.pdf"><strong>相机板原理图</strong><span>PDF</span><i aria-hidden="true">↓</i></a></li><li><a href="hardware-guide/beacon-lab4-circuit.pdf"><strong>信标接收电路，11 月 13 日团队报告</strong><span>PDF</span><i aria-hidden="true">↓</i></a></li><li><a download="" href="media/electronics/controller.png"><strong>主控板参考图</strong><span>PNG</span><i aria-hidden="true">↓</i></a></li><li><a download="" href="media/electronics/tophat.png"><strong>Top Hat J1 引脚图</strong><span>PNG</span><i aria-hidden="true">↓</i></a></li><li><a href="hardware-guide/sources.json"><strong>接收器参考和测量来源</strong><span>JSON</span><i aria-hidden="true">↓</i></a></li></ul><p class="file-more"><a href="library.zh.html?group=design">资料库里的全部设计文件 →</a></p></div></details></section><div class="wrap pager-wrap"><nav aria-label="阅读顺序" class="pager"><a href="fabrication.zh.html" rel="prev"><span>← 上一页</span><strong>机械</strong><em>底盘、夹爪和 CAD</em></a><a href="vision.zh.html" rel="next"><span>下一页 →</span><strong>视觉</strong><em>方块检测模型和相机</em></a></nav></div>
 <script id="picture-sizes" type="application/json">{"hardware-guide/beacon-lab4-board.jpg":[880,720],"hardware-guide/controller-bench.jpg":[880,660],"hardware-guide/vive-installation.svg":[230,232],"media/electronics/camera.jpg":[789,807],"media/electronics/controller.png":[500,500],"media/electronics/drive.jpg":[1166,1280],"media/electronics/motor.jpg":[1280,612],"media/electronics/tophat.png":[2046,1205],"media/photos/beacon-lab2-schematic.png":[1800,638],"media/photos/beacon-lab2-scope.jpg":[1800,1350],"media/photos/camera-front.jpg":[1920,1440],"media/photos/drive-bench.jpg":[1920,1440],"media/photos/gallery/front-tof.jpg":[1500,1000],"media/photos/gallery/vive-receiver.jpg":[1500,1000],"media/photos/top-deck.jpg":[1440,1920],"media/photos/wiring.jpg":[1440,1920]}</script>
 </main>
 <footer><div class="container footer-inner"><p>Zilang Chen、Xi Chen 和 Hengrun Zhao</p><a href="index.zh.html">Affordarium 项目首页</a><span class="foot-marks"><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="school-footer grasp-footer" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span></div></footer>
-<script defer="" src="i18n/live.zh.js?v=274cd73d6cb3"></script></body>
+<script defer="" src="i18n/live.zh.js?v=2b7c02a54fba"></script></body>
 </html>

@@ -5,8 +5,8 @@
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 <script>(function(){var t=null;try{t=localStorage.getItem("affordarium-theme")}catch(e){}if(t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
 <meta content="#f1f3f7" name="theme-color"/>
-<meta content="Affordarium 是宾大 MEAM 5100 的期末项目：R6 是一台小型麦轮机器人，能自己跑场地、用夹爪相机找白色方块并投进篮子；每次改动都先在跑同一份代码的仿真器里试。" name="description"/>
-<title>Affordarium · 宾夕法尼亚大学自主取块投篮机器人 R6</title>
+<meta content="Affordarium 是宾夕法尼亚大学 MEAM 5100 课程的期末项目。R6 是一台麦克纳姆轮小车，能自主行驶，用夹爪相机寻找白色方块并送进篮筐；这些都先在运行同一套代码的仿真器里测试过。" name="description"/>
+<title>Affordarium · R6：宾大自主取块投篮小车</title>
 <link data-lang="en" href="index.html" hreflang="en" rel="alternate"/>
 <link data-lang="zh" href="index.zh.html" hreflang="zh-CN" rel="alternate"/>
 <link href="brand/r6-mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=cd2a19840a46" rel="stylesheet"/><link href="home.css?v=2f356dc33547" rel="stylesheet"/><link href="site.css?v=7f52a3d8d5a8" rel="stylesheet"/><link href="scenes.css?v=a2ae0df47030" rel="stylesheet"/>
@@ -15,7 +15,7 @@
 <link href="theme/dark.css?v=cf6a3c52d38c" rel="stylesheet"/><link href="scenes-night.css?v=ba6d55f72122" rel="stylesheet"/>
 </head>
 <body class="home overview" data-scene="1">
-<a class="skip-link" href="#main">跳到正文</a>
+<a class="skip-link" href="#main">跳至正文</a>
 <header class="sitebar project-nav"><div class="wrap bar-inner">
 <a aria-label="Affordarium 项目首页" class="brand" href="index.zh.html"><img alt="" class="r6-mark" height="25" src="brand/r6-mark.svg" width="31"/>Affordarium</a>
 <span class="nav-affil"><a class="affil-penn" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="affil-grasp" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span>
@@ -25,7 +25,7 @@
 <a class="repo-link" href="https://github.com/zilangchen/affordarium">GitHub <span aria-hidden="true">↗</span></a>
 <div aria-label="语言" class="lang-switch" data-lang-current="zh" role="group"><a data-lang="en" href="index.html" hreflang="en" lang="en" translate="no">EN</a><a aria-current="true" data-lang="zh" href="index.zh.html" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
 <div class="mobile-links"><details><summary>菜单</summary><nav aria-label="手机端项目导航">
-<a aria-current="page" href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a class="sub" href="robot.zh.html">一览</a><a class="sub" href="fabrication.zh.html">机械</a><a class="sub" href="electronics.zh.html">电子</a><a class="sub" href="vision.zh.html">视觉</a><a class="sub" href="field.zh.html">导航</a><a href="real-car.zh.html">结果</a><a class="sub" href="real-car.zh.html">实车运行</a><a class="sub" href="simulation.zh.html">仿真</a><a class="sub" href="simulation.zh.html#live">试驾</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">资源</a><a class="sub" href="docs.zh.html">文档</a><a class="sub" href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
+<a aria-current="page" href="index.zh.html">概览</a><a href="robot.zh.html">机器人</a><a class="sub" href="robot.zh.html">一览</a><a class="sub" href="fabrication.zh.html">机械</a><a class="sub" href="electronics.zh.html">电子</a><a class="sub" href="vision.zh.html">视觉</a><a class="sub" href="field.zh.html">导航</a><a href="real-car.zh.html">结果</a><a class="sub" href="real-car.zh.html">实车运行</a><a class="sub" href="simulation.zh.html">仿真</a><a class="sub" href="simulation.zh.html#live">在线试驾</a><a href="development.zh.html">开发日志</a><a href="docs.zh.html">资源</a><a class="sub" href="docs.zh.html">文档</a><a class="sub" href="library.zh.html">资料库</a><a href="https://github.com/zilangchen/affordarium">GitHub ↗</a>
 </nav></details></div>
 </div></header>
 <script defer="" src="navigation.js?v=5a2b07fb7048"></script>
@@ -36,7 +36,7 @@
 <a href="#electrical"><span class="ov-rail-n">04</span><span class="ov-rail-t">电气</span></a>
 <a href="#algorithms"><span class="ov-rail-n">05</span><span class="ov-rail-t">算法</span></a>
 <a href="#ability"><span class="ov-rail-n">06</span><span class="ov-rail-t">能力</span></a>
-<a href="#sections"><span class="ov-rail-n">07</span><span class="ov-rail-t">栏目</span></a>
+<a href="#sections"><span class="ov-rail-n">07</span><span class="ov-rail-t">分区</span></a>
 </nav>
 <main id="main">
 <div class="ov wrap" id="ov">
@@ -44,17 +44,17 @@
 <div class="ov-text">
 <p class="ov-kicker">MEAM 5100 · 宾夕法尼亚大学工程学院 · 2026 年秋季</p>
 <h1 id="name">Affordarium</h1>
-<p class="ov-lead">R6 是一辆自己行驶的小型机器人车。它找到泡沫方块，夹起来，再投进篮里。</p>
+<p class="ov-lead">R6 是一台自主行驶的小车：自己找泡沫方块，夹起来，送进篮筐。</p>
 <p class="ov-byline">Zilang Chen <i>·</i> Xi Chen <i>·</i> Hengrun Zhao</p>
 <div class="ov-actions">
 <a class="ov-primary" href="media/r6-story.mp4" id="watch-film"><span>项目短片 · 1 分钟</span> <span aria-hidden="true">▶</span></a>
-<a class="ov-quiet" href="#task" id="start">开始 <span aria-hidden="true">↓</span></a>
+<a class="ov-quiet" href="#task" id="start">开始浏览 <span aria-hidden="true">↓</span></a>
 </div>
 <dl class="ov-facts">
-<div><dt>占地，高 27 厘米</dt><dd>25 × 21 厘米</dd></div>
-<div><dt>麦克纳姆轮，75 毫米</dt><dd>4</dd></div>
-<div><dt>激光测距传感器，外加一个相机</dt><dd>6</dd></div>
-<div><dt>控制循环，两块 ESP32-S3</dt><dd>100 Hz</dd></div>
+<div><dt>车身尺寸，高 27 cm</dt><dd>25 × 21 cm</dd></div>
+<div><dt>麦克纳姆轮，直径 75 mm</dt><dd>4</dd></div>
+<div><dt>激光测距传感器，另有 1 个相机</dt><dd>6</dd></div>
+<div><dt>控制频率，两块 ESP32-S3 板</dt><dd>100 Hz</dd></div>
 </dl>
 </div>
 </section>
@@ -62,37 +62,37 @@
 <span class="ov-anchor" id="task-scoring"></span><span class="ov-anchor" id="task-checkoff"></span>
 <div class="ov-text">
 <p class="ov-kicker">02 · 任务</p>
-<h2 id="task-title">把方块投进信标指定的篮</h2>
+<h2 id="task-title">信标指哪个篮，就投哪个篮</h2>
 <div aria-labelledby="task-title" class="ov-switch" id="task-switch" role="group">
 <button aria-pressed="true" data-view="field" type="button">场地</button><button aria-pressed="false" data-view="scoring" type="button">计分</button><button aria-pressed="false" data-view="checkoff" type="button">验收</button>
 </div>
 <div aria-live="polite" class="ov-views">
 <div data-view="field">
-<p class="ov-body">SportsBall 是这门课的期末项目：两队机器人车把泡沫方块投进篮里。一场比赛先有 30 秒无人操控，之后 150 秒车手可以介入。</p>
+<p class="ov-body">SportsBall 是这门课的期末赛题：两队小车把泡沫方块送进篮筐得分。每场比赛先是 30 秒全自主，随后 150 秒车手可以接管。</p>
 <a class="ov-more" href="field.zh.html">导航 <span aria-hidden="true">→</span></a>
 </div>
 <div data-view="scoring" hidden="">
-<p class="ov-body">方块进篮得 1 分，进信标指定的有效篮得 5 分。哪一种篮有效，高篮还是低篮，场地两端相同。</p>
-<div class="tk-home" id="task-match-home"><p class="tk-match" id="task-match">最终比赛中，R6 有两场把方块投进了有效高篮，每次得 5 分。</p></div>
+<p class="ov-body">方块进篮得 1 分；进信标指定的那种篮（“指定篮”）得 5 分。指定高篮还是低篮，场地两端相同。</p>
+<div class="tk-home" id="task-match-home"><p class="tk-match" id="task-match">最终比赛中，R6 有两场把方块推进了指定的高篮，各得 5 分。</p></div>
 </div>
 <div data-view="checkoff" hidden="">
-<p class="ov-body">12 月 10 日的验收是课程的评分演示：各项任务单独进行，按项计分。下面这七项任务中，车在无人操控的情况下自己行驶。</p>
+<p class="ov-body">12 月 10 日的验收是课程的计分演示：各项任务单独进行，逐项给分。下面七项是自主任务，全程无人操控。</p>
 <div class="tk-home" id="task-check-home"><div class="tk-check" id="task-check">
 <table class="tk-table">
 <thead><tr><th scope="col">自主任务</th><th class="tk-n" scope="col">分值</th><th scope="col">R6 得分</th></tr></thead>
 <tbody>
-<tr><th scope="row">到达三个指定点</th><td class="tk-n">9</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>9/9</td></tr>
+<tr><th scope="row">依次到达三个指定点</th><td class="tk-n">9</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>9/9</td></tr>
 <tr><th scope="row">沿墙绕场一圈</th><td class="tk-n">10</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>10/10</td></tr>
-<tr><th scope="row">低篮投块</th><td class="tk-n">3</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>3/3</td></tr>
-<tr><th scope="row">高篮投块</th><td class="tk-n">3</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>3/3</td></tr>
-<tr><th scope="row">找到并读取信标</th><td class="tk-n">3</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>3/3</td></tr>
-<tr><th scope="row">自主找块投放三次</th><td class="tk-n">12</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>12/12</td></tr>
-<tr><th scope="row"><span>读信标，再投有效篮</span><span class="tk-why">未尝试：验收时间先到了</span></th><td class="tk-n">4</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>0/4</td></tr>
+<tr><th scope="row">投低篮</th><td class="tk-n">3</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>3/3</td></tr>
+<tr><th scope="row">投高篮</th><td class="tk-n">3</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>3/3</td></tr>
+<tr><th scope="row">寻找并读取信标</th><td class="tk-n">3</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>3/3</td></tr>
+<tr><th scope="row">找三个方块并投进</th><td class="tk-n">12</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>12/12</td></tr>
+<tr><th scope="row"><span>先读信标，再投指定篮</span><span class="tk-why">未演示：验收时间已用完</span></th><td class="tk-n">4</td><td class="tk-r"><span aria-hidden="true" class="tk-bar"><b></b></span>0/4</td></tr>
 </tbody>
 </table>
-<p class="tk-sum">以上七项合计：44 分中得 40 分</p>
-<p class="tk-total">验收总分：65 分中得 56 分</p>
-<p class="tk-total-note">总分还包括表外的六项：出勤、焊接电路、手动取块投篮、坡道、读取信标、移动中的对手。</p>
+<p class="tk-sum">以上七项合计 40/44 分</p>
+<p class="tk-total">验收总分 56/65 分</p>
+<p class="tk-total-note">总分另含表外六项：出勤、电路焊接、手动取块投篮、爬坡、读取信标、触碰移动的助教机器人。</p>
 </div></div>
 <a class="ov-more" href="real-car.zh.html#checkoff">实车 <span aria-hidden="true">→</span></a>
 </div>
@@ -103,33 +103,33 @@
 <span class="ov-anchor" id="delivery"></span><span class="ov-anchor" id="mechanical-wheels"></span><span class="ov-anchor" id="mechanical-decks"></span>
 <div class="ov-text">
 <p class="ov-kicker">03 · 机械</p>
-<h2 id="mechanical-title">一个夹爪，四个轮子，三层板</h2>
+<h2 id="mechanical-title">一个夹爪、四个麦轮、三层板</h2>
 <div aria-labelledby="mechanical-title" class="ov-switch" id="mech-switch" role="group">
 <button aria-pressed="true" data-view="gripper" type="button">夹爪</button><button aria-pressed="false" data-view="wheels" type="button">轮子</button><button aria-pressed="false" data-view="decks" type="button">层板</button>
 </div>
 <div aria-live="polite" class="ov-views">
 <div data-view="gripper">
-<p class="ov-body">两个夹指夹住方块，第三个舵机把它抬起。高篮前有一根横杆，下方只留 7.5 厘米，所以 R6 放下方块，再把它推过去。</p>
+<p class="ov-body">两个夹指夹住方块，第三个舵机负责抬起。高篮前横着一道护栏，下方只留 7.5 cm 的空隙，所以 R6 先放下方块，再把它从护栏下推进去。</p>
 <div class="ov-scrub" id="scrub">
 <button aria-pressed="false" class="ov-scrub-play" id="delivery-play" type="button"><svg aria-hidden="true" viewbox="0 0 16 18"><path class="i-play" d="M1 0v18l15-9z"></path><path class="i-pause" d="M1 1h5v16H1zM10 1h5v16h-5z"></path></svg><span class="ov-vh" data-say="play">播放</span><span class="ov-vh" data-say="pause" hidden="">暂停</span><span class="ov-replay" data-say="replay" hidden="">重播</span></button>
-<div class="ov-track"><input aria-label="播放位置" id="delivery-time" max="24.3" min="0" step="0.1" type="range" value="0"/><b></b><i style="left:12.35%"></i><i style="left:41.15%"></i><i style="left:61.73%"></i><u></u></div>
+<div class="ov-track"><input aria-label="播放进度" id="delivery-time" max="24.3" min="0" step="0.1" type="range" value="0"/><b></b><i style="left:12.35%"></i><i style="left:41.15%"></i><i style="left:61.73%"></i><u></u></div>
 <span class="ov-time" id="delivery-clock">0:00 / 0:24</span>
 </div>
-<div aria-label="跳到投送过程的某一刻" class="ov-chapters" role="group">
-<button data-time="3" type="button"><span class="ov-mono">0:03</span>带着方块上坡</button>
-<button data-time="10" type="button"><span class="ov-mono">0:10</span>把方块放在平台上</button>
-<button data-time="15" type="button"><span class="ov-mono">0:15</span>后退，再向前推入篮筐</button>
+<div aria-label="跳到投篮过程的某一步" class="ov-chapters" role="group">
+<button data-time="3" type="button"><span class="ov-mono">0:03</span>夹着方块上坡</button>
+<button data-time="10" type="button"><span class="ov-mono">0:10</span>把方块放上平台</button>
+<button data-time="15" type="button"><span class="ov-mono">0:15</span>后退，再向前推入</button>
 </div>
 </div>
 <div data-view="wheels" hidden="">
-<p class="ov-body">每个麦克纳姆轮上的小辊子都斜成 45°。两组对角轮反向转动，R6 就能不转车头地横移。</p>
+<p class="ov-body">每个麦克纳姆轮的辊子都斜装成 45°。两组对角轮反向旋转，R6 就能横向平移，车头朝向不变。</p>
 <div aria-label="轮子" class="ov-picks" id="wheel-picks" role="group">
 <button aria-pressed="false" data-move="forward" type="button">前进</button><button aria-pressed="true" data-move="sideways" type="button">横移</button><button aria-pressed="false" data-move="turn" type="button">转向</button>
 </div>
 </div>
 <div data-view="decks" hidden="">
-<p class="ov-body">三层板，用 1/8 英寸亚克力激光切割。电池、电机驱动板和电机在底层，主控板在中层，接收器在顶层。</p>
-<div class="ov-slider"><label for="open-up">爆炸视图</label><input aria-valuetext="85%" id="open-up" max="100" min="0" step="5" type="range" value="85"/><output for="open-up" id="open-up-value">85%</output></div>
+<p class="ov-body">三层板均由 1/8 英寸亚克力激光切割而成。电池、电机驱动板和电机在底层，主控板在中层，接收器在顶层。</p>
+<div class="ov-slider"><label for="open-up">爆炸图</label><input aria-valuetext="85%" id="open-up" max="100" min="0" step="5" type="range" value="85"/><output for="open-up" id="open-up-value">85%</output></div>
 </div>
 </div>
 <a class="ov-more" href="fabrication.zh.html">机械 <span aria-hidden="true">→</span></a>
@@ -139,8 +139,8 @@
 <span class="ov-anchor" id="inside"></span><span class="ov-anchor" id="robot"></span>
 <div class="ov-text">
 <p class="ov-kicker">04 · 电气</p>
-<h2 id="electrical-title">一块板开车，一块板看路</h2>
-<p class="ov-body">主控板每秒控制轮子 100 次。早期测试里相机识别一次约 1.2 秒，所以相机在夹爪上单独用一块板。</p>
+<h2 id="electrical-title">一块板管行驶，一块板管视觉</h2>
+<p class="ov-body">主控板每秒刷新 100 次轮速。早期测试中相机识别一帧约需 1.2 秒，所以相机在夹爪上另配一块板。</p>
 <button aria-pressed="true" class="ov-pill" id="sense-toggle" type="button"><span data-word="hide">隐藏感知范围</span><span data-word="show" hidden="">显示感知范围</span></button>
 <a class="ov-more" href="electronics.zh.html">电子 <span aria-hidden="true">→</span></a>
 <div class="ov-sheet" hidden="" id="sheet"><div id="sheet-body" role="status"></div><button aria-label="关闭" class="ov-sheet-close" id="sheet-close" type="button"></button></div>
@@ -150,21 +150,21 @@
 <span class="ov-anchor" id="algorithms-locate"></span><span class="ov-anchor" id="algorithms-decide"></span>
 <div class="ov-text">
 <p class="ov-kicker">05 · 算法</p>
-<h2 id="algorithms-title">看见，定位，决策</h2>
+<h2 id="algorithms-title">识别、定位、决策</h2>
 <div aria-labelledby="algorithms-title" class="ov-switch" id="algo-switch" role="group">
-<button aria-pressed="true" data-view="see" type="button">看见</button><button aria-pressed="false" data-view="locate" type="button">定位</button><button aria-pressed="false" data-view="decide" type="button">决策</button>
+<button aria-pressed="true" data-view="see" type="button">识别</button><button aria-pressed="false" data-view="locate" type="button">定位</button><button aria-pressed="false" data-view="decide" type="button">决策</button>
 </div>
 <div aria-live="polite" class="ov-views">
 <div data-view="see">
-<p class="ov-body">夹爪板给视野里的每个方块画框。这里的框出自早期的规则检测器；车上现在运行 Sophie V3，一个 502 kB 的网络，每次抬起后还会复查。</p>
+<p class="ov-body">夹爪板为视野里的每个方块标出检测框。图中的框出自早期的规则检测；车上现在运行的是 Sophie V3，一个 502 kB 的神经网络，每次抬起夹爪后还会再确认一遍。</p>
 <a class="ov-more" href="vision.zh.html">视觉 <span aria-hidden="true">→</span></a>
 </div>
 <div data-view="locate" hidden="">
-<p class="ov-body">Vive 是用扫描光束定位的系统，大约每三次更新里有两次给出位置。墙用来修正，Vive 中断时靠轮子计数接着推算。</p>
+<p class="ov-body">Vive 是一套靠扫描光束定位的系统，约每三次更新有两次能给出位置。小车用到墙的距离修正位置，Vive 中断时靠编码器计数继续推算。</p>
 <a class="ov-more" href="field.zh.html">导航 <span aria-hidden="true">→</span></a>
 </div>
 <div data-view="decide" hidden="">
-<p class="ov-body">每个任务一套计划。上坡去高篮之前，R6 把路程、爬坡和 3 秒余量加起来；剩余时间不够，就改投低篮。</p>
+<p class="ov-body">每项任务一套方案。爬坡去高篮之前，R6 把行驶时间、爬坡时间和 3 秒余量加在一起；剩余时间不够，就改投低篮。</p>
 <p class="ov-mono ov-picks-label" id="time-left-label">剩余时间</p>
 <div aria-labelledby="time-left-label" class="ov-picks" id="time-picks" role="group">
 <button aria-pressed="false" data-left="35" type="button">35 秒</button><button aria-pressed="true" data-left="40" type="button">40 秒</button><button aria-pressed="false" data-left="45" type="button">45 秒</button><button aria-pressed="false" data-left="55" type="button">55 秒</button>
@@ -178,23 +178,23 @@
 <span class="ov-anchor" id="tasks"></span><span class="ov-anchor" id="abilities"></span>
 <div class="ov-text">
 <p class="ov-kicker">06 · 能力</p>
-<h2 id="ability-title">同一个任务：实车与仿真</h2>
-<p class="ov-body">每个版本上车之前，每项任务都先在仿真里跑 300 次。同一项任务，实车录像和仿真可以并排播放。</p>
+<h2 id="ability-title">同一项任务，实车对照仿真</h2>
+<p class="ov-body">每个版本上车之前，各项任务都先在仿真器里跑 300 次。同一项任务的实车录像和仿真回放可以并排播放。</p>
 <div aria-labelledby="ability-title" class="ov-switch" id="side-switch" role="group">
-<button aria-pressed="true" data-view="both" type="button">两个都看</button><button aria-pressed="false" data-view="real" type="button">实车运行</button><button aria-pressed="false" data-view="sim" type="button">仿真</button>
+<button aria-pressed="true" data-view="both" type="button">并排</button><button aria-pressed="false" data-view="real" type="button">实车运行</button><button aria-pressed="false" data-view="sim" type="button">仿真</button>
 </div>
 <div class="ov-stepper">
 <button aria-label="上一个任务" class="ov-step-button" id="task-prev" type="button"><span aria-hidden="true">‹</span></button>
 <div aria-labelledby="ability-title" class="ov-tasks" id="task-list" role="radiogroup">
 <p class="ov-mono ov-step" id="task-step">任务 1 / 4</p>
-<label class="ov-task is-on"><input checked="" name="task" type="radio" value="1"/><span class="ov-task-n">1</span><span class="ov-task-name" id="task-name-1">沿墙绕场一圈</span><span class="ov-task-res"><span>贴着外墙绕一圈，包括坡道。</span><span class="ov-task-check">验收得分 10/10</span></span></label>
-<label class="ov-task"><input name="task" type="radio" value="2"/><span class="ov-task-n">2</span><span class="ov-task-name" id="task-name-2">高篮投块</span><span class="ov-task-res"><span>上坡，放下方块，从横杆下推进去。</span><span class="ov-task-check">验收得分 3/3</span></span></label>
-<label class="ov-task"><input name="task" type="radio" value="3"/><span class="ov-task-n">3</span><span class="ov-task-name" id="task-name-3">自主找块投放三次</span><span class="ov-task-res"><span>用相机搜索，夹起方块并带走。</span><span class="ov-task-check">验收得分 12/12</span></span></label>
-<label class="ov-task"><input name="task" type="radio" value="4"/><span class="ov-task-n">4</span><span class="ov-task-name" id="task-name-4">读信标，再投有效篮 <span class="ov-tag is-sim ov-task-tag">Simulation</span></span><span class="ov-task-res"><span>先读信标，再把方块投进有效篮。</span> <span class="ov-simonly">仅有仿真：这项任务没有实车录像。</span><span class="ov-task-check is-none">验收中未尝试</span></span></label>
+<label class="ov-task is-on"><input checked="" name="task" type="radio" value="1"/><span class="ov-task-n">1</span><span class="ov-task-name" id="task-name-1">沿墙绕场一圈</span><span class="ov-task-res"><span>沿外墙绕场一圈，途经坡道。</span><span class="ov-task-check">验收得分 10/10</span></span></label>
+<label class="ov-task"><input name="task" type="radio" value="2"/><span class="ov-task-n">2</span><span class="ov-task-name" id="task-name-2">投高篮</span><span class="ov-task-res"><span>上坡，放下方块，再从护栏下推进去。</span><span class="ov-task-check">验收得分 3/3</span></span></label>
+<label class="ov-task"><input name="task" type="radio" value="3"/><span class="ov-task-n">3</span><span class="ov-task-name" id="task-name-3">找三个方块并投进</span><span class="ov-task-res"><span>用相机搜索，夹起方块并运走。</span><span class="ov-task-check">验收得分 12/12</span></span></label>
+<label class="ov-task"><input name="task" type="radio" value="4"/><span class="ov-task-n">4</span><span class="ov-task-name" id="task-name-4">先读信标，再投指定篮 <span class="ov-tag is-sim ov-task-tag">仿真</span></span><span class="ov-task-res"><span>先读信标，再把方块投进指定篮。</span> <span class="ov-simonly">仅有仿真：这项任务没有实车录像。</span><span class="ov-task-check is-none">验收时未演示</span></span></label>
 </div>
 <button aria-label="下一个任务" class="ov-step-button" id="task-next" type="button"><span aria-hidden="true">›</span></button>
 </div>
-<p class="ov-links"><a class="ov-more" href="real-car.zh.html">实车 <span aria-hidden="true">→</span></a><a class="ov-more" href="simulation.zh.html">仿真 <span aria-hidden="true">→</span></a><a class="ov-more" href="simulation.zh.html#live">试驾 <span aria-hidden="true">→</span></a></p>
+<p class="ov-links"><a class="ov-more" href="real-car.zh.html">实车 <span aria-hidden="true">→</span></a><a class="ov-more" href="simulation.zh.html">仿真 <span aria-hidden="true">→</span></a><a class="ov-more" href="simulation.zh.html#live">在线试驾 <span aria-hidden="true">→</span></a></p>
 </div>
 </section>
 <div class="ov-stage" id="stage-box">
@@ -207,20 +207,20 @@
 <svg aria-hidden="true" class="ov-sense" focusable="false" id="sense"></svg>
 <div class="ov-hotspots" hidden="" id="hotspots">
 <div class="hs" data-part="board"><button aria-expanded="false" aria-label="主控板" class="hs-dot" type="button"></button>
-<div class="hs-note" id="hs-board"><h3>主控板</h3><p>一块 ESP32-S3。它读取所有传感器，每秒 100 次设定四个轮速，并决定往哪里走。</p><a href="electronics.zh.html#boards">电子 <span aria-hidden="true">→</span></a></div></div>
+<div class="hs-note" id="hs-board"><h3>主控板</h3><p>一块 ESP32-S3。读取全部传感器，每秒 100 次设定四个轮子的转速，并决定小车往哪里走。</p><a href="electronics.zh.html#boards">电子 <span aria-hidden="true">→</span></a></div></div>
 <div class="hs" data-part="camera"><button aria-expanded="false" aria-label="夹爪板和相机" class="hs-dot" type="button"></button>
-<div class="hs-note" id="hs-camera"><h3>夹爪板和相机</h3><p>第二块 ESP32-S3，带一个装在两指之间的 240 × 240 像素相机。它运行方块检测模型，把找到的方块报给主控板。</p><a href="electronics.zh.html#boards">电子 <span aria-hidden="true">→</span></a></div></div>
+<div class="hs-note" id="hs-camera"><h3>夹爪板和相机</h3><p>第二块 ESP32-S3，带一个 240 × 240 像素的相机，装在两个夹指之间。它运行方块检测模型，并上报找到的每个方块。</p><a href="electronics.zh.html#boards">电子 <span aria-hidden="true">→</span></a></div></div>
 <div class="hs" data-part="range"><button aria-expanded="false" aria-label="测距传感器 × 6" class="hs-dot" type="button"></button>
-<div class="hs-note" id="hs-range"><h3>测距传感器 × 6</h3><p>激光测距传感器。两个朝前，左右各两个，测量轮子旁边的墙。</p><a href="electronics.zh.html#range">电子 <span aria-hidden="true">→</span></a></div></div>
+<div class="hs-note" id="hs-range"><h3>测距传感器 × 6</h3><p>激光测距传感器：两个朝前；左右各两个，测量车轮旁到墙的距离。</p><a href="electronics.zh.html#range">电子 <span aria-hidden="true">→</span></a></div></div>
 <div class="hs" data-part="vive"><button aria-expanded="false" aria-label="Vive 接收器 × 2" class="hs-dot" type="button"></button>
-<div class="hs-note" id="hs-vive"><h3>Vive 接收器 × 2</h3><p>手工焊接。Vive 基站用光束扫过场地，接收器记下扫到的时刻，由此算出车的位置。</p><a href="electronics.zh.html#localization">电子 <span aria-hidden="true">→</span></a></div></div>
+<div class="hs-note" id="hs-vive"><h3>Vive 接收器 × 2</h3><p>手工焊接。Vive 基站的光束扫过场地，接收器记下被扫到的时刻，小车的位置由此算出。</p><a href="electronics.zh.html#localization">电子 <span aria-hidden="true">→</span></a></div></div>
 <div class="hs" data-part="beacon"><button aria-expanded="false" aria-label="信标接收器" class="hs-dot" type="button"></button>
-<div class="hs-note" id="hs-beacon"><h3>信标接收器</h3><p>手工焊接。它分辨信标的两种闪烁频率：25 Hz 表示低篮有效，662 Hz 表示高篮有效。</p><a href="electronics.zh.html#beacon">电子 <span aria-hidden="true">→</span></a></div></div>
+<div class="hs-note" id="hs-beacon"><h3>信标接收器</h3><p>手工焊接。它能分辨信标的两种闪烁频率：25 Hz 指定低篮，662 Hz 指定高篮。</p><a href="electronics.zh.html#beacon">电子 <span aria-hidden="true">→</span></a></div></div>
 </div>
 <ul class="ov-flat-notes" hidden="" id="flat-notes"></ul>
 <p class="ov-hint" hidden="" id="drag-hint"><svg aria-hidden="true" viewbox="0 0 22 12"><path d="M1 6h20M5 2 1 6l4 4M17 2l4 4-4 4"></path></svg><span>拖动旋转</span></p>
-<p class="ov-caption" data-for="hero">R6 · V5 装配体 · 25 × 21 厘米，高 27 厘米</p>
-<p class="ov-caption" data-for="decks">V5 装配体 · 267 个 CAD 实例</p>
+<p class="ov-caption" data-for="hero">R6 · V5 装配体 · 25 × 21 cm，高 27 cm</p>
+<p class="ov-caption" data-for="decks">V5 装配体 · 267 个 CAD 零件</p>
 <p class="ov-caption" data-for="electrical see">传感器探测范围示意图 · 未按比例</p>
 <p class="ov-caption" data-for="wheels" data-move="forward" hidden="">前进示意图 · 未按比例</p>
 <p class="ov-caption" data-for="wheels" data-move="sideways">横移示意图 · 未按比例</p>
@@ -229,41 +229,41 @@
 <svg aria-hidden="true" class="ov-deck-lines" focusable="false" id="deck-lines"><line></line><line></line><line></line></svg>
 <div aria-hidden="true" class="ov-decks" id="deck-labels">
 <p class="ov-deck" data-deck="top"><b>顶层</b><span class="ov-deck-note">接收器和裁判灯板</span><span class="ov-deck-short">接收器</span></p>
-<p class="ov-deck" data-deck="middle"><b>中层板</b><span class="ov-deck-note">电路板和接线</span><span class="ov-deck-short">电路板、线束</span></p>
-<p class="ov-deck" data-deck="bottom"><b>底层</b><span class="ov-deck-note">电池、驱动板和电机</span><span class="ov-deck-short">电池、电机</span></p>
+<p class="ov-deck" data-deck="middle"><b>中层</b><span class="ov-deck-note">电路板和接线</span><span class="ov-deck-short">电路板、接线</span></p>
+<p class="ov-deck" data-deck="bottom"><b>底层</b><span class="ov-deck-note">电池、驱动板和电机</span><span class="ov-deck-short">电池、驱动</span></p>
 </div>
 <div class="ov-delivery" id="delivery-stage">
 <div class="ov-d-side">
 <p class="ov-mono ov-d-cap">3D 模型 · 姿态与录像同步</p>
 <dl class="ov-d-reads">
-<dt id="lift-name">抬</dt><dd id="read-lift"><span data-word="raised">抬起</span><span data-word="lowering" hidden="">下放中</span><span data-word="down" hidden="">放下</span><span data-word="stowing" hidden="">收起中</span><span data-word="stowed" hidden="">收起</span></dd>
+<dt id="lift-name">抬升</dt><dd id="read-lift"><span data-word="raised">抬起</span><span data-word="lowering" hidden="">下放中</span><span data-word="down" hidden="">放下</span><span data-word="stowing" hidden="">收起中</span><span data-word="stowed" hidden="">收起</span></dd>
 <dt id="jaws-name">夹指</dt><dd id="read-jaws"><span data-word="closed">合拢</span><span data-word="open" hidden="">张开</span></dd>
 </dl>
 <div class="ov-d-hand" id="hand">
 <label><span>夹指</span><input id="hand-jaws" max="100" min="0" step="1" type="range" value="20"/></label>
-<label><span>抬</span><input id="hand-lift" max="100" min="0" step="1" type="range" value="50"/></label>
+<label><span>抬升</span><input id="hand-lift" max="100" min="0" step="1" type="range" value="50"/></label>
 </div>
 </div>
 <div aria-hidden="true" class="ov-d-inset"><span class="ov-tag is-sim" id="model-tag"></span></div>
 <figure class="ov-d-film">
 <div class="ov-d-picture"><span class="ov-tag">实车运行</span><video aria-labelledby="mechanical-title" height="1280" id="delivery-video" muted="" playsinline="" poster="media/finals/high.jpg" preload="none" width="720"><source src="media/finals/high-overview.mp4" type="video/mp4"/></video></div>
-<figcaption><span class="ov-mono">实车 · 12 月 13 日 · 现场录像，已去声</span><span class="ov-d-note">没有足够记录把这段画面对应到某一场比赛或某个软件版本。</span></figcaption>
+<figcaption><span class="ov-mono">实车 · 12 月 13 日 · 现场拍摄，无声</span><span class="ov-d-note">这段录像对应哪一场比赛、哪个软件版本，已无从确认。</span></figcaption>
 </figure>
 </div>
 <div class="ov-see" id="see">
 <p class="ov-mono ov-see-cap">夹爪相机 · 240 × 240 像素 · 检测框出自早期的“整数决策树”规则</p>
 <figure class="ov-see-frame"><img alt="" height="240" id="see-img" width="240"/><svg aria-hidden="true" focusable="false" id="see-box" viewbox="0 0 240 240"></svg></figure>
-<div aria-label="看见" class="ov-see-thumbs" id="see-thumbs" role="group">
-<button aria-pressed="true" data-frame="0" type="button"><img alt="" data-src="vision/frames/2026-11-26-21663.jpg" height="240" width="240"/><span>一块方块</span></button>
+<div aria-label="识别" class="ov-see-thumbs" id="see-thumbs" role="group">
+<button aria-pressed="true" data-frame="0" type="button"><img alt="" data-src="vision/frames/2026-11-26-21663.jpg" height="240" width="240"/><span>一个方块</span></button>
 <button aria-pressed="false" data-frame="1" type="button"><img alt="" data-src="vision/frames/2026-12-01-30320.png" height="240" width="240"/><span>方块和信标</span></button>
-<button aria-pressed="false" data-frame="2" type="button"><img alt="" data-src="vision/frames/2026-11-26-29786.jpg" height="240" width="240"/><span>贴近夹爪</span></button>
-<button aria-pressed="false" data-frame="3" type="button"><img alt="" data-src="vision/frames/2026-12-01-19552.png" height="240" width="240"/><span>两块方块</span></button>
+<button aria-pressed="false" data-frame="2" type="button"><img alt="" data-src="vision/frames/2026-11-26-29786.jpg" height="240" width="240"/><span>贴近夹指</span></button>
+<button aria-pressed="false" data-frame="3" type="button"><img alt="" data-src="vision/frames/2026-12-01-19552.png" height="240" width="240"/><span>两个方块</span></button>
 </div>
 </div>
 <div class="ov-field" hidden="" id="field">
-<p class="ov-caption ov-caption-top">场地 · 3.60 × 1.45 米 · 俯视</p>
+<p class="ov-caption ov-caption-top">场地俯视图 · 3.60 × 1.45 m</p>
 <p hidden="" id="plan-names"><span>坡道</span><span>平台</span><span>坡道</span><span>高篮</span><span>低篮</span><span>低篮</span><span>起始区</span></p>
-<p class="ov-mono ov-route-label" id="route-label">计划路线，不是实跑记录</p>
+<p class="ov-mono ov-route-label" id="route-label">规划路线，并非实测轨迹</p>
 <dl class="ov-reads" id="reads">
 <div><dt>用时</dt><dd><span id="read-time">0.0</span><small>秒</small></dd></div>
 <div><dt>行驶</dt><dd><span id="read-distance">0.00</span><small>米</small></dd></div>
@@ -271,7 +271,7 @@
 </dl>
 <div aria-atomic="true" class="ov-decide" id="decide" role="status">
 <p class="ov-mono"><span>剩余时间</span> · <span id="decide-left">40 s</span></p>
-<p class="ov-decide-call" id="decide-call"><span data-word="high">爬坡，投高篮</span><span data-word="low" hidden="">改投低篮</span></p>
+<p class="ov-decide-call" id="decide-call"><span data-word="high">上坡投高篮</span><span data-word="low" hidden="">改投低篮</span></p>
 <div aria-hidden="true" class="ov-bar" id="decide-bar"><b></b><i></i></div>
 <dl class="ov-decide-figs">
 <div><dt>需要</dt><dd id="fig-needs">35.966 s</dd></div>
@@ -279,27 +279,27 @@
 <div><dt id="fig-word"><span data-word="spare">余量</span><span data-word="short" hidden="">还差</span></dt><dd id="fig-margin">3.974 s</dd></div>
 </dl>
 </div>
-<p class="ov-caption ov-caption-task" data-for="locate">仿真 · 记录的路径 · 47.3 秒，加速播放</p>
+<p class="ov-caption ov-caption-task" data-for="locate">仿真 · 记录的轨迹 · 47.3 秒，加速播放</p>
 </div>
 <div class="tk" id="task-stage">
-<p class="ov-mono tk-cap" id="task-cap">场地俯视 · 3.60 × 1.45 米 · 信标位置同仿真</p>
+<p class="ov-mono tk-cap" id="task-cap">场地俯视图 · 3.60 × 1.45 m · 信标位置与仿真一致</p>
 <div class="tk-panel" data-view="field">
 <div aria-label="场地" class="tk-chips" id="task-chips" role="group">
 <button aria-pressed="false" class="tk-chip" data-place="start" type="button"><i aria-hidden="true">1</i><span>起始区</span></button><button aria-pressed="false" class="tk-chip" data-place="cubes" type="button"><i aria-hidden="true">2</i><span>方块</span></button><button aria-pressed="false" class="tk-chip" data-place="low" type="button"><i aria-hidden="true">3</i><span>低篮</span></button><button aria-pressed="false" class="tk-chip" data-place="ramp" type="button"><i aria-hidden="true">4</i><span>坡道和平台</span></button><button aria-pressed="false" class="tk-chip" data-place="high" type="button"><i aria-hidden="true">5</i><span>高篮</span></button><button aria-pressed="false" class="tk-chip" data-place="beacon" type="button"><i aria-hidden="true">6</i><span>信标</span></button>
 </div>
 <div class="tk-def" id="task-def" role="status">
-<p class="is-hint" data-place="">在平面图上选一个位置，看它是什么。</p>
-<p data-place="start" hidden="">两端墙边各有一个用胶带贴出的方框，车从框内出发。</p>
-<p data-place="cubes" hidden="">边长约 5 厘米的泡沫方块，随机放在场地中部。</p>
-<p data-place="low" hidden="">两端墙上各有一个 128 毫米宽的缺口，方块要抬过门槛放进去。</p>
-<p data-place="ramp" hidden="">两条坡道分别从两端升高 22 厘米，通到侧墙边的一段平台。</p>
-<p data-place="high" hidden="">平台边上有两个篮。方块先放在平台上，再从横杆下推进去。</p>
-<p data-place="beacon" hidden="">一个红外信标。它的闪烁频率告诉车，高篮和低篮哪一种得分更高。</p>
+<p class="is-hint" data-place="">点选平面图上的位置，查看说明。</p>
+<p data-place="start" hidden="">两端墙边各用胶带贴出一个方框，小车从框内出发。</p>
+<p data-place="cubes" hidden="">泡沫方块，边长约 5 cm，随机摆在场地中部。</p>
+<p data-place="low" hidden="">两端墙上各开一个 128 mm 宽的缺口。方块要抬过门槛才能放进去。</p>
+<p data-place="ramp" hidden="">两条坡道从场地两端升起，爬高 22 cm，通向侧墙边的水平平台。</p>
+<p data-place="high" hidden="">平台边缘有两个高篮。方块先放上平台，再从护栏下方推进去。</p>
+<p data-place="beacon" hidden="">红外信标。它的闪烁频率告诉场上的小车：高篮和低篮哪一种分值更高。</p>
 </div>
 </div>
 <div class="tk-panel" data-view="scoring" hidden="">
-<div class="tk-ctl"><span class="ov-mono" id="beacon-says">信标指示</span><div aria-labelledby="beacon-says" class="ov-switch" id="beacon-switch" role="group"><button aria-pressed="true" data-kind="high" type="button">高篮</button><button aria-pressed="false" data-kind="low" type="button">低篮</button></div></div>
-<p class="ov-mono tk-note">662 Hz 表示高篮 · 25 Hz 表示低篮</p>
+<div class="tk-ctl"><span class="ov-mono" id="beacon-says">信标指定</span><div aria-labelledby="beacon-says" class="ov-switch" id="beacon-switch" role="group"><button aria-pressed="true" data-kind="high" type="button">高篮</button><button aria-pressed="false" data-kind="low" type="button">低篮</button></div></div>
+<p class="ov-mono tk-note">662 Hz：高篮 · 25 Hz：低篮</p>
 <div class="tk-slot" id="task-match-slot"></div>
 </div>
 <div class="tk-panel" data-view="checkoff" hidden=""><div class="tk-slot" id="task-check-slot"></div></div>
@@ -322,25 +322,25 @@
 <div class="ov-pair-foot" id="pair-foot"><p class="ov-mono ov-pair-cap" id="sim-cap"></p><span class="ov-clock" id="sim-clock"></span></div>
 </div>
 <div hidden="" id="pair-words">
-<p data-task="1"><span data-k="real">实车 · 12 月 6 日 · 60 秒</span><span data-k="sim">仿真 · 记录的路径 · 47.3 秒</span><span data-k="m1">驶出起始区</span><span data-k="m2">开上坡道</span><span data-k="m3">绕过障碍物</span></p>
-<p data-task="2"><span data-k="real">实车 · 12 月 6 日 · 83 秒，从地面夹起方块</span><span data-k="sim">仿真录像 · 12 月 5 日版本 · 21.1 秒，方块预装</span><span data-k="m1">夹起方块</span><span data-k="m2">爬上坡道</span><span data-k="m3">放下方块，再推</span></p>
-<p data-task="3"><span data-k="real">实车 · 12 月 6 日 · 116 秒，一个方块</span><span data-k="sim">仿真录像 · 12 月 5 日版本 · 92.0 秒，三个方块</span><span data-k="m1">开始搜索</span><span data-k="m2">对准一个方块</span><span data-k="m3">夹住方块</span></p>
-<p data-task="4"><span data-k="sim">仿真 · 记录的路径 · 48.8 秒</span></p>
+<p data-task="1"><span data-k="real">实车 · 12 月 6 日 · 60 秒</span><span data-k="sim">仿真 · 记录的轨迹 · 47.3 秒</span><span data-k="m1">驶出起始区</span><span data-k="m2">开上坡道</span><span data-k="m3">绕过障碍物</span></p>
+<p data-task="2"><span data-k="real">实车 · 12 月 6 日 · 83 秒，从地面夹起方块</span><span data-k="sim">仿真录像 · 12 月 5 日版本 · 21.1 秒，出发时已夹着方块</span><span data-k="m1">夹起方块</span><span data-k="m2">爬上坡道</span><span data-k="m3">放下方块，再推</span></p>
+<p data-task="3"><span data-k="real">实车 · 12 月 6 日 · 116 秒，一个方块</span><span data-k="sim">仿真录像 · 12 月 5 日版本 · 92.0 秒，三个方块</span><span data-k="m1">开始搜索</span><span data-k="m2">对准方块</span><span data-k="m3">夹住方块</span></p>
+<p data-task="4"><span data-k="sim">仿真 · 记录的轨迹 · 48.8 秒</span></p>
 </div>
-<p class="ov-status" hidden="" id="stage-status" role="status">无法显示 3D 视图 · 现为渲染图</p>
+<p class="ov-status" hidden="" id="stage-status" role="status">无法加载 3D 视图 · 已改用渲染图</p>
 </div>
 </div>
 <section aria-labelledby="sections-title" class="ov-doors wrap" data-scene="7" id="sections">
 <p class="ov-kicker">07 · 深入了解</p>
-<h2 id="sections-title" tabindex="-1">按栏目看细节</h2>
+<h2 id="sections-title" tabindex="-1">分区细读</h2>
 <ul class="ov-door-list">
-<li><a href="robot.zh.html"><strong>机器人</strong><span>机械、电子、视觉和导航，一个系统一个系统地看。</span><i aria-hidden="true">→</i></a></li>
-<li><a href="real-car.zh.html"><strong>结果</strong><span>实车在场地和比赛中的表现，以及背后的仿真运行。</span><i aria-hidden="true">→</i></a></li>
-<li><a href="development.zh.html"><strong>开发日志</strong><span>哪里出了问题，我们学到了什么，又改了什么。</span><i aria-hidden="true">→</i></a></li>
-<li><a href="docs.zh.html"><strong>资源</strong><span>指南、CAD 文件和数据，供你自己搭建和测试。</span><i aria-hidden="true">→</i></a></li>
+<li><a href="robot.zh.html"><strong>机器人</strong><span>机械、电子、视觉、导航，逐个系统展开。</span><i aria-hidden="true">→</i></a></li>
+<li><a href="real-car.zh.html"><strong>结果</strong><span>实车在场地和比赛中的表现，以及支撑它的仿真测试。</span><i aria-hidden="true">→</i></a></li>
+<li><a href="development.zh.html"><strong>开发日志</strong><span>出过哪些问题，学到了什么，改了什么。</span><i aria-hidden="true">→</i></a></li>
+<li><a href="docs.zh.html"><strong>资源</strong><span>指南、CAD 文件和数据，可用来自己搭建和测试。</span><i aria-hidden="true">→</i></a></li>
 </ul>
 <div class="ov-features">
-<a href="simulation.zh.html#live" id="drive"><strong>在浏览器里开 R6</strong><span>就是我们做测试用的那套仿真，直接在浏览器里运行。</span><i aria-hidden="true">→</i></a>
+<a href="simulation.zh.html#live" id="drive"><strong>在浏览器里试驾 R6</strong><span>我们测试用的同一套仿真器，直接在浏览器里运行。</span><i aria-hidden="true">→</i></a>
 <a href="media/r6-story.mp4" id="watch-film-2"><strong>观看项目短片</strong><span>1 分钟，英文旁白。</span><i aria-hidden="true">→</i></a>
 </div>
 <p class="ov-team" id="team">Zilang Chen、Xi Chen 和 Hengrun Zhao · MEAM 5100，宾夕法尼亚大学，2026 年秋季 · <a href="https://github.com/zilangchen/affordarium#license">许可与致谢</a> · <a href="https://github.com/zilangchen/affordarium/issues">提问</a></p>
@@ -351,14 +351,14 @@
 <div aria-label="跳到短片章节" class="ov-player-chapters" role="group">
 <button data-time="0" type="button"><span class="ov-mono">0:00</span>认识 R6</button>
 <button data-time="8" type="button"><span class="ov-mono">0:08</span>靠测距传感器绕过障碍</button>
-<button data-time="15" type="button"><span class="ov-mono">0:15</span>用自己的模型找方块</button>
-<button data-time="25" type="button"><span class="ov-mono">0:25</span>我们自己焊的板子</button>
-<button data-time="32" type="button"><span class="ov-mono">0:32</span>仿真里跑几百局</button>
+<button data-time="15" type="button"><span class="ov-mono">0:15</span>用自研模型找方块</button>
+<button data-time="25" type="button"><span class="ov-mono">0:25</span>自己焊的电路板</button>
+<button data-time="32" type="button"><span class="ov-mono">0:32</span>仿真里跑几百次</button>
 <button data-time="44" type="button"><span class="ov-mono">0:44</span>在真实场地上得分</button>
 <button data-time="54" type="button"><span class="ov-mono">0:54</span>成绩与团队</button>
 </div>
-<p class="ov-player-note">1 分钟 · 英文旁白 · 12 月 6 日与 13 日实拍及仿真。</p>
+<p class="ov-player-note">1 分钟 · 英文旁白 · 12 月 6 日、13 日实拍，另有仿真画面。</p>
 </dialog>
 </main>
 <footer class="home-footer"><div class="wrap"><b>Affordarium · 宾夕法尼亚大学工程学院</b><span>Zilang Chen、Xi Chen 和 Hengrun Zhao</span><a href="https://github.com/zilangchen/affordarium/issues">GitHub Issues</a><a href="docs.zh.html">文档 ↗</a><span class="foot-marks"><a class="school-footer on-phone" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="school-footer grasp-footer" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span></div></footer>
-<script defer="" src="i18n/live.zh.js?v=274cd73d6cb3"></script></body></html>
+<script defer="" src="i18n/live.zh.js?v=2b7c02a54fba"></script></body></html>

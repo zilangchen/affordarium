@@ -57,6 +57,8 @@
   /* Find a part (round 04): the typed words open a list of the parts that answer them, directly under the field. */
   const found=byId("fab-found"), foundBox=byId("fab-found-box");
   const inPage=text=>(globalThis.AFF_T && globalThis.AFF_T(text)) || "";   // the Chinese page's word for a run-time name, where it has one
+  /* A part's name on the Chinese page. Some names have their Chinese only together with the count, as the list below prints them. */
+  const pageName=entry=>inPage(entry.label) || inPage(entry.label+" ("+entry.occurrences.length+")").replace(/\s*[（(]\s*\d+\s*[）)]\s*$/,"");
   const chipWords=new Map();   // part name → [the words on its chip, the heading of its row of chips], in the page's language
   if(!historical) for(const button of byId("installed-spots").querySelectorAll("[data-spot]")) {
     const heading=button.parentElement.previousElementSibling;
@@ -70,7 +72,7 @@
     index.systems.forEach((system,number) => {
       for (const entry of index.groups.filter(g=>g.system===number)) {
         const chip=chipWords.get(entry.name) || ["",""];
-        const names=[entry.name,entry.label,inPage(entry.label),chip[0],...entry.originals].join(" ");
+        const names=[entry.name,entry.label,pageName(entry),chip[0],...entry.originals].join(" ");
         if (has(names)) own.push(entry);
         else if (has([names,system,inPage(system),chip[1]].join(" "))) grouped.push(entry);
       }
@@ -95,7 +97,7 @@
     found.replaceChildren(...hits.map((entry,n) => {
       const row=document.createElement("li"), name=document.createElement("span"), group=document.createElement("span");
       row.id="fab-found-"+n;row.setAttribute("role","option");row.dataset.part=entry.id;
-      name.className="ff-name";name.textContent=entry.label;
+      name.className="ff-name";name.textContent=pageName(entry) || entry.label;
       if (entry.occurrences.length>1) {
         const count=document.createElement("span");count.className="ff-count";count.textContent="×"+entry.occurrences.length;
         name.append(" ",count);
@@ -112,7 +114,7 @@
     hits=value ? search(value) : [];
     picker.replaceChildren(new Option("Complete "+revision+" vehicle",""));
     index.systems.forEach((system,number) => {
-      const options=document.createElement("optgroup");options.label=system;
+      const options=document.createElement("optgroup");options.label=inPage(system) || system;
       for (const entry of index.groups.filter(g=>g.system===number)) {
         const count=entry.occurrences.length;
         options.append(new Option(entry.label+(count>1?" ("+count+")":""),entry.id));
@@ -290,6 +292,7 @@
       if(hit) selectPart(hit.part,hit.number,"locate");
     }
   };
+  if(document.documentElement.lang.startsWith("zh") && !globalThis.AFF_T) addEventListener("load",()=>{if(globalThis.AFF_T) fillPicker();});   // the group names of the list below, once the page's words are loaded
   const choose=part=>{selectPart(part);listFound(false);};
   finder.addEventListener("input",()=>{
     if(finder.value.trim()==="" && chosen) {choose(null);return;}   // an emptied field: the complete vehicle again
