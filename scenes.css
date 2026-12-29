@@ -91,6 +91,7 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 .ov-facts div {display:flex; flex-direction:column-reverse; justify-content:flex-end; padding-top:14px;}
 .ov-facts dd {margin:0; font-size:var(--t-heading); line-height:1.05; letter-spacing:-.04em; font-weight:700; color:var(--blue-figure); font-variant-numeric:tabular-nums; white-space:nowrap;}
 .ov-facts dt {margin-top:7px; max-width:12.5ch; font-size:var(--t-small); line-height:1.35; color:var(--quiet);}
+:lang(zh) .ov-facts dt {min-width:6em;} :lang(zh) .ov-facts div:last-child dt {min-width:7.5em;}   /* Chinese can break after any character, so an auto column would shrink to a few characters: six to a line at least */
 
 /* Controls shared by the scenes: the three-part switch, a row of choices, the pill. Pressed is the blue ground with the page colour on it. */
 .ov-switch {display:inline-flex; margin-top:20px; border:1px solid var(--penn-blue); border-radius:999px; overflow:hidden;}

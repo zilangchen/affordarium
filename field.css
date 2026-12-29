@@ -43,7 +43,9 @@
 .exposures { margin-top: 9px; font-size:var(--t-small); }
 .exposures summary { cursor: pointer; color: var(--blue); font-weight: 700; }
 .exposures table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.exposures th, .exposures td { border-top: 1px solid var(--line); padding: 3px 0; text-align: right; }
+.exposures th, .exposures td { border-top: 1px solid var(--line); padding: 3px 0 3px 7px; text-align: right; }
+.exposures th { white-space: nowrap; }
+.exposures th:first-child, .exposures td:first-child { padding-left: 0; }
 .exposures caption, .exposures th:first-child, .exposures td:first-child { text-align: left; }
 .exposures caption { margin: 6px 0 3px; color: var(--muted); }
 .readings { margin: 7px 0 0; }

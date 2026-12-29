@@ -59,6 +59,8 @@
   const inPage=text=>(globalThis.AFF_T && globalThis.AFF_T(text)) || "";   // the Chinese page's word for a run-time name, where it has one
   /* A part's name on the Chinese page. Some names have their Chinese only together with the count, as the list below prints them. */
   const pageName=entry=>inPage(entry.label) || inPage(entry.label+" ("+entry.occurrences.length+")").replace(/\s*[（(]\s*\d+\s*[）)]\s*$/,"");
+  /* Everyday words a Chinese reader may type (i18n/part-words-zh.tsv): they find a part or a group and are never shown. */
+  const alsoCalled=(kind,label)=>{const words=globalThis.AFF_WORDS, key=globalThis.AFF_KEY;return (words && key && words[kind][key(label)]) || "";};
   const chipWords=new Map();   // part name → [the words on its chip, the heading of its row of chips], in the page's language
   if(!historical) for(const button of byId("installed-spots").querySelectorAll("[data-spot]")) {
     const heading=button.parentElement.previousElementSibling;
@@ -72,9 +74,9 @@
     index.systems.forEach((system,number) => {
       for (const entry of index.groups.filter(g=>g.system===number)) {
         const chip=chipWords.get(entry.name) || ["",""];
-        const names=[entry.name,entry.label,pageName(entry),chip[0],...entry.originals].join(" ");
+        const names=[entry.name,entry.label,pageName(entry),chip[0],alsoCalled("part",entry.label),...entry.originals].join(" ");
         if (has(names)) own.push(entry);
-        else if (has([names,system,inPage(system),chip[1]].join(" "))) grouped.push(entry);
+        else if (has([names,system,inPage(system),chip[1],alsoCalled("group",system)].join(" "))) grouped.push(entry);
       }
     });
     return own.length ? own : grouped;
@@ -100,7 +102,7 @@
       name.className="ff-name";name.textContent=pageName(entry) || entry.label;
       if (entry.occurrences.length>1) {
         const count=document.createElement("span");count.className="ff-count";count.textContent="×"+entry.occurrences.length;
-        name.append(" ",count);
+        name.append("\u00a0",count);   // the count stays with the last word of the name
       }
       group.className="ff-group";group.textContent=index.systems[entry.system];
       row.append(name,group);return row;

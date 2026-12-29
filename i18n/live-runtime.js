@@ -68,6 +68,7 @@
     attrs(root);
     for (const el of root.querySelectorAll("[aria-label],[title],[alt],[placeholder]")) attrs(el);
   }
+  window.AFF_KEY = s => s.trim().replace(NUM, "#");   // a name as the tables key it
   window.AFF_T = whole;   // for scripts that search by the page's own words (Mechanical, Find a part)
   walk(document.body);
   new MutationObserver(list => {

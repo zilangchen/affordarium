@@ -146,20 +146,20 @@
 <details class="cir-table"><summary>接线表（内容同上图）</summary><div class="cir-scroll"><table class="stack"><thead><tr><th scope="col">零件</th><th scope="col">电源来源</th><th scope="col">电压</th><th scope="col">信号去向</th><th scope="col">引脚或总线</th><th scope="col">备注</th></tr></thead><tbody>
 <tr><th scope="row">主电池（HOOVO 3S 电池组）</th><td>—</td><td>标称 11.1 V，充满 12.6 V</td><td>无</td><td>—</td><td>2200 mAh。除 Top Hat 外，全车由它供电。装在底层。</td></tr>
 <tr><th scope="row">D24A 电机驱动</th><td>主电池</td><td>标称 11.1 V</td><td>主控板、MCP23017</td><td>PWM ×4，10 kHz，GPIO39、10、1、4；待机线 GPIO16；方向线 ×8，来自 MCP23017 的 A 口</td><td>两片 TB6612FNG H 桥。全车的电源开关在这块板上。待机线上有下拉电阻，主控板启动期间电机保持关断。</td></tr>
-<tr><th scope="row">D24A 的 5 V 输出</th><td>D24A 稳压</td><td>5 V，持续 3 A</td><td>无</td><td>—</td><td>一路共用输出，供主控板、夹爪相机和四个舵机使用。在 R6 上实测为 5 V。</td></tr>
+<tr><th scope="row">D24A 5 V 输出</th><td>D24A 稳压</td><td>5 V，持续 3 A</td><td>无</td><td>—</td><td>一路共用输出，供主控板、夹爪相机和四个舵机使用。在 R6 上实测为 5 V。</td></tr>
 <tr><th scope="row">3.3 V 供电</th><td>主控板的扩展板</td><td>3.3 V</td><td>无</td><td>—</td><td>为两个 Vive 接收器、信标接收器、四个编码器和六个测距传感器供电。MCP23017 也用 3.3 V。</td></tr>
 <tr><th scope="row">地</th><td>—</td><td>—</td><td>无</td><td>—</td><td>所有电路板共地，包括 Top Hat。</td></tr>
-<tr><th scope="row">主控板（YD-ESP32-S3）</th><td>D24A 的 5 V 输出</td><td>5 V</td><td>下列各部件；手机</td><td>见各行；与手机走 WiFi</td><td>装在中层。接收器、编码器和测距传感器的 3.3 V 由它的扩展板提供。</td></tr>
-<tr><th scope="row">夹爪相机（ESP32S3-CAM）</th><td>D24A 的 5 V 输出</td><td>5 V</td><td>主控板</td><td>传感器 I²C，地址 0x52；相机一端用 GPIO47（SDA）和 GPIO48（SCL）</td><td>四根线：5 V、地、SDA、SCL。</td></tr>
+<tr><th scope="row">主控板（YD-ESP32-S3）</th><td>D24A 5 V 输出</td><td>5 V</td><td>下列各部件；手机</td><td>见各行；与手机走 WiFi</td><td>装在中层。接收器、编码器和测距传感器的 3.3 V 由它的扩展板提供。</td></tr>
+<tr><th scope="row">夹爪相机（ESP32S3-CAM）</th><td>D24A 5 V 输出</td><td>5 V</td><td>主控板</td><td>传感器 I²C，地址 0x52；相机一端用 GPIO47（SDA）和 GPIO48（SCL）</td><td>四根线：5 V、地、SDA、SCL。</td></tr>
 <tr><th scope="row">MCP23017 扩展芯片</th><td>—</td><td>3.3 V</td><td>主控板、D24A、测距传感器</td><td>传感器 I²C，地址 0x27；A 口：方向线 ×8；B 口：XSHUT ×6，PB6、PB0、PB5、PB4、PB1、PB2</td><td>PB3 和 PB7 空闲。</td></tr>
 <tr><th scope="row">左前电机和编码器</th><td>D24A 的 C 通道；编码器：主控板的扩展板，与电机共用插头</td><td>电池电压，经 H 桥通断；编码器：3.3 V</td><td>D24A（驱动）、主控板（编码器）</td><td>PWM GPIO39；方向线 PA6 / PA7；编码器 A / B 接 GPIO21 / GPIO19</td><td>MG513P30，减速比 30:1。车轮每转 60,000 个计数。</td></tr>
 <tr><th scope="row">右前电机和编码器</th><td>D24A 的 B 通道；编码器：主控板的扩展板，与电机共用插头</td><td>电池电压，经 H 桥通断；编码器：3.3 V</td><td>D24A（驱动）、主控板（编码器）</td><td>PWM GPIO10；方向线 PA4 / PA5；编码器 A / B 接 GPIO13 / GPIO14</td><td>MG513P30，减速比 30:1。车轮每转 60,000 个计数。</td></tr>
 <tr><th scope="row">左后电机和编码器</th><td>D24A 的 D 通道；编码器：主控板的扩展板，与电机共用插头</td><td>电池电压，经 H 桥通断；编码器：3.3 V</td><td>D24A（驱动）、主控板（编码器）</td><td>PWM GPIO1；方向线 PA2 / PA3；编码器 A / B 接 GPIO41 / GPIO40</td><td>MG513P30，减速比 30:1。车轮每转 60,000 个计数。</td></tr>
 <tr><th scope="row">右后电机和编码器</th><td>D24A 的 A 通道；编码器：主控板的扩展板，与电机共用插头</td><td>电池电压，经 H 桥通断；编码器：3.3 V</td><td>D24A（驱动）、主控板（编码器）</td><td>PWM GPIO4；方向线 PA0 / PA1；编码器 A / B 接 GPIO7 / GPIO15</td><td>MG513P30，减速比 30:1。车轮每转 60,000 个计数。</td></tr>
-<tr><th scope="row">左夹指舵机</th><td>D24A 的 5 V 输出</td><td>5 V</td><td>主控板</td><td>GPIO47，50 Hz 脉冲</td><td>MG90D。</td></tr>
-<tr><th scope="row">右夹指舵机</th><td>D24A 的 5 V 输出</td><td>5 V</td><td>主控板</td><td>GPIO11，50 Hz 脉冲</td><td>MG90D。</td></tr>
-<tr><th scope="row">夹爪俯仰舵机</th><td>D24A 的 5 V 输出</td><td>5 V</td><td>主控板</td><td>GPIO12，50 Hz 脉冲</td><td>MG996R。</td></tr>
-<tr><th scope="row">拨杆舵机</th><td>D24A 的 5 V 输出</td><td>5 V</td><td>主控板</td><td>GPIO3，50 Hz 脉冲</td><td>MG996R。</td></tr>
+<tr><th scope="row">左夹指舵机</th><td>D24A 5 V 输出</td><td>5 V</td><td>主控板</td><td>GPIO47，50 Hz 脉冲</td><td>MG90D。</td></tr>
+<tr><th scope="row">右夹指舵机</th><td>D24A 5 V 输出</td><td>5 V</td><td>主控板</td><td>GPIO11，50 Hz 脉冲</td><td>MG90D。</td></tr>
+<tr><th scope="row">夹爪俯仰舵机</th><td>D24A 5 V 输出</td><td>5 V</td><td>主控板</td><td>GPIO12，50 Hz 脉冲</td><td>MG996R。</td></tr>
+<tr><th scope="row">拨杆舵机</th><td>D24A 5 V 输出</td><td>5 V</td><td>主控板</td><td>GPIO3，50 Hz 脉冲</td><td>MG996R。</td></tr>
 <tr><th scope="row">测距传感器 0，前方左侧，朝前</th><td>主控板的扩展板</td><td>3.3 V</td><td>主控板、MCP23017</td><td>传感器 I²C，地址 0x30；XSHUT 来自 PB6</td><td>VL53L0X。</td></tr>
 <tr><th scope="row">测距传感器 1，前方右侧，朝前</th><td>主控板的扩展板</td><td>3.3 V</td><td>主控板、MCP23017</td><td>传感器 I²C，地址 0x31；XSHUT 来自 PB0</td><td>VL53L0X。</td></tr>
 <tr><th scope="row">测距传感器 2，左侧前部</th><td>主控板的扩展板</td><td>3.3 V</td><td>主控板、MCP23017</td><td>传感器 I²C，地址 0x32；XSHUT 来自 PB5</td><td>VL53L0X。</td></tr>
@@ -297,5 +297,5 @@
 <script id="picture-sizes" type="application/json">{"hardware-guide/beacon-lab4-board.jpg":[880,720],"hardware-guide/controller-bench.jpg":[880,660],"hardware-guide/vive-installation.svg":[230,232],"media/electronics/camera.jpg":[789,807],"media/electronics/controller.png":[500,500],"media/electronics/drive.jpg":[1166,1280],"media/electronics/motor.jpg":[1280,612],"media/electronics/tophat.png":[2046,1205],"media/photos/beacon-lab2-schematic.png":[1800,638],"media/photos/beacon-lab2-scope.jpg":[1800,1350],"media/photos/camera-front.jpg":[1920,1440],"media/photos/drive-bench.jpg":[1920,1440],"media/photos/gallery/front-tof.jpg":[1500,1000],"media/photos/gallery/vive-receiver.jpg":[1500,1000],"media/photos/top-deck.jpg":[1440,1920],"media/photos/wiring.jpg":[1440,1920]}</script>
 </main>
 <footer><div class="container footer-inner"><p>Zilang Chen、Xi Chen 和 Hengrun Zhao</p><a href="index.zh.html">Affordarium 项目首页</a><span class="foot-marks"><a class="school-footer" href="https://www.engineering.upenn.edu/"><img alt="宾夕法尼亚大学工程学院" height="130" src="brand/penn-engineering.png" width="380"/></a><a class="school-footer grasp-footer" href="https://www.grasp.upenn.edu/"><img alt="宾夕法尼亚大学 GRASP 实验室" height="282" src="brand/grasp-wordmark.svg" width="2162"/></a></span></div></footer>
-<script defer="" src="i18n/live.zh.js?v=2b7c02a54fba"></script></body>
+<script defer="" src="i18n/live.zh.js?v=a4cdb82e4a7a"></script></body>
 </html>
