@@ -739,3 +739,5 @@ html:lang(zh) .overview .ov-panel h2, html:lang(zh) .overview .ov-doors h2 {word
 }
 /* Under 375 px wide the first line (course, school, term) took two rows and pushed Start off a 360 x 640 screen: closer letters keep it on one. */
 @media (max-width:374px) {.ov-panel[data-scene="1"] .ov-kicker {letter-spacing:.06em;}}
+/* 360 x 640 and smaller, upright: Safari sets the first sentence on three lines there and the film button ended 5 px under the first screen. The buttons stand 8 px closer to it at this size only. */
+@media (max-width:374px) and (max-height:660px) and (orientation:portrait) {.ov-panel[data-scene="1"] .ov-actions {margin-top:10px;}}

@@ -455,3 +455,38 @@ Body #	本体 #
 Light #	亮灯 #
 Complete v4 vehicle	完整的 v4 小车
 Camera mount	相机支架
+Corner A	A 角
+Corner B	B 角
+Corner C	C 角
+Corner D	D 角
+Center	场地中心
+Measured H1	实测点 H1
+Measured H2	实测点 H2
+Corner A, #°	A 角，#°
+Corner B, #°	B 角，#°
+Corner C, #°	C 角，#°
+Corner D, #°	D 角，#°
+Center, #°	场地中心，#°
+Measured H1, #°	实测点 H1，#°
+Measured H2, #°	实测点 H2，#°
+Reference x, y	参考坐标 x, y
+Play	播放
+Pause	暂停
+Start	起点
+Finish	终点
+Waypoint #	路点 #
+Deck	平台
+Deck # m	平台 # m
+red end	红方一端
+blue end	蓝方一端
+Distance (mm)	距离 (mm)
+Rate (kcps)	光学速率 (kcps)
+No recorded sensor samples in this interval.	这段时间内没有传感器采样记录。
+No sample	无采样
+No reading yet	尚无读数
+No event logged	没有事件记录
+Loading the ramp recording…	正在加载坡道记录…
+This recording could not load.	这段记录无法加载。
+The full run is available from the download link below.	完整记录可从下方的下载链接获取。
+The field data file is missing.	缺少场地数据文件。
+Open the assembled project preview to explore these records.	请打开组装好的项目预览查看这些记录。

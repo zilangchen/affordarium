@@ -2,6 +2,8 @@
 
 (() => {
   const el = id => document.getElementById(id);
+  // Words drawn on a canvas are no part of the page's text, so the Chinese page asks its run-time table for them here.
+  const said = words => (globalThis.AFF_T && globalThis.AFF_T(words)) || words;
   const atlas = globalThis.R6FieldAtlas;
   if (!atlas) {
     const error = el("atlas-error");
@@ -150,7 +152,7 @@
     for (const basket of layout.baskets) box(basket.x1, basket.y1, basket.x2, basket.y2, basket.color);
     ctx.fillStyle = "#2d3c5c";
     ctx.textAlign = "center";
-    ctx.fillText("Deck", X((ramp.x1 + ramp.x2) / 2), Y((ramp.innerY + layout.width) / 2) + 3);
+    ctx.fillText(said("Deck"), X((ramp.x1 + ramp.x2) / 2), Y((ramp.innerY + layout.width) / 2) + 3);
     featureHits = features.map(f => ({left:X(f.x1), top:Y(f.y2), right:X(f.x2), bottom:Y(f.y1)}));
     const featureIndex = Number(el("field-feature").value);
     if (featureIndex > 0) {
@@ -203,8 +205,8 @@
     for (const estimate of selected.estimates) marker(ctx, X(estimate.x), Y(estimate.y), "#002982", 3);
     if (zoom === 1) {
       ctx.fillStyle = "#36476a";
-      ctx.textAlign = "left"; ctx.fillText("0 m · red end", X(0), Y(0) + 16);
-      ctx.textAlign = "right"; ctx.fillText(layout.length.toFixed(2) + " m · blue end", X(layout.length), Y(0) + 16);
+      ctx.textAlign = "left"; ctx.fillText(said("0 m · red end"), X(0), Y(0) + 16);
+      ctx.textAlign = "right"; ctx.fillText(said(layout.length.toFixed(2) + " m · blue end"), X(layout.length), Y(0) + 16);
     }
   }
 
@@ -223,7 +225,7 @@
     line(ctx, left, base, right, base, "#7c828f");
     ctx.fillStyle = "#404e6c"; ctx.textAlign = "center";
     for (const x of [r.x0,r.x1,r.x2,r.x3]) ctx.fillText(x.toFixed(3).replace(/0+$/, "").replace(/\.$/, "") + " m", X(x), base + 18);
-    ctx.fillText("Deck +" + r.rise.toFixed(2) + " m", X((r.x1+r.x2)/2), top - 8);
+    ctx.fillText(said("Deck +" + r.rise.toFixed(2) + " m"), X((r.x1+r.x2)/2), top - 8);
   }
 
   function selectPose(pose) {
@@ -299,7 +301,7 @@
 
   function drawPlot() {
     const {ctx, width, height} = surface(el("range-plot"));
-    if (!rows.length) { ctx.fillText("No recorded sensor samples in this interval.", 15, 35); return; }
+    if (!rows.length) { ctx.fillText(said("No recorded sensor samples in this interval."), 15, 35); return; }
     const distance = el("range-metric").value === "distance";
     const keys = distance ? ["mm","raw"] : ["signal","ambient"];
     const start = rows[0].t, end = rows[rows.length-1].t;
@@ -322,7 +324,7 @@
       line(ctx,left,Y(v),right,Y(v),"#d7dce6");
       ctx.fillText(String(Math.round(v)), left-5, Y(v)+4);
     }
-    ctx.textAlign = "left"; ctx.fillText(distance ? "Distance (mm)" : "Rate (kcps)", left, top-9);
+    ctx.textAlign = "left"; ctx.fillText(said(distance ? "Distance (mm)" : "Rate (kcps)"), left, top-9);
     const ticks = width < 420 ? 3 : 5;
     for (let i=0; i<=ticks; i++) {
       const t = start + (end-start)*i/ticks;
@@ -450,4 +452,6 @@
   for (const id of ["floor-map","ramp-profile","range-plot"]) observer.observe(el(id));
   // Canvas text keeps the font used at draw time, including the browser's initial fallback.
   document.fonts.ready.then(redrawCharts);
+  // The Chinese table loads after this script; draw once more when it is there.
+  if (document.documentElement.lang.startsWith("zh")) addEventListener("load", redrawCharts, {once:true});
 })();

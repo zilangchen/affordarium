@@ -210,3 +210,34 @@ revealTarget();
   bar.insertBefore(button, lang || null);
   sync();
 })();
+
+/* A capital-letter label must not turn a unit into capitals ("25 × 21 CM", "662 HZ"): on the English pages the unit after a
+   number is wrapped in span.u, which keeps its own case. Values a script writes later are followed. The Chinese pages take no
+   capitals rule at all (styles.css). */
+(() => {
+  if (document.documentElement.lang.startsWith("zh")) return;
+  const UNIT = /(\d\s?)(mm|cm|kHz|Hz|ms|px|kB|m|s)\b/;
+  const capitals = new WeakMap();
+  const inCapitals = el => { if (!capitals.has(el)) capitals.set(el, getComputedStyle(el).textTransform==="uppercase"); return capitals.get(el); };
+  function wrap(node) {
+    const el = node.parentElement;
+    if (!el || el.classList.contains("u") || el.closest("script,style,template,textarea,[contenteditable]") || !UNIT.test(node.nodeValue) || !inCapitals(el)) return;
+    const stale = node.nextSibling;   // a script wrote a new value into its old text node: the unit wrapped last time goes
+    if (stale && stale.nodeType===1 && stale.classList.contains("u")) stale.remove();
+    let rest = node, found;
+    while (rest && (found = UNIT.exec(rest.nodeValue))) {
+      const unit = rest.splitText(found.index+found[1].length), after = unit.splitText(found[2].length), span = document.createElement("span");
+      span.className = "u"; unit.replaceWith(span); span.append(unit); rest = after;
+    }
+  }
+  function walk(root) {
+    if (root.nodeType===3) return wrap(root);
+    if (root.nodeType!==1) return;
+    const texts = [], walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let node; (node = walker.nextNode());) texts.push(node);
+    texts.forEach(wrap);
+  }
+  walk(document.body);
+  new MutationObserver(list => { for (const change of list) { if (change.type==="characterData") wrap(change.target); else change.addedNodes.forEach(walk); } })
+    .observe(document.body, {subtree:true, childList:true, characterData:true});
+})();

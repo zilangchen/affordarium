@@ -114,3 +114,10 @@ html {-webkit-text-size-adjust:100%; text-size-adjust:100%;}
   --t-small:clamp(.875rem,.8402rem + .1429vw,.96875rem);      /* 14 to 15.5  captions, notes, wide tables, controls */
   --t-label:clamp(.75rem,.7268rem + .0952vw,.8125rem);        /* 12 to 13    mono capitals: kickers, tags, column heads */
 }
+
+/* Units keep their own case inside a capital-letter label (cm, m, Hz, s, px): navigation.js wraps them in span.u on the English pages */
+.u {text-transform:none;}
+/* Chinese pages (round 04, Design Z2 and Z4): labels take no capitals rule, so Latin names and units read as written (Vive, Top Hat, cm, Hz);
+   short texts balance their lines, so no single character is left alone on the last one */
+html[lang^="zh"] body * {text-transform:none !important;}
+html[lang^="zh"] :is(h1,h2,h3,h4,th,dt,summary,figcaption,label,.lead-facts span,.ov-kicker) {text-wrap:balance;}

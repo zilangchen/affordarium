@@ -99,7 +99,7 @@
       const r = lower.getBoundingClientRect(), b = box.getBoundingClientRect();
       if (r.width>0 && r.height>0) {
         // Simulation only, desktop: the plan fills the stage's width, so it keeps 28 px each side for its outer labels, clear of the rail.
-        const inset = !phone.matches && body.dataset.side==="sim" ? 28 : 0;
+        const inset = phone.matches ? Math.max(0,23-r.left,23-(innerWidth-r.right)) : body.dataset.side==="sim" ? 28 : 0;   // phones: 23 px each side for the names outside the walls
         const width = Math.min(r.width-2*inset, r.height*ratio), height = width/ratio;
         return {left:r.left-b.left+(r.width-width)/2, top:r.top-b.top+(r.height-height)/2, width, height, scale:width/FIELD.length};
       }
@@ -775,6 +775,12 @@
     // The plan's words come from the page (a hidden list), so the Chinese page names them through the usual build.
     const names = [...document.querySelectorAll("#plan-names span")].map(el => el.textContent);
     plan.querySelectorAll("#plan-labels text").forEach((text,i) => { if (names[i]) text.textContent = names[i]; });
+    // Chinese: the names beside the walls stand upright, one character under the other; turned on their side they are hard to read (Design Z1).
+    if (document.documentElement.lang.startsWith("zh")) plan.querySelectorAll("#plan-labels .pl-name-low, #plan-labels text:last-child").forEach(text => {
+      const word = text.textContent.trim();
+      text.classList.add("pl-upright"); text.removeAttribute("transform"); text.setAttribute("text-anchor","middle");
+      text.replaceChildren(...[...word].map(letter => { const part = document.createElementNS("http://www.w3.org/2000/svg","tspan"); part.textContent = letter; return part; }));
+    });
   }
   function loadTraces() {
     return loading ||= fetch("simulation-results/course-traces.json").then(response => response.json()).then(data => {
@@ -799,11 +805,28 @@
     const labels = $("plan-labels");
     if (labels) {
       const tight = b.width<480;
-      labels.setAttribute("font-size",(clamp(8.6/b.scale,.03,.11)*1000).toFixed(0)); labels.classList.toggle("is-tight",tight);
+      const size = clamp(12/b.scale,.04,.2)*1000;   // 12 px on the screen, the smallest step of the type scale (Design Z1)
+      labels.setAttribute("font-size",size.toFixed(0)); labels.classList.toggle("is-tight",tight);
+      // English: "Low basket" and "Start box" lie along the same wall, 16 px apart. Where the wall is too short for both at 12 px,
+      // the left wall keeps "Start box" only: the basket has its name on the right wall, and the two ends are alike.
+      const lying = [...labels.querySelectorAll(".pl-name-low:not(.pl-upright)")], start = labels.querySelector("text:last-child:not(.pl-upright)"), gap = 16/b.scale*1000;
+      let low = 0, box = 0;
+      if (lying.length>1 && start) {
+        try { low = lying[1].getBBox().width; box = start.getBBox().width; } catch (error) { low = box = 0; }
+        if (low+box+gap>1450) lying[0].setAttribute("display","none"); else lying[0].removeAttribute("display");
+      }
       // On a small plan the words are long beside the wall: "Low basket" then stands above its notch, clear of "Start box" below it.
-      labels.querySelectorAll(".pl-name-low").forEach((text,i) => {
-        const y = tight ? 631 : 725, x = i ? 3696 : -96;
-        text.setAttribute("y",y); text.setAttribute("text-anchor",!tight ? "middle" : i ? "end" : "start"); text.setAttribute("transform",`rotate(${i ? 90 : -90} ${x} ${y})`);
+      // Upright names: a column of characters outside the wall, 1.2 of the size apart. The basket's name is centred on its notch, the start box's ends at the field's lower corner.
+      labels.querySelectorAll(".pl-upright").forEach(text => {
+        const parts = [...text.children], step = size*1.2, low = text.classList.contains("pl-name-low"), right = low && text!==labels.querySelector(".pl-name-low");
+        // Beside the notch the column keeps clear of it (the notch stands 70 mm out of the wall); on a small plan it stands above the notch, close to the wall.
+        const near = tight ? 52 : 84, x = right ? 3600+near+size/2 : -near-size/2, last = !low ? 1450-size*.12 : tight ? 631 : 725+(parts.length-1)*step/2+size*.36;
+        parts.forEach((part,k) => { part.setAttribute("x",x.toFixed(0)); part.setAttribute("y",(last-(parts.length-1-k)*step).toFixed(0)); });
+      });
+      // The basket's name is centred on its notch where "Start box" below leaves it the room; otherwise it ends a gap above that name.
+      lying.forEach((text,i) => {
+        const x = i ? 3696 : -96, y = (!low ? 725 : i ? 725+low/2 : Math.min(725+low/2, 1450-box-gap)).toFixed(0);
+        text.setAttribute("y",y); text.setAttribute("text-anchor",!low ? "middle" : i ? "end" : "start"); text.setAttribute("transform",`rotate(${i ? 90 : -90} ${x} ${y})`);
       });
     }
     plan.style.setProperty("--dot",(2.2/b.scale*1000).toFixed(1));

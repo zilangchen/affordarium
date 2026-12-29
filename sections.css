@@ -377,7 +377,7 @@ html .history-body a{font-size:var(--t-body)}
 html .orbit-start,html .orbit-tools button,html .orbit-status{font-size:var(--t-small)}
 .section-page .history-tree summary > small{font-size:var(--t-small)}
 .section-page .wheel-table caption,.section-page .exposures caption{font-size:var(--t-small)}
-.section-page .exposures table{font-size:var(--t-body)}
+.section-page .exposures table{font-size:var(--t-small)}   /* Design F2: four columns of numbers in a 300 px card */
 .section-page #start-pose{font-size:var(--t-body)}
 .section-page .lead-visual .climb-copy > p.film-note{font-size:var(--t-small)}
 .section-page .timeline-intro p.ch-num{font-size:var(--t-label)}

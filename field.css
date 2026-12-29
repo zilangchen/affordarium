@@ -21,7 +21,7 @@
 .atlas :where(main) select { max-width: 100%; }
 .atlas :where(main) button { cursor: pointer; }
 @media (hover:hover) {.atlas :where(main) button:hover { border-color: var(--blue); }}
-.map-columns { display: grid; grid-template-columns: minmax(0,2.25fr) minmax(230px,1fr); gap: clamp(18px,3vw,40px); align-items: start; }
+.map-columns { display: grid; grid-template-columns: minmax(0,2.25fr) minmax(300px,1fr); gap: clamp(18px,3vw,40px); align-items: start; }
 .map-wrapper, .pose-card { min-width: 0; }
 .atlas canvas { display: block; width: 100%; max-width: 100%; }
 #floor-map { height: clamp(210px,28vw,390px); border: 1px solid var(--line); border-radius: 7px; background: white; cursor: crosshair; }
@@ -43,7 +43,7 @@
 .exposures { margin-top: 9px; font-size:var(--t-small); }
 .exposures summary { cursor: pointer; color: var(--blue); font-weight: 700; }
 .exposures table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.exposures th, .exposures td { border-top: 1px solid var(--line); padding: 3px 0 3px 7px; text-align: right; }
+.exposures th, .exposures td { border-top: 1px solid var(--line); padding: 3px 0 3px 12px; text-align: right; }
 .exposures th { white-space: nowrap; }
 .exposures th:first-child, .exposures td:first-child { padding-left: 0; }
 .exposures caption, .exposures th:first-child, .exposures td:first-child { text-align: left; }
