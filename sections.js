@@ -229,12 +229,13 @@
     const caption = figure && !shared && figure.querySelector("figcaption");
     if (caption) {
       const copy = caption.cloneNode(true);
-      for (const link of copy.querySelectorAll("a")) if (link.href===a.href) link.remove();
+      for (const link of copy.querySelectorAll("a")) link.remove();             // a link's words ("Photograph record") are not part of the description
       const words = copy.textContent.replace(/\s+/g," ").replace(/[\s·.,。，]+$/,"").trim();
       if (words) return words;
     }
     const picture = own || (figure && !shared && figure.querySelector("img"));
-    return (picture && picture.alt) || a.textContent.replace(/\s+/g," ").trim();
+    const words = (picture && picture.alt) || a.textContent.replace(/\s+/g," ").trim();
+    return words.charAt(0).toLocaleUpperCase()+words.slice(1);                    // a link out of a sentence starts in lower case
   }
   /* The set to step through: the pictures of the same chapter or folded row, in page order, each file once. */
   const groupOf = a => a.closest("details, section, .band, header");
@@ -258,8 +259,8 @@
     const side = Math.max(16, Math.min(40, innerWidth*.03));
     return {w:innerWidth-2*side-30, h:innerHeight-2*24-head.offsetHeight-14-foot.offsetHeight-10-2};
   }
-  function layout() {
-    const r = room(), k = Math.min(r.w/natural.w, r.h/natural.h, natural.most);          // never beyond its own pixels (a drawing: three times its drawn size)
+  function layout(again) {
+    const tall = head.offsetHeight, r = room(), k = Math.min(r.w/natural.w, r.h/natural.h, natural.most);          // never beyond its own pixels (a drawing: three times its drawn size)
     fit = {w:Math.max(1,Math.round(natural.w*k)), h:Math.max(1,Math.round(natural.h*k))};
     const can = natural.most===1 && natural.w>fit.w*1.1;
     if (!can) full = false;
@@ -268,6 +269,7 @@
     if (small.matches) stage.style.width = stage.style.height = "";
     else { stage.style.width = (full ? Math.min(natural.w,r.w) : fit.w)+"px"; stage.style.height = (full ? Math.min(natural.h,r.h) : fit.h)+"px"; }
     for (const button of all(".pv-zoom")) { button.hidden = !can; button.textContent = full ? "Fit to window" : "Full size"; button.setAttribute("aria-pressed",String(full)); }
+    if (!again && head.offsetHeight!==tall) layout(true);                       // the caption wraps inside the picture's width: a taller head leaves less room
   }
   function show(i) {
     at = (i+set.length)%set.length;
