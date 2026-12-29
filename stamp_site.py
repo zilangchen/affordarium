@@ -161,12 +161,75 @@ def pictures(text):
     return text.replace("</main>", block + "</main>", 1)
 
 
+CAPITALS = re.compile(r"(/\* capitals:start[^\n]*\*/\n).*?(\n/\* capitals:end \*/)", re.S)
+
+
+def capital_selectors():
+    """The selector of every rule in the site's style sheets that sets text-transform:uppercase, for navigation.js.
+    That script keeps units in their own case inside capital-letter labels and must know those labels without asking
+    the browser for a computed style (see the note there). Rules inside @media and @supports count as well."""
+    found = set()
+
+    def rules(css):
+        i = 0
+        while True:
+            start = css.find("{", i)
+            if start < 0:
+                return
+            depth, end = 1, start + 1
+            while end < len(css) and depth:
+                depth += {"{": 1, "}": -1}.get(css[end], 0)
+                end += 1
+            head, body = css[i:start].strip(), css[start + 1:end - 1]
+            head = head[head.rfind(";") + 1:].strip()   # an @import or @charset line before the rule
+            i = end
+            if head.startswith("@"):
+                if re.match(r"@(media|supports|layer|container)\b", head):
+                    rules(body)
+                continue
+            if not re.search(r"text-transform\s*:\s*uppercase", body):
+                continue
+            part, depth = "", 0
+            for ch in head + ",":
+                depth += {"(": 1, "[": 1, ")": -1, "]": -1}.get(ch, 0)
+                if ch == "," and depth == 0:
+                    part = " ".join(part.split())
+                    if part and "::" not in part and not re.search(r":(before|after)\b", part):
+                        found.add(part)
+                    part = ""
+                else:
+                    part += ch
+
+    sheets = sorted(f for f in os.listdir(ROOT) if f.endswith(".css"))
+    for folder in ("theme", "field-replay"):
+        sheets += sorted(os.path.join(folder, f) for f in os.listdir(os.path.join(ROOT, folder)) if f.endswith(".css"))
+    for sheet in sheets:
+        rules(re.sub(r"/\*.*?\*/", "", open(os.path.join(ROOT, sheet), encoding="utf8").read(), flags=re.S))
+    return sorted(found)
+
+
+def capitals(check):
+    """Writes the list into navigation.js (before the pages are stamped, since the stamp follows the file). True if it changed."""
+    path = os.path.join(ROOT, "navigation.js")
+    before = open(path, encoding="utf8").read()
+    if not CAPITALS.search(before):
+        raise SystemExit("navigation.js has lost its capitals:start / capitals:end marks")
+    line = "const CAPITAL_LABELS = %s;" % json.dumps(capital_selectors(), ensure_ascii=False, separators=(",", ":"))
+    after = CAPITALS.sub(lambda m: m.group(1) + line + m.group(2), before, count=1)
+    if after != before and not check:
+        with open(path, "w", encoding="utf8") as f:
+            f.write(after)
+    return after != before
+
+
 def main():
     args = sys.argv[1:]
     tabs = args[args.index("--tabs") + 1] if "--tabs" in args else "five"
     if tabs not in ("five", "seven"):
         raise SystemExit("--tabs takes five or seven")
     check, stale = "--check" in args, []
+    if capitals(check):
+        stale.append("navigation.js (capital labels)")
     for name in PAGES:
         path = os.path.join(ROOT, name + ".html")
         before = open(path, encoding="utf8").read()

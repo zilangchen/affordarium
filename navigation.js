@@ -213,21 +213,31 @@ revealTarget();
 
 /* A capital-letter label must not turn a unit into capitals ("25 × 21 CM", "662 HZ"): on the English pages the unit after a
    number is wrapped in span.u, which keeps its own case. Values a script writes later are followed. The Chinese pages take no
-   capitals rule at all (styles.css). */
+   capitals rule at all (styles.css).
+   Which labels are in capitals is read from the list below, never from the computed style: Safari's engine answers that
+   question before the style sheets have applied on some loads, and the units then stayed in capitals. The list holds the
+   selector of every rule in the site's style sheets that sets capitals; stamp_site.py writes it and its --check keeps it
+   true. A label matched here that is not in capitals on this page or at this width gets the span too, which changes nothing. */
 (() => {
   if (document.documentElement.lang.startsWith("zh")) return;
+/* capitals:start (written by stamp_site.py, do not edit) */
+const CAPITAL_LABELS = ["#chapter-rail .rail-group",".band-kicker",".chapter-line span",".cir-key",".cir-more h3",".cir-readout .cir-kind",".cir-table thead th",".cir-tags i",".dateline",".deep-tag",".eyebrow",".fact-row dt",".file-list a span",".finder .directory-map h3",".group-fold > summary .group-count",".journal-latest h2.page-kicker",".kicker",".lead-facts span",".map-kicker",".model-compare thead th",".model-full thead th",".model-steps .model-when",".old-group h3",".ov-caption",".ov-d-hand label",".ov-d-reads",".ov-decide-figs",".ov-deck b",".ov-hint",".ov-kicker",".ov-mono",".ov-rail-n",".ov-reads dt",".ov-replay",".ov-status",".ov-tag",".ov-task-check",".overview .ov-rail a",".page-kicker",".pager span",".parts-table thead th",".photo-missing",".pl-labels",".pv-foot .pv-size",".rail-label",".rail-mobile nav .rail-group",".reading-label",".release-table thead th",".search-panel .search-page",".start-label",".task-kicker",".task-num",".task-table thead th",".task-tabs .tt-num",".tk-table thead th"];
+/* capitals:end */
   const UNIT = /(\d\s?)(mm|cm|kHz|Hz|ms|px|kB|m|s)\b/;
-  const capitals = new WeakMap();
-  const inCapitals = el => { if (!capitals.has(el)) capitals.set(el, getComputedStyle(el).textTransform==="uppercase"); return capitals.get(el); };
+  const valid = selector => { try { document.documentElement.matches(selector); return true; } catch (error) { return false; } };
+  const labels = CAPITAL_LABELS.filter(valid).join(",");
+  if (!labels) return;
+  const SVG = "http://www.w3.org/2000/svg";
   function wrap(node) {
     const el = node.parentElement;
-    if (!el || el.classList.contains("u") || el.closest("script,style,template,textarea,[contenteditable]") || !UNIT.test(node.nodeValue) || !inCapitals(el)) return;
+    if (!el || el.classList.contains("u") || !UNIT.test(node.nodeValue) || el.closest("script,style,template,textarea,[contenteditable]") || !el.closest(labels)) return;
     const stale = node.nextSibling;   // a script wrote a new value into its old text node: the unit wrapped last time goes
     if (stale && stale.nodeType===1 && stale.classList.contains("u")) stale.remove();
     let rest = node, found;
     while (rest && (found = UNIT.exec(rest.nodeValue))) {
-      const unit = rest.splitText(found.index+found[1].length), after = unit.splitText(found[2].length), span = document.createElement("span");
-      span.className = "u"; unit.replaceWith(span); span.append(unit); rest = after;
+      const unit = rest.splitText(found.index+found[1].length), after = unit.splitText(found[2].length);
+      const span = el.namespaceURI===SVG ? document.createElementNS(SVG,"tspan") : document.createElement("span");   // words in a drawing take a tspan
+      span.setAttribute("class","u"); unit.replaceWith(span); span.append(unit); rest = after;
     }
   }
   function walk(root) {

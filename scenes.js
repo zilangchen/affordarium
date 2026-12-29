@@ -809,6 +809,8 @@
       labels.setAttribute("font-size",size.toFixed(0)); labels.classList.toggle("is-tight",tight);
       // English: "Low basket" and "Start box" lie along the same wall, 16 px apart. Where the wall is too short for both at 12 px,
       // the left wall keeps "Start box" only: the basket has its name on the right wall, and the two ends are alike.
+      // "High baskets" keeps 15 px from the baskets' lower edge to its baseline at every scale (Design Q1).
+      const high = labels.querySelector(".pl-name-high"); if (high) high.setAttribute("y",(650+15/b.scale*1000).toFixed(0));
       const lying = [...labels.querySelectorAll(".pl-name-low:not(.pl-upright)")], start = labels.querySelector("text:last-child:not(.pl-upright)"), gap = 16/b.scale*1000;
       let low = 0, box = 0;
       if (lying.length>1 && start) {
