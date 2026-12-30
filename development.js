@@ -130,7 +130,7 @@
       drawBox(byId("review-box"), mode === "original" ? null : frame.truth[0]);
       drawBox(byId("model-box"), prediction ? prediction.box : null);
       if (prediction) {
-        const day = mode === "old" ? "26 November" : "28 November";
+        const day = mode === "old" ? "November 26" : "November 28";
         const edge = prediction.gate ? "The box cleared the image-edge check." : "The right edge reached pixel 240. Distance was withheld.";
         caption.textContent = day + " INT8 · " + prediction.iou.toFixed(3) + " IoU. " + edge;
       } else if (mode === "truth") {
@@ -248,7 +248,7 @@
       "Both ranges must be within 10 cm of their predicted distances. Wheel slip can still accumulate along the wall."],
     edge: ["The deck’s open edge is outside the range beams.",
       "Hold position and wait for a Vive fix.",
-      "The high-basket turn and approach need absolute position. If the wait expires the run ends with a pose fault."],
+      "The high-goal turn and approach need absolute position. If the wait expires the run ends with a pose fault."],
     bus: ["The range-sensor bus interrupted the task.",
       "Stop, rebuild the bus, then let the task page retry.",
       "The autonomous tab must stay open. It may try up to three times within 20 s of a recoverable stop. STOP cancels retry, and a latched hardware fault needs a controller restart."],

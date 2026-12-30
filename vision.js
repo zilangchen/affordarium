@@ -12,16 +12,16 @@
     "2026-12-01-30320": "One cube shares the frame with a white beacon. Only the cube is a pickup target. Switch to the shape template to see what the recorded rule missed.",
     "2026-12-01-29338": "The cube was 250 mm ahead and 25 mm to the right. Compare the shape template’s box with the frozen December Pico output.",
     "2026-12-01-19552": "Two cubes sit on opposite sides of the frame. The December detector returned both outlines on this held-out development placement.",
-    "2026-12-01-16532": "A green obstacle occupies the course. The 28 November model predicted a cube here. Both later INT8 models left the image clear.",
+    "2026-12-01-16532": "A green obstacle occupies the course. The November 28 model predicted a cube here. Both later INT8 models left the image clear.",
     "2026-11-30-25156": "Both detectors found two cubes. Compare the outlines on the right-hand cube using the two November model versions.",
     "2026-11-26-35646": "The cube was physically on the car’s left. The older installation put it near the right edge of the stored image."
   };
   const names = {
     original: "Original pixels", reviewed: "Human annotation", baseline: "General rule replay", gripper:"On-car gripper rule",
     shape: "Shape template", integer: "Integer tree", recorded: "Recorded rule",
-    fullframe: "Full-frame rule", "nov28-pytorch":"28 Nov PyTorch FP32", "nov28-onnx":"28 Nov ONNX FP32",
-    "nov28-int8-sim":"28 Nov host INT8", "nov30-pytorch":"30 Nov PyTorch FP32", "nov30-onnx":"30 Nov ONNX FP32",
-    "nov30-int8-sim":"30 Nov host INT8", "dec-pytorch":"1 Dec PyTorch FP32", "dec-onnx":"1 Dec ONNX FP32", "dec-int8":"1 Dec host INT8"
+    fullframe: "Full-frame rule", "nov28-pytorch":"Nov 28 PyTorch FP32", "nov28-onnx":"Nov 28 ONNX FP32",
+    "nov28-int8-sim":"Nov 28 host INT8", "nov30-pytorch":"Nov 30 PyTorch FP32", "nov30-onnx":"Nov 30 ONNX FP32",
+    "nov30-int8-sim":"Nov 30 host INT8", "dec-pytorch":"Dec 1 PyTorch FP32", "dec-onnx":"Dec 1 ONNX FP32", "dec-int8":"Dec 1 host INT8"
   };
   const scenes = {single:"one cube", multiple:"multiple cubes", empty:"no cube", tape:"tape, no cube", beacon:"beacon, no cube"};
   const details = {"纯空地":"empty floor", "两个白块":"two cubes", "三个白块":"three cubes", "白胶带":"white tape",
@@ -30,7 +30,7 @@
   const verdict = {single_fail:"Single-cube criterion missed.",single_hit:"Single-cube criterion met.",
     negative_fp:"False cube detection.",negative_clear:"Correctly left clear.", multiple_primary_hit:"The primary box matched a cube.",
     multiple_primary_fail:"The primary box missed the overlap threshold."};
-  const dateLabel = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {month:"long",day:"numeric",timeZone:"UTC"});
+  const dateLabel = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", {month:"long",day:"numeric",timeZone:"UTC"});
   const sceneText = f => details[f.detail] || scenes[f.kind] || "field placement";
   const timeLabel = f => dateLabel(f.day) + (f.session === "dec-evening" ? " · evening session" : "");
   const session = get("session"), observation = get("observation"), exposure = get("exposure");
@@ -119,7 +119,7 @@
       " · " + ({fit:"rule fitting",validation:"rule development check",regression:"historical rule regression"}[f.ruleRole] || f.ruleRole);
     const acquisition = f.session === "dec-evening" ?
       "The PNG preserves the RGB565 pixels. The general rule replay reproduces the camera's recorded primary box and count on all 54 evening images." :
-      "The JPEG and RGB565 come from the same exposure. The on-car gripper layer shows its recorded observation. The general rule and template were replayed on the host.";
+      "The JPEG and RGB565 come from the same shutter. The on-car gripper layer shows its recorded observation. The general rule and template were replayed on the host.";
     get("frame-note").textContent = acquisition + (f.clipped ? " The lower image edge clips the cube." : "");
     get("jpeg-download").href = f.image;
     get("jpeg-download").textContent = f.image.endsWith(".png") ? "Lossless sensor PNG" : "Original camera JPEG";
@@ -195,15 +195,15 @@
     const backend=document.querySelector('[name="backend"]:checked').value;
     for(const [key,model] of [["old","nov28"],["new","nov30"]]){
       const m=f.outputs[model+"-"+backend],img=get(key+"-photo");
-      img.src=f.image;img.alt="Exposure "+f.seq+" showing "+sceneText(f)+", "+(key==="old"?"28 November":"30 November")+" detector overlay.";
+      img.src=f.image;img.alt="Exposure "+f.seq+" showing "+sceneText(f)+", "+(key==="old"?"November 28":"November 30")+" detector overlay.";
       draw(get(key+"-drawing"),f.truth,m.boxes);
       get(key+"-metric").textContent=m.count ? "IoU "+m.iou.map(x=>x.toFixed(3)).join(" / ") : "No boxes";
       if(!f.truth.length && m.count)get(key+"-metric").textContent=m.count+" false "+(m.count===1?"detection":"detections");
     }
     const old=f.outputs["nov28-"+backend], now=f.outputs["nov30-"+backend];
     const summary=old.strict && now.strict ? "Both models meet the whole-frame criterion." :
-      old.strict ? "Only the 28 November model passes the whole-frame criterion." :
-      now.strict ? "Only the 30 November model passes the whole-frame criterion." : "Both models miss the whole-frame criterion.";
+      old.strict ? "Only the November 28 model passes the whole-frame criterion." :
+      now.strict ? "Only the November 30 model passes the whole-frame criterion." : "Both models miss the whole-frame criterion.";
     get("paired-reading").textContent="Exposure #"+f.seq+" · "+summary+
       (f.seq===25156 && backend==="int8-sim"?" The right-hand overlap falls from 0.714 to 0.673 against the 0.70 threshold.":"");
   }

@@ -47,7 +47,7 @@ window.r6Repository={
     ],
     [
       "evidence/bom.csv",
-      5374,
+      5373,
       "field"
     ],
     [
@@ -1002,12 +1002,12 @@ window.r6Repository={
     ],
     [
       "vehicle-v5/assembly-index.json",
-      149567,
+      149555,
       "design"
     ],
     [
       "vehicle-v5/assembly.glb",
-      18161664,
+      18134096,
       "design"
     ],
     [
@@ -1037,7 +1037,7 @@ window.r6Repository={
     ],
     [
       "vehicle-v5/record.json",
-      6473,
+      5711,
       "design"
     ],
     [

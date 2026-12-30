@@ -118,15 +118,8 @@
   },
   "colourPass": {
     "date": "2026-12-06",
-    "note": "Surface colours matched to photos of the finished car: brass and grey standoffs, aluminium couplings and wheel hubs, blue GPIO extension board, black controller and driver boards with metal module shields. Second pass (6 Dec evening): a ring of 24 green status LEDs on the Top Hat cover, the upright receiver blue at the front and black at the back, red range sensors, gold servo horns and splines, black perfboards with gold pads (Vive) and copper pads with white wires (beacon), and connector, USB-C, button and LED details on the camera board. Added geometry is surface detail only; the CAD parts are unchanged.",
+    "note": "Surface colours matched to photos of the finished car: brass and grey standoffs, aluminium couplings and wheel hubs, blue GPIO expansion board, black controller and driver boards with metal module shields. Second pass (6 Dec evening): a ring of 24 green status LEDs on the Top Hat cover, the upright receiver blue at the front and black at the back, red range sensors, gold servo horns and splines, black perfboards with gold pads (Vive) and copper pads with white wires (beacon), and connector, USB-C, button and LED details on the camera board. Added geometry is surface detail only; the CAD parts are unchanged.",
     "glbSha256": "559ec6966bfbf27a99a0974a178c67b95f5bf18084341a5687f7a5a0f80091ad",
     "poster": "assembly.jpg rendered from the browser viewer after the colour pass"
-  },
-  "detailPass": {
-    "date": "2026-12-28",
-    "note": "The beacon receiver's phototransistor (Lite-On LTR-4206E, 3 mm, black, lying at the board's front outer corner and raised 6 mm on its legs) and its TLV272 op-amp with eight legs, drawn from the photographs of the board and added to the beacon receiver's own node. The light mesh for the Overview (assembly-lite.glb) draws the phototransistor 2.5 times larger than life so that the board can be told from the Vive receivers at a distance. Henry chose both on 28 December 2026. Added geometry is surface detail only; the CAD parts are unchanged.",
-    "script": "vehicle-v5/beacon_part.py",
-    "trianglesAdded": 836,
-    "glbSha256": "961d45336836e7f7a67957cb3f46b0dd250800b75c69458da8f465d54b89ed07"
   }
 }
