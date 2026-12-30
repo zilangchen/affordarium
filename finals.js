@@ -11,11 +11,10 @@
     function update() {
       const start = poses.find(selected);
       const index = clocks.findIndex(selected);
-      // The recorded action was chosen 60 ms after each test started.
-      const left = Number(clocks[index].dataset.left) * 1000 - 60;
-      const budget = Number(start.dataset.budget);
-      const high = start.dataset.choices[index] === "H";
-      const difference = seconds(Math.abs(left - budget));
+      // The calculation is shared with the Overview's Decide view (budget.js).
+      const call = globalThis.R6Budget.decide(Number(clocks[index].dataset.left), Number(start.dataset.budget), start.dataset.choices, index);
+      const left = call.left, budget = call.budget, high = call.high;
+      const difference = seconds(call.difference);
       const pose = start.textContent + " · (" + start.dataset.pos + ") m · 662 Hz";
       lab.querySelector("#start-pose").textContent = pose;
       lab.querySelector("#call").textContent = zh
@@ -43,8 +42,10 @@
   if (!film) return;
   const seeks = [...document.querySelectorAll("[data-seek]")];
   for (const link of seeks) link.addEventListener("click", () => {
-    film.currentTime = Number(link.dataset.seek);
-    film.play().catch(() => film.focus());
+    const go = () => { film.currentTime = Number(link.dataset.seek); film.play().catch(() => film.focus()); };
+    // the film loads nothing before it is asked for, so the first seek waits for its length
+    if (film.readyState >= 1) go();
+    else { film.addEventListener("loadedmetadata",go,{once:true}); film.load(); }
     if (matchMedia("(max-width: 720px)").matches) film.scrollIntoView({block:"center"});
   });
   film.addEventListener("timeupdate", () => {
