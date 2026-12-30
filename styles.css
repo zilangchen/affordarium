@@ -1,13 +1,13 @@
 @font-face {
   font-family: "Instrument Sans";
-  src: url("fonts/InstrumentSans-Regular.ttf") format("truetype");
+  src: url("fonts/InstrumentSans-Regular.woff2") format("woff2"), url("fonts/InstrumentSans-Regular.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Instrument Sans";
-  src: url("fonts/InstrumentSans-Bold.ttf") format("truetype");
+  src: url("fonts/InstrumentSans-Bold.woff2") format("woff2"), url("fonts/InstrumentSans-Bold.ttf") format("truetype");
   font-weight: 700;
   font-display: swap;
 }
@@ -36,7 +36,7 @@ body {
 
 h1, h2, h3, p, figure, pre, dl, dd { margin: 0; }
 a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: .19em; }
-a:hover { text-decoration-thickness: 2px; }
+@media (hover:hover) {a:hover { text-decoration-thickness: 2px; }}
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
 .container { max-width: 1580px; margin-inline: auto; padding-inline: var(--gutter); }
 .skip-link { position: absolute; top: 8px; left: 8px; z-index: 1; padding: 8px 16px; background: white; transform: translateY(-160%); }
@@ -49,7 +49,7 @@ nav, .footer-inner {
 .footer-inner { justify-content: space-between; gap: 24px; }
 nav { gap: clamp(18px, 2.5vw, 44px); }
 nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; font-size: .93rem; }
-nav a:hover { text-decoration: underline; }
+@media (hover:hover) {nav a:hover { text-decoration: underline; }}
 
 .action { display: inline-flex; align-items: center; min-height: 42px; font-size: .92rem; font-weight: 700; }
 .primary {
@@ -59,7 +59,7 @@ nav a:hover { text-decoration: underline; }
   color: white;
   text-decoration: none;
 }
-.primary:hover { background: var(--ink); }
+@media (hover:hover) {.primary:hover { background: var(--ink); }}
 .secondary { color: var(--blue); }
 h2 { font-size: clamp(2.1rem, 3.5vw, 3.8rem); line-height: 1.04; letter-spacing: -.045em; }
 h3 { font-size: 1.12rem; line-height: 1.3; letter-spacing: -.025em; }
@@ -91,8 +91,35 @@ details p { margin-top: 10px; }
   nav a { font-size:.84rem; }
   .footer-inner {display:block;}
   .footer-inner p+p {margin-top:10px;}
+  /* two links side by side had no space between them once the footer stacks (Navigation) */
+  .footer-inner > a:not(.school-footer) {display:block; width:fit-content;}
+  .footer-inner > a + a:not(.school-footer) {margin-top:10px;}
 }
 
 .school-footer {display:inline-block;flex-shrink:0;margin-block:6px;}
 .school-footer img {display:block;width:118px;height:auto;}
 @media(max-width:540px){.school-footer{display:block;width:fit-content;margin-top:14px;}}
+
+/* iPhone Safari enlarges text on its own when the phone is turned on its side; keep the sizes the sheets set */
+html {-webkit-text-size-adjust:100%; text-size-adjust:100%;}
+
+/* Type scale (Design, round 02): seven steps, each a straight line from a 390 px window to a 1440 px window.
+   Section pages take every size from these; the header takes its sizes from them on every page. */
+:root {
+  --t-display:clamp(2.25rem,1.7857rem + 1.9048vw,3.5rem);     /* 36 to 56    h1 */
+  --t-title:clamp(1.6875rem,1.4321rem + 1.0476vw,2.375rem);   /* 27 to 38    chapter heading */
+  --t-heading:clamp(1.3125rem,1.1732rem + .5714vw,1.6875rem); /* 21 to 27    band titles, h3, fact figures, pager */
+  --t-sub:clamp(1.125rem,1.0321rem + .381vw,1.375rem);        /* 18 to 22    card and row titles (bold), lead paragraphs (regular) */
+  --t-body:clamp(1rem,.9536rem + .1905vw,1.125rem);           /* 16 to 18    running text */
+  --t-small:clamp(.875rem,.8402rem + .1429vw,.96875rem);      /* 14 to 15.5  captions, notes, wide tables, controls */
+  --t-label:clamp(.75rem,.7268rem + .0952vw,.8125rem);        /* 12 to 13    mono capitals: kickers, tags, column heads */
+}
+
+/* Units keep their own case inside a capital-letter label (cm, m, Hz, s, px): navigation.js wraps them in span.u on the English pages */
+/* The unit's span is a plain run of its label's text and nothing else: inline, in its own case. A label rule that styles
+   every span inside it (".lead-facts span") must not reach it, whatever its weight, so everything is unset here first. */
+.u {all:unset !important; text-transform:none !important;}
+/* Chinese pages (round 04, Design Z2 and Z4): labels take no capitals rule, so Latin names and units read as written (Vive, Top Hat, cm, Hz);
+   short texts balance their lines, so no single character is left alone on the last one */
+html[lang^="zh"] body * {text-transform:none !important;}
+html[lang^="zh"] :is(h1,h2,h3,h4,th,dt,summary,figcaption,label,.lead-facts span,.ov-kicker) {text-wrap:balance;}

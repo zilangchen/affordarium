@@ -7,7 +7,7 @@
   const historical = params.get("cad")==="v4" || (!params.has("cad") &&
     (params.has("part") || location.hash==="#v4-workbench"));
   const revision = historical ? "v4" : "v5";
-  const meshURL = historical ? "media/r6-v4-color.glb" : "vehicle-v5/assembly.glb?v=0fa8079319bc";
+  const meshURL = historical ? "media/r6-v4-color.glb" : "vehicle-v5/assembly.glb?v=961d45336836";
   const archiveURL = historical ? "fabrication/robot-model-v4.zip" : "vehicle-v5/assembly.zip";
   const index = JSON.parse(byId(historical ? "fab-record" : "fab-record-v5").textContent);
   document.body.dataset.cadRevision=revision;
@@ -41,6 +41,7 @@
   if (nodeParts.size !== index.nodeNames.length) throw Error("The parts index does not cover the vehicle.");
   const picker = byId("fab-type"), finder = byId("fab-find"), copies = byId("fab-instance");
   const slide = byId("fab-explode"), output = byId("fab-explode-value");
+  let lightNote = null;   // the sentence under the sliders, kept while the light mesh shows a truer one
   const whole = byId("fab-whole"), isolate = byId("fab-isolate"), locate = byId("fab-locate");
   let chosen = groups.get(params.get("part")) || null;
   let copy = params.get("instance") === "all" ? "all" : Number(params.get("instance") || 1) - 1;
@@ -53,25 +54,77 @@
     const link=document.createElement("a");
     link.href=path;link.download="";link.textContent=label;return link;
   }
+  /* Find a part (round 04): the typed words open a list of the parts that answer them, directly under the field. */
+  const found=byId("fab-found"), foundBox=byId("fab-found-box");
+  const inPage=text=>(globalThis.AFF_T && globalThis.AFF_T(text)) || "";   // the Chinese page's word for a run-time name, where it has one
+  /* A part's name on the Chinese page. Some names have their Chinese only together with the count, as the list below prints them. */
+  const pageName=entry=>inPage(entry.label) || inPage(entry.label+" ("+entry.occurrences.length+")").replace(/\s*[（(]\s*\d+\s*[）)]\s*$/,"");
+  /* Everyday words a Chinese reader may type (i18n/part-words-zh.tsv): they find a part or a group and are never shown. */
+  const alsoCalled=(kind,label)=>{const words=globalThis.AFF_WORDS, key=globalThis.AFF_KEY;return (words && key && words[kind][key(label)]) || "";};
+  const chipWords=new Map();   // part name → [the words on its chip, the heading of its row of chips], in the page's language
+  if(!historical) for(const button of byId("installed-spots").querySelectorAll("[data-spot]")) {
+    const heading=button.parentElement.previousElementSibling;
+    chipWords.set(button.dataset.spot,[button.textContent,heading?heading.textContent:""]);
+  }
+  let hits=[], active=-1;
+  /* Every typed word must be found. Parts answer by their own names; only when none does, the parts of a group answer by the group's name. */
+  function search(value) {
+    const words=value.split(/\s+/), own=[], grouped=[];
+    const has=text=>{const low=text.toLocaleLowerCase();return words.every(word=>low.includes(word));};
+    index.systems.forEach((system,number) => {
+      for (const entry of index.groups.filter(g=>g.system===number)) {
+        const chip=chipWords.get(entry.name) || ["",""];
+        const names=[entry.name,entry.label,pageName(entry),chip[0],alsoCalled("part",entry.label),...entry.originals].join(" ");
+        if (has(names)) own.push(entry);
+        else if (has([names,system,inPage(system),chip[1],alsoCalled("group",system)].join(" "))) grouped.push(entry);
+      }
+    });
+    return own.length ? own : grouped;
+  }
+  function mark(row) {
+    active=row;
+    Array.from(found.children).forEach((item,n)=>item.setAttribute("aria-selected",String(n===row)));
+    if (row<0) finder.removeAttribute("aria-activedescendant");
+    else {
+      finder.setAttribute("aria-activedescendant","fab-found-"+row);
+      const item=found.children[row];   // keep the marked row inside the list's own window; the page stays where it is
+      if (item.offsetTop<found.scrollTop) found.scrollTop=item.offsetTop;
+      else if (item.offsetTop+item.offsetHeight>found.scrollTop+found.clientHeight) found.scrollTop=item.offsetTop+item.offsetHeight-found.clientHeight;
+    }
+  }
+  function listFound(open) {
+    const show=open && finder.value.trim()!=="";
+    foundBox.hidden=!show;finder.setAttribute("aria-expanded",String(show));
+    if (!show) {found.replaceChildren();mark(-1);return;}
+    found.replaceChildren(...hits.map((entry,n) => {
+      const row=document.createElement("li"), name=document.createElement("span"), group=document.createElement("span");
+      row.id="fab-found-"+n;row.setAttribute("role","option");row.dataset.part=entry.id;
+      name.className="ff-name";name.textContent=pageName(entry) || entry.label;
+      if (entry.occurrences.length>1) {
+        const count=document.createElement("span");count.className="ff-count";count.textContent="×"+entry.occurrences.length;
+        name.append("\u00a0",count);   // the count stays with the last word of the name
+      }
+      group.className="ff-group";group.textContent=index.systems[entry.system];
+      row.append(name,group);return row;
+    }));
+    found.hidden=!hits.length;found.scrollTop=0;
+    mark(chosen ? hits.indexOf(chosen) : -1);
+  }
+  /* The list below the field always holds every part, so it reads the same whatever is typed above it. */
   function fillPicker() {
     const value=finder.value.trim().toLocaleLowerCase();
+    hits=value ? search(value) : [];
     picker.replaceChildren(new Option("Complete "+revision+" vehicle",""));
-    let matches=0;
     index.systems.forEach((system,number) => {
-      const options=document.createElement("optgroup");options.label=system;
+      const options=document.createElement("optgroup");options.label=inPage(system) || system;
       for (const entry of index.groups.filter(g=>g.system===number)) {
-        if (value && ![system,entry.name,entry.label,...entry.originals].join(" ").toLocaleLowerCase().includes(value)) continue;
         const count=entry.occurrences.length;
-        options.append(new Option(entry.label+(count>1?" ("+count+")":""),entry.id));matches++;
+        options.append(new Option(entry.label+(count>1?" ("+count+")":""),entry.id));
       }
       if (options.children.length) picker.append(options);
     });
-    if (chosen && !Array.from(picker.options).some(option=>option.value===chosen.id)) {
-      const current=document.createElement("optgroup");current.label="Current selection";
-      current.append(new Option(chosen.label,chosen.id));picker.append(current);
-    }
     picker.value=chosen?.id || "";
-    byId("fab-filter-note").textContent=value ? (matches===0?"No components match.":matches+" matching component"+(matches===1?"":"s")+".") : "";
+    byId("fab-filter-note").textContent=value ? (hits.length===0?"No part matches":hits.length===1?"1 part matches":hits.length+" parts match") : "";
   }
   function selectionNodes() {
     if (!chosen) return null;
@@ -205,7 +258,7 @@
   function selectPart(part, instance=0, display="isolate", fromLink=false) {
     chosen=part;copy=instance;mode=display;
     if(!part) {percent=35;finder.value="";}
-    if(fromLink || (part && !Array.from(picker.options).some(o=>o.value===part.id))) finder.value="";
+    if(fromLink || (part && finder.value.trim() && !search(finder.value.trim().toLocaleLowerCase()).includes(part))) finder.value="";   // typed words that do not name the chosen part would mislead
     if(model!=="vehicle") viewer.select("vehicle");
     else if(!source && part && byId("orbit-shell").getAttribute("aria-busy")!=="true") viewer?.load();
     fillPicker();showInspector();redraw();updateAddress();
@@ -219,23 +272,52 @@
       showInspector();
     },
     loading(){source=null;sourceFile=null;preview=null;slide.disabled=true;showInspector();},
+    /* The light mesh on a phone is one welded shape: it cannot be pulled apart, so the slider reads closed. */
+    light(){
+      slide.disabled=true;slide.value="0";output.value="full model only";output.classList.add("is-reason");
+      const note=document.querySelector(".explosion-note");
+      if(note && !lightNote) {lightNote=note.innerHTML;note.textContent="This is a lightweight copy of the model. Drag to rotate. To pull the layers apart, load the full CAD model.";}
+    },
     ready(name,scene,raw) {
       if(name==="vehicle" && (scene.nodes.length!==index.nodeNames.length ||
          scene.nodes.some((n,i)=>n.name!==index.nodeNames[i] || n.id!==i))) {
         throw Error("The source index and vehicle geometry reference different CAD instances.");
       }
+      if(lightNote) {document.querySelector(".explosion-note").innerHTML=lightNote;lightNote=null;}   // the full model is up: its own sentence is true again
+      output.classList.remove("is-reason");
       source=scene;sourceFile=name==="vehicle"?raw:null;showInspector();redraw();
     },
     view(){return preview;},
+    wanted(){return !!chosen;},   // a part is chosen, so the viewer needs the full model
     pick(id) {
       const hit=nodeParts.get(id);
       if(hit) selectPart(hit.part,hit.number,"locate");
     }
   };
-  finder.addEventListener("input",fillPicker);
+  if(document.documentElement.lang.startsWith("zh") && !globalThis.AFF_T) addEventListener("load",()=>{if(globalThis.AFF_T) fillPicker();});   // the group names of the list below, once the page's words are loaded
+  const choose=part=>{selectPart(part);listFound(false);};
+  finder.addEventListener("input",()=>{
+    if(finder.value.trim()==="" && chosen) {choose(null);return;}   // an emptied field: the complete vehicle again
+    fillPicker();listFound(true);
+  });
+  finder.addEventListener("focus",()=>{if(finder.value.trim()) {fillPicker();listFound(true);}});
+  finder.addEventListener("blur",()=>listFound(false));
   finder.addEventListener("keydown",e=>{
-    const found=Array.from(picker.options).filter(o=>o.value && o.parentElement.label!=="Current selection");
-    if(e.key==="Enter" && found.length===1) {e.preventDefault();selectPart(groups.get(found[0].value));}
+    const open=!foundBox.hidden;
+    if(e.key==="ArrowDown" || e.key==="ArrowUp") {
+      if(!finder.value.trim()) return;
+      e.preventDefault();
+      if(!open) {fillPicker();listFound(true);if(active>=0) return;}   // opened again on the chosen part: the first press only shows where it is
+      if(hits.length) mark(e.key==="ArrowDown" ? (active+1)%hits.length : (active<=0?hits.length:active)-1);
+    } else if(e.key==="Enter") {
+      const part=open && active>=0 ? hits[active] : hits.length===1 ? hits[0] : null;
+      if(part) {e.preventDefault();choose(part);}
+    } else if(e.key==="Escape" && open) {e.preventDefault();listFound(false);}
+  });
+  foundBox.addEventListener("mousedown",e=>e.preventDefault());   // the field keeps the focus while a row is pressed
+  found.addEventListener("click",e=>{
+    const row=e.target.closest("[data-part]");
+    if(row) choose(groups.get(row.dataset.part));
   });
   picker.addEventListener("change",()=>selectPart(groups.get(picker.value)||null));
   copies.addEventListener("change",()=>selectPart(chosen,copies.value==="all"?"all":Number(copies.value),mode));

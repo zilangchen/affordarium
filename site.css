@@ -8,7 +8,7 @@ body {background:var(--site-page);color:var(--site-text);}
 .robot-tabs .wrap {display:flex;justify-content:safe center;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:2px 8px;}
 .robot-tabs .wrap::-webkit-scrollbar {display:none;}
 .robot-tabs a {flex:none;display:inline-flex;align-items:center;min-height:30px;padding:0 13px;border:0;border-radius:999px;font-size:.84rem;color:var(--site-quiet);text-decoration:none;white-space:nowrap;}
-.robot-tabs a:hover {background:rgba(1,31,91,.07);color:#011f5b;}
+@media (hover:hover) {.robot-tabs a:hover {background:rgba(1,31,91,.07);color:#011f5b;}}
 .robot-tabs a[aria-current="page"] {background:rgba(1,31,91,.12);color:#011f5b;font-weight:650;}
 @media(min-width:1180px){body.has-subbar.rail-fixed>.rail-nav{top:132px;}}
 
@@ -50,7 +50,7 @@ body {background:var(--site-page);color:var(--site-text);}
 .task-table thead th {font:600 .66rem/1.4 var(--site-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--site-leaf);border-bottom:2px solid var(--site-text);}
 .task-table tbody th {font-weight:700;}
 .task-table tbody th a {text-decoration:none;}
-.task-table tbody th a:hover {text-decoration:underline;}
+@media (hover:hover) {.task-table tbody th a:hover {text-decoration:underline;}}
 .task-table .pts {font:500 .75rem/1 var(--site-mono);color:var(--site-quiet);white-space:nowrap;}
 .task-table .ok {color:#3c3c3c;font-weight:700;}
 .task-table .part {color:#7a5410;font-weight:700;}
@@ -115,7 +115,8 @@ details.more > p {margin-top:8px;}
 .photo-missing {display:grid !important;place-items:center;border:1px dashed #a8adb9;color:#767676;font:600 .7rem/1.4 var(--site-mono);letter-spacing:.09em;text-transform:uppercase;background:repeating-linear-gradient(135deg,#eaecf0 0 10px,#e2e5eb 10px 20px) !important;}
 .ability-grid h3 {margin-top:11px;font-size:clamp(1.08rem,1.4vw,1.35rem);letter-spacing:-.03em;line-height:1.2;}
 .ability-grid p {margin-top:4px;color:var(--site-quiet);font-size:.92rem;line-height:1.45;}
-.ability-grid a:hover h3,.ability-grid a:focus-visible h3 {text-decoration:underline;text-underline-offset:.14em;}
+.ability-grid a:focus-visible h3 {text-decoration:underline;text-underline-offset:.14em;}
+@media (hover:hover) {.ability-grid a:hover h3 {text-decoration:underline;text-underline-offset:.14em;}}
 @media(max-width:900px){.ability-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:520px){.ability-grid{gap:20px 14px;}.ability-grid p{font-size:.86rem;}}
 .home #robot .fact-row {margin:18px 0 0;}
@@ -132,7 +133,8 @@ details.more > p {margin-top:8px;}
 .site-search {position:relative;flex:none;margin-left:auto;}
 .project-nav .main-links + .repo-link {margin-left:0;}
 .search-open {display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 9px 0 11px;border:1px solid #b7bdca;border-radius:999px;background:#f7f8fb;color:#4b4b4b;font:600 .78rem/1 inherit;font-family:inherit;cursor:pointer;min-width:150px;}
-.search-open:hover,.site-search.is-open .search-open {border-color:#606f8e;color:#2a2a2a;}
+.site-search.is-open .search-open {border-color:#606f8e;color:#2a2a2a;}
+@media (hover:hover) {.search-open:hover {border-color:#606f8e;color:#2a2a2a;}}
 .search-open svg {width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;}
 .search-open .search-label {flex:1;text-align:left;font-weight:500;color:#686868;}
 .search-open kbd {font:600 .66rem/1 var(--site-mono);padding:3px 6px;border:1px solid #c7cbd4;border-radius:4px;color:#767676;background:#eef0f4;}
@@ -141,7 +143,8 @@ details.more > p {margin-top:8px;}
 .search-panel input:focus {outline:2px solid #606f8e;outline-offset:1px;}
 .search-panel ul {list-style:none;margin:8px 0 0;padding:0;max-height:min(60vh,520px);overflow:auto;}
 .search-panel li a {display:grid;gap:2px;padding:9px 10px;border-radius:6px;text-decoration:none;color:var(--site-text);}
-.search-panel li a:hover,.search-panel li[aria-selected="true"] a {background:#e4e8ef;}
+.search-panel li[aria-selected="true"] a {background:#e4e8ef;}
+@media (hover:hover) {.search-panel li a:hover {background:#e4e8ef;}}
 .search-panel .search-page {font:600 .62rem/1.4 var(--site-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--site-leaf);}
 .search-panel strong {font-size:.95rem;line-height:1.3;}
 .search-panel .search-text {font-size:.82rem;line-height:1.4;color:var(--site-quiet);}
@@ -216,7 +219,7 @@ details.more > p {margin-top:8px;}
 @media(min-width:1760px){.project-nav .search-open{min-width:150px;padding:0 9px 0 11px;}.project-nav .search-open .search-label,.project-nav .search-open kbd{display:inline;}}
 .project-nav .main-links a,.project-nav .repo-link{white-space:nowrap;}
 /* Phones: keep the small mono labels at a readable 11px or more. */
-@media(max-width:520px){.fact-row dt,.task-num,.model-when,thead th,.chapter-line span,small.source-kind,small.team-source{font-size:11px !important;}}
+@media(max-width:520px){:where(body:not(.section-page)) .fact-row dt,:where(body:not(.section-page)) .task-num,:where(body:not(.section-page)) .model-when,:where(body:not(.section-page)) thead th,:where(body:not(.section-page)) .chapter-line span,:where(body:not(.section-page)) small.source-kind,:where(body:not(.section-page)) small.team-source{font-size:11px !important;}}
 
 /* Penn colours: Penn blue for the main colour, Penn red for small accents. */
 :root {--site-leaf:#990000;--penn-blue:#011f5b;--penn-red:#990000;}
@@ -226,11 +229,15 @@ details.more > p {margin-top:8px;}
 /* Header page links: soft pills like a tab bar, tinted on hover, filled tint for the current page. */
 .project-nav .main-links {gap:4px;}
 .project-nav .main-links > a {display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;color:#2a2a2a;font-weight:500;text-decoration:none;transition:background-color .15s ease,color .15s ease;}
-.project-nav .main-links > a:hover,.project-nav .main-links > a:focus-visible {background:rgba(1,31,91,.07);color:#011f5b;text-decoration:none;}
+.project-nav .main-links > a:focus-visible {background:rgba(1,31,91,.07);color:#011f5b;text-decoration:none;}
+@media (hover:hover) {.project-nav .main-links > a:hover {background:rgba(1,31,91,.07);color:#011f5b;text-decoration:none;}}
 .project-nav .main-links > a[aria-current="page"] {background:rgba(1,31,91,.12);color:#011f5b;font-weight:650;text-decoration:none;}
 @media(min-width:901px){.project-nav .repo-link {display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid #cdd2dc;border-radius:999px;font-weight:600;text-decoration:none;transition:border-color .18s ease,background-color .18s ease;}
-.project-nav .repo-link:hover {border-color:#011f5b;background:#fff;}}
+@media (hover:hover) {.project-nav .repo-link:hover {border-color:#011f5b;background:#fff;}}}
 .project-nav .mobile-links summary {display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border:1px solid #cdd2dc;border-radius:999px;background:#fff;font-weight:600;}
+/* Phone menu: the pages of a tab's second bar are listed under the tab. */
+.project-nav .mobile-links nav a.sub {min-height:32px;padding-left:30px;font-size:.9em;color:var(--site-quiet);}
+.project-nav .mobile-links nav a.sub[aria-current="page"] {color:#011f5b;font-weight:650;}
 @media(prefers-reduced-motion:reduce){.project-nav .main-links > a{transition:none;}}
 /* Two-row header on wide screens: name and logos on top, page buttons underneath. */
 @media(min-width:901px){
@@ -261,7 +268,7 @@ details.more > p {margin-top:8px;}
 
 /* Day / night switch (button added by navigation.js, beside the language switch) */
 .theme-toggle {display:inline-flex;flex:none;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid #b7bdca;border-radius:999px;background:#f7f8fb;color:#2a2a2a;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,transform .18s ease;}
-.theme-toggle:hover {border-color:#606f8e;transform:rotate(-14deg);}
+@media (hover:hover) {.theme-toggle:hover {border-color:#606f8e;transform:rotate(-14deg);}}
 .theme-toggle:focus-visible {outline:2px solid #606f8e;outline-offset:2px;}
 .theme-toggle svg {width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
 .theme-toggle .icon-sun,[data-theme="dark"] .theme-toggle .icon-moon {display:none;}
@@ -295,7 +302,8 @@ details.more > p {margin-top:8px;}
 /* Overview: entry to the live simulator */
 .drive-chapter {padding-top:clamp(18px,2.6vw,34px);}
 .drive-card {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,44px);padding:clamp(12px,1.4vw,18px);border:1px solid var(--site-rule);border-radius:16px;background:#fff;color:inherit;text-decoration:none;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;}
-.drive-card:hover,.drive-card:focus-visible {border-color:#011f5b;transform:translateY(-2px);box-shadow:0 12px 28px rgba(1,31,91,.12);}
+.drive-card:focus-visible {border-color:#011f5b;transform:translateY(-2px);box-shadow:0 12px 28px rgba(1,31,91,.12);}
+@media (hover:hover) {.drive-card:hover {border-color:#011f5b;transform:translateY(-2px);box-shadow:0 12px 28px rgba(1,31,91,.12);}}
 .drive-card img {display:block;width:100%;height:auto;aspect-ratio:1400/820;object-fit:cover;border-radius:10px;}
 .drive-card-text {display:flex;flex-direction:column;gap:10px;}
 .drive-card-text strong {font-size:clamp(1.6rem,2.8vw,2.6rem);line-height:1;letter-spacing:-.05em;color:var(--site-text);}
@@ -307,4 +315,57 @@ section.chapter.drive-chapter {border-top:0;margin-top:0;}
 @media(max-width:345px) {
   .project-nav .brand .r6-mark {display:none}
   .project-nav .mobile-links summary {padding-inline:7px}
+}
+
+/* Header on the type scale (Design, round 02). The phone header keeps its sizes until the phone pass. */
+@media (min-width:901px){
+  .sitebar .brand{font-size:var(--t-sub)}
+  .sitebar .main-links a,.sitebar .repo-link,.sitebar .lang-switch a{font-size:var(--t-small);min-height:36px}
+  .sitebar .search-open,.sitebar .search-open .search-label{font-size:var(--t-small)}   /* it took 13 or 16 px from the page it was on (Design T1) */
+  .sitebar .search-open kbd{font-size:var(--t-label)}
+}
+.mobile-links nav a{font-size:var(--t-body)}
+.mobile-links nav a.sub{font-size:var(--t-small)}
+
+/* ==== Phone pass 2 (round 02; Design, phone.md section 2): two bars on a phone ====
+   The affiliation band leaves the top (the footer carries both marks), the header is 56 px with 44 px targets,
+   Search and the night switch are two buttons at the Menu's foot, and the Menu opens as a sheet across the screen. */
+.menu-tools,.grasp-footer,.school-footer.on-phone{display:none}
+.foot-marks{display:contents}
+@media (max-width:900px){
+  html .affil-bar{display:none}
+  .sitebar.project-nav{z-index:40}
+  .sitebar.project-nav .bar-inner{min-height:56px;gap:8px}
+  .sitebar.project-nav .brand{font-size:var(--t-sub);min-height:44px;display:inline-flex;align-items:center}
+  .sitebar.project-nav .search-open,.sitebar.project-nav .theme-toggle{display:none}
+  .sitebar.project-nav .site-search{position:static;margin-left:auto}
+  .sitebar.project-nav .search-panel{position:absolute;left:clamp(18px,4vw,70px);right:clamp(18px,4vw,70px);top:calc(100% + 6px);width:auto}
+  .sitebar.project-nav .lang-switch a{min-width:44px;min-height:44px;padding:0 8px;justify-content:center;box-sizing:border-box;font-size:var(--t-small)}
+  .sitebar.project-nav .mobile-links{position:static}
+  .sitebar.project-nav .mobile-links details{position:static}
+  .sitebar.project-nav .mobile-links summary{min-height:44px;padding:0 16px;font-size:var(--t-small);font-weight:700;box-sizing:border-box}
+  .sitebar.project-nav .mobile-links nav{position:absolute;left:0;right:0;top:100%;z-index:30;display:block;width:auto;min-width:0;max-width:none;max-height:calc(100vh - 56px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px clamp(18px,4vw,70px) 18px;border:0;border-top:1px solid var(--site-rule);border-bottom:1px solid var(--site-rule);border-radius:0;box-shadow:0 18px 30px #0e204622;background:var(--site-page)}
+  @supports (height:1svh){.sitebar.project-nav .mobile-links nav{max-height:calc(100svh - 56px)}}
+  .sitebar.project-nav .mobile-links nav a{display:flex;align-items:center;min-height:48px;margin:0;padding:0;border-top:1px solid var(--site-rule);font-size:var(--t-sub);font-weight:700;letter-spacing:-.02em}
+  .sitebar.project-nav .mobile-links nav a:first-child{border-top:0}
+  .sitebar.project-nav .mobile-links nav a.sub{min-height:44px;padding-left:20px;border-top:0;font-size:var(--t-body);font-weight:400;letter-spacing:0;color:inherit}
+  .sitebar.project-nav .mobile-links nav a.sub[aria-current="page"]{padding-left:17px;font-weight:700;color:#011f5b;box-shadow:inset 3px 0 0 #011f5b}
+  .menu-tools{display:flex;gap:10px;margin-top:12px;padding-top:14px;border-top:1px solid var(--site-rule)}
+  .menu-tools button{flex:1;min-height:44px;padding:0 12px;border:1px solid #b7bdca;border-radius:999px;background:transparent;font-family:inherit;font-size:var(--t-small);font-weight:700;line-height:1;color:inherit;cursor:pointer}
+  .menu-tools button:focus-visible{outline:2px solid #606f8e;outline-offset:2px}
+  /* the second bar folds into the Menu; the chapter bar names the page */
+  html .group-tabs{display:none}
+  /* both marks at the foot of the page */
+  .school-footer.on-phone,.grasp-footer{display:inline-flex;align-items:center;min-height:44px;margin-block:6px;vertical-align:middle}
+  .school-footer:not(.grasp-footer){display:inline-flex;align-items:center;min-height:44px;width:auto;vertical-align:middle}
+  .school-footer.grasp-footer{margin-left:14px;padding-left:14px;background:linear-gradient(#c2c6cf,#c2c6cf) left center / 1px 30px no-repeat}
+  .school-footer.grasp-footer img{width:auto;height:15px}
+  footer a:not(.school-footer){min-height:44px;min-width:44px;display:inline-flex;align-items:center}
+  html footer .school-footer{align-self:center;margin-block:6px}
+  footer .foot-marks{display:inline-flex;align-items:center;flex:none;margin-right:auto}
+  .home-footer .foot-marks{flex-basis:100%}   /* the two marks travel together, at the left where the footer spreads its items */
+}
+@media (max-height:500px) and (orientation:landscape){
+  .sitebar.project-nav .bar-inner{min-height:48px}
+  .sitebar.project-nav .mobile-links nav{max-height:calc(100vh - 48px)}
 }

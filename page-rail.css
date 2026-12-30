@@ -8,9 +8,10 @@
 #chapter-rail::before,#chapter-rail::after {content:"";position:absolute;top:17px;bottom:17px;width:2px;left:2px;background:#c7ccd6;}
 #chapter-rail::after {bottom:auto;height:calc((100% - 34px) * var(--rail-fraction,0));background:var(--leaf);transition:height .24s ease;}
 #chapter-rail a {position:relative;display:flex;align-items:center;min-height:32px;font-size:.83rem;color:var(--quiet,#3d4962);line-height:1.2;text-decoration:none;}
-#chapter-rail a:hover {text-decoration:underline;}
+@media (hover:hover) {#chapter-rail a:hover {text-decoration:underline;}}
 #chapter-rail a::before {content:"";position:absolute;left:-16px;top:calc(50% - 4px);z-index:1;width:8px;height:8px;border-radius:50%;background:var(--rail-page);border:1px solid #979daa;}
-#chapter-rail a[aria-current],#chapter-rail a:hover {font-weight:700;color:var(--leaf);}
+#chapter-rail a[aria-current] {font-weight:700;color:var(--leaf);}
+@media (hover:hover) {#chapter-rail a:hover {font-weight:700;color:var(--leaf);}}
 #chapter-rail a[aria-current]::before {background:var(--leaf);border-color:var(--leaf);box-shadow:0 0 0 3px #d4d9e5;}
 #chapter-rail .rail-group {font:600 .64rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#848484;margin:10px 0 2px;}
 #chapter-rail .rail-sub {padding-left:10px;font-size:.8rem;min-height:28px;}
@@ -47,4 +48,25 @@
 @media(min-width:1180px){
   .rail-fixed>main.wrap {width:min(100% - 184px - clamp(18px,4vw,72px),1530px);margin-right:auto;}
   .rail-fixed .chapter-nav,.rail-fixed .atlas-nav,.rail-fixed .vision-nav {display:none;}
+}
+
+/* ==== Phone pass 2 (round 02; Design, phone.md section 2): the chapter bar names the page, then the chapter ==== */
+.rail-mobile .rm-page{display:none}
+@media (max-width:900px){
+  html .rail-mobile,html .rail-fixed>.rail-mobile{min-height:44px;padding-block:0;gap:8px;font-size:var(--t-small)}
+  html .rail-mobile .rm-page{display:block;flex:none;font-weight:400;color:var(--site-quiet,#5b5f66);white-space:nowrap}
+  html .rail-mobile .rm-page::after{content:"·";margin-left:8px}
+  html .rail-mobile details{flex:none;min-width:0}
+  html .rail-mobile summary{display:flex;align-items:center;gap:8px;min-height:44px;min-width:44px;list-style:none}
+  html .rail-mobile summary::-webkit-details-marker{display:none}
+  html .rail-mobile summary::after{content:"";flex:none;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+  html .rail-mobile details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  html .rail-mobile nav{top:100%;max-height:calc(100vh - 60px);overscroll-behavior:contain}
+  html .rail-mobile nav a,html .rail-fixed>.rail-mobile nav a{min-height:44px;font-size:var(--t-body)}
+  html .rail-mobile .progress-line{margin-left:6px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  html .rail-mobile,html .rail-fixed>.rail-mobile,html .rail-mobile summary{min-height:40px}
+  html .rail-mobile summary{position:relative}
+  html .rail-mobile summary::before{content:"";position:absolute;inset:-2px 0}   /* the bar is 40 px here; the finger still gets 44 */
 }

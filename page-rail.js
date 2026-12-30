@@ -19,6 +19,9 @@
   // Opening a chapter that sits inside a closed <details> unfolds it first.
   function reveal(target) {
     for (let node = target; node; node = node.parentElement) if (node.tagName === "DETAILS" && !node.open) node.open = true;
+    // the Files band is one closed row on a phone: its chapter link opens it
+    const fold = target.matches(".band-files") && target.querySelector(":scope > .band-fold");
+    if (fold && !fold.open) fold.open = true;
   }
   for (const link of [...links, ...mobileLinks]) link.addEventListener("click", () => {
     const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
