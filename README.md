@@ -4,14 +4,19 @@
 
 Affordarium documents a Penn Engineering team's R6 mecanum robot. The project site pairs its field simulator and embedded camera with robot photographs, mechanical drawings and measurements taken on the competition field.
 
+The site opens on an [Overview](https://zilangchen.github.io/affordarium/) in seven scenes: the car, its task, the mechanical, electrical and algorithmic design, and the same tasks on the real car beside the simulation. The detail sits under five tabs: Overview, Robot, Results, Journal and Resources. Every page has a [Chinese edition](https://zilangchen.github.io/affordarium/index.zh.html).
+
+- [Read the task, the scoring and the checkoff result in one scene](https://zilangchen.github.io/affordarium/#task)
+- [Play the real car beside the simulation on the same task](https://zilangchen.github.io/affordarium/#ability)
+
 - [Watch the 24-second climb](real-car.html#high-run) and [see the team’s checkoff and competition results](real-car.html#checkoff)
 - [Check the field footage and test sources](evidence/competition.md) · [Explore V12.4 by subsystem](library.html#competition-sources)
 - [Watch the project film](https://zilangchen.github.io/affordarium/#summary)
 - [Drive the car in the browser](https://zilangchen.github.io/affordarium/simulation.html#live)
-- [Explore, explode and download the v5 assembly and its individual parts](https://zilangchen.github.io/affordarium/fabrication.html#assembly)
-- [Identify the installed electronics and trace the two I²C buses](https://zilangchen.github.io/affordarium/electronics.html#i2c)
-- [Play the MuJoCo pickup, full lap and beacon-selected basket delivery alongside the 840-trial results](https://zilangchen.github.io/affordarium/simulation.html)
-- [Follow the lap rewrite through its dated milestone films](https://zilangchen.github.io/affordarium/simulation.html#lap-iterations)
+- [Explore, explode and download the v5 assembly, and find any part by name](https://zilangchen.github.io/affordarium/fabrication.html#assembly)
+- [Identify the installed electronics and follow each part's power and signal routes in the connection diagram](https://zilangchen.github.io/affordarium/electronics.html#i2c)
+- [Play the MuJoCo pickup, full lap and beacon-selected basket delivery](https://zilangchen.github.io/affordarium/simulation.html) and [read the 840 scored runs by task and level](https://zilangchen.github.io/affordarium/simulation-studies.html)
+- [Watch the full lap around the course in simulation](https://zilangchen.github.io/affordarium/simulation-studies.html#lap-film)
 - [Try the last-delivery decision](field.html#decision) with five positions and four time limits
 - [Compare two manual ramp crossings against wheel, range and Vive readings](https://zilangchen.github.io/affordarium/field.html#ramp-crossings)
 - [Replay the flat-ground mecanum strafe at full recording resolution](https://zilangchen.github.io/affordarium/field-replay/)
@@ -28,6 +33,20 @@ python3 serve_preview.py . --port 8000
 ```
 
 Open [the local site](http://127.0.0.1:8000/) in a WebGL 2 browser. Open [the Chinese edition](http://127.0.0.1:8000/index.zh.html) from the same server. The videos, browser models, final assembly downloads and data exhibits are bundled with the site.
+
+## Edit the site
+
+The English pages are the source. After an edit, run the build steps that apply, from the root of the repository:
+
+```sh
+python3 stamp_site.py           # shared header and cache hashes in every English page
+python3 theme/build_dark.py     # theme/dark.css from the light stylesheets (needs tinycss2)
+python3 i18n/build_zh.py        # the Chinese pages and the search index; lists text without Chinese
+python3 i18n/check_sync.py      # fails if English and Chinese pages are out of step
+python3 media/build_films.py    # the Overview's films at true speed and at 4× (needs ffmpeg)
+```
+
+Chinese text lives in `i18n/zh.json` (text in the pages) and `i18n/live-zh.tsv` (text written by scripts). `python3 i18n/check_sync.py --install` sets the check up as a pre-commit hook.
 
 ## License
 
